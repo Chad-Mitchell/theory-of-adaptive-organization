@@ -24,7 +24,7 @@ A line that says "Can it fail: yes" is not enough. T84, T84b and T85 each had on
 
 **What the merge gate checks (28 November 2026).** Order only, and only for `PREREG*.md` and `RESULTS*.md` side by side in the same folder: every `PREREG*.md` was last changed before the commit that first adds a `RESULTS*.md` in that folder, and none is deleted after (`tools/gate.py`); a new prediction goes in a new folder. Results kept elsewhere (a subfolder, a prefixed name, a json or RUN_LOG, or a page such as the composite contest T72/POSTLOCK-1) are checked by the reader, not by the script.
 
-**Launch rule (written here 27 November 2026; in use since `e496428ccfb36f223528f2654315a252b46f113e`, 26 November 2026, after record-cost rounds 14–15 and QM-selection 1).** Before the lock, every helper the scored path calls runs on toy inputs and its output is hashed with the lock. The lock is pushed, and `git ls-remote` shows it, before the run. The run starts from a fresh GitHub clone at that commit. A run that breaks this rule is logged in `process/FAILURES.md`.
+**Launch rule (written here 27 November 2026; in use since `e496428ccfb36f223528f2654315a252b46f113e`, 26 November 2026, after record-cost rounds 14–15 and QM-selection 1).** Before the run, every helper the scored path calls runs on toy inputs, and its hash is pushed with the lock or after it. The lock and those hashes are pushed, and `git ls-remote` shows them, before the run. The run starts from a fresh GitHub clone at that commit. (Changed 28 November 2026 from "before the lock"; see `SPEED-TOY-1` and `TWOWAY-LAUNCH-1` in `process/FAILURES.md`.) A run that breaks this rule is logged in `process/FAILURES.md`.
 
 ## 3. Labels
 
