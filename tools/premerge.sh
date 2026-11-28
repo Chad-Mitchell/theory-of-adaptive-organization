@@ -30,7 +30,10 @@ esac
 RUNS="$OKDIR/runs"; mkdir -p "$RUNS"
 for d in "$RUNS"/*; do [[ -d "$d" && ! -d "/proc/${d##*/}" ]] && rm -rf "$d"; done   # runs whose process is gone
 WORK="$RUNS/$$"; rm -rf "$WORK"; mkdir -p "$WORK"
-trap 'rm -rf "$WORK"' EXIT
+set -m   # each job gets its own process group, so an interrupt can stop the whole job tree
+# SIGKILL of this script cannot reap those groups safely (a stale pgid could already be reused).
+trap 'for p in $(jobs -p); do kill -TERM -- "-$p" 2>/dev/null; done; rm -rf "$WORK"' EXIT
+trap 'exit 130' INT; trap 'exit 143' TERM; trap 'exit 129' HUP
 if [[ -n "$PR" ]]; then
   SHA="$("$GH" pr view "$PR" -R "$SLUG" --json headRefOid -q .headRefOid)" || { echo "premerge: cannot read the head of #$PR"; exit 2; }
   "$GH" pr view "$PR" -R "$SLUG" --json body -q .body > "$WORK/body.md" || exit 2
@@ -80,6 +83,6 @@ if (( FAILED )); then
 fi
 # Complete or absent: written beside the target and renamed only now, with the job count in the header so merge.sh
 # can tell a whole file from a cut one.
-{ echo "sha $SHA"; echo "pr ${PR:-none}"; echo "date $(date -Iseconds)"; echo "checks $(wc -l < "$LOG" | tr -d ' ')"; cat "$LOG"; } > "$OKDIR/.$SHA.tmp" \
-  && mv "$OKDIR/.$SHA.tmp" "$OKDIR/$SHA.ok"
+{ echo "sha $SHA"; echo "pr ${PR:-none}"; echo "date $(date -Iseconds)"; echo "checks $(wc -l < "$LOG" | tr -d ' ')"; cat "$LOG"; } > "$OKDIR/.$SHA.$$.tmp" \
+  && mv "$OKDIR/.$SHA.$$.tmp" "$OKDIR/$SHA.ok"
 echo "premerge: RESULT: PASS at $SHA; wrote $OKDIR/$SHA.ok"

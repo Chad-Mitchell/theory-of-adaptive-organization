@@ -127,3 +127,72 @@ def test_closing_keywords_in_commits_and_body(repo, tmp_path):
     body.write_text("resolves #9")
     f = gate.closing_fails(repo.path, "%s..HEAD" % base, 7, str(body))
     assert len(f) == 2 and "#253" in f[0] and "PR body" in f[1]
+
+
+def test_results_added_inside_a_merge_commit_then_prereg_amended_fails(repo):
+    repo.commit("lock", t__PREREG_md="predict 3\n")
+    repo.git("checkout", "-q", "-b", "side")
+    repo.commit("side", s_md="s\n")
+    repo.git("checkout", "-q", "main")
+    repo.commit("main", m_md="m\n")
+    repo.git("merge", "-q", "--no-ff", "--no-commit", "side")
+    repo.write("t/RESULTS.md", "HIT\n")
+    repo.git("add", "-A")
+    repo.git("commit", "-q", "-m", "merge side")
+    repo.commit("amend", t__PREREG_md="predict 4\n")
+    f = gate.order_fails(repo.path, old=set())
+    assert f and "t/PREREG.md was changed" in f[0]
+
+
+def test_prereg_edited_inside_a_merge_commit_after_results_fails(repo):
+    repo.commit("lock", t__PREREG_md="predict 3\n")
+    repo.commit("run", t__RESULTS_md="HIT\n")
+    repo.git("checkout", "-q", "-b", "side")
+    repo.commit("side", s_md="s\n")
+    repo.git("checkout", "-q", "main")
+    repo.commit("main", m_md="m\n")
+    repo.git("merge", "-q", "--no-ff", "--no-commit", "side")
+    repo.write("t/PREREG.md", "predict 4\n")
+    repo.git("add", "-A")
+    repo.git("commit", "-q", "-m", "merge side")
+    f = gate.order_fails(repo.path, old=set())
+    assert f and "t/PREREG.md was changed" in f[0]
+
+
+def test_prereg_deleted_inside_a_merge_commit_fails(repo):
+    repo.commit("lock", t__PREREG_md="predict 3\n")
+    repo.commit("run", t__RESULTS_md="HIT\n")
+    repo.git("checkout", "-q", "-b", "side")
+    repo.commit("side", s_md="s\n")
+    repo.git("checkout", "-q", "main")
+    repo.commit("main", m_md="m\n")
+    repo.git("merge", "-q", "--no-ff", "--no-commit", "side")
+    repo.git("rm", "-q", "t/PREREG.md")
+    repo.git("add", "-A")
+    repo.git("commit", "-q", "-m", "merge side")
+    f = gate.order_fails(repo.path, old=set())
+    assert f and "deleted" in f[0]
+
+
+def test_old_order_equals_the_strict_set_at_adoption():
+    """OLD_ORDER is exactly the folders that fail the strict rule at GATE_ADOPTED (b73db4cd)."""
+    import shutil
+    import tempfile
+    wt = tempfile.mkdtemp(prefix="gtao-oldorder-")
+    try:
+        subprocess.run(["git", "-C", gate.ROOT, "worktree", "add", "--detach", "-q", wt, gate.GATE_ADOPTED],
+                       check=True, capture_output=True, text=True)
+        fails = gate.order_fails(wt, old=set())
+        folders = set()
+        for line in fails:
+            if " was changed" in line:
+                path = line.split("order: ", 1)[1].split(" was changed", 1)[0]
+                folders.add(os.path.dirname(path))
+            elif " was deleted" in line:
+                folders.add(line.split(" in ", 1)[1].split(" was deleted", 1)[0])
+        assert folders == gate.OLD_ORDER, "strict set at GATE_ADOPTED differs: extra=%s missing=%s" % (
+            sorted(folders - gate.OLD_ORDER), sorted(gate.OLD_ORDER - folders))
+    finally:
+        subprocess.run(["git", "-C", gate.ROOT, "worktree", "remove", "--force", wt],
+                       capture_output=True, text=True)
+        shutil.rmtree(wt, ignore_errors=True)

@@ -15,6 +15,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 
 import pytest
 
@@ -122,10 +123,27 @@ def _lean_tree(root: str) -> dict[str, bytes]:
 
 def _sync_lean_home():
     """Put the dedicated checkout on the commit under test (cloning it there first if it is missing). Fails, never
-    skips, if it cannot be made to match."""
+    skips, if it cannot be made to match. A leftover or interrupted clone is replaced: the clone is made in a
+    sibling temp folder, then moved into place, so this does not depend on a hand-made /tmp/gtao-lean."""
     if not os.path.isdir(os.path.join(LEAN_HOME, ".git")):
-        r = subprocess.run(["git", "clone", "-q", ROOT, LEAN_HOME], capture_output=True, text=True)
-        assert r.returncode == 0, "cannot clone into %s: %s" % (LEAN_HOME, r.stderr.strip())
+        parent = os.path.dirname(os.path.abspath(LEAN_HOME)) or "."
+        os.makedirs(parent, exist_ok=True)
+        tmp = tempfile.mkdtemp(prefix="gtao-lean-clone-", dir=parent)
+        try:
+            dest = os.path.join(tmp, "repo")
+            r = subprocess.run(["git", "clone", "-q", ROOT, dest], capture_output=True, text=True)
+            assert r.returncode == 0, "cannot clone into %s: %s" % (LEAN_HOME, r.stderr.strip())
+            os.makedirs(LEAN_HOME, exist_ok=True)
+            for name in os.listdir(dest):
+                src, dst = os.path.join(dest, name), os.path.join(LEAN_HOME, name)
+                if os.path.lexists(dst):
+                    if os.path.isdir(dst) and not os.path.islink(dst):
+                        shutil.rmtree(dst)
+                    else:
+                        os.remove(dst)
+                os.rename(src, dst)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
     for cmd in (["git", "-C", LEAN_HOME, "fetch", "-q", ROOT, "HEAD"],
                 ["git", "-C", LEAN_HOME, "checkout", "-q", "--detach", "FETCH_HEAD"]):
         r = subprocess.run(cmd, capture_output=True, text=True)

@@ -22,7 +22,9 @@ A line that says "Can it fail: yes" is not enough. T84, T84b and T85 each had on
 
 **Gate check.** Before the run, a separate reviewer reads only the `Gate` section and the formulas it cites and answers pass or stop on G1–G5: a paper check, not the full review that follows the run. A stop is one ledger line (`gate: stopped`, with the field). A run that skipped the check says so in its `RESULTS.md`; that is a process miss, never a reason to keep a result off `main`.
 
-**What the merge gate checks (28 November 2026).** Order only: every `PREREG*.md` of the folder was last changed before the commit that first adds a results file, and none is deleted after (`tools/gate.py`); a new prediction goes in a new folder. Run helpers on toy inputs and push the lock before the run.
+**What the merge gate checks (28 November 2026).** Order only, and only for `PREREG*.md` and `RESULTS*.md` side by side in the same folder: every `PREREG*.md` was last changed before the commit that first adds a `RESULTS*.md` in that folder, and none is deleted after (`tools/gate.py`); a new prediction goes in a new folder. Results kept elsewhere (a subfolder, a prefixed name, a json or RUN_LOG, or a page such as the composite contest T72/POSTLOCK-1) are checked by the reader, not by the script.
+
+**Launch rule (written here 27 November 2026; in use since `e496428ccfb36f223528f2654315a252b46f113e`, 26 November 2026, after record-cost rounds 14–15 and QM-selection 1).** Before the lock, every helper the scored path calls runs on toy inputs and its output is hashed with the lock. The lock is pushed, and `git ls-remote` shows it, before the run. The run starts from a fresh GitHub clone at that commit. A run that breaks this rule is logged in `process/FAILURES.md`.
 
 ## 3. Labels
 

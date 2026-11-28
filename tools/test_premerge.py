@@ -1,9 +1,11 @@
 """Tests for tools/premerge.sh and tools/merge.sh with a local repository and a stand-in for gh (no network)."""
 import os
 import shutil
+import signal
 import stat
 import subprocess
 import tempfile
+import time
 
 import pytest
 
@@ -148,3 +150,55 @@ def test_two_runs_at_once_both_pass_and_a_dead_runs_folder_is_removed(world):
 def test_the_script_has_no_lock_and_never_touches_tmp():
     t = "\n".join(l for l in open(PRE).read().split("\n") if not l.lstrip().startswith("#"))
     assert "flock" not in t and "/tmp" not in t.replace("/tmp/gtao-lean", "")
+
+
+def test_stopping_the_parent_leaves_no_orphan_jobs(world):
+    """TERM (and INT) on the parent must stop every job process group and remove the run folder."""
+    env = dict(world["env"], GTAO_PREMERGE_CHECKS="sleep 120")
+    for sig, label in ((signal.SIGTERM, "TERM"), (signal.SIGINT, "INT")):
+        log = os.path.join(world["d"], "orphan-%s.out" % label)
+        with open(log, "w") as fh:
+            p = subprocess.Popen([PRE, "7"], env=env, stdout=fh, stderr=subprocess.STDOUT, start_new_session=True)
+        kids = []
+        try:
+            for _ in range(100):
+                out = open(log).read()
+                if "on a fresh clone" in out:
+                    break
+                if p.poll() is not None:
+                    raise AssertionError("%s: premerge exited early: %s" % (label, out))
+                time.sleep(0.1)
+            else:
+                raise AssertionError("%s: premerge never reached the check: %s" % (label, open(log).read()))
+            time.sleep(0.3)
+
+            def tree(pid):
+                r = subprocess.run(["pgrep", "-P", str(pid)], capture_output=True, text=True)
+                for c in r.stdout.split():
+                    kids.append(int(c))
+                    tree(int(c))
+            tree(p.pid)
+            os.kill(p.pid, sig)
+            p.wait(timeout=15)
+            time.sleep(0.4)
+            alive = []
+            for c in kids:
+                try:
+                    os.kill(c, 0)
+                except ProcessLookupError:
+                    continue
+                else:
+                    alive.append(c)
+            assert alive == [], "%s left orphan pids %s (log: %s)" % (label, alive, open(log).read()[-400:])
+            runs = os.path.join(world["d"], "ok", "runs")
+            if os.path.isdir(runs):
+                assert os.listdir(runs) == [], "%s left run folders %s" % (label, os.listdir(runs))
+        finally:
+            if p.poll() is None:
+                p.kill()
+                p.wait()
+            for c in kids:
+                try:
+                    os.kill(c, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass

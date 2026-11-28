@@ -29,6 +29,8 @@ HYPOTHESIS_LINE = ("**The law of adaptive organization (hypothesis): strongly se
 # committed with its results (imports of 18-21 Nov work), edited by the 18 Nov path scrub d513528, or a later prereg
 # added to a scored folder (two-route PREREG_2 to PREREG_4a, ecoli, grid). In these folders a PREREG*.md may not change
 # after GATE_ADOPTED. A folder counts only if its first result is already in GATE_ADOPTED, so the list cannot grow.
+# The list is keyed by the folder's path today: renaming an old folder drops it out of OLD_ORDER and the strict rule
+# then applies (usually a FAIL, because the original PREREG and RESULTS were often committed together).
 GATE_ADOPTED = "b73db4cd5144cbedd8bc3226ac5bf69bc06a940e"
 OLD_ORDER = {
     "measurement/estimators", "records/prereg/WIKIDATA-BAND", "records/reviews/night2/SELF", "records/tests/C3",
@@ -66,16 +68,18 @@ def _ancestor(root, a, b):
 
 
 def _first_add(root, path):
-    shas = git(root, "log", "--follow", "--diff-filter=A", "--format=%H", "--", path).stdout.split()
+    out = git(root, "log", "--follow", "--cc", "--diff-filter=A", "--name-status", "--format=%x1e%H", "--", path).stdout
+    shas = [rec.partition("\n")[0].strip() for rec in out.split("\x1e")[1:] if rec.partition("\n")[2].strip()]
     return shas[-1] if shas else None
 
 
 def _last_change(root, path):
     """The last commit that changed the file's bytes (renames followed; a pure rename is not a change)."""
-    out = git(root, "log", "--follow", "-M", "--name-status", "--format=%x1e%H", "--", path).stdout
+    out = git(root, "log", "--follow", "--cc", "-M", "--name-status", "--format=%x1e%H", "--", path).stdout
     for rec in out.split("\x1e")[1:]:
         sha, _, rest = rec.partition("\n")
-        if not any(x.startswith("R100") for x in rest.split("\n")):
+        status = [x for x in rest.split("\n") if x.strip()]
+        if status and not any(x.startswith("R100") for x in status):
             return sha.strip()
     return None
 
@@ -94,7 +98,8 @@ def order_fails(root, old=None, adopted=GATE_ADOPTED):
         if not git(root, "log", "-1", "--format=%H", "--", spec).stdout.strip():
             continue  # never preregistered: not a scored test
         preregs = [f for f in files if os.path.dirname(f) == folder and re.match(r"PREREG[^/]*\.md$", os.path.basename(f))]
-        deleted = git(root, "log", "--diff-filter=D", "--format=%H", "--", spec).stdout.split()
+        out = git(root, "log", "--cc", "--diff-filter=D", "--name-status", "--format=%x1e%H", "--", spec).stdout
+        deleted = [rec.partition("\n")[0].strip() for rec in out.split("\x1e")[1:] if rec.partition("\n")[2].strip()]
         bars = [(r, _first_add(root, r)) for r in results if os.path.dirname(r) == folder]
         if folder in old and all(b and git(root, "merge-base", "--is-ancestor", b, adopted).returncode == 0
                                  for _r, b in bars):

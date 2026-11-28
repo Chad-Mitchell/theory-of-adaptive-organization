@@ -20,10 +20,8 @@ import os
 import re
 import sys
 
-HYPOTHESIS = (
-    "The law of adaptive organization (hypothesis): "
-    "strongly selected systems minimize the cost of judgment."
-)
+import gate  # one sentence: CORE.md:7 is gate.HYPOTHESIS_LINE; this is that line without the bold marks
+HYPOTHESIS = gate.HYPOTHESIS_LINE.strip("*")
 HYP_FILES = [
     "README.md",
     "CORE.md",
