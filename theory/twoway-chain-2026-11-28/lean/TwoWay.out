@@ -1,0 +1,8 @@
+'TwoWay.riccati_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoWay.zeta_sq_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoWay.mode_hurwitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoWay.zeta_sq_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoWay.chain_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoWay.chain_walls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoWay.chain_eig_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoWay.armD_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
