@@ -37,12 +37,14 @@ if ! flock -n 9; then
   flock -w 15 9 || { echo "premerge: RESULT: REFUSED, another premerge holds $LOCK ($(tail -n 1 "$LOCK"))"; exit 3; }
 fi
 echo "pid $$ key $KEY" > "$LOCK"
-# Close fd 9 in children (git, gh, pytest, lake). If they inherit it, a child that outlives this script
-# keeps the lock and the next premerge waits 15 s and exits 3, even though this pid is gone.
+# Close fd 9 in children (git, gh, pytest, lake). A command substitution must close it as its first
+# act ($(exec 9>&-; ...)); 9>&- on the inner command still leaves the $() subshell holding the lock.
+# If they inherit it, a child that outlives this script keeps the lock and the next premerge waits
+# 15 s and exits 3, even though this pid is gone.
 WORK="$(mktemp -d /tmp/gtao-premerge.XXXXXX)"
 trap 'rm -rf "$WORK"' EXIT
 if [[ -n "$PR" ]]; then
-  SHA="$("$GH" pr view "$PR" -R "$SLUG" --json headRefOid -q .headRefOid 9>&-)" || { echo "premerge: cannot read the head of #$PR"; exit 2; }
+  SHA="$(exec 9>&-; "$GH" pr view "$PR" -R "$SLUG" --json headRefOid -q .headRefOid)" || { echo "premerge: cannot read the head of #$PR"; exit 2; }
   "$GH" pr view "$PR" -R "$SLUG" --json body -q .body > "$WORK/body.md" 9>&- || exit 2
 fi
 [[ "$SHA" =~ ^[0-9a-f]{7,40}$ ]] || { echo "premerge: bad commit '$SHA'"; exit 2; }
@@ -51,7 +53,7 @@ cd "$WORK/repo" || exit 2
 if [[ -n "$PR" ]]; then git fetch -q origin "pull/$PR/head" 9>&- 2>/dev/null || true; fi
 git checkout -q --detach "$SHA" 9>&- 2>/dev/null || { git fetch -q origin "$SHA" 9>&- && git checkout -q --detach "$SHA" 9>&-; } || {
   echo "premerge: $SHA not found"; exit 2; }
-SHA="$(git rev-parse HEAD 9>&-)"
+SHA="$(exec 9>&-; git rev-parse HEAD)"
 echo "premerge: $SHA${PR:+ (#$PR)} on a fresh clone"
 if [[ -n "${GTAO_PREMERGE_CHECKS:-}" ]]; then
   mapfile -t CHECKS <<< "$GTAO_PREMERGE_CHECKS"
@@ -67,7 +69,7 @@ fi
 FAILED=0; LOG="$WORK/log.txt"; : > "$LOG"
 for c in "${CHECKS[@]}"; do
   [[ -z "$c" ]] && continue
-  out="$(nice -n 19 bash -c "$c" 2>&1 9>&-)"; rc=$?
+  out="$(exec 9>&-; nice -n 19 bash -c "$c" 2>&1)"; rc=$?
   status=PASS
   if (( rc != 0 )); then status="FAIL (exit $rc)"; FAILED=1
   elif grep -q "RESULT: PARTIAL" <<< "$out"; then status="FAIL (PARTIAL)"; FAILED=1; fi

@@ -1,9 +1,11 @@
 """Tests for tools/premerge.sh and tools/merge.sh with a local repository and a stand-in for gh (no network)."""
 import os
 import shutil
+import signal
 import stat
 import subprocess
 import tempfile
+import time
 
 import pytest
 
@@ -162,3 +164,47 @@ def test_a_stale_premerge_for_the_same_pr_is_stopped_and_the_new_one_runs(world)
     finally:
         if h.poll() is None:
             h.kill(); h.wait()
+
+
+def test_killing_premerge_during_a_check_releases_the_lock(world):
+    """SIGKILL of premerge.sh during a check must not leave an orphan $() subshell holding the lock."""
+    before = set(os.listdir("/tmp"))
+    env = dict(world["env"], GTAO_PREMERGE_CHECKS="sleep 120")
+    log = os.path.join(world["d"], "pre.out")
+    with open(log, "w") as fh:
+        p = subprocess.Popen([PRE, "7"], env=env, stdout=fh, stderr=subprocess.STDOUT)
+    kids = []
+    try:
+        for _ in range(100):
+            out = open(log).read()
+            if "on a fresh clone" in out:
+                break
+            if p.poll() is not None:
+                raise AssertionError("premerge exited early: " + out)
+            time.sleep(0.1)
+        else:
+            raise AssertionError("premerge never reached the check: " + open(log).read())
+        time.sleep(0.2)  # the sleep check, and its $() subshell, have started
+        def tree(pid):
+            r = subprocess.run(["pgrep", "-P", str(pid)], capture_output=True, text=True)
+            for c in r.stdout.split():
+                kids.append(int(c))
+                tree(int(c))
+        tree(p.pid)
+        os.kill(p.pid, signal.SIGKILL)
+        p.wait(timeout=10)
+        r = run([PRE, "8"], world["env"])
+        assert r.returncode != 3 and "REFUSED" not in r.stdout, r.stdout + r.stderr
+        assert r.returncode == 0, r.stdout + r.stderr
+        assert os.path.isfile(os.path.join(world["d"], "ok", world["sha"] + ".ok"))
+    finally:
+        if p.poll() is None:
+            p.kill(); p.wait()
+        for c in kids:
+            try:
+                os.kill(c, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+        for x in set(os.listdir("/tmp")) - before:
+            if x.startswith("gtao-premerge."):
+                shutil.rmtree(os.path.join("/tmp", x), ignore_errors=True)
