@@ -1,6 +1,6 @@
 # PR #310 — independent math reader
 
-*Record of the independent math read of PR #310 (head `3ab88895`). Copied from the reader's report, `pr310-math-reader.md`, with one word changed ("Verdict" to "Outcome", for `tools/banned_words.py`). Its findings F1 to F6 are fixed in the commit that adds this file (see `RESULTS.md` and process miss `OSC-READING-1`); the fixed readings have not yet been re-read by an independent reader. The Lean file it describes is `lean/Osc310.lean`, whose header differs from the reader's copy (sha256 `cbf4180b...`) and whose theorems are unchanged. The paths in its Lean and Housekeeping sections are box paths of the reader's run.*
+*Record of the independent math read of PR #310 (head `3ab88895`). Copied from the reader's report, `pr310-math-reader.md`, with the word "Verdict" changed to "Outcome" (in the report, and in the appended recheck, for `tools/banned_words.py`). Its findings F1 to F6 are fixed in the commit that adds this file (see `RESULTS.md` and process miss `OSC-READING-1`); the same reader's recheck of the fixed readings is appended at the end. The Lean file it describes is `lean/Osc310.lean`, whose header differs from the reader's copy (sha256 `cbf4180b...`) and whose theorems are unchanged. The paths in its Lean and Housekeeping sections are box paths of the reader's run.*
 
 
 *Saturday 28 November 2026, about 11:40 AM ET. PR #310, head `3ab88895`, folder `theory/osc-structure-2026-11-28/`. I did not write this work. I read `README.md` and `CORE.md` in full on main `5c9ebe15`, then `PREREG.md`, `DERIVATION.md`, `RESULTS.md`, `DEVIATIONS.md`, `checks/osc_checks.py` and `checks/osc_checks.out` at the PR head. Every scored quantity was rederived by hand and rechecked in my own sympy/numpy script (nice 19, all four thread variables set to 1; the script is not committed). The Lean section is at the end. Nothing was pushed, merged or posted.*
@@ -101,3 +101,41 @@ The file is `/tmp/gtao-lean/.lake/pr310-math-reader/Osc310.lean`, sha256 `cbf418
 ## Housekeeping
 
 My clone `/workspace/pr310-math` and scratch `/workspace/pr310-math-scratch` were deleted after this review. `/tmp/gtao-premerge.lock` and the other workers' `/tmp` directories were not touched. The Lean scratch is left in `/tmp/gtao-lean/.lake/pr310-math-reader/` (git-ignored) and can be deleted with no effect on the other checkout.
+
+## Recheck of head `932654e9` (28 November 2026, about 11:55 AM ET)
+
+Fresh clone, not the author's summary. Delta `3ab88895..932654e9` is two commits, `9033421` (the readings rewrite) and `932654e9` (OSC1 anchor and a FAILURES pointer wording). Files touched: `RESULTS.md`, `DERIVATION.md`, `process/FAILURES.md`, `process/PROCESS.md` (miss count 142→143, R7 18→19), `measurement/CLAIM_MAP_v2.md` (OSC1 row), `lean/Osc310.lean` (new), `review_math_reader_2026-11-28.md` (new). No locked text, no change to numbers, ledger outcomes or checks. I ignored the check_pending / OSC-GATE-1 failure, as asked.
+
+**Outcome: PASS**, with one residual wording note that does not reopen F1–F3.
+
+### Required points (F1–F3)
+
+- **F1, fixed.** `RESULTS.md:9`, `:12`, `:16`, `:58-59` and `DERIVATION.md:42-50` now say the path equation and the closed loop share the Hamiltonian spectrum, exhibit both factorizations of \(s^4+\Omega^4\), identify the real factor with B2's closed-loop polynomial (Lean `qpath_real_factor`), and state that neither question gives an undamped swing at finite \(n\). #309's open miss stays open (`RESULTS.md:16`). The earlier contrast is withdrawn as a factorization artifact (`DERIVATION.md:44-50`).
+- **F2, fixed.** `RESULTS.md:12`, `:26` and `DERIVATION.md:42, 52` scope “never resonates” to the priced level \(x_1\). Inner stores \(k\ge2\) are band-pass with spectrum \(\nu^{2(k-1)}/(\nu^{2n}+w/r)\). The B2 flow formula \(S_y=\sigma^2/((c_0/\nu-\nu)^2+c_1^2)\) peaking at \(\nu=\sqrt{c_0}\) with height \(\sigma^2/c_1^2\) is correct (checked by hand).
+- **F3, fixed.** `RESULTS.md:12`, `:59-60` and `DERIVATION.md:50` state that only the edge pair’s damping goes to 0, the other poles stay strongly damped, \(S_{x_1}\) stays bounded and tends to a brick-wall low-pass, the DC delay is \(1/(R\sin(\pi/2n))\) and grows like \(2n/(\pi R)\), the Hamiltonian stays hyperbolic, and a well-posed limit holds \(R\) fixed (\(w/r=R^{2n}\)). The old reading is logged as an open miss. I rechecked the delay formula for \(n=1\dots20\): \(\sum_k(-1/s_k)\) agrees with \(1/(R\sin(\pi/2n))\) to \(1.2\times10^{-14}\) at \(R=1\). It is in fact an identity, \(\sum_{k=1}^n\sin\varphi_k=1/\sin(\pi/2n)\), so the “numeric, \(n\le20\)” hedge at `DERIVATION.md:50` and `RESULTS.md:78` is conservative, not wrong.
+
+### Minor points (F4–F6 and credits)
+
+- **F4, fixed.** `DERIVATION.md:32` and `RESULTS.md:12` say the kinetic/stake split is not unique and that the imaginary-frequency band restates positivity of the reduced symbol.
+- **F5, fixed.** \(W_{\mathrm{eff}}\ge0\), strict under the conditions I gave, and equal to 0 at \(w_1=w_2=0\), \(\nu=0\) (`DERIVATION.md:30-32`, `RESULTS.md:12`).
+- **F6, fixed.** `DERIVATION.md:44` distinguishes a 45° exponent rotation from a 90° rotation of the spring constant. `RESULTS.md:12`, `:16` now say “exponent rotation.”
+- **Credits, fixed.** Chang 1961 at `RESULTS.md:42`; shared Hamiltonian spectrum (Anderson and Moore 1990) at `RESULTS.md:43`. Honest-odds bullet restated as “oscillatory exponents arise from store count” (`RESULTS.md:65`). OSC1 in `measurement/CLAIM_MAP_v2.md` matches the corrected reading, including the new open miss on the \(n\to\infty\) swing.
+
+### `OSC-READING-1` (`process/FAILURES.md:228` and the write-up at `:290`)
+
+The row is accurate: it names F1–F3 and the minors, records that no number or ledger outcome changed, that #309 stays open, that the F1 and F3 readings were relayed to Chad before the independent read, and that the root cause is R7 (headline outran proved scope). The update is a rewrite, not a new rule or script. The second commit only replaces “head 3ab88895” with “of the PR head before this row was logged,” which is the safer pointer. `PROCESS.md` counts move 142→143 and R7 18→19, consistent with one new R7 row.
+
+### Edits beyond the brief
+
+- **“Not shown yet” scoping** at `RESULTS.md:14`, `:70` and `DERIVATION.md:76`. Directionally right: OS-D is scoped to the finite-\(n\), full-information, no-lag class, and a general “never” is withdrawn. `DERIVATION.md:76` is the precise form: it carves out “not the \(n\to\infty\) limit at fixed cutoff, above,” which `:50` already settled. **Residual (not a fail):** `RESULTS.md:14` (“and in limits, not shown yet”) and `:70` (“Whether any limit … is not shown yet”) omit that parenthetical, so they can be read as reopening the series-chain limit that `:12` just closed. One clause matching `DERIVATION.md:76` would remove the tension. The Arm C heading at `RESULTS.md:13` (“a conservative swing, never”) is scoped to Arm C’s constructions and is immediately qualified by `:14`; I do not treat it as a relapse.
+- **Next test at `RESULTS.md:90`, labeled not preregistered.** Faithful to the suggested test: a bidirectionally coupled chain, \(n\to\infty\) at fixed cutoff \(R\), scaling and the sign of the expected answer to be stated before computing, and it can miss. Correctly distinguished from the two preregistrations, and correctly notes that a series chain’s continuum limit is Arm A2’s lag.
+
+### Lean
+
+Committed file `theory/osc-structure-2026-11-28/lean/Osc310.lean`, sha256 `798356d30e893c2612955c8f7a3fce8bd942c92bde5c4d9802fb90254751e869`, differs from my earlier copy (`cbf4180b…`) only by a new header (theorems unchanged), as `RESULTS.md:74` says. I compiled that committed file with `lake env lean` from `/tmp/gtao-lean/formal/lean` (Lean v4.37.0-rc1, Mathlib v4.37.0-rc1, nice 19, all four thread variables set to 1). The working copy was `/tmp/gtao-lean/.lake/pr310-math-recheck/Osc310.lean` (git-ignored). Exit code 0. No `sorry`, no added axioms: `#print axioms` on `riccati_two_store`, `damping_min` and `flat_spectrum` lists only `propext`, `Classical.choice` and `Quot.sound`. All 17 theorems are the ones I proved. `RESULTS.md:72-78` correctly lists what is proved and what is not, including that the file is standalone and not in the GTAO build.
+
+The committed record `review_math_reader_2026-11-28.md` is my earlier report, with “Verdict” changed to “Outcome” (banned-word policy), the Outcome title expanded by the words “on the plain-language readings,” and a preface. The findings themselves are unchanged.
+
+`RESULTS.md:3` and `:82` still say the corrected readings have not been re-read. After this PASS that sentence is stale; it can be updated on a later commit, and it is not a reason to fail.
+
+Housekeeping: clone `/workspace/pr310-math-recheck` deleted after this recheck. `/tmp/gtao-premerge.lock` and other workers’ `/tmp` directories were not touched. The Lean working copy under `/tmp/gtao-lean/.lake/pr310-math-recheck/` is git-ignored. Nothing was pushed, merged or posted.
