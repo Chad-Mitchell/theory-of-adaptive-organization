@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Numbers on maintained pages: generated blocks for live counts, and a quote check for counts from finished runs.
 
-A live count (it changes as the repository changes: the ledger tally, misses logged, the Lean total) is written only
+A live count (it changes as the repository changes: the ledger tally) is written only
 between `<!-- gen:NAME -->` and `<!-- /gen:NAME -->` markers, by one generator per NAME reading its one source. A quoted
 count (a measurement from a finished run, such as 12,093 draws or 3/8) is checked against the frozen file it cites.
 
@@ -31,7 +31,6 @@ ROOT = os.path.dirname(HERE)
 import movemap  # noqa: E402
 
 CLAIM_MAP = "measurement/CLAIM_MAP_v2.md"
-FAILURES = "process/FAILURES.md"
 GEN = re.compile(r"<!-- gen:([a-z]+) -->(.*?)<!-- /gen:\1 -->", re.S)
 GEN_OPEN = re.compile(r"<!-- /?gen:([a-z]+) -->")
 EXTRA_PAGES = []
@@ -74,37 +73,11 @@ def gen_field(root):
         passed + failed + other, passed, failed, tail, t.get("INCONCLUSIVE", 0))
 
 
-ROOT_CAUSES = ("R1", "R2", "R3", "R4", "R5", "R6", "R7")
-
-
-def failures_rows(text):
-    """[(id, cells)] for every ledger row of process/FAILURES.md (every table)."""
-    out = []
-    for line in text.splitlines():
-        m = re.match(r"^\| (20\d\d-\d\d-\d\d) \| `([^`]+)`", line)
-        if m:
-            out.append((m.group(2), [c.strip() for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))]))
-    return out
-
-
-def gen_misses(root):
-    rows = failures_rows(_read(root, FAILURES))
-    by = {r: 0 for r in ROOT_CAUSES}
-    none = 0
-    for _id, cells in rows:
-        codes = set(re.findall(r"\bR[1-7]\b", cells[5] if len(cells) > 5 else ""))
-        for c in codes:
-            by[c] += 1
-        none += not codes
-    return "%d rows. By root cause (a row can carry two): %s; no code: %d" % (
-        len(rows), ", ".join("%s %d" % (k, v) for k, v in by.items()), none)
-
-
 def gen_scored(root):
     raise Pending("needs a per-test bars table with a source path per bar (FAILURES SCORED-UNSOURCED)")
 
 
-GENERATORS = {"field": gen_field, "misses": gen_misses, "scored": gen_scored}
+GENERATORS = {"field": gen_field, "scored": gen_scored}
 # Shrink-only: blocks whose generator has no structured source yet. Each keeps its text, says so, and has a FAILURES
 # row; tools/test_facts.py asserts this set equals the blocks whose generator is pending.
 GEN_PENDING = {"measurement/CLAIM_MAP_v2.md:scored"}
@@ -167,7 +140,7 @@ def tracked(root):
 
 def scored_results(root, files=None):
     """Every tracked RESULTS*.md with at least one line carrying a status word: the one definition of scored,
-    used by the LEDGER-1 rule (check_claims.py) and the gate check (check_pending.py)."""
+    used by the LEDGER-1 rule (check_claims.py)."""
     out = []
     for f in (files if files is not None else tracked(root)):
         if RESULTS_NAME.search(f) and not f.startswith("records/reference/"):

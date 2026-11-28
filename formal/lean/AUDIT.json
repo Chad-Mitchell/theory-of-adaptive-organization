@@ -1,6 +1,4 @@
 {
   "audit_count": 2342,
-  "sources_sha256": "e2827c764c3076b06f2db6fa11dd0debdff18cc5d5f4b864785cc96af64df404",
-  "audited_at": "30f8e72",
-  "how": "tools/check_lean.sh in /tmp/gtao-lean; AxiomAudit 'N GTAO declarations'"
+  "how": "tools/check_lean.sh in /tmp/gtao-lean prints 'AxiomAudit: OK (N GTAO declarations ...)'; tools/test_lean.py fails when N differs from audit_count"
 }

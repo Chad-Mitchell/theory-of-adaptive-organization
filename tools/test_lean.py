@@ -121,38 +121,53 @@ def _lean_tree(root: str) -> dict[str, bytes]:
 
 
 def _sync_lean_home():
-    """Put the dedicated checkout on the commit under test. Fails (never skips) if it cannot be made to match."""
+    """Put the dedicated checkout on the commit under test (cloning it there first if it is missing). Fails, never
+    skips, if it cannot be made to match."""
+    if not os.path.isdir(os.path.join(LEAN_HOME, ".git")):
+        r = subprocess.run(["git", "clone", "-q", ROOT, LEAN_HOME], capture_output=True, text=True)
+        assert r.returncode == 0, "cannot clone into %s: %s" % (LEAN_HOME, r.stderr.strip())
     for cmd in (["git", "-C", LEAN_HOME, "fetch", "-q", ROOT, "HEAD"],
                 ["git", "-C", LEAN_HOME, "checkout", "-q", "--detach", "FETCH_HEAD"]):
         r = subprocess.run(cmd, capture_output=True, text=True)
         assert r.returncode == 0, "cannot put %s on the commit under test: %s" % (LEAN_HOME, r.stderr.strip())
 
 
+AUDIT_RE = re.compile(r"AxiomAudit: OK \((\d+) GTAO declarations")
+
+
 def test_lean_build_if_available():
-    """A skip is never a pass: if the build cannot run on the commit under test, this test fails."""
+    """A skip is never a pass: if the build cannot run on the commit under test, this test fails. The declaration
+    count the audit prints must equal `audit_count` in formal/lean/AUDIT.json, the one place the total is kept.
+    Two premerges share /tmp/gtao-lean, so the sync and the build hold a lock on that folder (cloned there if missing)."""
+    import fcntl
+    import json
     assert _lake_on_path() is not None, "Lean 4 / lake is not installed; the Lean build did not run"
-    script = os.path.join(LEAN_HOME, "tools", "check_lean.sh")
-    assert os.path.isdir(os.path.join(LEAN_HOME, ".git")), (
-        "no checkout in %s; clone the repo there once (repo rule), then rerun" % LEAN_HOME)
-    if os.path.realpath(LEAN_HOME) != os.path.realpath(ROOT):
-        _sync_lean_home()
-        mine, theirs = _lean_tree(ROOT), _lean_tree(LEAN_HOME)
-        # .gitignore and build outputs aside, the Lean sources must match byte for byte.
-        diff = sorted(k for k in set(mine) | set(theirs) if mine.get(k) != theirs.get(k))
-        assert not diff, ("formal/lean in %s still differs from this clone after checking out its commit (%s); "
-                          "this clone has uncommitted Lean changes" % (LEAN_HOME, ", ".join(diff[:5])))
-    assert os.path.isfile(script), "%s is missing from the commit under test" % script
-    env = os.environ.copy()
-    elan_bin = os.path.expanduser("~/.elan/bin")
-    if os.path.isdir(elan_bin):
-        env["PATH"] = elan_bin + os.pathsep + env.get("PATH", "")
-    r = subprocess.run(
-        [script],
-        cwd=LEAN_HOME,
-        capture_output=True,
-        text=True,
-        env=env,
-    )
+    os.makedirs(LEAN_HOME, exist_ok=True)
+    lock = os.open(LEAN_HOME, os.O_RDONLY)     # the lock is on the checkout folder itself: no lock file to delete
+    fcntl.flock(lock, fcntl.LOCK_EX)
+    try:
+        if os.path.realpath(LEAN_HOME) != os.path.realpath(ROOT):
+            _sync_lean_home()
+            mine, theirs = _lean_tree(ROOT), _lean_tree(LEAN_HOME)
+            # .gitignore and build outputs aside, the Lean sources must match byte for byte.
+            diff = sorted(k for k in set(mine) | set(theirs) if mine.get(k) != theirs.get(k))
+            assert not diff, ("formal/lean in %s still differs from this clone after checking out its commit (%s); "
+                              "this clone has uncommitted Lean changes" % (LEAN_HOME, ", ".join(diff[:5])))
+        script = os.path.join(LEAN_HOME, "tools", "check_lean.sh")
+        assert os.path.isfile(script), "%s is missing from the commit under test" % script
+        env = os.environ.copy()
+        elan_bin = os.path.expanduser("~/.elan/bin")
+        if os.path.isdir(elan_bin):
+            env["PATH"] = elan_bin + os.pathsep + env.get("PATH", "")
+        r = subprocess.run([script], cwd=LEAN_HOME, capture_output=True, text=True, env=env)
+    finally:
+        fcntl.flock(lock, fcntl.LOCK_UN)
+        os.close(lock)
     assert r.returncode != 2, r.stdout + r.stderr
     assert r.returncode == 0, r.stdout + r.stderr
     assert "check_lean.sh: OK" in r.stdout
+    m = AUDIT_RE.search(r.stdout + r.stderr)
+    assert m, "the axiom audit printed no declaration count"
+    want = json.load(open(os.path.join(ROOT, "formal", "lean", "AUDIT.json"), encoding="utf-8"))["audit_count"]
+    assert int(m.group(1)) == want, ("the audit counts %s GTAO declarations; formal/lean/AUDIT.json says %s. Set "
+                                     "audit_count to the audit's number" % (m.group(1), want))
