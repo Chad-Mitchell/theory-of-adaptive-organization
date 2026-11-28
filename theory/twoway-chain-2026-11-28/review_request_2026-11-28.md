@@ -1,6 +1,6 @@
 # Review request: independent math read of PR #317 (two-way chain of stores at a fixed cutoff)
 
-*Written Saturday 28 November 2026 (America/New_York) by the author of the PR, for an independent math reader who did not write it. PR: https://github.com/Chad-Mitchell/theory-of-adaptive-organization/pull/317, branch `twoway-chain-2026-11-28`, head `2c17a25e46982efd023efe01bd072891527590b0` at the time of writing (confirm with `gh pr view 317`; read whatever the live head is and say which). Folder: `theory/twoway-chain-2026-11-28/`. Base: `main` `febe0d62`. Nothing is merged or posted by the author.*
+*Written Saturday 28 November 2026 (America/New_York) by the author of the PR, for an independent math reader who did not write it. PR: https://github.com/Chad-Mitchell/theory-of-adaptive-organization/pull/317, branch `twoway-chain-2026-11-28`, head `2c17a25e46982efd023efe01bd072891527590b0` at the time of writing (this was the request for the first read; that read is `/workspace/reviews/twoway-reader.md`, BLOCKERS on wording at head `9bbe46c9`, corrected afterwards; see RESULTS.md section 'Independent read') (confirm with `gh pr view 317`; read whatever the live head is and say which). Folder: `theory/twoway-chain-2026-11-28/`. Base at the time: `main` `febe0d62`. Nothing is merged or posted by the author.*
 
 ## What to do
 
