@@ -1,0 +1,61 @@
+== (1) least damped pole: |Im s|/R, zeta, n*a at the minimum
+arm E w=1.0 p=0 n=16: |Im s|/R=0.99447 (band edge 1) zeta=4.747e-03 a=4.721e-03 n*a=0.0755
+arm E w=1.0 p=0 n=64: |Im s|/R=0.99964 (band edge 1) zeta=3.113e-04 a=3.112e-04 n*a=0.0199
+arm E w=1.0 p=0 n=128: |Im s|/R=0.99991 (band edge 1) zeta=7.850e-05 a=7.849e-05 n*a=0.0100
+arm E w=0.01 p=0 n=16: |Im s|/R=0.99563 (band edge 1) zeta=2.697e-03 a=2.685e-03 n*a=0.0430
+arm E w=0.01 p=0 n=64: |Im s|/R=0.99968 (band edge 1) zeta=2.573e-04 a=2.572e-04 n*a=0.0165
+arm E w=0.01 p=0 n=128: |Im s|/R=0.99991 (band edge 1) zeta=7.113e-05 a=7.112e-05 n*a=0.0091
+arm F w=1.0 p=0 n=16: |Im s|/R=0.99626 (band edge 1) zeta=1.733e-03 a=1.727e-03 n*a=0.0276
+arm F w=1.0 p=0 n=64: |Im s|/R=0.99971 (band edge 1) zeta=3.545e-05 a=3.544e-05 n*a=0.0023
+arm F w=1.0 p=0 n=128: |Im s|/R=0.99993 (band edge 1) zeta=4.581e-06 a=4.581e-06 n*a=0.0006
+arm F w=100.0 p=0 n=16: |Im s|/R=1.00128 (band edge 1) zeta=5.523e-03 a=5.531e-03 n*a=0.0885
+arm F w=100.0 p=0 n=64: |Im s|/R=0.99984 (band edge 1) zeta=2.206e-04 a=2.205e-04 n*a=0.0141
+arm F w=100.0 p=0 n=128: |Im s|/R=0.99994 (band edge 1) zeta=3.691e-05 a=3.691e-05 n*a=0.0047
+arm D w=1.0 p=0 n=16: |Im s|/R=1.09538 (band edge 1) zeta=3.847e-01 a=4.565e-01 n*a=7.3034
+arm D w=1.0 p=0 n=64: |Im s|/R=1.09846 (band edge 1) zeta=3.828e-01 a=4.552e-01 n*a=29.1318
+arm D w=1.0 p=0 n=128: |Im s|/R=1.09863 (band edge 1) zeta=3.827e-01 a=4.551e-01 n*a=58.2546
+
+== (2) collapse of n*a_j against frequency, arm E w=1 p=0 and arm F w=100 (n=64 against n=128), pole nearest each target frequency
+arm E w=1.0: f~0.2: n=64 n*a=1.1260 | n=128 n*a=1.2963 ; f~0.4: n=64 n*a=1.2075 | n=128 n*a=1.3700 ; f~0.6: n=64 n*a=1.1226 | n=128 n*a=1.2643 ; f~0.8: n=64 n*a=0.8342 | n=128 n*a=0.9386 ; f~0.9: n=64 n*a=0.5732 | n=128 n*a=0.6664
+arm F w=100.0: f~0.2: n=64 n*a=1.6493 | n=128 n*a=1.6867 ; f~0.4: n=64 n*a=1.8392 | n=128 n*a=1.8521 ; f~0.6: n=64 n*a=1.7016 | n=128 n*a=1.7215 ; f~0.8: n=64 n*a=1.2999 | n=128 n*a=1.2960 ; f~0.9: n=64 n*a=0.9060 | n=128 n*a=0.8942
+arm F w=1.0: f~0.2: n=64 n*a=0.5793 | n=128 n*a=0.6087 ; f~0.4: n=64 n*a=0.8107 | n=128 n*a=0.8182 ; f~0.6: n=64 n*a=0.8061 | n=128 n*a=0.8150 ; f~0.8: n=64 n*a=0.6159 | n=128 n*a=0.6136 ; f~0.9: n=64 n*a=0.4087 | n=128 n*a=0.4019
+
+== (3) arm F, asymptotics n*a = (R/2) cos(phi/2) ln(2 sqrt(theta) sin(phi)), phi = 2 asin(|Im s|/R); valid where 2 sqrt(theta) sin(phi) > 1
+theta=16 n=64: modes tested=46, max rel error=0.070, median rel error=0.007
+theta=16 n=128: modes tested=91, max rel error=0.076, median rel error=0.003
+theta=1600 n=64: modes tested=47, max rel error=0.014, median rel error=0.014
+theta=1600 n=128: modes tested=94, max rel error=0.007, median rel error=0.007
+
+== (4) damping spread: fraction of the n pole pairs with zeta below 0.05, median zeta (arms E w=1 p=0 and F w=1)
+arm E n=16: median zeta=0.0725, fraction zeta<0.05=0.375, max zeta=0.5079
+arm E n=64: median zeta=0.0226, fraction zeta<0.05=0.750, max zeta=0.5079
+arm E n=128: median zeta=0.0126, fraction zeta<0.05=0.867, max zeta=0.5079
+arm F n=16: median zeta=0.0618, fraction zeta<0.05=0.438, max zeta=0.2140
+arm F n=64: median zeta=0.0161, fraction zeta<0.05=0.906, max zeta=0.0610
+arm F n=128: median zeta=0.0081, fraction zeta<0.05=1.000, max zeta=0.0309
+arm D n=16: median zeta=0.5259, fraction zeta<0.05=0.000, max zeta=0.7041
+arm D n=64: median zeta=0.5257, fraction zeta<0.05=0.000, max zeta=0.7069
+arm D n=128: median zeta=0.5257, fraction zeta<0.05=0.000, max zeta=0.7071
+
+== (5) is E's plateau a sanity-checkable ceiling? best min-zeta of a plain end dashpot u = -c*y_n (c scanned) against the J-optimal E (w=1,p=0)
+n=16: best end-dashpot zeta_min=0.00028 at c=0.2735 (matched impedance sqrt(kappa)=0.5); J-optimal E zeta_min=0.00475
+n=64: best end-dashpot zeta_min=0.00000 at c=0.2552 (matched impedance sqrt(kappa)=0.5); J-optimal E zeta_min=0.00031
+
+== (6) sensitivity to extensive pricing (diagnostic): D with the per-store drag price growing with the chain (r_k = n, p=0, w=1) and E with the per-store stake falling (w_k = 1/n, a fixed total stake, p=0)
+D, r_k=n: n=16: zeta_min=0.12319 (closed form 0.12319); zeta_min*sqrt(n)=0.4927
+D, r_k=n: n=64: zeta_min=0.06217 (closed form 0.06217); zeta_min*sqrt(n)=0.4974
+D, r_k=n: n=128: zeta_min=0.04407 (closed form 0.04407); zeta_min*sqrt(n)=0.4986
+E, w_k=1/n: n=16: zeta_min=0.00424, a_min=0.00422
+E, w_k=1/n: n=64: zeta_min=0.00028, a_min=0.00027
+E, w_k=1/n: n=128: zeta_min=0.00007, a_min=0.00007
+
+== (7) the cost itself (diagnostic): stationary J* per store, J*/(n sigma^2) = tr(P_vv)/n, noise sigma dW_k on every flow (R=1, r=1, w=1, p=0; arm F has one priced store so J* is not per store)
+arm D n=16: J*/(n sigma^2) = 1.13571
+arm D n=64: J*/(n sigma^2) = 1.13688
+arm D n=128: J*/(n sigma^2) = 1.13708
+arm E n=16: J*/(n sigma^2) = 199.27788
+arm E n=64: J*/(n sigma^2) = 2859.56540
+arm E n=128: J*/(n sigma^2) = 11164.89407
+arm F n=16: J*/sigma^2 = 90.46239
+arm F n=64: J*/sigma^2 = 415.50098
+arm F n=128: J*/sigma^2 = 883.47367

@@ -1,0 +1,49 @@
+== twoway chain checks; R=1, kappa=1/4, r=1; n=2..64 plus 96,128
+max Riccati residual (rel)           : 8.54e-12  (bar 1e-9)
+max |ARE poles - Hamiltonian poles|  : 4.04e-12  (bar 1e-8; second method)
+OW-D1 max |poles - modal closed form| (n<=64): 6.66e-14  (bar 1e-8) -> HIT
+OW-D2 max |zmin - zeta(lambda_n)|            : 6.66e-15  bound zeta>=sin(atan(eta)/2) holds: True
+OW-F2 max |ARE poles - roots U_n^2+theta| (n<=48): 1.11e-12  (bar 1e-7) -> HIT
+
+== zeta_min(n) and decay gap a_min(n); outcome words from zeta_min(64)/zeta_min(16)
+arm D w=0.01  p=0 zmin(8)=0.05135 (16)=0.05024 (32)=0.04993 (64)=0.04984 (128)=0.04982 | ratio64/16=0.9921 -> BOUNDED | amin ratio=0.9960 | slope(16..128)=-0.004
+arm D w=0.01  p=1 zmin(8)=0.50897 (16)=0.50339 (32)=0.50181 (64)=0.50139 (128)=0.50128 | ratio64/16=0.9960 -> BOUNDED | amin ratio=0.9883 | slope(16..128)=-0.002
+arm D w=1.0   p=0 zmin(8)=0.38974 (16)=0.38466 (32)=0.38321 (64)=0.38282 (128)=0.38272 | ratio64/16=0.9952 -> BOUNDED | amin ratio=0.9972 | slope(16..128)=-0.002
+arm D w=1.0   p=1 zmin(8)=0.57564 (16)=0.57052 (32)=0.56906 (64)=0.56866 (128)=0.56856 | ratio64/16=0.9967 -> BOUNDED | amin ratio=0.9987 | slope(16..128)=-0.002
+arm D w=100.0 p=0 zmin(8)=0.67211 (16)=0.67132 (32)=0.67109 (64)=0.67103 (128)=0.67101 | ratio64/16=0.9996 -> BOUNDED | amin ratio=0.9996 | slope(16..128)=-0.000
+arm D w=100.0 p=1 zmin(8)=0.69037 (16)=0.68960 (32)=0.68937 (64)=0.68931 (128)=0.68930 | ratio64/16=0.9996 -> BOUNDED | amin ratio=0.9996 | slope(16..128)=-0.000
+ARM D outcome: BOUNDED  (settings: ['BOUNDED', 'BOUNDED', 'BOUNDED', 'BOUNDED', 'BOUNDED', 'BOUNDED'])
+arm E w=0.01  p=0 zmin(8)=0.00767 (16)=0.00270 (32)=0.00087 (64)=0.00026 (128)=0.00007 | ratio64/16=0.0954 -> VANISHES | amin ratio=0.0958 | slope(16..128)=-1.749
+arm E w=0.01  p=1 zmin(8)=0.01794 (16)=0.00475 (32)=0.00122 (64)=0.00031 (128)=0.00008 | ratio64/16=0.0656 -> VANISHES | amin ratio=0.0659 | slope(16..128)=-1.973
+arm E w=1.0   p=0 zmin(8)=0.01797 (16)=0.00475 (32)=0.00122 (64)=0.00031 (128)=0.00008 | ratio64/16=0.0656 -> VANISHES | amin ratio=0.0659 | slope(16..128)=-1.973
+arm E w=1.0   p=1 zmin(8)=0.01804 (16)=0.00476 (32)=0.00123 (64)=0.00031 (128)=0.00008 | ratio64/16=0.0654 -> VANISHES | amin ratio=0.0658 | slope(16..128)=-1.974
+arm E w=100.0 p=0 zmin(8)=0.01811 (16)=0.00478 (32)=0.00123 (64)=0.00031 (128)=0.00008 | ratio64/16=0.0653 -> VANISHES | amin ratio=0.0657 | slope(16..128)=-1.976
+arm E w=100.0 p=1 zmin(8)=0.01811 (16)=0.00478 (32)=0.00123 (64)=0.00031 (128)=0.00008 | ratio64/16=0.0653 -> VANISHES | amin ratio=0.0657 | slope(16..128)=-1.976
+ARM E outcome: VANISHES  (settings: ['VANISHES', 'VANISHES', 'VANISHES', 'VANISHES', 'VANISHES', 'VANISHES'])
+arm F w=0.01  p=0 zmin(8)=0.00133 (16)=0.00020 (32)=0.00003 (64)=0.00000 (128)=0.00000 | ratio64/16=0.0180 -> VANISHES | amin ratio=0.0180 | slope(16..128)=-2.923
+arm F w=1.0   p=0 zmin(8)=0.00964 (16)=0.00173 (32)=0.00026 (64)=0.00004 (128)=0.00000 | ratio64/16=0.0205 -> VANISHES | amin ratio=0.0205 | slope(16..128)=-2.858
+arm F w=100.0 p=0 zmin(8)=0.02376 (16)=0.00552 (32)=0.00116 (64)=0.00022 (128)=0.00004 | ratio64/16=0.0399 -> VANISHES | amin ratio=0.0399 | slope(16..128)=-2.406
+ARM F outcome: VANISHES  (settings: ['VANISHES', 'VANISHES', 'VANISHES'])
+
+== OW-F3 n*zeta_mid(n), arm F (and E for comparison)
+arm F w=0.01  p=0 n*zmid(16,32,64)=0.1667,0.1801,0.1874 ratio64/16=1.124 in-band
+arm F w=1.0   p=0 n*zmid(16,32,64)=1.0798,1.0647,1.0564 ratio64/16=0.978 in-band
+arm F w=100.0 p=0 n*zmid(16,32,64)=2.2453,2.2240,2.2091 ratio64/16=0.984 in-band
+arm E w=0.01  p=0 n*zmid(16,32,64)=0.4389,0.5990,0.8067 ratio64/16=1.838 in-band
+arm E w=0.01  p=1 n*zmid(16,32,64)=1.0923,1.2731,1.4508 ratio64/16=1.328 in-band
+arm E w=1.0   p=0 n*zmid(16,32,64)=1.0525,1.2336,1.4121 ratio64/16=1.342 in-band
+arm E w=1.0   p=1 n*zmid(16,32,64)=1.0388,1.2209,1.3999 ratio64/16=1.348 in-band
+arm E w=100.0 p=0 n*zmid(16,32,64)=1.0145,1.1978,1.3775 ratio64/16=1.358 in-band
+arm E w=100.0 p=1 n*zmid(16,32,64)=1.0145,1.1978,1.3775 ratio64/16=1.358 in-band
+
+== bars
+OW-D1 HIT
+OW-D2 HIT
+OW-F1 HIT  (arm F outcome VANISHES)
+OW-F2 HIT
+OW-F3 HIT
+OW-E1 HIT  (arm E outcome VANISHES)
+OW-E2 HIT  (E all six: True; F all three: True)
+Summary: D BOUNDED, E VANISHES, F VANISHES  -> Outcome V
+
+== one-way chain (#310) zeta_n = sin(pi/2n) for comparison: n=8: 0.19509, n=16: 0.09802, n=32: 0.04907, n=64: 0.02454, n=128: 0.01227
