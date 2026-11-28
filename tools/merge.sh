@@ -4,6 +4,8 @@
 #   - merges with `gh pr merge --merge --match-head-commit <head>` (a merge commit: locks keep their commits);
 #   - runs tools/premerge.sh --sha <new main> and reports its result (a FAIL there is a miss to log with tools/miss.py).
 set -uo pipefail
+# Same thread cap as premerge.sh (THREAD-OVERSUB-1); the post-merge check inherits it.
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 GH="${GTAO_GH:-gh}"
 SLUG="${GTAO_REPO_SLUG:-Chad-Mitchell/theory-of-adaptive-organization}"  # gh needs the repository when run outside a clone
 OKDIR="${GTAO_PREMERGE_DIR:-$HOME/.gtao-premerge}"

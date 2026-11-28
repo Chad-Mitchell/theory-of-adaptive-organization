@@ -1,9 +1,11 @@
 """Tests for tools/premerge.sh and tools/merge.sh with a local repository and a stand-in for gh (no network)."""
 import os
 import shutil
+import signal
 import stat
 import subprocess
 import tempfile
+import time
 
 import pytest
 
@@ -40,8 +42,7 @@ esac
     os.chmod(gh, os.stat(gh).st_mode | stat.S_IEXEC)
     open(os.path.join(d, "head"), "w").write(sha + "\n")
     env = dict(os.environ, GTAO_REPO_URL=repo, GTAO_PREMERGE_DIR=os.path.join(d, "ok"), GTAO_GH=gh,
-               GTAO_PREMERGE_CHECKS="true\ntest -f a.txt", HEAD_MAIN=sha,
-               GTAO_PREMERGE_LOCK=os.path.join(d, "lock"))
+               GTAO_PREMERGE_CHECKS="true\ntest -f a.txt", HEAD_MAIN=sha)
     yield dict(d=d, sha=sha, env=env, log=log)
     shutil.rmtree(d)
 
@@ -51,14 +52,15 @@ def test_pass_writes_ok_for_the_exact_sha_and_removes_the_clone(world):
     r = run([PRE, "7"], world["env"])
     assert r.returncode == 0, r.stdout + r.stderr
     assert os.path.isfile(os.path.join(world["d"], "ok", world["sha"] + ".ok"))
-    assert not [x for x in set(os.listdir("/tmp")) - before if x.startswith("gtao-premerge.")]
+    assert os.listdir(os.path.join(world["d"], "ok", "runs")) == []          # its own clone is gone
+    assert not [x for x in set(os.listdir("/tmp")) - before if x.startswith("gtao-premerge")]  # nothing in /tmp
 
 
 @pytest.mark.parametrize("checks", ["true\nfalse", "echo 'RESULT: PARTIAL'"])
 def test_a_fail_or_partial_writes_nothing(world, checks):
     r = run([PRE, "7"], dict(world["env"], GTAO_PREMERGE_CHECKS=checks))
     assert r.returncode == 1 and "RESULT: FAIL" in r.stdout
-    assert not os.path.exists(os.path.join(world["d"], "ok"))
+    assert not [x for x in os.listdir(os.path.join(world["d"], "ok")) if x.endswith(".ok")]
 
 
 def test_merge_refuses_without_a_pass(world):
@@ -126,39 +128,77 @@ def test_merge_refuses_a_cut_ok_file(world):
     assert run([MERGE, "7"], world["env"]).returncode == 1
 
 
-def _holder(world, key):
-    """A stand-in premerge.sh that holds the lock and sleeps; returns the Popen."""
-    script = os.path.join(world["d"], "premerge.sh")
-    open(script, "w").write('#!/usr/bin/env bash\nexec 9>>"$L"; flock -n 9 || exit 9\necho "pid $$ key %s" > "$L"\nsleep 120\n' % key)
-    os.chmod(script, 0o755)
-    p = subprocess.Popen([script], env=dict(os.environ, L=world["env"]["GTAO_PREMERGE_LOCK"]))
+def test_jobs_run_side_by_side_and_each_failure_is_reported(world):
     import time
-    for _ in range(50):
-        if os.path.isfile(world["env"]["GTAO_PREMERGE_LOCK"]) and "key" in open(world["env"]["GTAO_PREMERGE_LOCK"]).read():
-            break
-        time.sleep(0.1)
-    return p
+    checks = "\n".join(["sleep 2"] * 4 + ["false"])
+    t = time.time()
+    r = run([PRE, "7"], dict(world["env"], GTAO_PREMERGE_CHECKS=checks, GTAO_JOBS="4"))
+    assert r.returncode == 1 and "false" in r.stdout and "4 of 5 jobs passed" in r.stdout
+    assert time.time() - t < 7                                    # four 2 s jobs at once, not 8 s in a row
 
 
-def test_a_second_premerge_for_another_pr_is_refused_not_queued(world):
-    h = _holder(world, "9")
-    try:
-        r = run([PRE, "7"], dict(world["env"]))
-        assert r.returncode == 3 and "REFUSED" in r.stdout
-        assert h.poll() is None                                    # the holder was left alone
-        assert not os.path.exists(os.path.join(world["d"], "ok"))
-    finally:
-        h.kill(); h.wait()
+def test_two_runs_at_once_both_pass_and_a_dead_runs_folder_is_removed(world):
+    runs = os.path.join(world["d"], "ok", "runs")
+    os.makedirs(os.path.join(runs, "999999999"))                  # a run whose process is gone
+    env = dict(world["env"], GTAO_PREMERGE_CHECKS="sleep 1\ntest -f a.txt")
+    a = subprocess.Popen([PRE, "7"], env=env, stdout=subprocess.PIPE, text=True)
+    b = subprocess.Popen([PRE, "8"], env=env, stdout=subprocess.PIPE, text=True)
+    assert a.wait(timeout=60) == 0 and b.wait(timeout=60) == 0
+    assert os.listdir(runs) == []
 
 
-def test_a_stale_premerge_for_the_same_pr_is_stopped_and_the_new_one_runs(world):
-    h = _holder(world, "7")
-    try:
-        r = run([PRE, "7"], dict(world["env"]))
-        assert r.returncode == 0, r.stdout + r.stderr
-        assert "stopping the stale premerge of 7" in r.stdout
-        assert h.wait(timeout=10) != 0                             # killed, not finished
-        assert os.path.isfile(os.path.join(world["d"], "ok", world["sha"] + ".ok"))
-    finally:
-        if h.poll() is None:
-            h.kill(); h.wait()
+def test_the_script_has_no_lock_and_never_touches_tmp():
+    t = "\n".join(l for l in open(PRE).read().split("\n") if not l.lstrip().startswith("#"))
+    assert "flock" not in t and "/tmp" not in t.replace("/tmp/gtao-lean", "")
+
+
+def test_stopping_the_parent_leaves_no_orphan_jobs(world):
+    """TERM (and INT) on the parent must stop every job process group and remove the run folder."""
+    env = dict(world["env"], GTAO_PREMERGE_CHECKS="sleep 120")
+    for sig, label in ((signal.SIGTERM, "TERM"), (signal.SIGINT, "INT")):
+        log = os.path.join(world["d"], "orphan-%s.out" % label)
+        with open(log, "w") as fh:
+            p = subprocess.Popen([PRE, "7"], env=env, stdout=fh, stderr=subprocess.STDOUT, start_new_session=True)
+        kids = []
+        try:
+            for _ in range(100):
+                out = open(log).read()
+                if "on a fresh clone" in out:
+                    break
+                if p.poll() is not None:
+                    raise AssertionError("%s: premerge exited early: %s" % (label, out))
+                time.sleep(0.1)
+            else:
+                raise AssertionError("%s: premerge never reached the check: %s" % (label, open(log).read()))
+            time.sleep(0.3)
+
+            def tree(pid):
+                r = subprocess.run(["pgrep", "-P", str(pid)], capture_output=True, text=True)
+                for c in r.stdout.split():
+                    kids.append(int(c))
+                    tree(int(c))
+            tree(p.pid)
+            os.kill(p.pid, sig)
+            p.wait(timeout=15)
+            time.sleep(0.4)
+            alive = []
+            for c in kids:
+                try:
+                    os.kill(c, 0)
+                except ProcessLookupError:
+                    continue
+                else:
+                    alive.append(c)
+            assert alive == [], "%s left orphan pids %s (log: %s)" % (label, alive, open(log).read()[-400:])
+            runs = os.path.join(world["d"], "ok", "runs")
+            if os.path.isdir(runs):
+                assert os.listdir(runs) == [], "%s left run folders %s" % (label, os.listdir(runs))
+        finally:
+            if p.poll() is None:
+                p.kill()
+                p.wait()
+            for c in kids:
+                try:
+                    os.kill(c, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
