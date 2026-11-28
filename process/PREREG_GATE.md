@@ -20,9 +20,9 @@ A line that says "Can it fail: yes" is not enough. T84, T84b and T85 each had on
 | **G4. Reach** | Which level the outcome touches: (a) a toy setup we built, (b) a cited line of `CORE.md` or `THEORY.md`, (c) a real system or external data. For (a), name the result that would carry it to (b) or (c) | Level (a) with no route to (b) or (c) |
 | **G5. Next step** | What we do differently after a hit and after a miss | Both outcomes lead to the same next step |
 
-**Gate check.** Before the run, a separate reviewer reads only the `Gate` section and the formulas it cites, and answers pass or stop on G1–G5. That is a paper check, not a full review; the full independent review comes after the run. A gate that stops a run is logged as one ledger line (`gate: stopped`, with the field), not as a miss. A run that skipped the gate check says so in its `RESULTS.md`; that is a process miss to log, never a reason to keep the result off `main`.
+**Gate check.** Before the run, a separate reviewer reads only the `Gate` section and the formulas it cites and answers pass or stop on G1–G5: a paper check, not the full review that follows the run. A stop is one ledger line (`gate: stopped`, with the field). A run that skipped the check says so in its `RESULTS.md`; that is a process miss, never a reason to keep a result off `main`.
 
-**What the merge gate checks (28 November 2026).** Only the order: every `PREREG*.md` of the folder is committed, and last changed, before the commit that first adds a results file, and none is deleted after (`tools/gate.py`). A new prediction after a result goes in a new folder. Locked files keep their hashes (`tools/verify_locks.py`). Helpers run on toy inputs before the lock, and the lock is pushed before the run, because that is what makes the order real.
+**What the merge gate checks (28 November 2026).** Order only: every `PREREG*.md` of the folder was last changed before the commit that first adds a results file, and none is deleted after (`tools/gate.py`); a new prediction goes in a new folder. Run helpers on toy inputs and push the lock before the run.
 
 ## 3. Labels
 
