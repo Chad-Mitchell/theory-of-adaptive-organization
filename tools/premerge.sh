@@ -20,6 +20,7 @@ OKDIR="${GTAO_PREMERGE_DIR:-$HOME/.gtao-premerge}"
 GH="${GTAO_GH:-gh}"
 SLUG="${GTAO_REPO_SLUG:-Chad-Mitchell/theory-of-adaptive-organization}"
 JOBS="${GTAO_JOBS:-$(nproc)}"
+# Each process used to start about 8 BLAS/OMP threads; several at once oversubscribed the box (THREAD-OVERSUB-1).
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 PR=""; SHA=""
 case "${1:-}" in
