@@ -2,6 +2,8 @@
 
 *Started Tuesday 24 November 2026 (America/New_York). A maintained log of process misses of every kind, not only memory ones. Rules: [`PROCESS.md`](PROCESS.md) §2–§4, row format: [`MISS_LOG_TEMPLATE.md`](MISS_LOG_TEMPLATE.md). Model and measurement misses stay in each test's `DEVIATIONS.md`. A process miss gets one entry here.*
 
+Check, test and tool mentions in rows describe the repo at the time of the row; #314 (`435b6034`) later removed `tools/check_pending.py`, `tools/check_fresh.py` and `miss.py --check-corrections`.
+
 Each entry records:
 - the date;
 - the locked prediction (what the process said would hold);
