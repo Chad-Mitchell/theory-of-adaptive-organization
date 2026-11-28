@@ -1,0 +1,2 @@
+19f1bd67283334fb00fd40195f099e412d63420615a400950a11b971895b3806  theory/twoway-chain-2026-11-28/PREREG.md
+lock commit: 43c8bceaa0ee505d1ba289eac847747768f2c7a5 (pushed; git ls-remote origin twoway-chain-2026-11-28 shows it before any derivation file or computation on the scored quantities)
