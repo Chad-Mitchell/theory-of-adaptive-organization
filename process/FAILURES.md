@@ -340,3 +340,8 @@ Ledger, continued (27 Nov 2026: the process rows of `records/notes/MISSES-LEDGER
 1. **Locked prediction and risk.** The readings of PR #310 say the minus sign shows up in the motion and not in the cost, that the path question lacks it, that ringing never resonates, and that infinitely many stores reach the swing. Risk medium: they were relayed to Chad as the reading.
 2. **Miss and location.** Process (R7). The reading used one factorization of s^4+Omega^4 and the priced store only; the independent reader found the closed loop and the path equation share exponents, inner stores peak, and the n to infinity limit is a low-pass with growing delay, not a swing. Every number was right.
 3. **Update.** Corrected in this PR (RESULTS.md, DERIVATION.md, the OSC1 ledger row), the Lean file committed beside the results, the n to infinity reading logged as an open miss. A reading is relayed only after an independent math read; no new rule, script or gate.
+
+### 2026-11-28 `TWOWAY-LOGLIMIT-1` (medium)
+1. **Locked prediction and risk.** The arm F mid-band limit written in the results matches the exact poles. Risk medium: it sits in a headline ledger row (TW1) and was relayed to Chad.
+2. **Miss and location.** Process (R5). The limit was given as one half of ln(2 sqrt(theta)) (theta above 1/4), from the exponential form of sin(N phi), valid only where N phi_i is large; the exact roots to n = 8191 give one half of arcsinh(sqrt(theta)). Found by the independent reader (B1). In `DERIVATION.md`, `RESULTS.md` and the TW1 row. No bar, number or score changed.
+3. **Update.** Derivation rewritten with the exact sinh (leading order, not proved), the roots re-run to n = 8191, the three places corrected. No new rule, script or gate.
