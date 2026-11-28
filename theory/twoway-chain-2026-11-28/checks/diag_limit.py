@@ -55,4 +55,26 @@ for n in (16, 64):
     best = min(((negz(c), c) for c in np.geomspace(0.02, 5, 400)))
     s_, _ = tc.poles_are(A, B, Q, Rm)
     say(f"n={n}: best end-dashpot zeta_min={-best[0]:.5f} at c={best[1]:.4f} (matched impedance sqrt(kappa)=0.5); J-optimal E zeta_min={tc.zetas(s_).min():.5f}")
+say("\n== (6) sensitivity to extensive pricing (diagnostic): D with the per-store drag price growing with the chain (r_k = n, p=0, w=1) and E with the per-store stake falling (w_k = 1/n, a fixed total stake, p=0)")
+for n in (16, 64, 128):
+    A, B, Q, Rm = tc.build(n, "D", 1.0, 0.0); Rm = np.eye(n) * float(n)
+    s_, _ = tc.poles_are(A, B, Q, Rm)
+    lam = 4 * tc.KAPPA * np.sin(n * np.pi / (2 * (n + 1))) ** 2; c0 = np.sqrt(1.0 / n); om2 = np.sqrt(lam ** 2 + c0 ** 2)
+    zc = np.sqrt(0.5 * (1 - lam / om2))
+    say(f"D, r_k=n: n={n}: zeta_min={tc.zetas(s_).min():.5f} (closed form {zc:.5f}); zeta_min*sqrt(n)={tc.zetas(s_).min()*np.sqrt(n):.4f}")
+for n in (16, 64, 128):
+    A, B, Q, Rm = tc.build(n, "E", 1.0 / n, 0.0)
+    s_, _ = tc.poles_are(A, B, Q, Rm)
+    say(f"E, w_k=1/n: n={n}: zeta_min={tc.zetas(s_).min():.5f}, a_min={(-s_.real).min():.5f}")
+say("\n== (7) the cost itself (diagnostic): stationary J* per store, J*/(n sigma^2) = tr(P_vv)/n, noise sigma dW_k on every flow (R=1, r=1, w=1, p=0; arm F has one priced store so J* is not per store)")
+import scipy.linalg as sla
+for arm in ("D", "E"):
+    for n in (16, 64, 128):
+        A, B, Q, Rm = tc.build(n, arm, 1.0, 0.0)
+        P = sla.solve_continuous_are(A, B, Q, Rm)
+        say(f"arm {arm} n={n}: J*/(n sigma^2) = {np.trace(P[n:, n:]) / n:.5f}")
+for n in (16, 64, 128):
+    A, B, Q, Rm = tc.build(n, "F", 1.0, 0.0)
+    P = sla.solve_continuous_are(A, B, Q, Rm)
+    say(f"arm F n={n}: J*/sigma^2 = {np.trace(P[n:, n:]):.5f}")
 open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "diag_limit.out"), "w").write("\n".join(OUT) + "\n")

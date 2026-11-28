@@ -1,0 +1,4 @@
+Crossref lookups made after the lock, for DOIs cited in DERIVATION.md and RESULTS.md (by title query; same call as checks/crossref.py):
+10.1109/tac.2005.854584 | Jovanovic 2005 | On the ill-posedness of certain vehicular platoon control problems | IEEE Transactions on Automatic Control
+10.1109/cdc.2004.1429327 | Jovanovic 2004 | On the ill-posedness of certain vehicular platoon control problems | CDC 2004 (conference version)
+arXiv:2609.25736 | "Maximal Multiplicity Method for Optimal Damping Problem" | not on Crossref; found by web search, abstract and section 5.2 read as a snippet only

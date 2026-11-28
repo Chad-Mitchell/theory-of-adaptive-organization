@@ -40,3 +40,22 @@ arm D n=128: median zeta=0.5257, fraction zeta<0.05=0.000, max zeta=0.7071
 == (5) is E's plateau a sanity-checkable ceiling? best min-zeta of a plain end dashpot u = -c*y_n (c scanned) against the J-optimal E (w=1,p=0)
 n=16: best end-dashpot zeta_min=0.00028 at c=0.2735 (matched impedance sqrt(kappa)=0.5); J-optimal E zeta_min=0.00475
 n=64: best end-dashpot zeta_min=0.00000 at c=0.2552 (matched impedance sqrt(kappa)=0.5); J-optimal E zeta_min=0.00031
+
+== (6) sensitivity to extensive pricing (diagnostic): D with the per-store drag price growing with the chain (r_k = n, p=0, w=1) and E with the per-store stake falling (w_k = 1/n, a fixed total stake, p=0)
+D, r_k=n: n=16: zeta_min=0.12319 (closed form 0.12319); zeta_min*sqrt(n)=0.4927
+D, r_k=n: n=64: zeta_min=0.06217 (closed form 0.06217); zeta_min*sqrt(n)=0.4974
+D, r_k=n: n=128: zeta_min=0.04407 (closed form 0.04407); zeta_min*sqrt(n)=0.4986
+E, w_k=1/n: n=16: zeta_min=0.00424, a_min=0.00422
+E, w_k=1/n: n=64: zeta_min=0.00028, a_min=0.00027
+E, w_k=1/n: n=128: zeta_min=0.00007, a_min=0.00007
+
+== (7) the cost itself (diagnostic): stationary J* per store, J*/(n sigma^2) = tr(P_vv)/n, noise sigma dW_k on every flow (R=1, r=1, w=1, p=0; arm F has one priced store so J* is not per store)
+arm D n=16: J*/(n sigma^2) = 1.13571
+arm D n=64: J*/(n sigma^2) = 1.13688
+arm D n=128: J*/(n sigma^2) = 1.13708
+arm E n=16: J*/(n sigma^2) = 199.27788
+arm E n=64: J*/(n sigma^2) = 2859.56540
+arm E n=128: J*/(n sigma^2) = 11164.89407
+arm F n=16: J*/sigma^2 = 90.46239
+arm F n=64: J*/sigma^2 = 415.50098
+arm F n=128: J*/sigma^2 = 883.47367
