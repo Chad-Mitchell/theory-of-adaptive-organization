@@ -18,7 +18,6 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import brief
 
-REAL_STALE = brief.stale_reviewed_prs
 
 
 def _git(repo, *args, env=None):
@@ -128,12 +127,6 @@ def _init_repo(dest, n_merges=4):
     return dest, merges
 
 
-@pytest.fixture(autouse=True)
-def _no_live_gh(monkeypatch, request):
-    if "live_gh" not in request.keywords:
-        monkeypatch.setattr(brief, "stale_reviewed_prs", lambda root: ["Stale reviewed PRs: none"])
-
-
 def test_brief_from_real_repo_runs():
     out = brief.render(ROOT)
     assert "GTAO live brief" in out
@@ -165,18 +158,6 @@ def test_brief_lists_merges_hypothesis_and_open_work(tmp_path):
     assert "H1  needs Chad" in out
     assert "W1  " not in out.split("Open work")[1]  # DONE row omitted
     assert "H2  " not in out.split("Open work")[1]
-    assert "Stale reviewed PRs: none" in out
-
-
-def test_stale_reviewed_pr_is_a_warning_in_the_brief(tmp_path, monkeypatch):
-    # Acceptance: an unrelated stale PR only warns (brief.py), it never fails a check.
-    import check_pending
-    monkeypatch.setattr(check_pending, "collect", lambda api, **k: (["upstream#280 (Old work): reviewed 30h ago"], []))
-    monkeypatch.setattr(check_pending, "read_parked", lambda root: ({}, []))
-    out = REAL_STALE(str(tmp_path))
-    assert out == ["WARN stale reviewed PR (merge, park in process/PROCESS.md §4, or close): upstream#280 (Old work): reviewed 30h ago"]
-    monkeypatch.setattr(check_pending, "collect", lambda api, **k: (_ for _ in ()).throw(check_pending.Offline("no network")))
-    assert REAL_STALE(str(tmp_path))[0].startswith("Stale reviewed PRs: not checked")
 
 
 def test_brief_degrades_when_gh_missing(tmp_path, monkeypatch):

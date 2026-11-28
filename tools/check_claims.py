@@ -20,10 +20,8 @@ import os
 import re
 import sys
 
-HYPOTHESIS = (
-    "The law of adaptive organization (hypothesis): "
-    "strongly selected systems minimize the cost of judgment."
-)
+import gate  # one sentence: CORE.md:7 is gate.HYPOTHESIS_LINE; this is that line without the bold marks
+HYPOTHESIS = gate.HYPOTHESIS_LINE.strip("*")
 HYP_FILES = [
     "README.md",
     "CORE.md",
@@ -354,8 +352,10 @@ def ranked_section(text):
 
 
 def direction_pages(root):
-    import check_fresh
-    pages = set(check_fresh.live_pages(root)) | {p for p in glob.glob("theory/*.md", root_dir=root)}
+    import check_consistency
+    pages = {p for p in check_consistency.MAINTAINED_DOCS + ["formal/lean/README.md"] if os.path.isfile(os.path.join(root, p))}
+    pages |= set(glob.glob("*.md", root_dir=root)) | {"process/" + p for p in glob.glob("*.md", root_dir=os.path.join(root, "process"))}
+    pages |= {p for p in glob.glob("theory/*.md", root_dir=root)}
     return sorted(p for p in pages if p not in ("CORE.md", "THEORY.md"))  # these two carry the claims link; the direction line stays on README.md
 
 

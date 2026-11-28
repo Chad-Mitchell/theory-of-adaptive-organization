@@ -28,8 +28,3 @@ fi
 MAIN="$("$GH" api "repos/$SLUG/commits/main" -q .sha)" || { echo "merge: merged; cannot read the new main"; exit 1; }
 echo "merge: #$PR merged at head $HEAD; new main $MAIN; re-checking it"
 "$HERE/premerge.sh" --sha "$MAIN"
-rc=$?
-if (( rc == 3 )); then
-  echo "merge: #$PR is already merged (main $MAIN); the post-merge check was refused because another premerge holds the lock. Rerun: tools/premerge.sh --sha $MAIN"
-fi
-exit "$rc"
