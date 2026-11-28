@@ -152,13 +152,23 @@ def test_the_script_has_no_lock_and_never_touches_tmp():
     assert "flock" not in t and "/tmp" not in t.replace("/tmp/gtao-lean", "")
 
 
+def _default_stop_signals():
+    # A shell started with SIGINT ignored cannot trap it (POSIX). Pytest inherits
+    # that mask when this file runs as a premerge job of a premerge that itself
+    # started with SIGINT ignored; set -m does not un-ignore. Reset so an
+    # explicit kill -INT can exercise the INT trap (ORPHAN-INT-IGN-1).
+    signal.signal(signal.SIGINT, signal.SIG_DFL)
+    signal.signal(signal.SIGQUIT, signal.SIG_DFL)
+
+
 def test_stopping_the_parent_leaves_no_orphan_jobs(world):
     """TERM (and INT) on the parent must stop every job process group and remove the run folder."""
     env = dict(world["env"], GTAO_PREMERGE_CHECKS="sleep 120")
     for sig, label in ((signal.SIGTERM, "TERM"), (signal.SIGINT, "INT")):
         log = os.path.join(world["d"], "orphan-%s.out" % label)
         with open(log, "w") as fh:
-            p = subprocess.Popen([PRE, "7"], env=env, stdout=fh, stderr=subprocess.STDOUT, start_new_session=True)
+            p = subprocess.Popen([PRE, "7"], env=env, stdout=fh, stderr=subprocess.STDOUT,
+                                 start_new_session=True, preexec_fn=_default_stop_signals)
         kids = []
         try:
             for _ in range(100):
