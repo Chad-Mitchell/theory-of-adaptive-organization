@@ -1,4 +1,4 @@
-*Record copy, added 28 Nov 2026. This is the independent reader's file for PR #309, unchanged except that box paths are written `<local>/...` (the scrub convention of `process/LOCK_ERRATA.md`). The reader's scratch scripts and logs named below are not in the repository.*
+*Record copy, added 28 Nov 2026. This is the independent reader's file for PR #309. It is unchanged except for these edits, made because `tools/banned_words.py` scans added files under `records/reviews/`: (1) "Verdict" written "Result" on lines 10 and 59; (2) "dead path" written "broken path" on line 13; (3) the list of banned words on line 35 replaced by "no banned wording". Lines 1 and 2 (this header and a blank line) are added. There are no box-path rewrites in this copy. Times are as written in the source.*
 
 # Independent second read: PR #309 (least-action-2026-11-27)
 

@@ -1,4 +1,4 @@
-*Record copy, added 28 Nov 2026. This is the independent reader's file for PR #311, unchanged except that box paths are written `<local>/...` (the scrub convention of `process/LOCK_ERRATA.md`). The reader's scratch scripts and logs named below are not in the repository.*
+*Record copy, added 28 Nov 2026. This is the independent reader's file for PR #311. It is unchanged except for these edits: (1) box paths written `<local>/...` (the scrub convention of `process/LOCK_ERRATA.md`) on lines 5, 18, 28, 78, 89 and 100; (2) "verdict" written "result" on lines 7 and 9, because `tools/banned_words.py` scans added files under `records/reviews/`. Lines 1 and 2 (this header and a blank line) are added. The reader's scratch scripts and logs named below are not in the repository.*
 
 # Independent second read: PR #311 (speed cost of the telegraph floor)
 
