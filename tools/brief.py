@@ -304,22 +304,6 @@ def hypothesis(text):
     return m.group(0).strip() if m else None
 
 
-def stale_reviewed_prs(root):
-    """WARN lines for open PRs reviewed with no blockers but unmerged > 24h (check_pending's rule).
-
-    Warning only: a stale PR elsewhere never fails another PR's merge (25 November 2026)."""
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    try:
-        import check_pending as cp
-        parked, _problems = cp.read_parked(root)
-        pending, _open = cp.collect(cp.gh_api, parked=parked, is_merged=lambda sha: cp.in_main(root, sha))
-    except Exception as e:  # offline, no gh: say so, never fail
-        return ["Stale reviewed PRs: not checked (%s)" % (str(e).split("\n")[0][:80] or type(e).__name__)]
-    if not pending:
-        return ["Stale reviewed PRs: none"]
-    return ["WARN stale reviewed PR (merge, park in process/PROCESS.md §4, or close): %s" % x for x in pending]
-
-
 def render(root=None):
     root = root or repo_root()
     ref, main_sha = resolve_main(root)
@@ -397,8 +381,6 @@ def render(root=None):
             gate_one = gate_one[:97] + "..."
         lines.append("  %s  %s" % (ident, gate_one))
 
-    lines.append("")
-    lines.extend(stale_reviewed_prs(root))
     return "\n".join(lines) + "\n"
 
 
