@@ -4,9 +4,9 @@
 
 Reader: independent executor (not the author). Head read: `20f0b2d73f7b6942c8d8cfc1a1a2528931dd53f4`, folder `theory/speed-cost-2026-11-27/`. Fresh clone `<local>/pr311-review` (deleted after this file was written). Date: 28 Nov 2026, about 9:05 AM ET.
 
-## Final verdict (recheck of `c015c57`, 28 Nov 2026, about 9:15 AM ET): **PASS**
+## Final result (recheck of `c015c57`, 28 Nov 2026, about 9:15 AM ET): **PASS**
 
-The F1–F8 text is in and accurate, the merge with main dropped no row, locked files and CORE/README/THEORY are untouched, and the five check tools pass. Original verdict on `20f0b2d` (PASS, conditional on F1–F4; F5–F8 advisory) is kept below. Recheck details are at the end of this file.
+The F1–F8 text is in and accurate, the merge with main dropped no row, locked files and CORE/README/THEORY are untouched, and the five check tools pass. Original result on `20f0b2d` (PASS, conditional on F1–F4; F5–F8 advisory) is kept below. Recheck details are at the end of this file.
 
 No bar, hash, lock, or CORE/README/THEORY byte changed or is affected by any fix. Every number that scores a bar reproduces. The one factual error is a prose range in `RESULTS.md:14`, and the SCT1 row cites that line as its source, so it must be fixed before merge.
 

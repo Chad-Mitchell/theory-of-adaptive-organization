@@ -7,10 +7,10 @@ Head confirmed: 12723b82b725580fe744ce0b5f361c02fd370b2d (matches expected). Bas
 Read first on main: README.md (143 lines) and CORE.md (170 lines), in full. Then the full diff (15 files, +463/-1) and the PR body.
 Nothing was posted to GitHub. premerge, pytest and check_figures were not run.
 
-## Verdict: BLOCKERS (2, both small text fixes; the math holds)
+## Result: BLOCKERS (2, both small text fixes; the math holds)
 
 ### Blockers
-1. **theory/least-action-2026-11-27/RESULTS.md:36: dead path.** It cites `NOTES/rnd-2026-11-26/stepback/TRACKING_FIRST.md:99`. #306 moved that file to `records/notes/rnd-2026-11-26/stepback/TRACKING_FIRST.md`, and line 99 there is the cited row ("A time or dynamics derived from tracking (Caticha-type) ... Deleted"). Fix the path. PREREG.md:15 has the same old path, but it is locked and was correct at its cut commit 52898e7, so leave it.
+1. **theory/least-action-2026-11-27/RESULTS.md:36: broken path.** It cites `NOTES/rnd-2026-11-26/stepback/TRACKING_FIRST.md:99`. #306 moved that file to `records/notes/rnd-2026-11-26/stepback/TRACKING_FIRST.md`, and line 99 there is the cited row ("A time or dynamics derived from tracking (Caticha-type) ... Deleted"). Fix the path. PREREG.md:15 has the same old path, but it is locked and was correct at its cut commit 52898e7, so leave it.
 2. **The real-time oscillator result is never called an open miss, and the ledger row leaves it out.**
    - RESULTS.md:9 and :11 say "NO", but the PR never uses the repo's status word "open miss" (CORE.md:165: a miss with a diagnosis and a next test). This result has both. The diagnosis is the sign: A8 (CORE.md:52) excludes the negative stake, and there is no minimum past tau = pi/omega. The next test is RESULTS.md:51.
    - measurement/CLAIM_MAP_v2.md:962 (LA1): the outcome column reads only "Label RESTATES-KNOWN". That drops the HO outcome from the headline ledger, which governs statuses.
@@ -32,7 +32,7 @@ Nothing was posted to GitHub. premerge, pytest and check_figures were not run.
 - **Feedback split (§4):** Qdot = gamma mudot^2 + gamma Vdot^2/(4V) - (kT/2) d ln V/dt. I re-derived it by hand (k = (2D - Vdot)/(2V)). The mean and the width decouple, so the information term does not move the mean path.
 - **Honesty of RESTATES-KNOWN:** yes. The PR says every step is published: Schmiedl–Seifert 2007, Aurell et al. 2011, Benamou–Brenier 2000, Schilder, Onsager–Machlup and Freidlin–Wentzell, plus Fleming–Mitter and Kappen for the Euclidean link. It says the GTAO information term is idle for the path, and that "what survives" is not a new theorem. All 21 DOIs resolve on Crossref (crossref.out), including Gray–Taylor 2007 "When action is not least".
 - **Line cites:** CORE.md:27, 29, 42, 52, 66, 70 and 124, README.md:85, GENERALITY:46, bicausal PREREG:68, INFO_PHYSICS_ATTAINABILITY:127, MASTER_EQUATION:9 and :11, and PROCESS:38-41 all say what they are cited for. The one exception is blocker 1.
-- **Wording:** no kill, dead, verdict, solved, "theory of everything" or "bill". No GR, QM, holography or force claims; RESULTS:11 and :43 explicitly disclaim them. "law" appears as a claim word only in the hypothesis sentence (see N1).
+- **Wording:** no banned wording. No GR, QM, holography or force claims; RESULTS:11 and :43 explicitly disclaim them. "law" appears as a claim word only in the hypothesis sentence (see N1).
 - **Checks:**
   - `checks/la_checks.py` was re-run at nice 19 (46 s). The output is identical to the committed la_checks.out: RESULT PASS.
   - LeastAction.lean sha256 d954688b... matches LeastAction.out. The statements are correct by inspection: Cauchy–Schwarz, the terminal gap via linear_combination, no sorry.
@@ -56,7 +56,7 @@ Minimizing the cost of judgment does reproduce a free particle's straight-line, 
 
 Head confirmed: cf16d2819d1f6b553a8e10079efcc3edcfc61b03, one commit on 12723b82, by Chad Mitchell <chad39@gmail.com>. Diff 12723b82..cf16d281 touches only three files: measurement/CLAIM_MAP_v2.md, theory/least-action-2026-11-27/RESULTS.md, and theory/least-action-2026-11-27/DERIVATION.md (11 insertions, 11 deletions). Locked files (PREREG.md, LOCK.txt, gate_read.md), CORE.md, README.md and THEORY.md are untouched. Nothing was posted to GitHub. premerge, pytest and check_figures were not run. The clone was deleted after this recheck.
 
-### Verdict: PASS
+### Result: PASS
 
 Both blockers are resolved. The non-blocking notes that the author took up are also in place. Nothing new broke.
 
