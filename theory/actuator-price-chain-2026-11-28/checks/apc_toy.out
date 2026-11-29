@@ -1,0 +1,21 @@
+T1 n=3 S={2} is +inf: PASS 
+T1b n=3 S={1} finite, S={1,2} finite: PASS 
+T2 n=4 all stores w=1.0: PASS Riccati 4.52416645379 closed 4.52416645379
+T2 n=4 all stores w=100.0: PASS Riccati 17.4492977048 closed 17.4492977048
+T3 n=4 S={1} w=1.0: PASS Riccati 64.8034124871 Lyapunov 64.8034124871
+T3 n=4 S={1} w=100.0: PASS Riccati 5368.41484093 Lyapunov 5368.41484093
+T4 n=6 w=1.0 search vs exhaustive: PASS worst rel diff 0.000e+00; J*(m)=163.8,57.232,30.652,18.6306,12.709,6.79871
+T4 n=6 w=100.0 search vs exhaustive: PASS worst rel diff 1.083e-14; J*(m)=14978,4559.78,2056.78,950.378,488.276,26.1743
+T4d command-line exh (procs 1) equals in-process table: PASS 
+T4d command-line hs (procs 2) equals in-process table: PASS 
+T4b start_centred n=6 m=3: PASS (1, 3, 5)
+T4c start_centred n=6 m=6 is all stores: PASS (1, 2, 3, 4, 5, 6)
+T5a m*(c) equals an independent argmin: PASS 0 mismatches
+T5b ell* slope near 1/3 for J*=n^3/m^2: PASS 6 points, beta=0.327
+T5c zeta constant scores BOUNDED: PASS {1.0: 'BOUNDED', 100.0: 'BOUNDED'}
+T5c zeta n^-2 scores VANISHES: PASS {1.0: 'VANISHES', 100.0: 'VANISHES'}
+T5c zeta n^-1 scores MIXED: PASS {1.0: 'MIXED', 100.0: 'MIXED'}
+T5d CH arm scorer returns a median m-slope: PASS HIT
+T5e gap-spread of an equally spaced set: PASS 
+T5f flags list empty (all Riccati residuals below 1e-8): PASS []
+ALL TOY CHECKS: PASS
