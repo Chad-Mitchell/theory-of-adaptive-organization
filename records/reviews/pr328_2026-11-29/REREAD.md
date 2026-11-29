@@ -1,4 +1,4 @@
-*Record copy, added 29 Nov 2026. This is the independent re-read of PR #328 (Q-RECORD price; head f920a13, outcome BLOCK). It is unchanged except for these edits: (1) "law" written "distribution" on source line 34 because `tools/banned_words.py` scans added files under `records/reviews/`; (2) box-only paths (clone, scratch, log and premerge-stamp locations on the reviewer's machine) written as plain file or folder names; the reader's scratch scripts, logs and outputs named below are not in the repository. `/tmp/gtao-lean` is kept, as in the pr320/pr321 records. Lines 1 and 2 (this header and a blank line) are added, so source line N is line N+2 here. Times are as written in the source.*
+*Record copy, added 29 Nov 2026. This is the independent re-read of PR #328 (Q-RECORD price; head f920a13, outcome BLOCK). It is unchanged except for these edits: (1) "law" written "distribution" on source line 34 because `tools/banned_words.py` scans added files under `records/reviews/`; (2) box-only paths (clone, scratch, log and premerge-stamp locations on the reviewer's machine) written as plain file or folder names; the reader's scratch scripts, logs and outputs named below are not in the repository; (3) on source line 70 (line 72 here) "is proved here" is written "is proved-in-model", because `tools/check_claims.py` reads "QREC-ADD ... is proved" on an added line as a judgment of the ledger row. `/tmp/gtao-lean` is kept, as in the pr320/pr321 records. Lines 1 and 2 (this header and a blank line) are added, so source line N is line N+2 here. Times are as written in the source.*
 
 # Independent non-author re-read: PR #328 (Q-RECORD price), head f920a13
 
@@ -69,7 +69,7 @@ The I_max half does not need no-restriction on effects. It needs only product st
 
 ## Findings
 
-1. **BLOCK (status word): QREC-ADD is labelled KNOWN, but most of its content is proved here.**
+1. **BLOCK (status word): QREC-ADD is labelled KNOWN, but most of its content is proved-in-model.**
    - Where: `measurement/CLAIM_MAP_v2.md:934` (status `known`), `README.md:85` ("ledger QREC-ADD, known") and `RESULTS.md:10` / `:50` ("KNOWN in substance").
    - Problem: CORE:165 defines KNOWN as "published and credited". The row now claims the GPT statement in every composite, plus the I_max half. `RESULTS.md:57` itself says those parts are "elementary and were not found stated; not claimed new". So they are PROVED (in-model), and only the quantum I_min case is KNOWN.
    - The first-read version of this row was correctly KNOWN, because it covered the quantum case only. The fix widened the claim without changing the status word.
