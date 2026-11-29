@@ -1,4 +1,4 @@
-# GRID-1 raw data (not in git; held at /workspace/gtao-grid-data/, deleted after the run)
+# GRID-1 raw data (not in git; held at <local>/gtao-grid-data/, deleted after the run)
 Downloaded by Chad on 20 Nov 2026, about 9:42–9:47 AM ET, from netztransparenz.de (public, no login).
 | File | SHA-256 | Source |
 |---|---|---|

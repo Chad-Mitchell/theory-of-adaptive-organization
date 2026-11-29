@@ -79,7 +79,7 @@ Worth doing, but as a paper calculation with a correct limit, not as a route to 
 
 ## Lean (Chad, t2808u)
 
-The file is `/tmp/gtao-lean/.lake/pr310-math-reader/Osc310.lean`, sha256 `cbf4180b29387497fbb683f590359cbbe44df90f80189c14ebc30c00ef98f309`, with a copy at `/workspace/reviews/pr310-math-reader-Osc310.lean`. It lives under a git-ignored `.lake/` directory so it does not touch the other worker's checkout, which stays clean. It was checked with `lake env lean` from `/tmp/gtao-lean/formal/lean` (Lean v4.37.0-rc1, Mathlib v4.37.0-rc1) at nice 19 with all four thread variables set to 1. Exit code 0. There are **no `sorry`s and no added axioms**: `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound` for every theorem.
+The file is `/tmp/gtao-lean/.lake/pr310-math-reader/Osc310.lean`, sha256 `cbf4180b29387497fbb683f590359cbbe44df90f80189c14ebc30c00ef98f309`, with a copy at `<local>/reviews/pr310-math-reader-Osc310.lean`. It lives under a git-ignored `.lake/` directory so it does not touch the other worker's checkout, which stays clean. It was checked with `lake env lean` from `/tmp/gtao-lean/formal/lean` (Lean v4.37.0-rc1, Mathlib v4.37.0-rc1) at nice 19 with all four thread variables set to 1. Exit code 0. There are **no `sorry`s and no added axioms**: `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound` for every theorem.
 
 **Proved:**
 - `riccati_two_store`: with \(c_0=\sqrt{w/r}\), \(c_1=\sqrt{p/r+2c_0}\), \(P_{12}=rc_0\), \(P_{22}=rc_1\), \(P_{11}=rc_0c_1\), all three Riccati components vanish (\(r>0\), \(w,p\ge0\)).
@@ -100,7 +100,7 @@ The file is `/tmp/gtao-lean/.lake/pr310-math-reader/Osc310.lean`, sha256 `cbf418
 
 ## Housekeeping
 
-My clone `/workspace/pr310-math` and scratch `/workspace/pr310-math-scratch` were deleted after this review. `/tmp/gtao-premerge.lock` and the other workers' `/tmp` directories were not touched. The Lean scratch is left in `/tmp/gtao-lean/.lake/pr310-math-reader/` (git-ignored) and can be deleted with no effect on the other checkout.
+My clone `<local>/pr310-math` and scratch `<local>/pr310-math-scratch` were deleted after this review. `/tmp/gtao-premerge.lock` and the other workers' `/tmp` directories were not touched. The Lean scratch is left in `/tmp/gtao-lean/.lake/pr310-math-reader/` (git-ignored) and can be deleted with no effect on the other checkout.
 
 ## Recheck of head `932654e9` (28 November 2026, about 11:55 AM ET)
 
@@ -138,4 +138,4 @@ The committed record `review_math_reader_2026-11-28.md` is my earlier report, wi
 
 `RESULTS.md:3` and `:82` still say the corrected readings have not been re-read. After this PASS that sentence is stale; it can be updated on a later commit, and it is not a reason to fail.
 
-Housekeeping: clone `/workspace/pr310-math-recheck` deleted after this recheck. `/tmp/gtao-premerge.lock` and other workers’ `/tmp` directories were not touched. The Lean working copy under `/tmp/gtao-lean/.lake/pr310-math-recheck/` is git-ignored. Nothing was pushed, merged or posted.
+Housekeeping: clone `<local>/pr310-math-recheck` deleted after this recheck. `/tmp/gtao-premerge.lock` and other workers’ `/tmp` directories were not touched. The Lean working copy under `/tmp/gtao-lean/.lake/pr310-math-recheck/` is git-ignored. Nothing was pushed, merged or posted.
