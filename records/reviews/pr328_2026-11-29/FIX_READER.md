@@ -18,7 +18,7 @@ PASS
    - `AUDIT.json` is not changed, so it still reads 2395. The declaration count is unchanged too, because no declaration was added or removed.
    - The type-check comes from the premerge log, not my own run (see below).
 5. **Deviation note: fixed.** `RESULTS.md:150` now names §0 bullets 2, 4 and 6, which are the bullets the diff changed.
-6. **FAILURES: fixed, and the file stays append-only.** The only hunk is `@@ -420,0 +421,4`, which appends a dated "correction to `QREC-NEXT-1`" at `process/FAILURES.md:422-424`. Rows 417-420 are byte-unchanged. The correction names the first independent read of #328 (finding B1) as the public source and contains no box path. It keeps R3 and gives the reason in one clause.
+6. **FAILURES: fixed, and the file stays append-only.** The only hunk is `@@ -420,0 +421,4`, which appends a dated "correction to `QREC-NEXT-1`" at `process/FAILURES.md:428-430`. Rows 423-426 are byte-unchanged. The correction names the first independent read of #328 (finding B1) as the public source and contains no box path. It keeps R3 and gives the reason in one clause.
 
 ## Other checks
 

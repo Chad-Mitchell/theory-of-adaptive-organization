@@ -11,7 +11,7 @@
   - RESULTS §4 (`RESULTS.md:50-57`) now states additivity of both ends in general, and the old "depends on the composite … not shown yet" line is gone.
   - The next step has been withdrawn from `RESULTS.md:12`, `:136`, `:146`, from `README.md:85` and from the ledger rows QREC-ADD and QREC-RUNG3 (`CLAIM_MAP_v2.md:934-935`).
   - There is a deviation note at `RESULTS.md:148-150`, and `PREREG.md` is unchanged.
-  - The FAILURES row `QREC-NEXT-1` is at `process/FAILURES.md:417-420`.
+  - The FAILURES row `QREC-NEXT-1` is at `process/FAILURES.md:423-426`.
   - #330 shows closed and not merged on the GitHub API.
 - **M1, resolved.** `RESULTS.md:59` puts quantum channels in CPTP. `:61` cites Müller-Hermes and Reeb. On Crossref, 10.1007/s00023-017-0550-9 is "Monotonicity of the Quantum Relative Entropy Under Positive Maps", AHP 18:1777. Through χ = Σ p_w D(ρ_w‖ρ̄), that paper gives χ-monotonicity under positive trace-preserving maps.
 - **M2, resolved.** `RESULTS.md:8` and the QREC-SANDWICH text and anchor now say "every convex combination". The new parenthesis correctly says that not every function lying between the ends is admissible.
@@ -92,7 +92,7 @@ The I_max half does not need no-restriction on effects. It needs only product st
    - Problem: the diff changes lines 8, 10 and 12, which are bullets 2, 4 and 6. Bullets 3 and 5 are unchanged.
    - Fix: change the note to "2, 4 and 6".
 6. **LOW (public record hygiene): the FAILURES row cites a path no reader can open, and its cause code is a loose fit.**
-   - Where: `process/FAILURES.md:419` cites `qrecord-price-reader.md`, outside the repo.
+   - Where: `process/FAILURES.md:425` cites `qrecord-price-reader.md`, outside the repo.
    - Problem: public readers cannot resolve a box path. Separately, cause code R3 ("judgment from a summary instead of the source") fits loosely. The stated cause is that a next test was named before checking on paper whether it was still open.
    - Fix: replace the path with "the first independent read of #328 (finding B1)". On the code, either keep R3 with one clause on why, or name the closest code. This one is optional.
 
