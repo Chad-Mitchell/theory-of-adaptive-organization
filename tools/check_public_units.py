@@ -5,7 +5,7 @@ Added 27 November 2026 after UNITS-PUBLIC-1 (process/FAILURES.md): a formula fro
 applications/GROK_BOT_MEMORY_2026-11-23.md went public with one symbol in two units.
 
 A formula block that has gone public is marked in its page with
-`<!-- public-formula: <where it was posted> -->` and closed with `<!-- /public-formula -->`.
+`<!-- public-formula: <what it states> -->` (no post link: tools/check_post_links.py) and closed with `<!-- /public-formula -->`.
 The two marks may sit at the ends of lines, so the page's line numbers do not move. Every
 marked block must contain a line part that starts `Units:` naming the units of its symbols.
 Scanned: every .md file under applications/ and theory/applications/ (the second after the
