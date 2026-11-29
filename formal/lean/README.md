@@ -618,3 +618,28 @@ separate tree (`/tmp/gtao-lean2`) and got the same AxiomAudit count, 2333, as
 | `ct12Cost`, `ct12Tstar`, `ct12_min`, `bern`, `ct12Cost_scaled`, `ct12Tstar_pow` | THEORY.md:87 (CT12's cost) | **Faithful** to the minimizer: for `α > 1`, `c, w, q > 0`, `c/T + wqT^{α−1}/α` has the unique minimizer `T* = (αc/((α−1)wq))^{1/α}` on `T > 0` (real Bernoulli inequality). CT12's error-sensitivity remark (a 2× input error costs about 6%) is not a declaration. |
 | `ct17_part_rate`, `ct17_alpha_two` | THEORY.md:384, CT17 (ii) | **Faithful** within CT12's cost: a part that sets its interval with stake `Λᵢ` instead of `Λ` reads at `(Λᵢ/Λ)^{1/α}` of the whole's optimal rate; at `α = 2` that factor is `√(Λᵢ/Λ)`. CT17 (i) (the shared clock and Cauchy–Schwarz) is not formalized. |
 | `watch_sq_prop` | MATH_ATTACK:273 (`f*² ∝ Λ ∂h/∂τ`) | **WEAKER.** Takes `f*² = κΛ` with `κ` fixed as a hypothesis (row 7c's proportionality, `∂h/∂τ` held fixed) and concludes `fᵢ = √(Λᵢ/Λ) f`. Row 7c itself is not formalized. |
+
+## Q-RECORD-PRICE: the sandwich and the simplex step (29 November 2026)
+
+Declarations in `GTAO/Rnd/RecordPrice.lean`. They check pieces of
+`theory/qrecord-price-2026-11-29/RESULTS.md` (preregistration `PREREG.md` there, locked at `410305f`).
+Independently read (PASS at 21b3c2c, 29 Nov 2026; `records/reviews/pr328_2026-11-29/READER.md`, `REREAD.md`, `FIX_READER.md`).
+
+| Declaration | Source sentence | Label |
+|---|---|---|
+| `Admissible`, `le_of_reach_classical`, `le_of_classical_reach`, `sandwich` | RESULTS §2 (KNOWN: Gour and Tomamichel 2020, Theorem 1) | **WEAKER.** Records, a reachability relation, a classical subset and a classical coordinate; every coordinate that agrees on classical records and does not increase along reachability lies between the best classical record reachable from a record and the cheapest classical record that reaches it. That measurements and preparations are the channels of a GPT is the modelling input, not formalized. |
+| `Imin_admissible`, `Imax_admissible` | RESULTS §2 | **WEAKER**, same abstraction: under a preorder, classical monotonicity, and bounded nonempty defining sets (hypotheses of `Setting`), the two optimal extensions are admissible. |
+| `admissible_convex`, `forced_of_tight` | RESULTS §2 | Faithful in the abstraction: convex combinations of admissible coordinates are admissible; when the two bounds meet at a record, every admissible coordinate takes that value. |
+| `affineIndependent_of_distinguishable`, `not_distinguishable_of_dependent` | RESULTS §3, step 2 | **Faithful.** States that affine effects distinguish perfectly are affinely independent (real vector space, finite index). |
+| `neg_log_le_entropy`, `neg_log_avg_le` | RESULTS §3, step 2 | **Faithful** to the two inequalities: Shannon entropy is at least minus the log of the largest entry; Jensen for the logarithm. Together they give `H(W|M) ≥ -ln P_guess(M)`; that assembly, the attainment of `P*_guess`, and `I_max = ln k` on distinct pure states are not formalized. |
+
+## Q-RECORD-PRICE, additivity over copies (29 November 2026)
+
+Declarations in `GTAO/Rnd/CopyAdditivity.lean`. They check the GPT-specific steps of the chain-rule argument in `theory/qrecord-price-2026-11-29/RESULTS.md` §4, which was added after the first independent read. That argument shows both ends are additive over independent copies in every composite with product states and marginals. Independently read (PASS at 21b3c2c, 29 Nov 2026; `records/reviews/pr328_2026-11-29/READER.md`, `REREAD.md`, `FIX_READER.md`).
+
+| Declaration | Source sentence | Label |
+|---|---|---|
+| `ProductMeasurement`, `slice_right`, `slice_left` | §4, \(I_{\min}\) bullet | **WEAKER.** Composite effects are given as bilinear maps on product states, nonnegative there and summing to one. A slice by a fixed state of one copy is a measurement of the other. The tensor-product construction is not formalized. |
+| `average_slice` | §4, \(I_{\min}\) bullet | **Faithful.** The slice commutes with averaging over the prior. |
+| `marginal_decomposition` | §4, \(I_{\max}\) bullet | **Faithful** for a linear marginal map. A decomposition of a composite state maps to a decomposition of its marginal with the same weights. |
+| `chain_bound`, `chain_bound_ge` | §4 | **Faithful** to the bookkeeping. From the chain-rule identity and bounds on both terms (`c1` and `c2`), the total is at most (at least) `c1 + c2`. The chain rule of mutual information is not formalized. |

@@ -1,0 +1,5 @@
+arm C: 374 tasks, 6 single-thread processes, budget 64800 CPU-s
+  100/374 done, wall 2s, cpu 14s
+  200/374 done, wall 8s, cpu 45s
+  300/374 done, wall 21s, cpu 123s
+wrote jrsat_C.json: 374/374 results, cpu 181s, interrupted=False 
