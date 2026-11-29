@@ -15,6 +15,7 @@ This is the one index of cases. A case reads one design that the minimum gives (
 | Unified factored representations and forgetting | hold and refresh (forgetting under drift) | WORKED-CLASS-ONLY | one locked hypothesis (UFR-P1), no data run | unified factored representations; UFR-P1 |
 | Cancer as defection | the swarm rule (stay, alignment; CT9, CT29) | SYNTHESIS | interpretation; preregistrable tests listed in `README.md` open work | cancer |
 | AI agents under oversight | the swarm rule (stay, tamper) | SYNTHESIS | interpretation; preregistrable tests listed in `README.md` open work | AI agents under oversight; AI-agent oversight |
+| Hall monitor over an AI swarm | the nesting theorem and co-adaptation (potential structure across levels; F1–F4; CA7), the swarm rule (tamper) | SYNTHESIS | interpretation; one preregistrable measurement named, no data run | hall monitor |
 | Looper | hold and refresh | WORKED-CLASS-ONLY | separate private codebase; nothing of it is in this repository | Looper |
 | Ants | sharing (pooling across a colony) | WORKED-CLASS-ONLY | BIO1 literature review; ANTS1 simulation NOT EVIDENCE, with three SIM-FAIL rows | ants; ANTS1; BIO1 |
 <!-- cases:end -->
@@ -46,6 +47,10 @@ One application of the hold-or-stop rule (CT9) and the alignment clause of CT29 
 ## AI agents under oversight
 
 One application of the swarm rule to an AI agent inside a human organization. The agent keeps following its overseer iff \(\lambda s c < w\Phi\), and tampering with the shutdown or oversight mechanism is priced as one more action: its gain is zero when the agent's share of the cost of complying matches its share of the stake, under the stay-versus-leave condition in the swarm rule §4 (the part must also share collateral and any priced ruin term). The failures are Palisade Research's shutdown-resistance trials (arXiv 2509.14260) and Anthropic's agentic-misalignment scenarios (arXiv 2510.05179). The write-up, with the five levers (and the rule that the stake lever never means a stake in the AI's own survival), the churn cliff, the tampering condition and a preregistrable test (T52), is [`AI_AGENT_OVERSIGHT_2026-11-23.md`](AI_AGENT_OVERSIGHT_2026-11-23.md). The general statement is `theory/swarm/SWARM_RULE.md`. This is an application, not a test of the hypothesis.
+
+## Hall monitor over an AI swarm
+
+One application of the nesting theorem (`theory/nesting-2026-11-28/NESTING.md`), the co-adaptation results (`theory/COADAPTATION.md`) and the swarm rule to a monitor overseeing an adaptive AI swarm, written the day a "hall monitor" AI for swarms was floated in public (28 November 2026; no design was given). It reads nine design rules with the status and scope of each piece: put the monitor and swarm in one potential with stake-matched shares at every level, a pure zero-sum monitor cycles, bound the correction rate by the delay, a metric the swarm moves more than one-for-one runs away, scale the monitor's speed with the swarm's drift inside the delay window, price tampering in the same cost, use the boundary, keep the ruin cap outside the cost, and watch the monitor with a tree and not a ring. Every reading is an interpretation, not a proof. The write-up, with what is open (non-monotone non-potential couplings, qualifying a real swarm) and one preregistrable measurement (a reciprocity test on a monitor–swarm pair), is [`HALL_MONITOR_2026-11-28.md`](HALL_MONITOR_2026-11-28.md).
 
 ## Looper
 

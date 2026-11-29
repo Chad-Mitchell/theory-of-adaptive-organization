@@ -1,0 +1,9 @@
+CHECK N2a_quadratic_nash_is_argmin OK worst_distance=2.02505e-13 draws=200
+CHECK N2b_grid_gamma_1 OK mass_on_argmin=0.226484 mass_at_nash_00=0.0138865 detailed_balance_rel=1.1489e-17 finite_bound_on_mass_outside=76.0925
+CHECK N2b_grid_gamma_20 OK mass_on_argmin=0.833339 mass_at_nash_00=2.86273e-10 detailed_balance_rel=3.12248e-18 finite_bound_on_mass_outside=23.2069
+CHECK N2b_grid_gamma_100 OK mass_on_argmin=0.998715 mass_at_nash_00=6.19216e-45 detailed_balance_rel=1.51656e-28 finite_bound_on_mass_outside=0.156367
+CHECK N2b_grid_gamma_400 OK mass_on_argmin=1 mass_at_nash_00=3.19195e-175 detailed_balance_rel=1.51461e-28 finite_bound_on_mass_outside=1.12492e-09
+CHECK N2b_grid_gamma_1600 OK mass_on_argmin=1 mass_at_nash_00=0 detailed_balance_rel=2.33363e-61 finite_bound_on_mass_outside=3.01326e-42
+CHECK N2b_concentrates_on_joint_optimum OK gap=0.0625 final_mass_on_argmin=1 final_mass_at_00=0
+CHECK N2b_components_product OK mass_at_joint_optimum=1 first=0.108885
+FAILS 0
