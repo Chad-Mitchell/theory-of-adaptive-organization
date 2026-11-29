@@ -1,5 +1,6 @@
 'glue_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
 'glue_potential_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'gibbs_mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'nested_share_product' depends on axioms: [propext, Classical.choice, Quot.sound]
 'nested_share_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'share_gap_identity' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -12,6 +12,7 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Positivity
+public import Mathlib.Analysis.SpecialFunctions.Exp
 
 /-!
 # Nesting: algebra lemmas
@@ -25,6 +26,9 @@ written there in prose and checked numerically, not in this file.
   (as in NESTING.md N1). If `P - Q = c(u) - d(y)`, then `Φ = P + d(y) = Q + c(u)`
   is a potential for both: `Φ - P = d(y)` does not depend on `u`, and
   `Φ - Q = c(u)` does not depend on `y` (the gluing lemma).
+* `gibbs_mass_bound`: on a finite menu, a point whose potential exceeds the minimum
+  by at least `Δ` has Gibbs mass at most `exp(-γ Δ)` (the finite form of the
+  concentration step, NESTING.md N2b).
 * `nested_share_product` and `nested_share_sum`: the stake share of a member
   inside a team inside a parent is the product of the two shares, and the
   shares of the team's members add to the team's share.
@@ -149,3 +153,24 @@ lemma shared_driver_weighted_potential {ι : Type*} [Fintype ι] [DecidableEq ι
   have hk := hw k
   field_simp
   ring
+
+/-- Finite concentration bound (the finite form of NESTING.md N2b).  On a finite
+menu with potential `Φ`, minimum value `m` attained at `x0`, a point `x` with
+`Φ x ≥ m + Δ` has Gibbs mass `exp(-γ Φ x) / Σ_y exp(-γ Φ y) ≤ exp(-γ Δ)` for
+`γ ≥ 0`. -/
+lemma gibbs_mass_bound {ι : Type*} [Fintype ι] (Φ : ι → ℝ) (γ m Δ : ℝ) (hγ : 0 ≤ γ)
+    (x0 : ι) (hx0 : Φ x0 = m) (x : ι) (hx : m + Δ ≤ Φ x) :
+    Real.exp (-γ * Φ x) / ∑ y, Real.exp (-γ * Φ y) ≤ Real.exp (-γ * Δ) := by
+  have hpos : 0 < Real.exp (-γ * Φ x0) := Real.exp_pos _
+  have hden : Real.exp (-γ * Φ x0) ≤ ∑ y, Real.exp (-γ * Φ y) :=
+    Finset.single_le_sum (f := fun y => Real.exp (-γ * Φ y)) (fun y _ => (Real.exp_pos _).le)
+      (Finset.mem_univ x0)
+  have hdpos : 0 < ∑ y, Real.exp (-γ * Φ y) := lt_of_lt_of_le hpos hden
+  rw [div_le_iff₀ hdpos]
+  have h1 : Real.exp (-γ * Φ x) ≤ Real.exp (-γ * Δ) * Real.exp (-γ * Φ x0) := by
+    rw [← Real.exp_add, hx0]
+    apply Real.exp_le_exp.mpr
+    nlinarith [mul_nonneg hγ (sub_nonneg.mpr hx)]
+  calc Real.exp (-γ * Φ x) ≤ Real.exp (-γ * Δ) * Real.exp (-γ * Φ x0) := h1
+    _ ≤ Real.exp (-γ * Δ) * ∑ y, Real.exp (-γ * Φ y) :=
+        mul_le_mul_of_nonneg_left hden (Real.exp_pos _).le

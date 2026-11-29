@@ -55,12 +55,21 @@ def test_post_review_checks_reproduce_committed_output():
     assert "FAILS 0" in r.stdout
 
 
+def test_concentration_checks_reproduce_committed_output():
+    r = _run("concentration_checks.py")
+    assert r.returncode == 0, r.stdout + r.stderr
+    with open(os.path.join(CHECKS, "concentration_checks.out"), encoding="utf-8") as f:
+        expected = f.read()
+    assert r.stdout == expected
+    assert "FAILS 0" in r.stdout
+
+
 def test_locks_hold():
     with open(os.path.join(FOLDER, "LOCK.sha256"), encoding="utf-8") as f:
         want, name = f.read().split()
     assert name.endswith("PREREG.md")
     assert _sha(os.path.join(FOLDER, "PREREG.md")) == want
-    for sums in ("SHA256SUMS_toy", "SHA256SUMS_post", "SHA256SUMS_review"):
+    for sums in ("SHA256SUMS_toy", "SHA256SUMS_post", "SHA256SUMS_review", "SHA256SUMS_conc"):
         with open(os.path.join(CHECKS, sums), encoding="utf-8") as f:
             for line in f:
                 if not line.strip():
