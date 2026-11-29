@@ -1,0 +1,45 @@
+# Prior-art lookups, 28 November 2026 (America/New_York). Crossref API (api.crossref.org, query.bibliographic, top 2 hits), by curl.
+# Lookups that returned a non-JSON body (rate limit or block) show "lookup failed" or a traceback below; they were not retried and their DOIs are not claimed.
+# Not returned by Crossref in this run: Jacobson-Visser "Partition function for a volume of space"; Zurek-Thorne 1985; Parikh-Sarkar Gauss-Bonnet; Bianconi "Gravity from entropy"; Landauer 1961; Horowitz-Esposito 2014.
+# Web search hits used in PREREG.md section 0 (read as search summaries, not full papers): arXiv:2504.20457, arXiv:2510.24491, arXiv:2611.11006, arXiv:2407.15231, arXiv:1001.5445, arXiv:0909.4194, arXiv:gr-qc/9504004, doi 10.3390/info17020169, doi 10.5281/zenodo.17556194.
+## Jacobson Thermodynamics of spacetime Einstein equation of state
+10.1103/physrevlett.75.1260 | Thermodynamics of Spacetime: The Einstein Equation of State | Physical Review Letters | 1995 | Jacobson
+10.1007/978-3-7643-9971-9_11 | The Einstein Equation | Spacetime, Geometry and Gravitation | 2009 | None
+## Verlinde On the origin of gravity and the laws of Newton
+10.1007/jhep04(2011)029 | On the origin of gravity and the laws of Newton | Journal of High Energy Physics | 2011 | Verlinde
+10.1142/9789814447072_0001 | Black Hole Evaporation and Quantum Gravity | String Theory, Gauge Theory and Quantum Gravity '93 | 1994 | Schoutens
+## Jacobson Entanglement equilibrium and the Einstein equation
+10.1103/physrevlett.116.201101 | Entanglement Equilibrium and the Einstein Equation | Physical Review Letters | 2016 | Jacobson
+10.1007/jhep03(2016)194 | Comments on Jacobson’s “entanglement equilibrium and the Einstein equation” | Journal of High Energy Physics | 2016 | Casini
+## Padmanabhan Thermodynamical aspects of gravity new insights
+10.1088/0034-4885/73/4/046901 | Thermodynamical aspects of gravity: new insights | Reports on Progress in Physics | 2010 | Padmanabhan
+10.1063/1.4734416 | Gravity as an emergent phenomenon: Conceptual aspects | AIP Conference Proceedings | 2012 | Padmanabhan
+## Eling Guedens Jacobson Nonequilibrium thermodynamics of spacetime
+10.1103/physrevlett.96.121301 | Nonequilibrium Thermodynamics of Spacetime | Physical Review Letters | 2006 | Eling
+10.1103/physrevd.83.024032 | Reversible and irreversible spacetime thermodynamics for general Brans-Dicke theories | Physical Review D | 2011 | Chirco
+## Chirco Liberati Nonequilibrium thermodynamics of spacetime the role of gravitational dissipation
+10.1103/physrevd.81.024016 | Nonequilibrium thermodynamics of spacetime: The role of gravitational dissipation | Physical Review D | 2010 | Chirco
+10.1088/1742-6596/222/1/012013 | Dissipation in non-equilibrium spacetime thermodynamics | Journal of Physics: Conference Series | 2010 | Chirco
+## Bousso The holographic principle
+10.1007/978-94-010-0211-0_3 | The Holographic Principle | Progress in String, Field and Particle Theory | 2003 | Bousso
+10.1103/revmodphys.74.825 | The holographic principle | Reviews of Modern Physics | 2002 | Bousso
+## Jacobson Visser Gravitational thermodynamics of causal diamonds in (A)dS
+## Parikh Sarkar Beyond the Einstein equation of state Wald entropy and thermodynamical origin of Gauss-Bonnet
+## Jacobson Visser Gravitational thermodynamics of causal diamonds
+10.21468/scipostphys.7.6.079 | Gravitational thermodynamics of causal diamonds in (A)dS | SciPost Physics | 2019 | Jacobson
+10.21468/scipostphys.15.1.023 | Entropy of causal diamond ensembles | SciPost Physics | 2023 | Jacobson
+## Jacobson Visser Partition function for a volume of space
+lookup failed: Expecting value: line 1 column 1 (char 0)
+## Alonso-Serrano Visser Entropy/information flux in Hawking radiation
+10.1016/j.physletb.2017.11.020 | Entropy/information flux in Hawking radiation | Physics Letters B | 2018 | Alonso-Serrano
+10.3390/universe3030058 | Entropy Budget for Hawking Evaporation | Universe | 2017 | Alonso-Serrano
+## Zurek Thorne Statistical mechanical origin of the entropy of a rotating charged black hole
+lookup failed: Expecting value: line 1 column 1 (char 0)
+## Parikh Sarkar Beyond the Einstein equation of state: Wald entropy and thermodynamical origin of Gauss-Bonnet gravity
+lookup failed: Expecting value: line 1 column 1 (char 0)
+## Bianconi Gravity from entropy
+lookup failed: Expecting value: line 1 column 1 (char 0)
+## Landauer Irreversibility and heat generation in the computing process
+lookup failed: Expecting value: line 1 column 1 (char 0)
+## Horowitz Esposito Thermodynamics with continuous information flow
+lookup failed: Expecting value: line 1 column 1 (char 0)

@@ -1,0 +1,3 @@
+8f8c3f47c21e57d8af717fad37095c1d9a3a4cec597473ca3b8c3426715305c7  theory/jacobson-route-2026-11-28/PREREG.md
+9e55ec2bbea704fdabe33018dd094aaf2a6f90ba0489c9d90b7f9730c7a7b0b7  theory/jacobson-route-2026-11-28/crossref.out
+lock commit: 39077063f690103874800e4d8548881942bf7ae4 (pushed; git ls-remote origin jacobson-route-2026-11-28 showed it before any derivation file, helper, or number on the scored quantities)
