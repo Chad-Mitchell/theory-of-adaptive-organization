@@ -1,0 +1,11 @@
+CHECK C1_metropolis_matched_clock_free OK draws=100 max_tv_across_clocks=2.9e-12 max_tv_to_exp(-gamma*Phi)=1.8e-13 max_|pi*Q_v|=5.1e-15 max_cond_gibbs=1.6e-10
+CHECK C1_metropolis_mismatched_moves OK draws=100 min_tv_across_clocks=3.85e-06 median=5.67e-02 min_|pi*Q_v|=2.47e-06 min_cond_gibbs=3.57e-03 min_|cycle_sum|=1.92e-01
+CHECK C1_metropolis_mismatched_iff OK clock-free <=> beta-scaled exact potential, matched 100 + mismatched 100: 200/200
+CHECK C1_metropolis_generic_moves OK draws=100 min_tv_across_clocks=4.95e-03 median=1.57e-01 min_|pi*Q_v|=5.48e-03 min_cond_gibbs=1.08e-02 min_|cycle_sum|=1.44e-01
+CHECK C1_metropolis_generic_iff OK clock-free <=> beta-scaled exact potential, matched 100 + generic 100: 200/200
+CHECK C1_logit_matched_clock_free OK draws=100 max_tv_across_clocks=4.6e-13 max_tv_to_exp(-gamma*Phi)=2.5e-14 max_|pi*Q_v|=9.7e-16 max_cond_gibbs=1.6e-12
+CHECK C1_logit_mismatched_moves OK draws=100 min_tv_across_clocks=2.08e-05 median=4.87e-02 min_|pi*Q_v|=3.84e-06 min_cond_gibbs=1.66e-02 min_|cycle_sum|=2.19e-01
+CHECK C1_logit_mismatched_iff OK clock-free <=> beta-scaled exact potential, matched 100 + mismatched 100: 200/200
+CHECK C1_logit_generic_moves OK draws=100 min_tv_across_clocks=2.11e-02 median=1.64e-01 min_|pi*Q_v|=1.17e-02 min_cond_gibbs=3.49e-02 min_|cycle_sum|=6.64e-01
+CHECK C1_logit_generic_iff OK clock-free <=> beta-scaled exact potential, matched 100 + generic 100: 200/200
+FAILS 0
