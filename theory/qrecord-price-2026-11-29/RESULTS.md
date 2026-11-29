@@ -1,6 +1,6 @@
 # Q-RECORD: the price per unit of a non-classical record is not forced; what is forced is an interval
 
-*Sunday 29 November 2026 (America/New_York). Branch `qrecord-price-2026-11-29` off `main` at `5445d61`. Preregistration `PREREG.md` in this folder, locked at commit `410305f` (sha256 in `PREREG.sha256`) before any script in `checks/` existed and before any Lean file was compiled. `THEORY.md` and `CORE.md` are not edited. Status words are those at `CORE.md:165`. Author's self-check only; the independent read is pending. Nothing here derives quantum theory, general relativity, holography or any force.*
+*Sunday 29 November 2026 (America/New_York). Branch `qrecord-price-2026-11-29` off `main` at `5445d61`. Preregistration `PREREG.md` in this folder, locked at commit `410305f` (sha256 in `PREREG.sha256`) before any script in `checks/` existed and before any Lean file was compiled. `THEORY.md` and `CORE.md` are not edited. Status words are those at `CORE.md:165`. Independently read (PASS at 21b3c2c, 29 Nov 2026; `records/reviews/pr328_2026-11-29/READER.md`, `REREAD.md`, `FIX_READER.md`). Nothing here derives quantum theory, general relativity, holography or any force.*
 
 ## 0. Result in plain words
 

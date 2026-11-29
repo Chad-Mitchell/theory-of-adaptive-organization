@@ -623,7 +623,7 @@ separate tree (`/tmp/gtao-lean2`) and got the same AxiomAudit count, 2333, as
 
 Declarations in `GTAO/Rnd/RecordPrice.lean`. They check pieces of
 `theory/qrecord-price-2026-11-29/RESULTS.md` (preregistration `PREREG.md` there, locked at `410305f`).
-Author's self-check; the independent read is pending.
+Independently read (PASS at 21b3c2c, 29 Nov 2026; `records/reviews/pr328_2026-11-29/READER.md`, `REREAD.md`, `FIX_READER.md`).
 
 | Declaration | Source sentence | Label |
 |---|---|---|
@@ -635,7 +635,7 @@ Author's self-check; the independent read is pending.
 
 ## Q-RECORD-PRICE, additivity over copies (29 November 2026)
 
-Declarations in `GTAO/Rnd/CopyAdditivity.lean`. They check the GPT-specific steps of the chain-rule argument in `theory/qrecord-price-2026-11-29/RESULTS.md` §4, which was added after the first independent read. That argument shows both ends are additive over independent copies in every composite with product states and marginals. Author's self-check; the re-read is pending.
+Declarations in `GTAO/Rnd/CopyAdditivity.lean`. They check the GPT-specific steps of the chain-rule argument in `theory/qrecord-price-2026-11-29/RESULTS.md` §4, which was added after the first independent read. That argument shows both ends are additive over independent copies in every composite with product states and marginals. Independently read (PASS at 21b3c2c, 29 Nov 2026; `records/reviews/pr328_2026-11-29/READER.md`, `REREAD.md`, `FIX_READER.md`).
 
 | Declaration | Source sentence | Label |
 |---|---|---|
