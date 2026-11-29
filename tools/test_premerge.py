@@ -34,7 +34,7 @@ def world():
     open(gh, "w").write("""#!/usr/bin/env bash
 echo "$*" >> %s
 case "$1 $2" in
-  "pr view") if [[ "$*" == *body* ]]; then echo body; else cat %s/head; fi;;
+  "pr view") if [[ "$*" == *body* ]]; then echo body; elif [[ "$*" == *headRefName* ]]; then echo main; else cat %s/head; fi;;
   "pr merge") exit 0;;
   "api "*) echo "$HEAD_MAIN";;
 esac
@@ -212,3 +212,35 @@ def test_stopping_the_parent_leaves_no_orphan_jobs(world):
                     os.kill(c, signal.SIGKILL)
                 except ProcessLookupError:
                     pass
+
+
+def _push(world):
+    """A new commit on the remote branch; returns its sha. The stand-in gh still reports the old head."""
+    repo = os.path.join(world["d"], "repo")
+    g = lambda *a: subprocess.run(["git", *a], cwd=repo, check=True, capture_output=True, text=True).stdout.strip()
+    open(os.path.join(repo, "a.txt"), "a").write("more\n")
+    g("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qam", "push")
+    return g("rev-parse", "HEAD")
+
+
+def test_a_stale_head_from_github_is_refused_not_checked(world):
+    new = _push(world)                                    # GitHub's API still says the old head
+    r = run([PRE, "7"], dict(world["env"], GTAO_HEAD_WAIT="3"))
+    assert r.returncode == 2 and "Stale head" in r.stdout and new in r.stdout, r.stdout
+    assert "on a fresh clone" not in r.stdout and not os.path.isdir(os.path.join(world["d"], "ok", world["sha"] + ".ok"))
+    assert not [f for f in os.listdir(os.path.join(world["d"], "ok")) if f.endswith(".ok")]
+
+
+def test_the_check_waits_for_github_to_catch_up_then_checks_the_new_head(world):
+    new = _push(world)
+    p = subprocess.Popen([PRE, "7", "--expect", new], env=dict(world["env"], GTAO_HEAD_WAIT="60"),
+                         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    time.sleep(3)
+    open(os.path.join(world["d"], "head"), "w").write(new + "\n")   # the API catches up
+    out = p.communicate(timeout=60)[0]
+    assert p.returncode == 0 and "waiting for #7's head" in out and "PASS at %s" % new in out, out
+
+
+def test_expect_refuses_a_head_that_is_not_the_pushed_sha(world):
+    r = run([PRE, "7", "--expect", "f" * 40], dict(world["env"], GTAO_HEAD_WAIT="2"))
+    assert r.returncode == 2 and "Stale head" in r.stdout and "expected " + "f" * 40 in r.stdout, r.stdout
