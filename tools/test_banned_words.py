@@ -229,3 +229,53 @@ def test_a_real_edit_beside_a_path_rewrite_is_new_text():
     out = {"a.md": [(3, "A new verdict in `records/tests/F1/RESULTS.md`.")]}
     removed = {"a.md": ["The old verdict in `tests/F1/RESULTS.md`."]}
     assert bw._drop_path_only(out, removed) == out
+
+
+# ---- check C: "law" outside the hypothesis sentence and prior-art or physics names (FAILURES APC-LAW-1) ----
+def test_law_as_a_word_for_a_model_or_distribution_is_caught():
+    # the three #324 slips and the #323 slip
+    for s in ("the scaling law \\(\\beta\\)", "the model law is assumed", "(a stated model law,",
+              "Exact law rho_t from rho_0", "the joint law factorizes", "These laws hold.", "A LAW here"):
+        assert bw.law_hits(s), s
+
+
+def test_law_exemptions():
+    assert bw.law_hits("**" + bw.HYPOTHESIS + "**") == []
+    for s in ("a power-law form", "Power law costs", "Newton's laws", "Fitts' law", "Zipf law", "an area law",
+              "the law of large numbers", "the second law", "second-law bound", "the laws of thermodynamics",
+              "Kleiber’s law", "never say `law`", 'the "law" rule', "Lawson et al. 2017", "lawful",
+              "[Scaling laws for neural language models](https://arxiv.org/abs/2001.08361)",
+              "the miss APC-LAW-1", "a law here <!-- banned-ok: quoted rule -->"):
+        assert bw.law_hits(s) == [], s
+
+
+def test_law_name_exemptions_are_narrow():
+    assert bw.law_hits("the model's law") == ["law"]           # possessive needs a capitalized name
+    assert bw.law_hits("the first law of adaptive organization") == ["law"]
+    assert bw.law_hits("a power law and a stationary law") == ["law"]
+    assert bw.law_hits("[a law](notes.md)") == ["law"]           # only links to cited works (http) are titles
+
+
+def test_added_law_line_fails_in_md_and_lean(tmp_path):
+    d = _repo(tmp_path)
+    open(os.path.join(d, "a.md"), "a").write("a power law, then the scaling law\n")
+    open(os.path.join(d, "A.lean"), "w").write("-- a stated model law\ntheorem x : True := trivial\n")
+    _git(d, "add", "-A"); _git(d, "commit", "-qm", "c")
+    fails, note = bw.check_added(d)
+    assert note is None and len(fails) == 2
+    assert any("a.md:3" in f for f in fails) and any("A.lean:1" in f for f in fails)
+
+
+def test_old_law_lines_are_not_rescanned_but_law_all_lists_them(tmp_path):
+    d = str(tmp_path)
+    _git(d, "init", "-q", "-b", "main")
+    open(os.path.join(d, "a.md"), "w").write("the stationary law\nNewton's laws\n")
+    _git(d, "add", "-A"); _git(d, "commit", "-qm", "base")
+    _git(d, "update-ref", "refs/remotes/origin/main", "HEAD")
+    assert bw.check_added(d) == ([], None)
+    assert [(p, i) for p, i, _ in bw.law_all(d)] == [("a.md", 1)]
+
+
+def test_hypothesis_sentence_constant_matches_core():
+    line7 = open(os.path.join(ROOT, "CORE.md"), encoding="utf-8").read().split("\n")[6]
+    assert line7 == "**" + bw.HYPOTHESIS + "**"

@@ -24,7 +24,9 @@ What it checks
          score', 'no predictions about black holes').
   2b. Banned words (tools/banned_words.py): 'puzzle' in any maintained doc, and
      puzzle, bill, kill, dead or verdict on any .md line added since origin/main,
-     unless quoted, in backticks, or marked <!-- banned-ok: reason -->.
+     unless quoted, in backticks, or marked <!-- banned-ok: reason -->; and "law"
+     on any added .md or .lean line outside the hypothesis sentence and prior-art
+     or physics names (process/VOCABULARY.md section 10).
   3. CLAIM_MAP N-rows: every 'N<k>' cited with a CLAIM_MAP context in a
      maintained doc exists in CLAIM_MAP section N, and wherever a maintained
      doc states a status right after a CLAIM_MAP N-number, the base status
@@ -200,7 +202,8 @@ def main(argv=None):
     infos.extend(fi)
     print("  frozen records scanned: %d; INFO hits (not edited, dated records): %d" % (len(FROZEN), len(fi)))
 
-    # 2b. banned words (tools/banned_words.py): puzzle in maintained docs; five words on added lines
+    # 2b. banned words (tools/banned_words.py): puzzle in maintained docs; five words, and "law" outside the
+    # hypothesis sentence and prior-art or physics names, on added lines
     sys.path.insert(0, os.path.join(ROOT, "tools"))
     import banned_words as _bw
     bw_fails = _bw.check_puzzle(ROOT, MAINTAINED)
