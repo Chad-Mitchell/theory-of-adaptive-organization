@@ -434,10 +434,6 @@ Ledger, continued (27 Nov 2026: the process rows of `records/notes/MISSES-LEDGER
 
 The public source for the chain-rule finding in that row is the first independent read of #328 (finding B1). The path cited in the row is a box path outside the repo and is not a public source. The cause code R3 is a loose fit: the stated cause is that a next test was named before checking on paper whether it was still open. R3 is kept, with that clause. The original row is unchanged.
 
-### 2026-11-29 `SETTLE-WORD-1` (medium)
-1. **Locked prediction and risk.** A maintained page states a theorem at its proved scope (CORE.md 'Status words'; process/PROCESS.md). Risk medium: CORE.md:179 is the CORE summary of nesting, and a game theorist reads 'the settling condition' as necessary for convergence, which CA1 does not say.
-2. **Miss and location.** Process (R7, R1). Theorem N item 4 is an iff for reversibility, not for settling; the error was the short name, introduced in NESTING.md:11 and copied into CORE.md:179 and the hall-monitor post.
-3. **Update.** The five lines are corrected in place (no line shifts; CORE.md:7 untouched); NESTING.md:11 carries a dated correction note. SWARM_RULE.md:84 was made consistent with :90 in the same PR. The public correction of the post waits on Chad.
 ### 2026-11-29 `DELETE-FOLLOWTHROUGH-1` (medium)
 1. **Locked prediction and risk.** When Chad carries out a decision outside the repo, the maintained pages that depend on it change in the same pass. Risk medium: a public page that opens with an unreadable post, and status text that misstates what Chad has done.
 2. **Miss and location.** Process (R1, R3). The deletions of 27 and 29 Nov were made with no search of the repo for the ids, the pin or the branch row; six maintained pages were left stale until Chad asked (t2866u).
@@ -447,3 +443,8 @@ The public source for the chain-rule finding in that row is the first independen
 1. **Locked prediction and risk.** Links run one way: a live page states its content and carries no post URL or post id; dated history (records/, this file) may name posts, and no other page may. Risk medium: every post pointer on a live page goes stale when the post is deleted or corrected, and the 29 Nov one did within the hour.
 2. **Miss and location.** Process (R1, R3). `DELETE-FOLLOWTHROUGH-1` removed the named deleted ids and kept one new link to a live reply, and swept for those ids and no others; the independent read of PR #334 found six post pointers on live pages.
 3. **Update.** Fixed at the cause in PR #334: the pointers are replaced by the content, and `tools/check_post_links.py` in the premerge gate fails any live page that carries a post URL (also in an HTML comment) or a standalone 17-19 digit id. It reads the tree and nothing else, so the network objection in `DELETE-FOLLOWTHROUGH-1` item 3 does not apply to it. That entry stays as written; this one corrects it.
+
+### 2026-11-29 `SETTLE-WORD-1` (medium)
+1. **Locked prediction and risk.** A maintained page states a theorem at its proved scope (CORE.md 'Status words'; process/PROCESS.md). Risk medium: CORE.md:179 is the CORE summary of nesting, and a game theorist reads 'the settling condition' as necessary for convergence, which CA1 does not say.
+2. **Miss and location.** Process (R7, R1). Theorem N item 4 is an iff for reversibility, not for settling; the error was the short name, introduced in NESTING.md:11 and copied into CORE.md:179 and the hall-monitor post.
+3. **Update.** The five lines are corrected in place (no line shifts; CORE.md:7 untouched); NESTING.md:11 carries a dated correction note. SWARM_RULE.md:84 was made consistent with :90 in the same PR. The public correction of the post waits on Chad.
