@@ -1,0 +1,12 @@
+reference (closed form, recomputed): G=5e+01 w/G=0.5 eps*=6.683468e-02 J2=4.214800790 E2=rho2=0.113826
+arm A: 16 tasks, 16 admissible, 0 recorded task exceptions (inadmissible, D1)
+arm C: 16 tasks, 16 admissible, 0 recorded task exceptions (inadmissible, D1)
+code gate (n=2 numeric J vs closed form): rel. gap 0.00e+00 (limit 1e-06)
+G-R (arm A): random starts within 1e-06 of each n's optimum: n=3 3, n=4 6 (need >= 5); best random J 4.214800790 vs overall 4.214800790 -> FAIL
+G-C (arm C, edge cap): s at the J minimum 0.4819 (need >= 0.2) -> pass
+arm A tie set (3 designs within 1e-09 of J = 4.214800790):
+  n=2 lab=[0, 1] start=-1 E4=0.113826 s=0.0000 rho4=0.113826 (0.9 rho2 = 0.102443) eps=6.6835e-02 -> HIT
+  n=2 lab=[0, 1] start=1 E4=0.113826 s=0.0000 rho4=0.113826 (0.9 rho2 = 0.102443) eps=6.6835e-02 -> HIT
+  n=2 lab=[0, 1] start=2 E4=0.113826 s=-0.0000 rho4=0.113826 (0.9 rho2 = 0.102443) eps=6.6835e-02 -> HIT
+reported, unscored: rho4 within 20% of 0.081 (DERIVATION.md:122 original line): [False, False, False]
+CLASS: INCONCLUSIVE (search-limited) -- G-R failed
