@@ -42,7 +42,7 @@
 
 ## 2. The hunt result, as independently reviewed (folded in)
 
-**The reframe.** T63–T65 tried to cap how many *records* a region can hold. Judgment is something else: what the judge knows about the world outside it that is still true. When the judge is itself a region \(A\) of the world (world \(B\) = the rest, not exogenous), that knowledge is the correlation \(I(A;B)\) across its own boundary. The rate at which it is kept up is the Horowitz–Esposito information flow \(\dot I_A\), and its minimum heat is \(kT_A\,\dot I_A\) (`CORE.md:70`).
+**The reframe.** T63–T65 tried to cap how many *records* a region can hold. Judgment is something else: what the judge knows about the world outside it that is still true. When the judge is itself a region \(A\) of the world (world \(B\) = the rest, not exogenous), that knowledge is the correlation \(I(A;B)\) across its own boundary. The rate at which it is kept up is the Horowitz–Esposito information flow \(\dot I_A\), and its minimum heat is \(kT_A\,\dot I_A\) (`CORE.md:70`; Allahverdyan, Janzing and Mahler 2009; Horowitz and Sandberg 2014 for diffusions).
 
 The reviewer graded this reframe as mostly a relabeling of known results. Horowitz–Esposito already price any bipartite split, and T41 and T44 already put the floor at the interface. *Credits:* Wolf, Verstraete, Hastings and Cirac 2008 (stock); Horowitz and Esposito 2014, and Hartich, Barato and Seifert 2014 (flow and its floor); Allahverdyan, Janzing and Mahler 2009 (information flows from hot to cold: the colder side learns).
 

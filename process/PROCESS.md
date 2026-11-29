@@ -10,7 +10,7 @@ Apply the theory's own cost to our research process (`CORE.md:5, 25-27, 64-66`):
 
 $$J = \dot Q_M + w\,\mathbb{E}[\ell] \qquad\text{subject to}\qquad P(\mathrm{ruin})\le\varepsilon,$$
 
-where $\dot Q_M \ge kT\,\dot I_M$ (`CORE.md:19-21, 70`; Horowitz and Esposito 2014) bounds the bath heat of **net** learning $\dot I_M$, $w$ prices expected error $\mathbb{E}[\ell]$ (`CORE.md:29, 41`), active memory holding ($\kappa I_{\mathrm{mem}}$), read/review cost ($A$), and link/coordination cost ($L$) stay as separate summands outside the physical heat floor (`CORE.md:33-44`), and the ruin cap $P(\mathrm{ruin})\le\varepsilon$ sits outside the sum as a hard admissibility constraint (`CORE.md:27, 44, 66, 112`).
+where $\dot Q_M \ge kT\,\dot I_M$ (`CORE.md:19-21, 70`; chains: Horowitz and Esposito 2014; diffusions: Allahverdyan, Janzing and Mahler 2009; Horowitz and Sandberg 2014) bounds the bath heat of **net** learning $\dot I_M$, $w$ prices expected error $\mathbb{E}[\ell]$ (`CORE.md:29, 41`), active memory holding ($\kappa I_{\mathrm{mem}}$), read/review cost ($A$), and link/coordination cost ($L$) stay as separate summands outside the physical heat floor (`CORE.md:33-44`), and the ruin cap $P(\mathrm{ruin})\le\varepsilon$ sits outside the sum as a hard admissibility constraint (`CORE.md:27, 44, 66, 112`).
 
 Checking what follows from $J$ versus what is a sharpened correction or a process choice:
 
