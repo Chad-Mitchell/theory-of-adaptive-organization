@@ -145,8 +145,8 @@ check("T62: README says the tracked rate scales with area and is not the hologra
       "scales with area" in rd and "not the holographic bound" in rd)
 check("judgment line: README states memory pays only by cutting decision loss or the ruin cap",
       "memory pays only by cutting decision loss or by keeping the system inside the ruin cap" in rd)
-check("floor status: KNOWN for bipartite jump processes, PROVED (in-model) for additive-noise diffusions",
-      "KNOWN for bipartite jump processes, PROVED (in-model) for additive-noise diffusions" in rd)
+check("floor status: KNOWN for bipartite jump processes and for additive-noise diffusions, re-derived in-model",
+      "KNOWN for bipartite jump processes and for additive-noise diffusions, and re-derived in-model for both" in rd)
 
 print("PASS %d  FAIL %d" % (PASS, FAIL))
 print("FAILS %d" % FAIL)

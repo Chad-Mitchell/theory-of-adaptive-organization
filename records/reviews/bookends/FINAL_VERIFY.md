@@ -39,7 +39,7 @@ All fixes are wording only. No status label needs to change. No further review r
      - `markov_counterexample.py` reproduces: p = 0.001, T = 1600 gives 0.2687 vs 0.0005; p = 0.01, T = 1600 gives 0.0684 vs 0.0005. This matches BOOKENDS l.137.
    - **Remaining contradictions:** see required fixes 2–6.
 3. Never "law" or "theory of everything" (BOOKENDS l.34; README l.9). No field evidence claimed; "untested, not refuted" kept. No claim that the theory explains ants. Consciousness is out of scope (l.254; N34 imposter line).
-4. No personal data, no box paths, no private content in added lines (grep of the whole diff for /workspace, /home, /tmp, /cursor, emails, names, Looper and Nelnet: clean).
+4. No personal data, no box paths, no private content in added lines (grep of the whole diff for /workspace, /home, /tmp, /cursor, emails, names, [private terms redacted 29 Nov 2026]: clean).
 5. The README spine (second law as backbone; judgment = acting ahead to stay alive under it) matches THEORY §0 and BOOKENDS §0.1 and BK-P9 verbatim. Newcomer flow is coherent, apart from fix 3.
 6. Tooling:
    - `check_consistency.py`: PASS (FAIL 0; N1..N35; 169 refs, 0 mismatches).

@@ -8,7 +8,7 @@ The law of adaptive organization (hypothesis): strongly selected systems minimiz
 
 ## 0. Bottom line
 
-The proved floors so far covered the Ornstein–Uhlenbeck (OU) world, one-dimensional equilibrium diffusions (Proposition EQ-learn, `theory/GENERALITY_2026-11-22.md` §1.3), the telegraph and finite-state jump worlds (T59, T60), a drifting random walk (T58), and worlds the memory steers (T61). This note carries the method to three classes beyond them. In each class the world is exogenous, the memory is bipartite, and the thermodynamic step \(\dot Q_M\ge kT\,\dot I_M\) is the one already in the repo (JP-heat, EQ-heat; Horowitz and Esposito 2014). The new work is on the informational side: an exact expression for the rate at which the world destroys what the memory holds, a design-independent lower bound on it at fixed error, and a memory that comes within a stated constant of that bound.
+The proved floors so far covered the Ornstein–Uhlenbeck (OU) world, one-dimensional equilibrium diffusions (Proposition EQ-learn, `theory/GENERALITY_2026-11-22.md` §1.3), the telegraph and finite-state jump worlds (T59, T60), a drifting random walk (T58), and worlds the memory steers (T61). This note carries the method to three classes beyond them. In each class the world is exogenous, the memory is bipartite, and the thermodynamic step \(\dot Q_M\ge kT\,\dot I_M\) is the one already in the repo (JP-heat, EQ-heat; Horowitz and Esposito 2014; for diffusions Allahverdyan, Janzing and Mahler 2009; Horowitz and Sandberg 2014). The new work is on the informational side: an exact expression for the rate at which the world destroys what the memory holds, a design-independent lower bound on it at fixed error, and a memory that comes within a stated constant of that bound.
 
 | Class | Floor on \(\dot Q_M/kT\) at mean squared error \(\varepsilon\) | Memory that nearly attains it | Gap | Status |
 |---|---|---|---|---|
@@ -46,7 +46,7 @@ J=\dot Q_M+w\,\mathbb E[\ell]\qquad\text{subject to}\qquad P(\mathrm{ruin})\le\e
 
 The repository was searched first (`rg` for Van Trees, Fisher information, lautum, Bretagnolle, Donsker, regime switching, hidden Markov, shot noise, Lévy, reset). The Fisher-information form of the learning rate in a one-dimensional **equilibrium** diffusion, and its bound \(D(1/\varepsilon-\mathcal I(p_X))\), are already Proposition EQ-learn in `theory/GENERALITY_2026-11-22.md` §1.3. They are used and credited, not re-claimed. No repo file treats a switching or shock world as a heat floor.
 
-- **Horowitz and Esposito (2014),** doi 10.1103/PhysRevX.4.031015, and **Horowitz (2015),** doi 10.1088/1742-5468/2015/03/p03006: the bipartite information-flow split and \(\dot Q_M\ge kT\dot I_M\). No tracking error, and no evaluation of the flow at fixed error.
+- **Horowitz and Esposito (2014),** doi 10.1103/PhysRevX.4.031015, for diffusions **Allahverdyan, Janzing and Mahler (2009)**, doi 10.1088/1742-5468/2009/09/P09011, and **Horowitz and Sandberg (2014)**, doi 10.1088/1367-2630/16/12/125007, and **Horowitz (2015),** doi 10.1088/1742-5468/2015/03/p03006: the bipartite information-flow split and \(\dot Q_M\ge kT\dot I_M\). No tracking error, and no evaluation of the flow at fixed error.
 - **Barato, Hartich, and Seifert (2014),** doi 10.1088/1367-2630/16/10/103024: the learning rate is at most the subsystem's entropy production, and the stationary identity \(l_y=h_x\) (learning by the memory equals destruction by the world). Every class below uses that identity. **Hartich, Barato, and Seifert (2016),** doi 10.1103/PhysRevE.93.022116: sensory capacity. **Brittain, Jones, and Ouldridge (2017),** doi 10.1088/1742-5468/aa71d4: what the learning rate does and does not measure.
 - **Still, Sivak, Bell, and Crooks (2012),** doi 10.1103/PhysRevLett.109.120604: dissipation bounded by non-predictive memory. It charges useless memory. It does not force heat to rise as error falls.
 - **Sandberg, Delvenne, Newton, and Mitter (2014),** doi 10.1109/allerton.2014.7028503: thermodynamic costs of Kalman–Bucy filters, the source of the factor-two accounting in T58. Gaussian and linear only.
@@ -208,7 +208,7 @@ Check C6 confirms this on 51 cases. Tightening the cap from \(\eta\) to \(\eta/1
 
 | Item | Label |
 |---|---|
-| \(\dot Q_M\ge kT\dot I_M\) | KNOWN (jumps), PROVED (in-model, diffusions; EQ-heat) |
+| \(\dot Q_M\ge kT\dot I_M\) | KNOWN (jumps; diffusions: Allahverdyan, Janzing and Mahler 2009; Horowitz and Sandberg 2014), re-derived in-model for diffusions (EQ-heat) |
 | Van Trees, Stam, lautum, Donsker–Varadhan, Bretagnolle–Huber, Shannon lower bound, relaxation entropy | KNOWN |
 | Destruction identity for non-equilibrium, switching, and jump worlds (A1, B1, C1, C6) | PROVED (in-model); ELEMENTARY given BHS |
 | Floors A2, B2, C2, C5, C7 | PROVED (in-model) |
