@@ -1,0 +1,5 @@
+CHECK B1_gluing_roles OK worst_residual=8.88178e-16 swapped_form_min_residual=0.0270033
+CHECK B2_counterexample OK phi_at_00=1 phi_min=0 nash_count=7 argmin_count=6
+CHECK B2_minimizers_are_nash OK violations=0 draws=300
+CHECK B3_product_not_single_gamma OK detailed_balance=4.16334e-17 tv_to_product=1.75929e-15 best_single_gamma=0.705548 single_gamma_residual=1.37017
+FAILS 0

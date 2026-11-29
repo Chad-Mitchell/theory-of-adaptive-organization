@@ -21,9 +21,10 @@ are labelled PROVED (in-model, Lean) in NESTING.md; the theorem statements that
 use them (N1 gluing, N2 top-down hierarchy, N3 fold, N6 monotone transfer) are
 written there in prose and checked numerically, not in this file.
 
-* `glue_potential`: two potentials `P`, `Q` whose difference splits as
-  `P - Q = d(y) - c(u)` give one function `Φ = P + c = Q + d` that is a
-  potential for both cross-level moves (the gluing lemma).
+* `glue_potential`: `U` moves with potential `P`, `Y` moves with potential `Q`
+  (as in NESTING.md N1). If `P - Q = c(u) - d(y)`, then `Φ = P + d(y) = Q + c(u)`
+  is a potential for both: `Φ - P = d(y)` does not depend on `u`, and
+  `Φ - Q = c(u)` does not depend on `y` (the gluing lemma).
 * `nested_share_product` and `nested_share_sum`: the stake share of a member
   inside a team inside a parent is the product of the two shares, and the
   shares of the team's members add to the team's share.
@@ -38,21 +39,22 @@ written there in prose and checked numerically, not in this file.
 
 open Finset
 
-/-- Gluing lemma.  If `P - Q = d(y) - c(u)` everywhere then `Φ u y = P u y + c u`
-is a potential for `P` along `y` and for `Q` along `u`. -/
+/-- Gluing lemma.  `P` is the potential of the `U` moves, `Q` of the `Y` moves.  If
+`P - Q = c(u) - d(y)` everywhere then `Φ u y = P u y + d y` has the `u`-differences
+of `P` and the `y`-differences of `Q`. -/
 lemma glue_potential {U Y : Type*} (P Q : U → Y → ℝ) (c : U → ℝ) (d : Y → ℝ)
-    (h : ∀ u y, P u y - Q u y = d y - c u) :
-    (∀ u y y', (P u y' + c u) - (P u y + c u) = P u y' - P u y) ∧
-    (∀ u u' y, (P u' y + c u') - (P u y + c u) = Q u' y - Q u y) := by
-  refine ⟨fun u y y' => by ring, fun u u' y => ?_⟩
+    (h : ∀ u y, P u y - Q u y = c u - d y) :
+    (∀ u u' y, (P u' y + d y) - (P u y + d y) = P u' y - P u y) ∧
+    (∀ u y y', (P u y' + d y') - (P u y + d y) = Q u y' - Q u y) := by
+  refine ⟨fun u u' y => by ring, fun u y y' => ?_⟩
   have h1 := h u y
-  have h2 := h u' y
+  have h2 := h u y'
   linarith
 
-/-- Both descriptions of `Φ` agree: `P + c = Q + d`. -/
+/-- Both descriptions of `Φ` agree: `P + d = Q + c`. -/
 lemma glue_potential_eq {U Y : Type*} (P Q : U → Y → ℝ) (c : U → ℝ) (d : Y → ℝ)
-    (h : ∀ u y, P u y - Q u y = d y - c u) (u : U) (y : Y) :
-    P u y + c u = Q u y + d y := by
+    (h : ∀ u y, P u y - Q u y = c u - d y) (u : U) (y : Y) :
+    P u y + d y = Q u y + c u := by
   have := h u y
   linarith
 
