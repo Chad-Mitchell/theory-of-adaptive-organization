@@ -1,0 +1,18 @@
+# Crossref check of the DOIs credited on 29 November 2026 (credit fixes: blind-spot audit H1, H2, M10).
+# Command: python3 (urllib) GET https://api.crossref.org/works/<doi>; fields: title | authors | container, issued, volume, pages. Run 2026-11-29 08:30 EST.
+10.1088/1742-5468/2009/09/P09011 | ['Thermodynamic efficiency of information and heat flow'] | ['Allahverdyan', 'Janzing', 'Mahler'] | ['Journal of Statistical Mechanics: Theory and Experiment'] [[2009, 9, 21]] 2009 P09011
+10.1088/1367-2630/16/12/125007 | ['Second-law-like inequalities with information and their interpretations'] | ['Horowitz', 'Sandberg'] | ['New Journal of Physics'] [[2014, 12, 10]] 16 125007
+10.1103/PhysRevX.4.031015 | ['Thermodynamics with Continuous Information Flow'] | ['Horowitz', 'Esposito'] | ['Physical Review X'] [[2014, 7, 28]] 4 031015
+10.1088/1742-5468/2014/02/P02016 | ['Stochastic thermodynamics of bipartite systems: transfer entropy inequalities and a Maxwell’s demon interpretation'] | ['Hartich', 'Barato', 'Seifert'] | ['Journal of Statistical Mechanics: Theory and Experiment'] [[2014, 2, 27]] 2014 P02016
+10.1088/1367-2630/16/10/103024 | ['Efficiency of cellular information processing'] | ['Barato', 'Hartich', 'Seifert'] | ['New Journal of Physics'] [[2014, 10, 16]] 16 103024
+10.1287/opre.26.2.305 | ['Minimizing a Submodular Function on a Lattice'] | ['Topkis'] | ['Operations Research'] [[1978, 4]] 26 305-321
+10.2307/2951479 | ['Monotone Comparative Statics'] | ['Milgrom', 'Shannon'] | ['Econometrica'] [[1994, 1]] 62 157
+10.1111/j.2517-6161.1979.tb01052.x | ['Conditional Independence in Statistical Theory'] | ['Dawid'] | ['Journal of the Royal Statistical Society Series B: Statistical Methodology'] [[1979, 9, 1]] 41 1-15
+10.1016/C2009-0-27609-4 | ['Probabilistic Reasoning in Intelligent Systems'] | [] | [] [[1988]] None None
+10.1093/oso/9780198522195.001.0001 | ['Graphical Models'] | ['Lauritzen'] | [] [[1996, 5, 2]] None None
+10.1007/BF02418571 | ['Sur les fonctions convexes et les inégalités entre les valeurs moyennes'] | ['Jensen'] | ['Acta Mathematica'] [[1906]] 30 175-193
+10.1016/S0022-5193(88)80243-1 | ['Free fitness that always increases in evolution'] | ['Iwasa'] | ['Journal of Theoretical Biology'] [[1988, 12]] 135 265-281
+10.1073/pnas.0501865102 | ['The application of statistical physics to evolutionary biology'] | ['Sella', 'Hirsh'] | ['Proceedings of the National Academy of Sciences'] [[2005, 6, 24]] 102 9541-9546
+10.1007/3-540-28999-2 | ['Multidimensional Diffusion Processes'] | ['Stroock', 'Varadhan'] | [] [[1997]] None None
+# Notes: 10.1016/C2009-0-27609-4 is Pearl, Probabilistic Reasoning in Intelligent Systems (Morgan Kaufmann 1988); Crossref lists no author. 10.1007/3-540-28999-2 is the Springer Classics reprint of Stroock and Varadhan (first edition 1979); the pages cite the 1979 book without a DOI.
+# Equation numbers were read in the arXiv versions (pdftotext, 29 Nov 2026): Allahverdyan-Janzing-Mahler arXiv:0907.3320 eqs (31)-(37) (per-particle entropy production l_i >= 0 and information flow = entropy flow); Horowitz-Sandberg arXiv:1409.5351 eqs (30)-(34) and (69)-(70) (Q_y >= T I_flow for a diffusive memory in steady state; their sec. 3.2 credits AJM 2009 as the first use for interacting diffusions); Horowitz-Esposito arXiv:1402.3276 eq (11) (S_i^X = d_t S^X + S_r^X - I^X >= 0; their conclusion names diffusions as an extension, so it is not the diffusion credit); Hartich-Barato-Seifert arXiv:1402.0419 eq (11) (sigma_y >= h_x >= -sigma_x). Horowitz-Sandberg eqs (69)-(70) were also checked in the New J. Phys. PDF (open access), same numbers. The J. Stat. Mech. PDFs of AJM and HBS are paywalled, so their equation numbers are cited with the arXiv id.

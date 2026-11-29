@@ -110,7 +110,7 @@ where the bath entropy-production rate is the expectation
 \mathrm{Sr}_X=\mathbb{E}[F_X^2+D\,\partial_X F_X]/D,
 \]
 
-and likewise for \(M\). The energy flow into bath \(X\) is \(D\,\mathrm{Sr}_X\). The same construction is the diffusion form of Horowitz and Esposito's (11). The citation does not contain this calculation.
+and likewise for \(M\). The energy flow into bath \(X\) is \(D\,\mathrm{Sr}_X\). The same construction is the diffusion form of Horowitz and Esposito's (11). That paper does not contain this calculation; the diffusion split is in Allahverdyan, Janzing and Mahler 2009 and Horowitz and Sandberg 2014, doi 10.1088/1367-2630/16/12/125007, eqs. (30)–(34) and (69)–(70) (credit added 29 Nov 2026).
 
 *Proof.* \(d_t I=\int(\partial_t p)\ln(p/(p_X p_M))\), because the marginal terms \(\int p\,(\partial_t p_X)/p_X\) integrate to zero. Substitute \(\partial_t p=-\partial_X J_X-\partial_M J_M\) and integrate by parts. \(\partial_X\ln(p/(p_X p_M))=\partial_X\ln p(M\mid X)\). That is the formula for \(\dot I_X\). Next, \(J_X/p=F_X-D\partial_X\ln p\), so
 

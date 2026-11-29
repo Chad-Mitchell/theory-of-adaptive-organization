@@ -85,7 +85,7 @@ Duncan's theorem is not this bound. It is the mutual-information rate of a path 
 
 *Proof.* The equilibrium force is \(F_X=-\Sigma^{-1}X\) and the diffusion matrix of the Fokker–Planck operator is \(D\). The Stratonovich power is \(\mathbb{E}[F_X^\top D F_X]+\nabla\cdot(D F_X)\). The divergence is \(-\operatorname{tr}(D\Sigma^{-1})\). The quadratic term equals the same trace for a Gaussian of covariance \(\Sigma\). The checks evaluate the difference at \((a,v)=((1.7,0.4,3.0),(0.4,1.1,0.7))\), where both terms are \(5.1\), and on one coupled pair. ∎
 
-Horowitz and Esposito then put every bipartite memory's bath at least at \(kT\,L\). That implication is theirs. The linear family below computes the Sekimoto heat directly.
+Horowitz and Esposito (for diffusions, Allahverdyan, Janzing and Mahler 2009; Horowitz and Sandberg 2014) then put every bipartite memory's bath at least at \(kT\,L\). That implication is theirs. The linear family below computes the Sekimoto heat directly.
 
 ## 4. One linear memory of independent modes
 
@@ -145,7 +145,7 @@ The path rate does not follow this limit down. On two fast shrunk springs, each 
 
 The infimum equals \(kT\) times the steady Kalman–Bucy information rate of the product filter at those error variances. It is approached at finite heat by a product of shrunk springs, one per mode, each built as in the scalar note.
 
-*Proof.* Proposition G-learn gives \(L\ge\sum R_k(s_k)\), hence \(\dot Q\ge kT L\) is at least the display wherever Horowitz and Esposito apply. On the product of scalar shrunk springs the baths are separate, the heats add, and each heat tends to \(kT R_k(s_k)\) by the scalar attainability theorem. The Kalman–Bucy identification is the Riccati trace in §3, applied to a block-diagonal observation. A joint conditional with the same marginal variances has \((S^{-1})_{kk}\ge 1/S_{kk}\), so its learning-rate bound is at least as large, and strictly larger when some off-diagonal entry of \(S\) is nonzero. At marginal variances \(0.3\) and \(0.4\), with \(D=\operatorname{diag}(1,2)\), the diagonal value of \(\operatorname{tr}(D S^{-1})\) is \(8.333333333333\). The same trace with off-diagonal entry \(0.1\) is \(9.090909090909\). That entry is a correlation coefficient of \(0.1/\sqrt{0.12}=0.288675134595\). At correlation coefficient \(0.1\), the covariance entry is \(0.034641016151\) and the trace is \(8.417508417508\). Both sit above the diagonal value. ∎
+*Proof.* Proposition G-learn gives \(L\ge\sum R_k(s_k)\), hence \(\dot Q\ge kT L\) is at least the display wherever the subsystem second law applies (Horowitz and Esposito; for diffusions Allahverdyan, Janzing and Mahler 2009; Horowitz and Sandberg 2014). On the product of scalar shrunk springs the baths are separate, the heats add, and each heat tends to \(kT R_k(s_k)\) by the scalar attainability theorem. The Kalman–Bucy identification is the Riccati trace in §3, applied to a block-diagonal observation. A joint conditional with the same marginal variances has \((S^{-1})_{kk}\ge 1/S_{kk}\), so its learning-rate bound is at least as large, and strictly larger when some off-diagonal entry of \(S\) is nonzero. At marginal variances \(0.3\) and \(0.4\), with \(D=\operatorname{diag}(1,2)\), the diagonal value of \(\operatorname{tr}(D S^{-1})\) is \(8.333333333333\). The same trace with off-diagonal entry \(0.1\) is \(9.090909090909\). That entry is a correlation coefficient of \(0.1/\sqrt{0.12}=0.288675134595\). At correlation coefficient \(0.1\), the covariance entry is \(0.034641016151\) and the trace is \(8.417508417508\). Both sit above the diagonal value. ∎
 
 At \(\lambda=10^6\), a shrunk spring at \((a,v,\varepsilon)=(1,1,0.2)\) has heat \(4.000020\), and one at \((4,0.5,0.1)\) has heat \(16.000320\). The floors are \(4\) and \(16\).
 
@@ -302,7 +302,7 @@ Kolmogorov's reverse water-filling and Sims's mutual-information price are the \
 
 ## 9. What this note adds
 
-The memory-bath inequality \(\dot Q\ge kT L\) is Horowitz and Esposito. The scalar floor and the shrunk spring are the attainability note. Duncan is the path rate. The Kalman–Bucy filter is Kalman and Bucy. Kolmogorov and Sims, Gorbunov and Pinsker, and Stavrou, Charalambous, Charalambous, Loyka, and Skoglund minimize a \(\tfrac12\log\) rate. Tanaka, Kim, Parrilo, and Mitter are the discrete-time sequential program in directed information. Tanaka, Skoglund, and Ugrinovskii are the continuous-time vector Duncan minimization under a trace constraint, with no bath heat. Fox is the marginal count already cited for N64. None of those is redone.
+The memory-bath inequality \(\dot Q\ge kT L\) is Horowitz and Esposito, and for diffusions Allahverdyan, Janzing and Mahler 2009; Horowitz and Sandberg 2014. The scalar floor and the shrunk spring are the attainability note. Duncan is the path rate. The Kalman–Bucy filter is Kalman and Bucy. Kolmogorov and Sims, Gorbunov and Pinsker, and Stavrou, Charalambous, Charalambous, Loyka, and Skoglund minimize a \(\tfrac12\log\) rate. Tanaka, Kim, Parrilo, and Mitter are the discrete-time sequential program in directed information. Tanaka, Skoglund, and Ugrinovskii are the continuous-time vector Duncan minimization under a trace constraint, with no bath heat. Fox is the marginal count already cited for N64. None of those is redone.
 
 What this note adds:
 
