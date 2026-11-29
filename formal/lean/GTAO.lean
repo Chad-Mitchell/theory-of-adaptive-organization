@@ -72,3 +72,4 @@ public import GTAO.Rnd.SelfRef.LemmaRNonVac
 public import GTAO.Rnd.SelfRef.M11BlocksChecks
 public import GTAO.Rnd.SelfRef.TransportHorizons
 public import GTAO.Rnd.SelfRef.CostDialBeyond
+public import GTAO.Rnd.RecordPrice
