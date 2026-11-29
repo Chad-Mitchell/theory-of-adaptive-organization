@@ -1,0 +1,62 @@
+MODE full
+INFO T1_wells worse_min=0.96015 global_min=-1.03558 saddle=0.0754292 barrier=0.717136
+INFO T1_1d gamma=4 exact=6.17328 eyring_kramers=5.24973 ratio=1.17592 gamma_times_ratio_minus_1=0.703698
+INFO T1_1d gamma=8 exact=49.7297 eyring_kramers=46.2273 ratio=1.07577 gamma_times_ratio_minus_1=0.606124
+INFO T1_1d gamma=16 exact=7399.17 eyring_kramers=7168.9 ratio=1.03212 gamma_times_ratio_minus_1=0.513926
+INFO T1_1d gamma=32 exact=3.50027e+08 eyring_kramers=3.44819e+08 ratio=1.0151 gamma_times_ratio_minus_1=0.483316
+INFO T1_1d gamma=64 exact=1.60723e+18 eyring_kramers=1.5955e+18 ratio=1.00735 gamma_times_ratio_minus_1=0.470659
+CHECK T1_1d_ratio_to_1 OK last_ratio=1.00735 monotone=True
+CHECK T1_1d_exponent OK slope=0.716896 barrier=0.717136
+INFO T1_gap gamma=4 lambda1=0.187794 lambda1_times_exact_tau=1.15931 lambda1_times_ek=0.985868
+INFO T1_gap gamma=8 lambda1=0.0203683 lambda1_times_exact_tau=1.01291 lambda1_times_ek=0.941572
+INFO T1_gap gamma=12 lambda1=0.00176497 lambda1_times_exact_tau=1.0011 lambda1_times_ek=0.957938
+INFO T1_gap gamma=16 lambda1=0.000135167 lambda1_times_exact_tau=1.00012 lambda1_times_ek=0.968997
+CHECK T1_gap_times_tau OK last=1.00012
+INFO T1_2d gamma=6 m_x=1 m_y=1 exact_grid=18.1148 eyring_kramers=15.9963 ratio=1.13244
+INFO T1_2d gamma=6 m_x=1 m_y=10 exact_grid=16.6517 eyring_kramers=14.9952 ratio=1.11047
+INFO T1_2d gamma=6 m_x=10 m_y=1 exact_grid=2.24006 eyring_kramers=1.66943 ratio=1.34181
+INFO T1_2d gamma=10 m_x=1 m_y=1 exact_grid=179.768 eyring_kramers=169.03 ratio=1.06353
+INFO T1_2d gamma=10 m_x=1 m_y=10 exact_grid=167.366 eyring_kramers=158.451 ratio=1.05626
+INFO T1_2d gamma=10 m_x=10 m_y=1 exact_grid=19.3658 eyring_kramers=17.6405 ratio=1.0978
+INFO T1_2d gamma=14 m_x=1 m_y=1 exact_grid=2213.58 eyring_kramers=2126.31 ratio=1.04104
+INFO T1_2d gamma=14 m_x=1 m_y=10 exact_grid=2066.62 eyring_kramers=1993.24 ratio=1.03682
+INFO T1_2d gamma=14 m_x=10 m_y=1 exact_grid=233.295 eyring_kramers=221.909 ratio=1.05131
+INFO T1_2d gamma=18 m_x=1 m_y=1 exact_grid=30005.6 eyring_kramers=29125.6 ratio=1.03021
+INFO T1_2d gamma=18 m_x=1 m_y=10 exact_grid=28044.2 eyring_kramers=27302.7 ratio=1.02716
+INFO T1_2d gamma=18 m_x=10 m_y=1 exact_grid=3148.69 eyring_kramers=3039.64 ratio=1.03588
+CHECK T1_2d_ratio OK worst_abs_ratio_minus_1_at_largest_gamma=0.0358781
+CHECK T1_2d_clock_prefactor OK time_ratio=9.52953 ek_ratio=9.58192
+CHECK T2_depth OK dstar=1.7
+INFO T2_path c_over_dstar=0.5 step=1000 mass_global_min=0.0716013 mass_worse_well=0.928355
+INFO T2_path c_over_dstar=0.5 step=10000 mass_global_min=0.0718495 mass_worse_well=0.928148
+INFO T2_path c_over_dstar=0.5 step=100000 mass_global_min=0.071873 mass_worse_well=0.928127
+INFO T2_path c_over_dstar=0.5 step=1000000 mass_global_min=0.0718753 mass_worse_well=0.928125
+INFO T2_path c_over_dstar=1 step=1000 mass_global_min=0.590136 mass_worse_well=0.389053
+INFO T2_path c_over_dstar=1 step=10000 mass_global_min=0.759701 mass_worse_well=0.23352
+INFO T2_path c_over_dstar=1 step=100000 mass_global_min=0.862219 mass_worse_well=0.135804
+INFO T2_path c_over_dstar=1 step=1000000 mass_global_min=0.921701 mass_worse_well=0.0777539
+INFO T2_path c_over_dstar=2 step=1000 mass_global_min=0.631352 mass_worse_well=0.188165
+INFO T2_path c_over_dstar=2 step=10000 mass_global_min=0.777821 mass_worse_well=0.114209
+INFO T2_path c_over_dstar=2 step=100000 mass_global_min=0.872135 mass_worse_well=0.0676581
+INFO T2_path c_over_dstar=2 step=1000000 mass_global_min=0.928275 mass_worse_well=0.0394995
+CHECK T2_path_hajek_split OK worse_mass_c_half=0.928125 worse_mass_c_1=0.0777539 worse_mass_c_2=0.0394995
+INFO T2_nested dstar=1.8 worse_nash_phi=0.4 global_phi=0 worse_depth=1.8
+CHECK T2_nested_matched_is_annealing_on_phi OK max_abs_diff=3.33067e-16
+INFO T2_nested_anneal c_over_dstar=0.5 steps=200000 mass_worse_side=0.844137 mass_global=0.155575
+INFO T2_nested_anneal c_over_dstar=2 steps=200000 mass_worse_side=0.21587 mass_global=0.563825
+CHECK T2_nested_split OK worse_side_c_half=0.844137 worse_side_c_2=0.21587
+INFO T3_track gamma=1 amp=0.6 omega=0.001 gap_end=0.0543355 max_tv=0.00269721 bound_at_end=0.0115586 worst_tv_over_bound=0.461121 gamma_W_diss=0.00760406 kl_end=1.554e-05 int_sigma=0.00758837
+INFO T3_track gamma=1 amp=0.6 omega=0.01 gap_end=0.0543409 max_tv=0.0263886 bound_at_end=0.102886 worst_tv_over_bound=0.461059 gamma_W_diss=0.0712149 kl_end=0.0013404 int_sigma=0.0698733
+INFO T3_track gamma=1 amp=0.6 omega=0.1 gap_end=0.0543409 max_tv=0.136373 bound_at_end=0.681613 worst_tv_over_bound=0.461442 gamma_W_diss=0.169588 kl_end=0.00786402 int_sigma=0.161724
+INFO T3_track gamma=1 amp=0.6 omega=1 gap_end=0.0543409 max_tv=0.155218 bound_at_end=1.59688 worst_tv_over_bound=0.461467 gamma_W_diss=0.0407255 kl_end=0.00135296 int_sigma=0.0393726
+INFO T3_track gamma=3 amp=0.6 omega=0.0002 gap_end=0.0026899 max_tv=0.0275623 bound_at_end=0.252547 worst_tv_over_bound=0.175632 gamma_W_diss=0.101017 kl_end=0.000561884 int_sigma=0.100456
+INFO T3_track gamma=3 amp=0.6 omega=0.2 gap_end=0.00269217 max_tv=0.287941 bound_at_end=5.31072 worst_tv_over_bound=0.177505 gamma_W_diss=0.0380228 kl_end=0.00057175 int_sigma=0.037451
+CHECK T3_adiabatic_bound_holds OK 
+CHECK T3_dissipation_lag_identity OK max_rel_residual=1.89224e-05
+INFO T3_nested omega=0.003 gap_end=0.0542308 max_tv=0.00366816 worst_tv_over_bound=0.132816 gamma_W_diss=0.00652815 kl_end=2.44909e-05 int_sigma=0.00643807
+INFO T3_nested omega=0.03 gap_end=0.0542279 max_tv=0.0330613 worst_tv_over_bound=0.14693 gamma_W_diss=0.0526981 kl_end=0.00138062 int_sigma=0.0510431
+INFO T3_nested omega=0.3 gap_end=0.0542279 max_tv=0.0809114 worst_tv_over_bound=0.185302 gamma_W_diss=0.197073 kl_end=0.00196105 int_sigma=0.195085
+CHECK T3_nested_bound_holds OK 
+CHECK T4_speed_limit OK max_speed=0.204525 qbar=2 best_lower_bound_on_max_lag=0.370912 observed_max_lag=0.59335
+CHECK T4_bound_bites OK best_lower_bound_on_max_lag=0.370912
+FAILS 0
