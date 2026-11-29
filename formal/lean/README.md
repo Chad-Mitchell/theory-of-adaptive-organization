@@ -561,9 +561,9 @@ Build artifacts under `.lake/` are gitignored.
 Declarations in `GTAO/MemoryRule.lean` (27 November 2026). They check the
 rules in `applications/GROK_BOT_MEMORY_2026-11-23.md` §4–§5 and the
 externality half of CT17 (`THEORY.md:384`; `theory/MATH_ATTACK.md:273`).
-The public reply
-[2126491271719969274](https://x.com/torusflow/status/2126491271719969274)
-calls the share rule and the 64% specialist bound machine-checked.  The per-item cost is written with a drift weight `a` and a drop
+`share_cost` and `share_overpay` check the share rule (a bot that counts a share
+`f` of the stake pays `(√f + 1/√f)/2` times the optimal refresh cost), and
+`specialist_beats_iff` checks the specialist comparison (rows below).  The per-item cost is written with a drift weight `a` and a drop
 loss `L`, `h (c + k/T + aσ²T/6) + (1 − h) L`, and every theorem in general `a`
 holds for any `a > 0`.
 

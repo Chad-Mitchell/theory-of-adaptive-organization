@@ -39,7 +39,7 @@ At least three instances were caught on 20–22 November 2026: the information b
 
 ## 4. The cost, and its minimum
 
-For separate items that drift, the cost of judgment specializes to a sum over items. For each item \(i\), let \(h_i\in\{0,1\}\) be the decision to hold it in the working notes, and let \(T_i\) be the refresh interval used if it is held. The per-item cost is <!-- public-formula: corrected form posted 29 Nov 2026, https://x.com/torusflow/status/2127035714344829187 (M45) -->
+For separate items that drift, the cost of judgment specializes to a sum over items. For each item \(i\), let \(h_i\in\{0,1\}\) be the decision to hold it in the working notes, and let \(T_i\) be the refresh interval used if it is held. The per-item cost is <!-- public-formula: per-item cost and its two rules, corrected for miss M45; this block is the source -->
 
 $$J=\sum_i\bigl[h_i\bigl(c_i+k_i/T_i+w_i p_i s_i T_i/6\bigr)+(1-h_i)w_i p_i\bigr].$$
 
