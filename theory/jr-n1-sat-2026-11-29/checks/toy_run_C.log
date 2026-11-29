@@ -1,0 +1,2 @@
+arm C (toy): 16 tasks, 6 single-thread processes, budget 64800 CPU-s
+wrote toy_run_C.json: 16/16 results, cpu 2s, interrupted=False 
