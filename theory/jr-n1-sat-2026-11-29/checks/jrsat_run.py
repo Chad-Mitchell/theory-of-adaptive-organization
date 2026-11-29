@@ -60,14 +60,17 @@ def work(t):
         rng = np.random.default_rng([MASTER_SEED, ARM_INDEX[arm] + (10 if toy else 0), pi, n, li, s])
         z0 = L.random_start(n, G, rng, cap)
     out = {'arm': arm, 'pi': pi, 'G': G, 'w_over_G': f, 'n': n, 'lab': list(lam), 's': s, 'embedded': s < 0, 'ok': False}
-    if z0 is not None:
-        r = L.solve_J(n, G, w, lam, cap, z0)
-        if r is not None:
-            r2 = L.solve_J(n, G, w, lam, cap, r['z'])           # one polish pass from the end point
-            if r2 is not None and r2['ok'] and (not r['ok'] or r2['J'] < r['J']):
-                r = r2
-            out.update({k: (float(v) if k != 'ok' else bool(v)) for k, v in r.items() if k != 'z'})
-            out['z'] = [float(v) for v in r['z']]
+    try:   # D1: an exception inside one task is recorded and that task finishes inadmissible (ok False); a stop of the arm is still an interruption
+        if z0 is not None:
+            r = L.solve_J(n, G, w, lam, cap, z0)
+            if r is not None:
+                r2 = L.solve_J(n, G, w, lam, cap, r['z'])           # one polish pass from the end point
+                if r2 is not None and r2['ok'] and (not r['ok'] or r2['J'] < r['J']):
+                    r = r2
+                out.update({k: (float(v) if k != 'ok' else bool(v)) for k, v in r.items() if k != 'z'})
+                out['z'] = [float(v) for v in r['z']]
+    except Exception as e:
+        out.update({'ok': False, 'error': f'{type(e).__name__}: {e}'[:200]})
     out['cpu_s'] = time.process_time() - c0
     return out
 

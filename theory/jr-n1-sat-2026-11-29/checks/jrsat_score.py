@@ -28,6 +28,8 @@ def admissible(rs):
 
 def arm_summary(d, E2):
     rs = admissible(d['results'])
+    if not rs:
+        return None    # no admissible design: the caller scores INCONCLUSIVE (D1)
     Jbest = min(r['J'] for r in rs)
     best_n = {n: min((r['J'] for r in rs if r['n'] == n), default=np.inf) for n in (2, 3, 4)}
     rand = [r for r in rs if not r['embedded']]
@@ -59,6 +61,31 @@ def main():
         if d['interrupted']:
             reasons.append(f"arm {nm} interrupted: {d['reason']}")
     sA = arm_summary(A, E2); sC = arm_summary(C, E2)
+    FLOOR_TOL = 1e-6   # code gate 3 (PREREG section 4)
+    for nm, d in (('A', A), ('C', C)):
+        below = [r for r in admissible(d['results']) if r['E'] < -FLOOR_TOL or r['rho'] < -FLOOR_TOL]
+        if below:
+            reasons.append(f'code gate 3 failed in arm {nm}: {len(below)} admissible designs below the proved floors (measurement/code)')
+        # code gate 3, Lemma A side (D1): rho <= E, and E, rho finite (rho = inf when idot_M <= 0)
+        lemma = [r for r in admissible(d['results'])
+                 if not (np.isfinite(r['E']) and np.isfinite(r['rho'])) or r['rho'] > r['E'] + FLOOR_TOL]
+        if lemma:
+            reasons.append(f'code gate 3 failed in arm {nm}: {len(lemma)} admissible designs with rho > E or a non-finite E or rho (measurement/code)')
+        nerr = sum(1 for r in d['results'] if r.get('error'))
+        print(f"arm {nm}: {len(d['results'])} tasks, {len(admissible(d['results']))} admissible, {nerr} recorded task exceptions (inadmissible, D1)")
+    if not a.toy:      # code gate 4: recomputed reference equals jrsat_reference.out to the printed digits
+        here = os.path.dirname(os.path.abspath(__file__))
+        with open(os.path.join(here, 'jrsat_reference.out')) as fh:
+            line = next(l for l in fh if l.startswith('PRIMARY:'))
+        want = (f"eps*={ref['eps_star']:.6e}", f"J2={J2:.9f}", f"E2={E2:.6f}")
+        if not all(t in line for t in want):
+            reasons.append('code gate 4 failed: recomputed reference differs from jrsat_reference.out (measurement/code)')
+    for nm, sm in (('A', sA), ('C', sC)):
+        if sm is None:
+            reasons.append(f'arm {nm}: no admissible design')
+    if sA is None or sC is None:
+        print('CLASS: INCONCLUSIVE (search-limited) -- ' + '; '.join(reasons))
+        return
     n2gap = abs(sA['best_n'][2] - J2) / J2
     print(f"code gate (n=2 numeric J vs closed form): rel. gap {n2gap:.2e} (limit {N2_GATE:g})")
     if n2gap > N2_GATE:
@@ -68,7 +95,7 @@ def main():
           f"best random J {sA['Jrand']:.9f} vs overall {sA['Jbest']:.9f} -> {'pass' if gr_ok else 'FAIL'}")
     if not gr_ok:
         reasons.append('G-R failed')
-    sCbest = max(t['share'] for t in sC['ties'])
+    sCbest = min(t['share'] for t in sC['ties'])   # strict on a straddling tie set (D1)
     gc_ok = sCbest >= CONTROL_S
     print(f"G-C (arm C, edge cap): s at the J minimum {sCbest:.4f} (need >= {CONTROL_S}) -> {'pass' if gc_ok else 'FAIL'}")
     if not gc_ok:

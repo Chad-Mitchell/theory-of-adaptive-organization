@@ -20,7 +20,7 @@ Nothing here derives general relativity, quantum mechanics, forces or holography
 - **OBSERVED.** The page's input register lists "The two-state copy standing for all memories (evidence for n ≤ 4 is SC-B2, not rerun here)" as "not delivered; a class restriction" (`DERIVATION.md:98`).
 - **OBSERVED.** The page names this test as its next testable step: "search n ≤ 4 memories under the exit cap *at the saturation point* … ask whether the Clausius deficit at the J minimum still falls as 1/ln G or whether a richer memory lifts the capacity so that ρ falls faster" (`DERIVATION.md:122`).
 - **OBSERVED.** SC-B2 found no n = 3 or n = 4 design below the copy's heat at its 13 fixed-ε points (`theory/speed-cost-2026-11-27/RESULTS.md:14`). Those points have G ≤ 1000 and ε₀ ≥ 0.05, and the n = 4 search there was reduced to 25 random starts per decoder class (`speed-cost DEVIATIONS.md`, 12:20 AM entry). Reproducibility was already thin at G = 1000 (the `search-limited` points, `RESULTS.md:14`). The scored point here, G = 10⁴ with ε* about twice the wall, lies outside that grid.
-- **Where it sits.** This is rung 4 work in the order of `theory/PHYSICS_CHAIN_2026-11-23.md:112-116`, which says each rung starts only after the one before it has a logged outcome. Rung 3 (Q-RECORD) has no logged rung outcome. The Jacobson route prereg already ran rung 4 with rung 2 attempted inside it (`theory/jacobson-route-2026-11-28/PREREG.md:13`). **Whether to run this before rung 3 logs an outcome is Chad's call.** This prereg is locked so that the call can be made on a fixed text; it proposes no re-rank of the `README.md` table (row PHYS-CHAIN-6).
+- **Where it sits.** This is rung 4 work in the order of `theory/PHYSICS_CHAIN_2026-11-23.md:112-116`, which says each rung starts only after the one before it has a logged outcome. Rung 3 (Q-RECORD) has no logged rung outcome. The Jacobson route prereg already ran rung 4 with rung 2 attempted inside it (`theory/jacobson-route-2026-11-28/PREREG.md:13`). The rung order was agreed by Chad and Ace (`theory/PHYSICS_CHAIN_2026-11-23.md:112`). **The scored run waits for Chad's OK to run this rung 4 test before rung 3 has a logged outcome** (D1). This prereg is locked so that the call can be made on a fixed text; it proposes no re-rank of the `README.md` table (row PHYS-CHAIN-6).
 
 ## Gate
 
@@ -70,7 +70,7 @@ The secondary grid's PAPER values (G ∈ {10², 10⁴, 10⁶} × w/G ∈ {0.3, 1
 - **G-R (reproducibility, arm A).**
   - For each n ∈ {3, 4}, at least 5 **random** (non-embedded) starts reach a J within 10⁻⁶ relative of that n's best J.
   - The best J over random starts alone, across n ∈ {2, 3, 4}, is within 10⁻⁶ relative of J_min, so the embedded two-state start cannot carry the result alone.
-- **G-C (positive control, arm C).** The same code, counts and seed scheme at the same point under the **edge** cap must find the **expected** improvement: s ≥ 0.20 at the J minimum. This is SC-B4's bar (`speed-cost RESULTS.md:16`), which was met at G ≤ 100 and fixed ε, not at G = 10⁴ at the J minimum, so the gain is expected rather than known. If arm C does not reach it, the search is too weak to score.
+- **G-C (positive control, arm C).** The same code, counts and seed scheme at the same point under the **edge** cap must find the **expected** improvement: s ≥ 0.20 at the J minimum, taken as the smallest s over arm C's tie set (D1). This is SC-B4's bar (`speed-cost RESULTS.md:16`), which was met at G ≤ 100 and fixed ε, not at G = 10⁴ at the J minimum, so the gain is expected rather than known. If arm C does not reach it, the search is too weak to score.
 - **Interruption.** If either arm stops before its fixed task count finishes, for any reason including the CPU budget of section 5, the outcome is INCONCLUSIVE. This replaces SC-B2's "scoring uses only what completed" (`speed-cost PREREG.md:75`).
 
 **Classes (exhaustive; exactly one applies).**
@@ -106,7 +106,8 @@ Scoring is `checks/jrsat_score.py`, which applies these rules; nothing is scored
 
 1. The n = 2 numeric J optimum in arm A equals the closed-form J₂ within 10⁻⁶ relative.
 2. Every design in the tie set is admissible (section 1).
-3. No admissible design has E_d < −10⁻⁶ or ρ_d < −10⁻⁶ (below the proved floors, `CORE.md:70`, `:74`).
+3. No admissible design has E_d < −10⁻⁶ or ρ_d < −10⁻⁶ (below the proved floors, `CORE.md:70`, `:74`), ρ_d > E_d + 10⁻⁶ (against Lemma A, `DERIVATION.md:24`), or a non-finite E_d or ρ_d (ρ is set to ∞ when İ_M ≤ 0) (D1).
+5. An arm with no admissible design scores INCONCLUSIVE (D1).
 4. The scorer's recomputed E₂, ρ₂ and ε* equal `checks/jrsat_reference.out` to the printed digits.
 
 ## 5. Search space, seeds, budget, stopping rule
@@ -116,7 +117,7 @@ Scoring is `checks/jrsat_score.py`, which applies these rules; nothing is scored
 - **Starts.** Per (point, n, decoder class): n = 2, 20 random plus 1 embedded; n = 3, 150 random plus 1; n = 4, 100 random plus 1. These are the counts of `speed-cost PREREG.md:73`. The embedded start is clones of the closed-form two-state copy at the two-state ε* (`sc_lib.embedded_two_state_start`). Arm A has 374 tasks, arm C 374, arm S 2,992.
 - **Seeds.** Master seed 20261129. Per-start generator `np.random.default_rng([20261129, arm_index, point_index, n, class_index, start])`, with arm_index A = 0, C = 1, S = 2, and +10 in toy mode.
 - **Budget.** 18 CPU-hours per arm, as the summed process CPU time of all workers, which equals SC-B2's "CPU cap: 3 hours per arm; 6 worker processes" (`speed-cost PREREG.md:75`). Every worker is single-threaded (thread variables set to 1) at nice 19, up to 6 workers. SC-B2's n = 4 starts took about 25–40 s each under load (`speed-cost DEVIATIONS.md`, 12:20 AM entry). At that rate arm A needs roughly 3 CPU-hours, inside the budget.
-- **Stopping rule.** Fixed counts. No adaptive stopping and no extra starts after seeing a result. Passing the CPU budget before the fixed counts finish, or any other stop, sets `interrupted = true` and the class is INCONCLUSIVE (section 3).
+- **Stopping rule.** Fixed counts. No adaptive stopping and no extra starts after seeing a result. Passing the CPU budget before the fixed counts finish, or any other stop, sets `interrupted = true` and the class is INCONCLUSIVE (section 3). An exception raised inside one task's solve is recorded in that task's output and the task finishes inadmissible (`ok` false); the arm continues and must still finish its fixed count, and the scorer prints the number of such tasks. Any stop of the arm itself is still an interruption (D1).
 
 ## 6. Assumptions added (all of them, so none is silent)
 
@@ -140,8 +141,8 @@ Scoring is `checks/jrsat_score.py`, which applies these rules; nothing is scored
 ## 8. Order of work
 
 0. This lock commit is pushed, and `git ls-remote` shows it.
-1. A gate read of the `Gate` section and the formulas it cites, by a **non-author** reader, committed in this folder as `gate_read.md` and pushed before any run (`process/PREREG_GATE.md` section 2; open PR #325 adds the same step to the launch rule). A stop is one ledger line.
-2. Chad's call on running rung 4 work before rung 3 has a logged outcome (section 0).
+1. A gate read of the `Gate` section and the formulas it cites, by a **non-author** reader, committed in this folder as `gate_read.md` and pushed before any run (`process/PREREG_GATE.md` section 2 and its launch rule at `process/PREREG_GATE.md:27`, which carries this step on `main` since `5445d61`). A stop is one ledger line.
+2. Chad's OK to run this rung 4 test before rung 3 has a logged outcome (section 0; the rung order at `theory/PHYSICS_CHAIN_2026-11-23.md:112` was agreed by Chad and Ace). No toy or scored run starts before that OK is given.
 3. The launch rule, from a fresh clone at the commit that carries the gate read, with `LOCK.txt` verified first: `nice -n 19 python3 checks/jrsat_run.py --arm A --toy`, then `--arm C --toy`, then `checks/jrsat_score.py --toy`. Their outputs and the hashes of those outputs are pushed before the scored run.
 4. The scored run, from a fresh clone at that commit, at nice 19 with thread variables set to 1: `checks/jrsat_run.py --arm A`, then `--arm C`, then `checks/jrsat_score.py`, then `--arm S` (reported only). Outputs are committed.
 5. `RESULTS.md`, one row per bar, with the outcome reported plainly whatever it is.
