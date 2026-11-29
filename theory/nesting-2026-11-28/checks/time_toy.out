@@ -35,6 +35,8 @@ CHECK T3_adiabatic_bound_holds OK
 CHECK T3_dissipation_lag_identity OK max_rel_residual=1.84724e-05
 INFO T3_nested omega=0.01 gap_end=0.0542302 max_tv=0.0120643 worst_tv_over_bound=0.132835 gamma_W_diss=0.0209664 kl_end=0.000246724 int_sigma=0.0205014
 CHECK T3_nested_bound_holds OK 
+CHECK T4_nested_qbar_per_edge_clock_bound OK observed_qbar=8.83915 bound_sum_u_delta=12 clock_sum=6
+CHECK T4_qbar_per_edge_clock_bound OK observed_qbar=2 bound=2
 CHECK T4_speed_limit OK max_speed=0.204513 qbar=2 best_lower_bound_on_max_lag=0.370912 observed_max_lag=0.593349
 CHECK T4_bound_bites OK best_lower_bound_on_max_lag=0.370912
 FAILS 0

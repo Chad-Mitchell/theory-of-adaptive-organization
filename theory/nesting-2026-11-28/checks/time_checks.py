@@ -487,6 +487,7 @@ def t3_nested():
         return (-2 * KCH * (ys - xs // 2 - th) * 0.8 * w * np.cos(w * t)).ravel()
 
     ok = True
+    qmax = 0.0
     for w in ((0.01,) if TOY else (0.003, 0.03, 0.3)):
         tend = 1.5 * 2 * np.pi / w
         dt = min(0.25, tend / (400 if TOY else 2000))
@@ -494,7 +495,12 @@ def t3_nested():
         info("T3_nested", omega=w, gap_end=r["gap_end"], max_tv=r["max_tv"], worst_tv_over_bound=r["worst"],
              gamma_W_diss=r["gwdiss"], kl_end=r["kl_end"], int_sigma=r["sigma"])
         ok &= r["viol_tv"] == 0 and r["viol_kl"] == 0 and r["ent_lb_viol"] == 0
+        qmax = max(qmax, r["qbar"])
     check("T3_nested_bound_holds", ok)
+    # TIME.md T4 (c) with per-edge clocks: parent degree 2, child degree 2, clocks 1 and 5
+    bound = clocks[0] * 2 + clocks[1] * 2
+    check("T4_nested_qbar_per_edge_clock_bound", qmax <= bound + 1e-12 and qmax > sum(clocks), observed_qbar=qmax,
+          bound_sum_u_delta=bound, clock_sum=float(sum(clocks)))
 
 
 def t4_speed():
@@ -510,7 +516,9 @@ def t4_speed():
     dt = tend / (800 if TOY else 4000)
     r = track(phi_t, dphi_t, g, tend, dt, q_path)
     rho, pi = r["rho"], r["pi"]
-    qbar = 2.0  # Metropolis rates are at most u=1 to each of at most two neighbours
+    # TIME.md T4 (c), per-edge clocks (CA-E): qbar <= sum_v u_v * delta_v = 1 * 2 (one party, path degree 2)
+    qbar = 1.0 * 2
+    check("T4_qbar_per_edge_clock_bound", r["qbar"] <= qbar + 1e-12, observed_qbar=r["qbar"], bound=qbar)
     # (i) the tracked law moves at most qbar per unit time in total variation
     sp_ = 0.5 * np.abs(np.diff(rho, axis=0)).sum(axis=1) / dt
     ok1 = bool(sp_.max() <= qbar + 1e-9)
