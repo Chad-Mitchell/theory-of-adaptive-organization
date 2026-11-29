@@ -371,3 +371,28 @@ Ledger, continued (27 Nov 2026: the process rows of `records/notes/MISSES-LEDGER
 1. **Locked prediction and risk.** Theorem N and the N1 gluing lemma were stated as PROVED (in-model) and KNOWN. Risk medium: the statements sit in the ledger and in the hall-monitor note, and Nash equals the joint optimum was about to be relayed in plain language.
 2. **Miss and location.** Process (R3, R7), not mathematics: the proofs hold (the reader re-derived them and re-ran the checks). B1 is a swap of two letters against the proof and the Lean file; B2 overstates the proof's set inclusion as equality; B3 uses one gamma where each component has its own.
 3. **Update.** Corrected at the source and in every restatement found by grep; the counterexamples are now a check with a hash. The report to the parent carried a plain-language summary marked unreviewed and asked for the independent read before any relay; the corrected statements are now the ones to relay.
+
+### 2026-11-28 `NEXT-STEP-STALE-1` (low)
+1. **Locked prediction and risk.** A next-step line in a merged results file points at work that has not been done. Risk low: it sent the controller-price task to a test (#317, the two-way chain) that was already merged and scored.
+2. **Miss and location.** Process (R3). `theory/osc-structure-2026-11-28/RESULTS.md:90` (item 3, "Suggested by the independent reader, not preregistered") named the two-way chain of stores as the next test. #310 merged first (`17a77ca7`); #317 ran that test and merged after it (`b54262e`). The line was true when written and stale from the #317 merge; nothing updated it, and no check compares a next-step line with what has merged since.
+3. **Update.** The pointer is fixed in #322, at the line in `RESULTS.md`, not here; this entry is the record. No new rule: a next-step line is a dated statement, and the fix is to correct it when the work it names lands.
+
+### 2026-11-28 `APC-SEARCH-1` (medium)
+1. **Locked prediction and risk.** AC-8 (`theory/actuator-price-chain-2026-11-28/PREREG.md`, odds 0.85): the locked relocation search reproduces the exhaustive \(J^*(m)\) at \(n=12\) and \(14\) to \(10^{-9}\). Risk medium: every result at \(n\ge16\) rests on that search.
+2. **Miss and location.** Model-search code, not data. At \(n=14\), \(m=6\) the search returned (2, 3, 6, 8, 10, 13) at \(w=1\) (+0.292% over the exhaustive optimum) and (2, 3, 6, 9, 10, 13) at \(w=100\) (+1.484%); the optimum is (1, 4, 6, 9, 11, 14). All other \((n,w,m)\) at \(n=12,14\) agree. Cause: two centred starts plus single-actuator relocation end in a local minimum there; the toy run (\(n=6\)) did not reach a case where that happens (R5, toy coverage).
+3. **Update.** `RESULTS.md` labels every \(n\ge16\) number best found, an upper bound on \(J^*\), as the lock says. Next test: pair-swap moves or branch and bound, scored against the exhaustive table at \(n\le14\) first; the error size at \(n\ge16\) is not shown yet.
+
+### 2026-11-28 `APC-FILTER-1` (medium)
+1. **Locked prediction and risk.** The filters of AC-4, AC-5, AC-6, AC-7a and AC-7b select the prices at which the claim is tested (`PREREG.md` section 3). Risk medium: a filter that admits dense prices makes a bar test nothing.
+2. **Miss and location.** Process, prereg design (R3). AC-4 and AC-6 are NOT SCOREABLE (\(|C_4|=3,2\); AC-6 has 5 prices at \(w=1\) and 2 at \(w=100\)). AC-5 hit, but 8 of 13 (\(w=1\)) and 12 of 15 (\(w=100\)) of its prices have the dense array as the optimum, whose damping does not depend on \(n\) by arm D. AC-7a and AC-7b missed with median \(m\)-slope 1.000 and \(\zeta\)-slope \(-0.002\) over 8 pairs of which 4 are dense; the three sparse pairs give 0.610, 0.517, 0.655 and \(-1.041\), \(-1.642\), \(-1.200\) (post-hoc). Cause: the filters required \(m^*\ge3\) and not \(m^*<n\), and the grid did not extend far enough to give \(w=100\) enough sparse prices. The odds were written without any computed scale.
+3. **Update.** Scored as locked; readings at sparse prices are labelled post-hoc in `RESULTS.md`. The next prereg filters on \(m^*<n\), asks for at least 5 sparse prices per stake and extends the grid first. No new rule.
+
+### 2026-11-28 `APC-BARS-1` (medium)
+1. **Locked prediction and risk.** AC-2, AC-3 and AC-9 of the controller-price chain (`PREREG.md`; odds 0.65, 0.80, 0.55). Risk medium: they describe the shape of the \(J\)-optimal array, and a plain-language reading of "dense to sparse, equally spaced" would overstate them.
+2. **Miss and location.** Model (best-found sets above \(n=14\), see `APC-SEARCH-1`). AC-2: \(n=48\), \(w=100\), \(c=10^4\) gave \(m^*=13\) against the limit 12 (+1). AC-3: \(w=100\) gave 3 interior values of \(m^*\) (13, 19, 28) against 5; \(w=1\) gave 7. AC-9: gap spread \(\le2\) in 3 of 7 cases at \(n=48\) (0.429) and 3 of 4 at \(n=14\) (0.750) against 0.8. Cause: the fall in the count at \(w=100\) is a cliff over the grid (48 to 28 to 19 to 13), and the array is regular at moderate price and irregular when few actuators remain (the gaps are unequal), and at \(n=14\) the exhaustive optimum has actuators at the end stores.
+3. **Update.** Open misses on the bars; the reading in `RESULTS.md` says near-periodic at moderate price, irregular when few remain, and does not say equally spaced. Next test: an exact search first, then a finer grid at \(w=100\).
+
+### 2026-11-28 `APC-GRID-1` (low)
+1. **Locked prediction and risk.** The count of prices in the locked grid matches the explicit set (`PREREG.md` section 2). Risk low.
+2. **Miss and location.** Process (arithmetic). The text says 16 values; the explicit half-decade set from \(10^{-3}\) to \(10^{4}\) has 15. No bar depends on the count.
+3. **Update.** `DEVIATIONS.md` 1 records it before the run; `PREREG.md` stays unedited.

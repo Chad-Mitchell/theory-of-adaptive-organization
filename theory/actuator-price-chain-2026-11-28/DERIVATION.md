@@ -6,7 +6,7 @@
 
 **Setup.** The chain, prices and symbols are those of `PREREG.md` section 1. For a placement \(S\) the free-of-price cost is \(J_{\mathrm{LQ}}(S)=\sigma^2\,\mathrm{tr}\,P_{yy}\), where \(P\) is the stabilizing solution of the Riccati equation for \((A,B_S,Q,r)\). The priced cost is \(J_c(S)=J_{\mathrm{LQ}}(S)+c|S|\) (arm U) or \(J_{\mathrm{LQ}}(S)+an|S|\) (arm CH).
 
-**D1. A larger actuator set cannot raise the optimal cost (Lean `APC.inf_mono`).** If \(T\subseteq U\) are control sets, \(\inf_U\le\inf_T\). With \(B_{S'}\supseteq B_S\) the controls \(u\) of \(S\) embed in those of \(S'\) (extra inputs zero), so \(J_{\mathrm{LQ}}(S')\le J_{\mathrm{LQ}}(S)\), hence \(J^*(m)=\min_{|S|=m}J_{\mathrm{LQ}}\) is non-increasing in \(m\). At \(c=0\) the dense array is therefore always a minimizer, so the dense end of AC-2 is a statement about how large \(c\) must be before any actuator is dropped, not about whether it is.
+**D1. A larger actuator set does not raise the optimal cost (Lean `APC.inf_mono`).** If \(T\subseteq U\) are control sets, \(\inf_U\le\inf_T\). With \(B_{S'}\supseteq B_S\) the controls \(u\) of \(S\) embed in those of \(S'\) (extra inputs zero), so \(J_{\mathrm{LQ}}(S')\le J_{\mathrm{LQ}}(S)\), hence \(J^*(m)=\min_{|S|=m}J_{\mathrm{LQ}}\) is non-increasing in \(m\). At \(c=0\) the dense array is therefore always a minimizer, so the dense end of AC-2 is a statement about how large \(c\) must be before any actuator is dropped, not about whether it is.
 
 **D2. The minimizing count is non-increasing in the price (Lean `APC.argmin_antitone`).** If \(m_1\) minimizes \(J^*(m)+c_1m\), \(m_2\) minimizes \(J^*(m)+c_2m\), and \(c_1<c_2\), then \(m_2\le m_1\). This holds for any \(J^*\), so "the count falls as the price rises" is not new and not a TEST; AC-3 (the fall is gradual, not all-or-nothing) and AC-6 (its power-law form) are the content.
 
@@ -20,7 +20,7 @@
 
 ## 3. What is not derived
 
-- The cost of a sparse placement in closed form. Only the all-store array has one (the merged chain's arm D).
+- The cost of a sparse placement in closed form. The all-store array alone has one (the merged chain's arm D).
 - That the exponent \(1/3\) holds; AC-6 measures \(\beta\).
 - Any information price from the closed-loop signal. Sensing is free and noiseless (S-INFO), so the learning rate of an actuator's read is not defined; the prices \(c\), \(a\) are in the system's own currency.
 - That an optimal gain needs a read of every store (arm CH assumes it; sparsity-promoting gains, Lin, Fardad and Jovanović 2013, are prior art and not run).
