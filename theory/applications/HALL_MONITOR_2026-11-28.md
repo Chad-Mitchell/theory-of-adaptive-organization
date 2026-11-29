@@ -1,6 +1,6 @@
 # A hall monitor over an AI swarm: what the co-adaptation and nesting results say about the design
 
-*Saturday 28 November 2026, evening America/New_York. Branch `nesting-coadaptation-2026-11-28`. Canonical home for one application of the nesting theorem (`theory/nesting-2026-11-28/NESTING.md`), co-adaptation (`theory/COADAPTATION.md`) and the swarm rule (`theory/swarm/SWARM_RULE.md`) to a monitor overseeing an adaptive AI swarm. Every reading onto a monitor and a swarm below is an INTERPRETATION. Not a test of the hypothesis. A self-check by the author, not an independent read. Open-work row: none yet (see §6 for the measurement it would need).*
+*Saturday 28 November 2026, evening America/New_York. Branch `nesting-coadaptation-2026-11-28`. Canonical home for one application of the nesting theorem (`theory/nesting-2026-11-28/NESTING.md`), co-adaptation (`theory/COADAPTATION.md`) and the swarm rule (`theory/swarm/SWARM_RULE.md`) to a monitor overseeing an adaptive AI swarm. Every reading onto a monitor and a swarm below is an INTERPRETATION. Not a test of the hypothesis. Written by the author. The theorems it applies (nesting, co-adaptation) were independently read in PR #321 (PASS, 28 Nov 2026); this page's rules and readings are INTERPRETATION and were not read as a page in their own right. Open-work row: none yet (see §6 for the measurement it would need).*
 
 The law of adaptive organization (hypothesis): strongly selected systems minimize the cost of judgment.
 
@@ -83,4 +83,4 @@ The mapping is not proved. Models in current swarms were not selected on this co
 
 ## 8. Status
 
-INTERPRETATION throughout. Pieces PROVED (in-model) or KNOWN are labelled in §3. Not a test, not a qualification, not independently read. The hypothesis sentence is unchanged.
+INTERPRETATION throughout. Pieces PROVED (in-model) or KNOWN are labelled in §3. Not a test, not a qualification. The theorems it applies were independently read in PR #321 (PASS, 28 Nov 2026); its rules and readings are INTERPRETATION and are not independently read as a page. The hypothesis sentence is unchanged.

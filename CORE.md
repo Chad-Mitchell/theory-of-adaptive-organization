@@ -160,6 +160,19 @@ The ranked work list is in [`README.md`, Ranked gaps](README.md#ranked-gaps).
    - The integer \(5\%\) radius. It is 2 at \(\tau=1/2\) and at \(\tau=1\), ratio 1, because both crossings of the level 0.05 lie in \((1,2)\). The path of 61 sites, the next test the preregistration named, returned 2 and 2. The smooth crossing on times \(1/4\) and \(1\) is a separate statistic: ratio 2.067863694520, inside \([1.7,2.3]\).
    - \(J^*(8)\) against 5. The grid value is 4.998066177768. The number 5 equals \(C(1/2)\), the heat plus the sign loss at the frozen fraction, and the diagnostic floor is 4.966383544211. The crossing is near \(\theta=7.5267\). The next test is a new preregistration scored against that floor. The acting-memory preregistration stays as locked.
 
+## The chain: co-adaptation, swarms, oversight and nesting
+
+A map of pages that already exist, with the labels they carry. It states no new result. Where a link is open, the page says so, and this section says "not shown yet".
+
+1. **Co-adaptation** ([`theory/COADAPTATION.md`](theory/COADAPTATION.md)). Parts, or a part and a world that responds, shape one another's costs. Its settling conditions (matched selection strength times stake, and strong monotonicity) are the ledger rows CA1 and CA5; condition 4 of §5 above is the same point.
+2. **The swarm rule** (the "Join, stay and leave" paragraph of §4; [`theory/swarm/SWARM_RULE.md`](theory/swarm/SWARM_RULE.md)). A SYNTHESIS of results proved in their own classes. Its alignment and tamper clauses use the matched-share condition of co-adaptation.
+3. **Oversight** ([`theory/applications/AI_AGENT_OVERSIGHT_2026-11-23.md`](theory/applications/AI_AGENT_OVERSIGHT_2026-11-23.md)). The swarm rule read onto AI agents: an interpretation, as §4 says.
+4. **The hall monitor** ([`theory/applications/HALL_MONITOR_2026-11-28.md`](theory/applications/HALL_MONITOR_2026-11-28.md)). A reading of the nesting results, the swarm rule and the oversight note onto a monitor over an adaptive AI swarm: INTERPRETATION throughout; the theorems it applies were independently read in PR #321 (PASS, 28 Nov 2026), and its rules and readings were not read as a page in their own right. Its one measurement, a reciprocity test on a monitor and swarm pair, is a CONJECTURE and has not been run.
+
+**Nesting** ([`theory/nesting-2026-11-28/NESTING.md`](theory/nesting-2026-11-28/NESTING.md)) ties the levels together: in a tree where each party bears its stake times its own subtree's cost, the whole is one weighted potential game, and the settling condition is on pairs, with no new kind of condition at greater depth. It is PROVED (in-model), independently read (PASS, 28 Nov 2026), with the gluing step KNOWN and the reading of a responding world as one more node an INTERPRETATION. Each piece has its own row (NEST-*, HALL-MONITOR) in the headline ledger (`measurement/CLAIM_MAP_v2.md`).
+
+Not shown yet: a settling bound for coupling across levels that is neither a potential nor monotone; time-varying stakes and strengths; nesting that is not a tree; delay and drift together in the monitor's speed window; the rate at which the minimization fold approaches the free-energy marginal; any measurement on a real monitored swarm.
+
 ## Status words
 
 **EXAMPLE** means a worked form in a named class. **PROVED** means proved inside the stated model. **KNOWN** means published and credited. **OPEN** means not derived or not measured. An **open miss** is a miss with a diagnosis and a next test, and no update yet. The scope words (GENERAL, WORKED-CLASS-ONLY, SYNTHESIS, CONJECTURE) are not defined here: they are defined once, in the scope header of the headline ledger (`measurement/CLAIM_MAP_v2.md`), and each result's scope is its row there.
