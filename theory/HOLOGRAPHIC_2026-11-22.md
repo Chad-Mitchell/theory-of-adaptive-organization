@@ -29,7 +29,7 @@ Where a holographic reading predicts a bulk encoding the cost equation does not 
 None of the following is a result of this note.
 
 - The heat floor itself. For one exogenous equilibrium Ornstein–Uhlenbeck signal and a mean-squared decision loss, the infimum of the memory-bath heat is \(kT\,a(v-\varepsilon)/\varepsilon\) (`theory/INFO_PHYSICS_ATTAINABILITY.md`, IP11). For independent modes it is the sum of those rates, and on a sum loss it is \(kT\mu\) with gains \(1/(a_k+\mu)\) (`theory/INFO_PHYSICS_GENERAL.md`, IP12, IP13). The geometric count \(\lfloor\log(wv/(kT a))/\log\rho\rfloor+1\) is IP12. The factor \(K\) for identical modes remembered separately is IP13.
-- The shape \(\dot Q\ge kT\) times the learning rate is Horowitz and Esposito. The factor \(2\) for a state that keeps the path is Hartich, Barato, and Seifert. The raw-coordinate gap \(kT a\) is the centered spring scored by \(\mathbb{E}[(M-X)^2]\). The telegraph ray, heat unbounded at fixed stock, is INFO_PHYSICS §4.
+- The shape \(\dot Q\ge kT\) times the learning rate is Horowitz and Esposito, and for diffusions Allahverdyan, Janzing and Mahler 2009; Horowitz and Sandberg 2014. The factor \(2\) for a state that keeps the path is Hartich, Barato, and Seifert. The raw-coordinate gap \(kT a\) is the centered spring scored by \(\mathbb{E}[(M-X)^2]\). The telegraph ray, heat unbounded at fixed stock, is INFO_PHYSICS §4.
 - Earlier holographic checks in this repository were about layer counts in Model S, not about this heat. The keystone run at \(N=0.05\) scored \(3/24\) on \(K^*=J\) and failed the equal-value check (CVs \(0.996\)–\(1.984\)); that writeup says it does not test a spatial MERA picture (`theory/KEYSTONE_NOTE.md` §5). T20 is **NOT SUPPORTED**: (A) passed with the world's scale range held fixed, (B) failed (`records/reviews/t20_2026-11-20/REVIEW.md`). `theory/REVEALED_PRICES_2026-11-21.md` §5 already says the CT34 recursion is an analogy to holography, not a physical claim. `theory/SCALE_ENDS.md` and `theory/WORMHOLES.md` use the holographic bound as a capacity cap that does not bind a design.
 - PR #182 has merged. T40 is the adoption item for that consolidation, and it is not applied. This note does not adopt the proposal and does not edit `THEORY.md`.
 
@@ -176,7 +176,7 @@ For each correspondence, the question is whether the holographic reading predict
 
 | Correspondence | Extra prediction | Cost equation | Label |
 |---|---|---|---|
-| The floor is the interface flow | none: this is Horowitz–Esposito plus IP11 | the same floor | **METAPHOR** as a name; the floor statement is **PROVED** |
+| The floor is the interface flow | none: this is the known subsystem floor (Horowitz–Esposito; for diffusions Allahverdyan–Janzing–Mahler, Horowitz–Sandberg) plus IP11 | the same floor | **METAPHOR** as a name; the floor statement is **PROVED** |
 | Bulk degrees of freedom are bounded by that flow | a cap on equilibrium bulk entropy, or on the path rate | entropy of an equilibrium coordinate is free at heat \(0\); path rate \(999.503\) at heat \(4.000020\) | **FAILS** |
 | Minimum heat at fixed per-site error on every site scales with area | exponent \(1\) in the surface size | even-grid identity \(V(1/\varepsilon-\alpha-2d\beta)\), exponent \(1\) in the volume; odd sides give slope \(1.016\) | **FAILS** |
 | A surface memory holds the bulk error at an area cost | per-site gap stays fixed as \(V\) grows | removal at most \(A/\alpha\); first failure of a \(10\%\) cut at sides \(44\), \(156\), \(210\) | **FAILS** |

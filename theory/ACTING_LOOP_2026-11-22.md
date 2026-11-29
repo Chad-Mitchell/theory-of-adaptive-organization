@@ -108,7 +108,7 @@ Fetched this session. Crossref HTTP 200 for each DOI. An abstract is quoted only
 - Bar-Shalom and Tse, title fetched, doi 10.1109/TAC.1974.1100635. No abstract in the record. **KNOWN** for the title. The cap on \(v\) and the capped loss in §4 are that boundary, evaluated at the frozen point. The acting-memory note already cited the title.
 - Todorov and Jordan, title fetched, doi 10.1038/nn963. No abstract in the record. **KNOWN** for the title. This note does not identify the separated gain with a motor law.
 - Sagawa and Ueda, title fetched, doi 10.1103/PhysRevLett.104.090602. No abstract in the record. **KNOWN** for the title, as the feedback equality. The heat charged here is the learning-rate floor plus a gap. It is not that equality.
-- Horowitz and Esposito, title fetched, doi 10.1103/PhysRevX.4.031015. **KNOWN** as the source of the shape already used in this repository. Not re-proved.
+- Horowitz and Esposito, title fetched, doi 10.1103/PhysRevX.4.031015. **KNOWN** as the source of the shape already used in this repository; for diffusions the source is Allahverdyan, Janzing and Mahler 2009; Horowitz and Sandberg 2014 (credit added 29 Nov 2026). Not re-proved.
 - Friston, FitzGerald, Rigoli, Schwartenbeck, and Pezzulo, abstract fetched, doi 10.1162/NECO_a_00912. The abstract says action selection can be explained by minimizing variational free energy, and it asks whether neuronal responses can be described as a gradient descent on that free energy. **KNOWN** for that split, as related work. This note minimizes the regulation cost above. It does not minimize a free energy, and it does not identify the gain with their gradient.
 
 ## 8. How the pieces fit

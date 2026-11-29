@@ -18,7 +18,7 @@ A price per nat stored, and a constant upkeep per layer, are not this heat. A ma
 
 **Selection.** Under H1–H3, every maximizer of long-run growth is Pareto in a chosen bad vector: a dominated design is not kept (Lemma LY, **PROVED (in-model)**, GF1). The lemma does not choose the vector. H3, that offspring falls in each coordinate with the others held fixed, is assumed. The selection axioms A1 and A2-L are not this lemma. They take a scalar cost as already defined.
 
-**Physics.** In steady state the bath of the learning subsystem obeys \(\dot Q\ge kT\) times the learning rate (Horowitz and Esposito 2014). The learning rate of a sensor is at most the entropy production of that subsystem (Barato, Hartich, and Seifert 2014). Those are the second-law statements used here. They bound a heat. They do not list the terms of a cost.
+**Physics.** In steady state the bath of the learning subsystem obeys \(\dot Q\ge kT\) times the learning rate (Horowitz and Esposito 2014 for jump processes; Allahverdyan, Janzing and Mahler 2009; Horowitz and Sandberg 2014 for diffusions). The learning rate of a sensor is at most the entropy production of that subsystem (Barato, Hartich, and Seifert 2014). Those are the second-law statements used here. They bound a heat. They do not list the terms of a cost.
 
 **The cost, inside the class of §3.** With the ruin cap kept outside the sum,
 
@@ -59,7 +59,7 @@ The centered spring \(dM=-\lambda(M-X)\,dt\), scored by the raw coordinate error
 L=a\big(v\,\mathbb{E}[F(X\mid M)]-1\big)\ge R(\varepsilon)=a\frac{v-\varepsilon}{\varepsilon},
 \]
 
-with \(F\) the conditional Fisher information. The inequality is Fisher, then Jensen. Duncan's theorem is the path mutual information. It equals \(R\) at the path error, and it equals the learning rate only when the current state is a sufficient statistic of the path. Horowitz and Esposito put the memory-bath heat at least at \(kT\,L\), hence at least at \(kT\,R(\varepsilon)\).
+with \(F\) the conditional Fisher information. The inequality is Fisher, then Jensen. Duncan's theorem is the path mutual information. It equals \(R\) at the path error, and it equals the learning rate only when the current state is a sufficient statistic of the path. The subsystem second law (Horowitz and Esposito 2014; for diffusions Allahverdyan, Janzing and Mahler 2009; Horowitz and Sandberg 2014) puts the memory-bath heat at least at \(kT\,L\), hence at least at \(kT\,R(\varepsilon)\).
 
 A spring with rest point \(cX\), \(c=1-\varepsilon/v\), has finite Sekimoto heat at every finite rate, and the heat approaches \(kT\,R(\varepsilon)\) as the rate diverges. At \(a=v=kT=1\), \(\varepsilon=0.2\), rate \(10^6\), the heat is \(800000/199999=4.0000200001\), against the rate \(R=4\). The centered spring, raw coordinate error held at \(0.25\), read out by \(g(M)=\mathbb{E}[X\mid M]\), has decision error \(0.20000032\) and heat \(4.000012\). One design puts the gain in the force. The other puts it in the action. The constant \(kT\,a\) is what appears when the centered coordinate is scored by its raw error instead. At raw error \(0.2\) and the same rate the heat is \(5.000020\).
 
