@@ -84,7 +84,12 @@ PREREG section 5 estimated "roughly 3 CPU-hours" for arm A. The run took 283 CPU
 
 ## README and claim map
 
-PREREG section 0 proposes no re-rank of the README table (row PHYS-CHAIN-6), and section 3 G5 names only the register row in `DERIVATION.md:98`. That row is in a different folder, and this PR does not edit it; the narrowing is stated here. So `README.md` and `measurement/CLAIM_MAP_v2.md` are unchanged. Row PHYS-CHAIN-6 still reads correctly: the rungs are open.
+PREREG section 0 proposes no re-rank of the README table (row PHYS-CHAIN-6), so `README.md` is unchanged. Row PHYS-CHAIN-6 still reads correctly: the rungs are open.
+
+PREREG section 3 G5 says that after a HIT the N1 register row narrows to n ≤ 4 at G = 10⁴. That register row is `DERIVATION.md:98`, in a different folder, and this PR does not edit it.
+- The narrowing is stated here and in one clause added to the existing claim-map row JR1 in `measurement/CLAIM_MAP_v2.md`. The clause names this file.
+- JR1's status ("open", "not a result") and its source cell are unchanged.
+- The repository check `tools/check_claims.py` (ledger-1) requires that every folder with scored results be named in a claim-map row.
 
 ## Next measurement
 
