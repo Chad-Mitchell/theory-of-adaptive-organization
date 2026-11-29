@@ -5,11 +5,11 @@
 ## 0. Result in plain words
 
 - **Not forced by the axioms.** A1–A7 and Theorem R1 give no price at all to information held in a record whose states do not form a simplex, because A6 names Shannon mutual information of classical variables and nothing else (`theory/REPRESENTATION.md:58-60`). This was already known in the repo (`theory/QUANTUM_RECORD_PRICE_2026-11-24.md:71`); it is restated, not new.
-- **What two natural extension conditions force.** Add E1 (on classical records the price is Shannon mutual information) and E2 (processing a record never raises its price). Then every admissible price lies between two numbers: the most information any single readout extracts (\(I_{\min}\), the reading main already locked at `theory/RECORD_COST_CHAIN_2026-11-25.md:64`) and the information of the cheapest classical record that can be turned into this one (\(I_{\max}\)). Both ends, and everything between them, are admissible. **KNOWN** in general form (Gour and Tomamichel 2020).
+- **What two natural extension conditions force.** Add E1 (on classical records the price is Shannon mutual information) and E2 (processing a record never raises its price). Then every admissible price lies between two numbers: the most information any single readout extracts (\(I_{\min}\), the reading main already locked at `theory/RECORD_COST_CHAIN_2026-11-25.md:64`) and the information of the cheapest classical record that can be turned into this one (\(I_{\max}\)). Both ends are admissible, and so is every convex combination of them, so on each record every value in the interval is taken by some admissible coordinate. **KNOWN** in general form (Gour and Tomamichel 2020).
 - **The interval collapses exactly on classical systems.** The price is forced on every record of a system if and only if its state space is a simplex. On any non-simplex state space (a qubit, a polygon, a disk) some record has \(I_{\min}<I_{\max}\). PROVED (in-model), elementary; checked on nine state spaces (K1, all as predicted).
-- **Additivity over copies does not close it.** In quantum theory, the accessible information and the Holevo quantity both satisfy E1, E2 and A5's additivity over independent copies, and they differ. So A5 does not pick the price. KNOWN pieces; the two-copy check found no collective measurement beating twice the one-copy value (K2, as predicted).
+- **Additivity over copies does not close it, in any composite.** Both ends of the interval are additive over independent copies in every composite of the setting (minimal, maximal or between), by a short chain-rule argument (§4); so is every convex combination. So A5 does not pick the price. In quantum theory the Holevo quantity is a further additive admissible coordinate, strictly between the two ends on non-orthogonal pure states. KNOWN in substance (Wootters' argument, §4); the two-copy check found no collective measurement beating twice the one-copy value (K2, as predicted).
 - **The minimal extra axiom.** One inequality closes the interval. E3, "no charge above what a readout can reveal", gives \(I_{\min}\), main's total reading, which until now rested on an analogy (`theory/RECORD_COST_CHAIN_2026-11-25.md:64`: "an analogy, not a consequence"). E3′, "the price of writing", gives \(I_{\max}\). Which one, if either, is physical is not shown yet.
-- **Rung 3 as written: open miss.** The axioms force no restriction by themselves (R3-PASS fails). With E1 and E2 a restriction is forced (R3-CONDITIONAL), but no unique value. This was the predicted outcome.
+- **Rung 3 as written: a miss, with no next test named yet.** The axioms force no restriction by themselves (R3-PASS fails). With E1 and E2 a restriction is forced (R3-CONDITIONAL), but no unique value. This was the predicted outcome. The next test first named here was settled on paper (§4, §10), so this is not yet an open miss in the sense of `CORE.md:165`.
 
 ## 1. Setting
 
@@ -26,7 +26,7 @@ As in `PREREG.md` §1. A GPT (Barrett 2007, doi 10.1103/PhysRevA.75.032304) with
 
 **Statement.** Every \(f\) meeting E1 and E2 satisfies \(I_{\min}\le f\le I_{\max}\). \(I_{\min}\) and \(I_{\max}\) meet E1 and E2. Every convex combination of two coordinates that meet them meets them.
 
-**Proof.** For any measurement \(M\), the measurement map is a channel into a simplex, so by E2 and E1, \(f(p,\omega)\ge f(p,M(\omega))=I(W;M)\); take the supremum. For any classical \(C\) and preparation \(P\) reproducing the record, E2 and E1 give \(f(p,\omega)=f(p,P(C))\le I(W;C)\); take the infimum. \(I_{\min}\) meets E2 because a channel followed by a measurement is a measurement; it meets E1 because on a simplex the vertex readout attains \(I(W;S)\) and classical data processing bounds every other readout. \(I_{\max}\) meets E2 because a preparation followed by a channel is a preparation; it meets E1 because \(C=S\) is feasible and classical data processing gives \(I(W;C)\ge I(W;S)\) for every feasible \(C\). E1 and E2 are preserved by convex combination. \(\square\)
+**Proof.** For any measurement \(M\), the measurement map is a channel into a simplex, so by E2 and E1, \(f(p,\omega)\ge f(p,M(\omega))=I(W;M)\); take the supremum. Here \(I(W;S)\) is the Shannon mutual information between \(W\) and the vertex readout of a classical system \(S\). For any classical \(C\) and preparation \(P\) reproducing the record, E2 and E1 give \(f(p,\omega)=f(p,P(C))\le I(W;C)\); take the infimum. \(I_{\min}\) meets E2 because a channel followed by a measurement is a measurement; it meets E1 because on a simplex the vertex readout attains \(I(W;S)\) and classical data processing bounds every other readout. \(I_{\max}\) meets E2 because a preparation followed by a channel is a preparation; it meets E1 because \(C=S\) is feasible and classical data processing gives \(I(W;C)\ge I(W;S)\) for every feasible \(C\). E1 and E2 are preserved by convex combination. \(\square\)
 
 This is Theorem 1 of Gour and Tomamichel 2020 (doi 10.1103/PhysRevA.102.062401: "all extensions of resource measures are bounded between two quantities that we call the minimal and maximal extensions"), whose framework (objects, and free maps closed under composition and containing the identity) covers a GPT with every channel free and classical records as the smaller domain. **KNOWN.** The Lean form is in §6.
 
@@ -43,19 +43,23 @@ This is Theorem 1 of Gour and Tomamichel 2020 (doi 10.1103/PhysRevA.102.062401: 
 
 So \(I_{\min}\) and \(I_{\max}\), both admissible by §2, differ on this record. \(\square\)
 
-The gap is not only an affine-dependence effect: any record of pure states that are not jointly perfectly distinguishable has \(I_{\max}=H(W)>I_{\min}\) by the same two steps (K1's qubit pair and tetrahedron rows).
+The gap is not only an affine-dependence effect: with distinct states and a prior of full support, any record of pure states that are not jointly perfectly distinguishable has \(I_{\max}=H(W)>I_{\min}\) by the same two steps (K1's qubit pair and tetrahedron rows).
 
 **Prior art.** This exact dichotomy was not found stated. It sits in the family of "classical exactly when the state space is a simplex" results, of which the closest is the generalized no-broadcasting theorem (Barnum, Barrett, Leifer and Wilce 2007, doi 10.1103/PhysRevLett.99.240501). Not claimed new.
 
-## 4. Additivity over copies does not pin the price in quantum theory (C4) — KNOWN pieces
+## 4. Additivity over copies holds in every composite, so it does not pin the price (C4) — KNOWN in substance
 
-A5 makes every priced extensive coordinate additive over independent parallel copies of one design (`theory/REPRESENTATION.md:56`). In finite-dimensional quantum theory:
+A5 makes every priced extensive coordinate additive over independent parallel copies of one design (`theory/REPRESENTATION.md:56`). Take two systems with records \(w_1\mapsto\omega_{w_1}\) and \(w_2\mapsto\omega_{w_2}\), \(W_1\) and \(W_2\) independent, and the product record \((w_1,w_2)\mapsto\omega_{w_1}\otimes\omega_{w_2}\) in any composite that contains the product states and the marginal maps (the minimal and the maximal tensor products and everything between). Both ends are additive.
 
-- \(I_{\min}\) is the accessible information. Over \(m\) independent draws of one ensemble of separable states it is additive, \(I_{\mathrm{acc}}(E^{\otimes m})=mI_{\mathrm{acc}}(E)\): proved by Wootters and stated with that attribution in DiVincenzo, Horodecki, Leung, Smolin and Terhal 2004 (doi 10.1103/PhysRevLett.92.067902, ref. [18] there). **KNOWN.**
-- The Holevo quantity \(\chi=S(\bar\rho)-\sum_w p_w S(\rho_w)\) equals \(I(W;M)\) on commuting (classical) records, does not increase under channels (monotonicity of quantum relative entropy), and is additive on product ensembles because von Neumann entropy is additive on product states. **KNOWN.**
+- **\(I_{\min}\).** For any joint measurement \(\{e_y\}\), \(I(W_1W_2;Y)=I(W_2;Y)+I(W_1;Y\mid W_2)\). Given \(W_2=w_2\), \(y\mapsto e_y(\cdot\otimes\omega_{w_2})\) is affine, lies in \([0,1]\) on product states and sums to the unit, so under the setting of §1 (every such effect allowed) it is a measurement of system 1, and \(I(W_1;Y\mid W_2)\le I_{\min}^{(1)}\). Its outcome distribution given \(w_2\) is \(e_y(\bar\omega_1\otimes\omega_{w_2})\), a measurement of system 2, so \(I(W_2;Y)\le I_{\min}^{(2)}\). Product measurements attain the sum.
+- **\(I_{\max}\).** For any classical \(C\) and preparation \(P\) with \(\sum_c q(c\mid w_1w_2)P(c)=\omega_{w_1}\otimes\omega_{w_2}\), \(I(W_1W_2;C)=I(W_1;C)+I(W_2;C\mid W_1)\). Given \(W_1=w_1\), \(q(\cdot\mid w_1,\cdot)\) with the marginal preparations \(c\mapsto\mathrm{mar}_2P(c)\) reproduces the record of system 2, so \(I(W_2;C\mid W_1)\ge I_{\max}^{(2)}\). \(q(c\mid w_1)=\sum_{w_2}p(w_2)q(c\mid w_1w_2)\) with \(c\mapsto\mathrm{mar}_1P(c)\) reproduces the record of system 1, so \(I(W_1;C)\ge I_{\max}^{(1)}\). Product decompositions attain the sum.
+
+So A5 is met by \(I_{\min}\), by \(I_{\max}\) and by every convex combination, in every such composite, and it cannot exclude main's total reading through independent copies. This is the argument Wootters gave for accessible information over separable ensembles in quantum theory (DiVincenzo, Leung and Terhal 2002, doi 10.1109/18.985948, the IEEE paper cited for it as ref. [18] in DiVincenzo, Horodecki, Leung, Smolin and Terhal 2004, doi 10.1103/PhysRevLett.92.067902, checked in arXiv quant-ph/0303088v1). The quantum case of the \(I_{\min}\) half is therefore **KNOWN**; the GPT transcription and the \(I_{\max}\) half are elementary and were not found stated; not claimed new. The Lean form of the GPT-specific steps is in §6.
+
+In finite-dimensional quantum theory, where the channels are the completely positive trace-preserving maps and C4 uses that channel set:
+
+- The Holevo quantity \(\chi=S(\bar\rho)-\sum_w p_w S(\rho_w)\) equals \(I(W;M)\) on commuting (classical) records, does not increase under channels (monotonicity of quantum relative entropy; it also holds for positive trace-preserving maps, Müller-Hermes and Reeb 2017, doi 10.1007/s00023-017-0550-9), and is additive on product ensembles because von Neumann entropy is additive on product states. **KNOWN.**
 - For two equiprobable pure states with overlap \(c\in(0,1)\), \(\chi=h((1+c)/2)\) and \(I_{\mathrm{acc}}=\ln2-h\big((1+\sqrt{1-c^2})/2\big)\) (Levitin's closed form), and \(I_{\mathrm{acc}}<\chi<\ln 2=I_{\max}\).
-
-So two different coordinates meet E1, E2 and A5, and by §2 every convex combination of them does too. A5 does not close the interval. In a GPT that is not quantum theory, whether \(I_{\min}\) is additive over copies depends on the composite (minimal or maximal tensor product, or between), and is **not shown yet** (§8).
 
 ## 5. The checks, as locked (`PREREG.md` §4)
 
@@ -99,7 +103,9 @@ One-copy agreement with the closed form is within \(2\times10^{-11}\). The two-c
 | `affineIndependent_of_distinguishable`, `not_distinguishable_of_dependent` | perfectly distinguishable states are affinely independent, for affine effects on a real vector space | faithful to step 2's first sentence |
 | `neg_log_le_entropy`, `neg_log_avg_le` | \(H\ge-\ln\max\) for one probability vector; Jensen for the logarithm | the two inequalities behind \(H(W\mid M)\ge-\ln P_{\mathrm{guess}}\) |
 
-Not in Lean: the assembly of step 2 on a GPT record (measurements, outcome distributions, attainment of \(P^\ast_{\mathrm{guess}}\)); \(I_{\max}=\ln k\) on distinct pure states; everything in §4.
+`formal/lean/GTAO/Rnd/CopyAdditivity.lean` (added after the first independent read) holds the GPT-specific steps of §4: a joint measurement on product states, sliced by a fixed state of one copy, is a measurement of the other (`slice_right`, `slice_left`; **WEAKER**: composite effects are given as bilinear maps on product states, and the tensor-product construction is not formalized); the slice commutes with averaging (`average_slice`); a marginal of a decomposition is a decomposition (`marginal_decomposition`); and the chain bookkeeping in both directions (`chain_bound`, `chain_bound_ge`). The chain rule of mutual information is not formalized.
+
+Not in Lean: the assembly of step 2 on a GPT record (measurements, outcome distributions, attainment of \(P^\ast_{\mathrm{guess}}\)); \(I_{\max}=\ln k\) on distinct pure states; the assembly of §4.
 
 ## 7. Prior art, with labels
 
@@ -112,18 +118,22 @@ Not in Lean: the assembly of step 2 on a GPT record (measurements, outcome distr
 | Müller and Masanes 2013, doi 10.1088/1367-2630/15/5/053040 | information-theoretic postulates that select the three-dimensional Bloch ball | **KNOWN**; context for the record-cost chain's dimension step, not used here |
 | Hardy 2001, arXiv quant-ph/0101012; Chiribella, D'Ariano and Perinotti 2011, doi 10.1103/PhysRevA.84.012311 | reconstructions of quantum theory from operational axioms | **KNOWN**; this note reconstructs nothing |
 | Barnum, Barrett, Leifer and Wilce 2007, doi 10.1103/PhysRevLett.99.240501 | broadcasting possible exactly for states in a simplex of jointly distinguishable states | **KNOWN**; same family as §3 |
-| Wootters, via DiVincenzo et al. 2004, doi 10.1103/PhysRevLett.92.067902 | additivity of accessible information over independent draws | **KNOWN**; used in §4 |
+| Wootters, in DiVincenzo, Leung and Terhal 2002, doi 10.1109/18.985948 (cited in DiVincenzo et al. 2004, doi 10.1103/PhysRevLett.92.067902) | additivity of accessible information over independent draws of separable ensembles, by the chain rule | **KNOWN**; the quantum case of §4 |
+| Müller-Hermes and Reeb 2017, doi 10.1007/s00023-017-0550-9 | monotonicity of quantum relative entropy under positive trace-preserving maps | **KNOWN**; §4 |
+| Aubrun, Lami, Palazuelos and Plávala, arXiv:1911.09663 | the minimal and maximal tensor products of two cones agree exactly when one factor is classical | **KNOWN**; same family as §3 |
+| Matsumoto, arXiv:1311.4722 | minimal (measured) and maximal (reverse-test) quantum f-divergences | **KNOWN**; the divergence analogue of \(I_{\min}\) and \(I_{\max}\) |
+| Ono, Umekawa and Tajima 2026, arXiv:2605.12331 | information thermodynamics in GPTs, with the accessible-information entropy among the GPT entropies compared; work bounds depend on which entropy a measurement respects | **KNOWN**; nearest work on a heat floor for non-classical records; it does not settle E3 against E3′ |
 
-DOIs above resolved on the Crossref API on 29 November 2026 with matching titles and authors; Hardy is an arXiv identifier.
+DOIs above resolved on the Crossref API on 29 November 2026 with matching titles and authors; Hardy, Aubrun et al., Matsumoto and Ono et al. are arXiv identifiers, checked on arxiv.org the same day. Barnum et al. 2010's mixing entropy is the single-state analogue of \(I_{\max}\).
 
 ## 8. Forced, assumed, and what is not shown yet
 
 - **Forced by A1–A7 and Theorem R1 alone:** nothing on a non-classical record (C1).
 - **Forced given E1 and E2:** the interval \([I_{\min},I_{\max}]\) on every record; a single value exactly on simplices (C2, C3).
-- **Not forced given E1, E2 and A5, in quantum theory:** a single value (C4).
+- **Not forced given E1, E2 and A5, in any composite of the setting:** a single value (C4).
 - **Assumed to get a single value:** E3 (\(f\le I_{\min}\), giving main's total reading) or E3′ (\(f\ge I_{\max}\)). Neither is derived. The heat floor (`CORE.md:70`) is proved for classical bipartite chains and diffusions, so it does not choose between them yet.
 - **The ratio \(\kappa_D/\kappa\) (T74).** E1 rules out the pinch \(P_D\) as *the* memory coordinate (it is 0 on a classical copy with \(I>0\); `theory/QUANTUM_RECORD_PRICE_2026-11-24.md:73`). It says nothing about a second coordinate beside it. The ratio stays open.
-- **Not shown yet, and the next testable step:** whether \(I_{\min}\) is additive over independent copies in a GPT that is not quantum theory, starting with two squares (gbits) under the minimal and the maximal tensor product. A failure under one composite would mean A5, E1 and E2 together exclude the total reading for that composite: a restriction the classical axioms cannot see, and the first place this line could force something. A second open step is whether a heat floor for a non-classical record, if one is proved, satisfies E3 or E3′.
+- **Not shown yet, and no next test named yet.** The step first named here (whether \(I_{\min}\) is additive over gbit composites) is settled on paper by §4, and so is the obvious second one (additivity of \(I_{\max}\)). What stays open is whether a heat floor for a non-classical record, if one is proved, satisfies E3 or E3′; the nearest work (Ono, Umekawa and Tajima 2026) finds that work bounds in GPTs depend on the entropy chosen, so that question is a research problem with no locked test yet.
 
 ## 9. Rung-3 outcome, against the locked table
 
@@ -133,4 +143,9 @@ DOIs above resolved on the Crossref API on 29 November 2026 with matching titles
 | R3-CONDITIONAL | E1 and E2 force a restriction, and no unique value on a non-simplex | yes | yes (C2, C3; K1 pass) |
 | R3-FORCED | E1 and E2 force one value on every record of some non-simplex system | no | no (C3) |
 
-**Rung 3 (`theory/PHYSICS_CHAIN_2026-11-23.md:115`) is an open miss as written**, with this diagnosis: the axioms do not reach non-classical records; the two natural extension conditions force an interval and not a price; one named inequality would force the price. Next test: the gbit composite additivity check of §8, preregistered before it is computed.
+**Rung 3 (`theory/PHYSICS_CHAIN_2026-11-23.md:115`) is a miss as written**, with this diagnosis: the axioms do not reach non-classical records; the two natural extension conditions force an interval and not a price; additivity over copies cannot narrow it in any composite (§4); one named inequality would force the price. No next test is named yet (§8), so it is not yet an open miss in the sense of `CORE.md:165`.
+
+## 10. Deviation note (appended 29 November 2026, after the first independent read)
+
+`PREREG.md` stays locked and unchanged (sha256 in `PREREG.sha256`). Its §5 "next testable step" (`PREREG.md:80`), and the echoes of it first written in §4, §8 and §9 here, named gbit composite additivity of \(I_{\min}\) as "the first place this line can force something". That was wrong: the chain-rule argument now in §4 settles it on paper for every composite of the setting, before any computation. The independent reader of #328 found it (finding B1). A preregistered computation of it was started on a separate branch (draft PR #330, `gbit-additivity-2026-11-29`). Its own prereg §2 states the same proof, and that PR is closed without merge. The lines changed by this note: §0 bullets 2, 3 and 5, §2 (the definition of \(I(W;S)\)), §3 (the conditions on the generalisation), §4 (rewritten), §6, §7, §8 and §9. The process miss is `QREC-NEXT-1` in `process/FAILURES.md`. No check, number or locked outcome changed.
+

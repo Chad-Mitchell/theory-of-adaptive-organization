@@ -632,3 +632,14 @@ Author's self-check; the independent read is pending.
 | `admissible_convex`, `forced_of_tight` | RESULTS §2 | Faithful in the abstraction: convex combinations of admissible coordinates are admissible; when the two bounds meet at a record, every admissible coordinate takes that value. |
 | `affineIndependent_of_distinguishable`, `not_distinguishable_of_dependent` | RESULTS §3, step 2 | **Faithful.** States that affine effects distinguish perfectly are affinely independent (real vector space, finite index). |
 | `neg_log_le_entropy`, `neg_log_avg_le` | RESULTS §3, step 2 | **Faithful** to the two inequalities: Shannon entropy is at least minus the log of the largest entry; Jensen for the logarithm. Together they give `H(W|M) ≥ -ln P_guess(M)`; that assembly, the attainment of `P*_guess`, and `I_max = ln k` on distinct pure states are not formalized. |
+
+## Q-RECORD-PRICE, additivity over copies (29 November 2026)
+
+Declarations in `GTAO/Rnd/CopyAdditivity.lean`. They check the GPT-specific steps of the chain-rule argument in `theory/qrecord-price-2026-11-29/RESULTS.md` §4, which was added after the first independent read. That argument shows both ends are additive over independent copies in every composite with product states and marginals. Author's self-check; the re-read is pending.
+
+| Declaration | Source sentence | Label |
+|---|---|---|
+| `ProductMeasurement`, `slice_right`, `slice_left` | §4, \(I_{\min}\) bullet | **WEAKER.** Composite effects are given as bilinear maps on product states, nonnegative there and summing to one. A slice by a fixed state of one copy is a measurement of the other. The tensor-product construction is not formalized. |
+| `average_slice` | §4, \(I_{\min}\) bullet | **Faithful.** The slice commutes with averaging over the prior. |
+| `marginal_decomposition` | §4, \(I_{\max}\) bullet | **Faithful** for a linear marginal map. A decomposition of a composite state maps to a decomposition of its marginal with the same weights. |
+| `chain_bound`, `chain_bound_ge` | §4 | **Faithful** to the bookkeeping. From the chain-rule identity and bounds on both terms, the total is at most (at least) `2c`. The chain rule of mutual information is not formalized. |
