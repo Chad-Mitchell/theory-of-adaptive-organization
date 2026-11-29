@@ -1,0 +1,2 @@
+8f8c3f47c21e57d8af717fad37095c1d9a3a4cec597473ca3b8c3426715305c7  theory/jacobson-route-2026-11-28/PREREG.md
+9e55ec2bbea704fdabe33018dd094aaf2a6f90ba0489c9d90b7f9730c7a7b0b7  theory/jacobson-route-2026-11-28/crossref.out
