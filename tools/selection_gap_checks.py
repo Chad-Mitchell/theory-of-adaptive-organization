@@ -141,6 +141,11 @@ def main():
     vals = [0.3, 1.0, 1.7]
     EW = sum(1 + s * (b - c) for c in vals) / 3
     check("idiosyncratic: log E[W] depends on the mean cost only", abs(math.log(EW) - math.log(1 + s * (b - sum(vals) / 3))) < 1e-15)
+    # log-affine map with independent noise: log E[e^{-c}] favours variance (premium < 0)
+    sure = -1.0
+    noisy = -1.03 + math.log(math.cosh(math.sqrt(0.1)))
+    check("idiosyncratic, log-affine: noisy mean 1.03 beats sure 1 (gap 0.03)", noisy > sure and abs(noisy + 0.98081) < 1e-5,
+          f"sure={sure} noisy={noisy:.5f}")
 
     # --- 7. Laplace limit (Section 5): beta (E[J] - J*) -> d/2, and the homogeneous counterexamples ---
     def gibbs_excess_1d(f, lo, hi, beta, n=400001):
