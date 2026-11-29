@@ -1,0 +1,59 @@
+jr_study.py mode --toy; threads fixed to 1; numpy 2.5.5
+== exact four-state solve against the closed form (code gates)
+  G=7 eps=0.3: Q=0.4234427816 closed=0.4234427816  Idot_M=0.3389191442 rL=0.3389191442  Idot_X=-0.3389191442  sum=0.00e+00  stationary residual=1.7e-16  eps_exact=0.3
+  code gate flow-stock G=7 eps=0.3: ok (Idot_M+Idot_X=0 with Idot_M>0: the stock I(X;M) is constant while the flow is positive)
+  G=50 eps=0.1: Q=1.897262372 closed=1.897262372  Idot_M=1.757779662 rL=1.757779662  Idot_X=-1.757779662  sum=-1.78e-15  stationary residual=4.3e-16  eps_exact=0.1
+  code gate flow-stock G=50 eps=0.1: ok (Idot_M+Idot_X=0 with Idot_M>0: the stock I(X;M) is constant while the flow is positive)
+  G=2000 eps=0.005: Q=5.343579298 closed=5.343579298  Idot_M=5.240371776 rL=5.240371776  Idot_X=-5.240371776  sum=-8.88e-16  stationary residual=3.9e-16  eps_exact=0.005
+  code gate flow-stock G=2000 eps=0.005: ok (Idot_M+Idot_X=0 with Idot_M>0: the stock I(X;M) is constant while the flow is positive)
+  code gate closed form vs exact, relative 1e-9: ok worst 1.01e-15
+== toy grid (off the locked grid): J minimum of the two-state copy, rho = Q/(kT Idot_M) - 1, fraction of derived capacity
+  w, G, eps*, rho, Idot/cmax, J*
+  w=5 G=20: eps*=0.265192 rho=0.090968 frac=0.172925 J*=1.8481099 eps*/wall=5.834
+  w=50 G=20: eps*=0.0662788 rho=0.401633 frac=0.829069 J*=6.530199 eps*/wall=1.458
+  w=5 G=2000: eps*=0.245492 rho=0.000923819 frac=0.075262 J*=1.7995119 eps*/wall=491.5
+  w=50 G=2000: eps*=0.0234519 rho=0.00550526 frac=0.468034 J*=4.7463264 eps*/wall=46.95
+== A3: energy relabeling of the world states (heat, learning rate, error from the exact chain)
+  (E0,E1)=(0,1): Q=4.60429539687 Idot_M=4.50321745313 eps=0.01 |matter energy flux|=1 r
+  (E0,E1)=(0,5): Q=4.60429539687 Idot_M=4.50321745313 eps=0.01 |matter energy flux|=5 r
+  (E0,E1)=(2,11): Q=4.60429539687 Idot_M=4.50321745313 eps=0.01 |matter energy flux|=9 r
+  code gate A3 invariance: ok flux changes by factor 9
+== C1: T60 floor Q >= kT Idot_M and Q >= r L(eps) for random and cooperative memories (exact chains)
+  random n=2,3: min(Q - Idot_M) = 0.001691; min(Q - L(eps)) = 0.01074
+  3-spin block Jc=1 h=0.6 nu=5: Q=0.59581 Idot_M=0.0595656 eps=0.414894 L(eps)=0.0585134
+  3-spin block Jc=2 h=0.5 nu=50: Q=0.0916277 Idot_M=0.00187569 eps=0.4847 L(eps)=0.00187343
+  3-spin block Jc=0.5 h=1 nu=20: Q=4.90192 Idot_M=2.50713 eps=0.0745356 L(eps)=2.14351
+  3-spin block Jc=3 h=0.3 nu=200: Q=0.00216838 Idot_M=2.9123e-06 eps=0.499398 L(eps)=2.90347e-06
+  code gate C1 floors: ok 
+== stock versus flux: Clausius factor 1 + lambda S dt / dS (identity; leak rate lambda per nat, interval dt)
+  S/dS=100 lambda*dt=1e-06: Q/(kT dS)=1.0001
+  S/dS=100 lambda*dt=0.001: Q/(kT dS)=1.1
+  S/dS=1e+06 lambda*dt=1e-06: Q/(kT dS)=2
+  S/dS=1e+06 lambda*dt=0.001: Q/(kT dS)=1001
+  S/dS=1e+12 lambda*dt=1e-06: Q/(kT dS)=1e+06
+  S/dS=1e+12 lambda*dt=0.001: Q/(kT dS)=1e+09
+== C3: Unruh temperature T_U = hbar a/(2 pi c k_B), a_c = 2 pi c k_B T_c/hbar (CODATA via scipy.constants)
+  a=9.8 m/s^2 (g_earth): T_U=3.974e-20 K
+  a=6.548e-10 m/s^2 (c H0): T_U=2.655e-30 K
+  T_c=300 K: a_c=7.398e+22 m/s^2
+  T_c=10000 K: a_c=2.466e+24 m/s^2
+  T_c=1e+12 K: a_c=2.466e+32 m/s^2
+== D3: G = c^3/(4 hbar eta), eta = phi tau (nats per area, k_B = 1); phi = (c/l0)/l0^2 (one channel of rate c/l0 per cell of side l0), tau = eta/phi
+  target G/G_N=1, l0=1.62e-35 m: eta=9.57e+68 /m^2, tau=1.348e-44 s = 0.25 l0/c, G_read/G_N=1, same J design=True
+  target G/G_N=1, l0=1.62e-34 m: eta=9.57e+68 /m^2, tau=1.348e-41 s = 25 l0/c, G_read/G_N=1, same J design=True
+  target G/G_N=2, l0=1.62e-35 m: eta=4.785e+68 /m^2, tau=6.739e-45 s = 0.125 l0/c, G_read/G_N=2, same J design=True
+  target G/G_N=2, l0=1.62e-34 m: eta=4.785e+68 /m^2, tau=6.739e-42 s = 12.5 l0/c, G_read/G_N=2, same J design=True
+  target G/G_N=0.001, l0=1.62e-35 m: eta=9.57e+71 /m^2, tau=1.348e-41 s = 250 l0/c, G_read/G_N=0.001, same J design=True
+  target G/G_N=0.001, l0=1.62e-34 m: eta=9.57e+71 /m^2, tau=1.348e-38 s = 2.5e+04 l0/c, G_read/G_N=0.001, same J design=True
+  code gate D3 same design for all (phi, tau): ok 
+  code gate rho >= -1e-9 everywhere: ok 
+== B2: stake for 90% of the derived capacity, w_90/G
+  G=30: w_90=105.395 w_90/G=3.51316 eps*/wall=1.308 rho=0.437761 frac=0.9
+  G=3000: w_90=2487.45 w_90/G=0.829151 eps*/wall=2.213 rho=0.0832679 frac=0.9
+== B2: derived capacity c(g, r) at g = 1e3
+  r=0.1: c=1.15127 (c/r=11.5127)
+  r=1: c=6.89496 (c/r=6.89496)
+  r=10: c=19.9825 (c/r=1.99825)
+  c(r=10)/c(r=0.1) = 17.3569
+code gates failed: none
+TOY mode: no bar applied.
