@@ -117,7 +117,7 @@ Decisions and outside acts. Nothing outside the repo happens without Chad's go.
 | ID | Item | State |
 |---|---|---|
 | T72 | Composite contest (upstream PR #253), now on `main` through PR #295, kept there as an open miss (decided 28 Nov 2026) | **Closed 28 Nov 2026** (commit `8b57e37`): kept on `main` as an open miss. The miss (WIN only on a hand-restricted Gmax under the original lock; TIE under the post-result `PREREG_4.md`, process miss `POSTLOCK-1`) is ledger row T72 and [`theory/COMPOSITE_CONTEST_2026-11-24.md`](theory/COMPOSITE_CONTEST_2026-11-24.md) |
-| C1 | X correction / map post: a post (deleted 27 Nov 2026) was behind the theory (gate, map, robustness) | **Closed 27 Nov 2026.** The post was deleted; the live statement is the pinned post https://x.com/torusflow/status/2125614287997534386 |
+| C1 | X correction / map post behind the theory (gate, map, robustness) | **Closed 27 Nov 2026.** Chad deleted the post. No page depends on it: this page and `CORE.md` state the theory. Was: "Draft text needs Chad's approval of the exact words; nothing posted" |
 | C2 | Outreach to a chemotaxis lab for T7 | Draft kept outside the repo, unsent; needs Chad's go |
 | C3 | "Proposed law" label for the hypothesis sentence (now "The law of adaptive organization (hypothesis)"; CLAIM_MAP J3) | **Closed 29 Nov 2026.** Kept as "The law of adaptive organization (hypothesis)". Was: "Awaiting Chad's decision" |
 | C4 | Explainer video | On hold (Chad) |
