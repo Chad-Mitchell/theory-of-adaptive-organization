@@ -250,10 +250,15 @@ def test_law_exemptions():
 
 
 def test_law_name_exemptions_are_narrow():
-    assert bw.law_hits("the model's law") == ["law"]           # possessive needs a capitalized name
+    assert bw.law_hits("the model's law") == ["law"]           # a possessive alone is not a name
     assert bw.law_hits("the first law of adaptive organization") == ["law"]
     assert bw.law_hits("a power law and a stationary law") == ["law"]
     assert bw.law_hits("[a law](notes.md)") == ["law"]           # only links to cited works (http) are titles
+    # no catch-all for capitalized possessives (PR #325 reader B1): GTAO is never called a law
+    for s in ("GTAO's law", "GTAO’s law", "the Theory's law", "Mitchell's law", "the Organization's laws"):
+        assert bw.law_hits(s), s
+    for s in ("Newton's laws", "Fitts' law", "Zipf's law", "Kleiber's law", "Kleiber’s law"):
+        assert bw.law_hits(s) == [], s
 
 
 def test_added_law_line_fails_in_md_and_lean(tmp_path):

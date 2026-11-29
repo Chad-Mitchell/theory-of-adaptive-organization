@@ -23,9 +23,9 @@ takes effect after it is on main, so a PR cannot add an exemption and a banned
 word in the same change. Edit a locked file and the exemption ends.
 
 C. any line ADDED to a `.md` or `.lean` file that uses "law" or "laws" fails, except inside the
-     hypothesis sentence (CORE.md:7, byte for byte) and in a prior-art or physics name: a name with a
-     possessive (Newton's laws, Zipf's law), a listed name (power law, area law, Arrhenius law, law of large
-     numbers, second law; LAW_NAMES below), or a cited title in a Markdown link. The rule is
+     hypothesis sentence (CORE.md:7, byte for byte) and in a prior-art or physics name: a listed name,
+     with or without a possessive (power law, area law, Newton's laws, Fitts' law, law of large numbers,
+     second law; LAW_NAMES below; an unlisted name is added there, never a catch-all), or a cited title in a Markdown link. The rule is
      process/VOCABULARY.md section 10 and process/PROCESS.md section 2; FAILURES APC-LAW-1 is the miss it
      fixes (the rule rested on memory and the reader). Same exemptions as B (quotes, banned-ok, locked files).
      `python3 tools/banned_words.py --law-all` lists every such use already in the repo (information only).
@@ -64,8 +64,7 @@ _NAMED = (r"power|area|volume|inverse[- ]square|conservation|gas|"
           r"Taylor|Ashby|Bergmann|Allen|Gutenberg[-–]Richter|Omori|Horton|Murray|Poiseuille|Beer[-–]Lambert|Malus|"
           r"Brooks|Conway|Parkinson|Little|Rent|Kolmogorov|Wiedemann[-–]Franz|Dulong[-–]Petit|Gibbs|Boltzmann")
 LAW_NAMES = re.compile(
-    r"\b[A-Z][\w\-–]*(?:['’]s|s['’])\s+laws?\b"                      # possessive: Newton's laws, Fitts' law
-    r"|(?i:\b(?:%s)(?:['’]s)?[- ]laws?\b)" % _NAMED +                 # listed names: power law, Zipf law
+    r"(?i:\b(?:%s)(?:['’]s?)?[- ]laws?\b)" % _NAMED +                # listed names: power law, Zipf's law, Fitts' law
     r"|(?i:\b(?:zeroth|first|second|third)[- ]laws?\b(?!\s+of\s+adaptive))"      # thermodynamics, Newton
     r"|(?i:\blaws?\s+of\s+(?:large numbers|small numbers|total (?:probability|expectation|variance)|"
     r"the iterated logarithm|requisite variety|mass action|motion|thermodynamics|physics|nature|"
@@ -310,7 +309,7 @@ def check_puzzle(root, maintained):
 
 
 def main(argv=None):
-    """Standalone entry point: both checks (A and B above). Exit 0 = PASS, 1 = FAIL, 2 = PARTIAL."""
+    """Standalone entry point: checks A, B and C above. Exit 0 = PASS, 1 = FAIL, 2 = PARTIAL."""
     argv = sys.argv if argv is None else argv
     if len(argv) > 1 and argv[1] == "--law-all":
         root = argv[2] if len(argv) > 2 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
