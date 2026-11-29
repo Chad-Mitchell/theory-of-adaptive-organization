@@ -1,0 +1,7 @@
+c=0.3 chi=0.6474466390 Levitin=0.5835377814 I1_numeric=0.5835377814 |diff|=1.24e-13 chi-Iacc=0.063909 (b) pass
+      two copies: best found=1.1670755623 2*Iacc=1.1670755629 excess=-5.93e-10 (c) pass
+c=0.6 chi=0.5004024235 Levitin=0.3680642072 I1_numeric=0.3680642072 |diff|=1.76e-12 chi-Iacc=0.132338 (b) pass
+      two copies: best found=0.7361284128 2*Iacc=0.7361284143 excess=-1.52e-09 (c) pass
+c=0.9 chi=0.1985152433 Levitin=0.0982634033 I1_numeric=0.0982634033 |diff|=1.37e-11 chi-Iacc=0.100252 (b) pass
+      two copies: best found=0.1965265972 2*Iacc=0.1965268067 excess=-2.09e-07 (c) pass
+K2: PASS

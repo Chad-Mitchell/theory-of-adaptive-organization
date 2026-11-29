@@ -2,7 +2,7 @@
 # merge.sh <PR>: merge only the exact head that passed tools/premerge.sh, with a merge commit, then check the new main.
 #   - refuses unless $GTAO_PREMERGE_DIR/<head>.ok exists for the PR's live head (SHA guard);
 #   - merges with `gh pr merge --merge --match-head-commit <head>` (a merge commit: locks keep their commits);
-#   - runs tools/premerge.sh --sha <new main> and reports its result (a FAIL there is a miss to log with tools/miss.py).
+#   - runs tools/premerge.sh --sha <new main> with the cache off (every job runs) and reports its result (a FAIL there is a miss to log with tools/miss.py).
 set -uo pipefail
 # Same thread cap as premerge.sh (THREAD-OVERSUB-1); the post-merge check inherits it.
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
@@ -27,4 +27,4 @@ fi
 "$GH" pr merge "$PR" -R "$SLUG" --merge --match-head-commit "$HEAD" || { echo "merge: gh pr merge failed"; exit 1; }
 MAIN="$("$GH" api "repos/$SLUG/commits/main" -q .sha)" || { echo "merge: merged; cannot read the new main"; exit 1; }
 echo "merge: #$PR merged at head $HEAD; new main $MAIN; re-checking it"
-"$HERE/premerge.sh" --sha "$MAIN"
+GTAO_PREMERGE_CACHE=0 "$HERE/premerge.sh" --sha "$MAIN"

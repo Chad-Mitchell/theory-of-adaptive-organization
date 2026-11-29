@@ -1,0 +1,9 @@
+sample: 38 arm A tasks (n = 3, 4; embedded plus every 10th random start)
+replay J equals committed jrsat_A.json J exactly: 38 of 38
+n=3 first solve: 16 calls; status counts {(0, 'Optimization terminated successfully'): 13, (9, 'Iteration limit reached'): 3}; nit min/median/max 63/152/400; nfev median 2086
+n=3 polish: 16 calls; status counts {(0, 'Optimization terminated successfully'): 16}; nit min/median/max 3/67/175; nfev median 921
+n=3 CPU per task (both calls) min/median/max 0.13/0.23/0.59 s
+n=4 first solve: 22 calls; status counts {(0, 'Optimization terminated successfully'): 2, (9, 'Iteration limit reached'): 20}; nit min/median/max 89/400/400; nfev median 10243
+n=4 polish: 22 calls; status counts {(0, 'Optimization terminated successfully'): 11, (9, 'Iteration limit reached'): 11}; nit min/median/max 29/400/400; nfev median 10220
+n=4 CPU per task (both calls) min/median/max 0.60/1.40/1.59 s
+tasks with an SLSQP call stopped at maxiter (status 9): 23

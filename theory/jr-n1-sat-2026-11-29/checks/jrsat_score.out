@@ -1,0 +1,33 @@
+reference (closed form, recomputed): G=1e+04 w/G=1.0 eps*=2.001344e-04 J2=11.206055634 E2=rho2=0.081265
+arm A: 374 tasks, 371 admissible, 0 recorded task exceptions (inadmissible, D1)
+arm C: 374 tasks, 374 admissible, 0 recorded task exceptions (inadmissible, D1)
+code gate (n=2 numeric J vs closed form): rel. gap 4.76e-16 (limit 1e-06)
+G-R (arm A): random starts within 1e-06 of each n's optimum: n=3 132, n=4 153 (need >= 5); best random J 11.206055634 vs overall 11.206055634 -> pass
+G-C (arm C, edge cap): s at the J minimum 0.4342 (need >= 0.2) -> pass
+arm A tie set (24 designs within 1e-09 of J = 11.206055634):
+  n=2 lab=[0, 1] start=-1 E4=0.081265 s=0.0000 rho4=0.081265 (0.9 rho2 = 0.073138) eps=2.0013e-04 -> HIT
+  n=2 lab=[0, 1] start=3 E4=0.081265 s=0.0000 rho4=0.081265 (0.9 rho2 = 0.073138) eps=2.0013e-04 -> HIT
+  n=2 lab=[0, 1] start=1 E4=0.081265 s=-0.0000 rho4=0.081265 (0.9 rho2 = 0.073138) eps=2.0013e-04 -> HIT
+  n=2 lab=[0, 1] start=4 E4=0.081265 s=0.0000 rho4=0.081265 (0.9 rho2 = 0.073138) eps=2.0013e-04 -> HIT
+  n=2 lab=[0, 1] start=0 E4=0.081265 s=-0.0000 rho4=0.081265 (0.9 rho2 = 0.073138) eps=2.0013e-04 -> HIT
+  n=2 lab=[0, 1] start=2 E4=0.081265 s=-0.0000 rho4=0.081265 (0.9 rho2 = 0.073138) eps=2.0013e-04 -> HIT
+  n=2 lab=[0, 1] start=5 E4=0.081265 s=-0.0000 rho4=0.081265 (0.9 rho2 = 0.073138) eps=2.0013e-04 -> HIT
+  n=2 lab=[0, 1] start=8 E4=0.081265 s=0.0000 rho4=0.081265 (0.9 rho2 = 0.073138) eps=2.0013e-04 -> HIT
+  n=2 lab=[0, 1] start=9 E4=0.081265 s=-0.0000 rho4=0.081265 (0.9 rho2 = 0.073138) eps=2.0013e-04 -> HIT
+  n=2 lab=[0, 1] start=10 E4=0.081265 s=-0.0000 rho4=0.081265 (0.9 rho2 = 0.073138) eps=2.0013e-04 -> HIT
+  n=2 lab=[0, 1] start=7 E4=0.081265 s=-0.0000 rho4=0.081265 (0.9 rho2 = 0.073138) eps=2.0013e-04 -> HIT
+  n=2 lab=[0, 1] start=6 E4=0.081265 s=-0.0000 rho4=0.081265 (0.9 rho2 = 0.073138) eps=2.0013e-04 -> HIT
+  n=2 lab=[0, 1] start=11 E4=0.081265 s=0.0000 rho4=0.081265 (0.9 rho2 = 0.073138) eps=2.0013e-04 -> HIT
+  n=2 lab=[0, 1] start=13 E4=0.081265 s=-0.0000 rho4=0.081265 (0.9 rho2 = 0.073138) eps=2.0013e-04 -> HIT
+  n=2 lab=[0, 1] start=14 E4=0.081265 s=-0.0000 rho4=0.081265 (0.9 rho2 = 0.073138) eps=2.0013e-04 -> HIT
+  n=2 lab=[0, 1] start=12 E4=0.081265 s=-0.0000 rho4=0.081265 (0.9 rho2 = 0.073138) eps=2.0013e-04 -> HIT
+  n=2 lab=[0, 1] start=15 E4=0.081265 s=-0.0000 rho4=0.081265 (0.9 rho2 = 0.073138) eps=2.0013e-04 -> HIT
+  n=2 lab=[0, 1] start=17 E4=0.081265 s=0.0000 rho4=0.081265 (0.9 rho2 = 0.073138) eps=2.0013e-04 -> HIT
+  n=2 lab=[0, 1] start=19 E4=0.081265 s=-0.0000 rho4=0.081265 (0.9 rho2 = 0.073138) eps=2.0013e-04 -> HIT
+  n=2 lab=[0, 1] start=16 E4=0.081265 s=-0.0000 rho4=0.081265 (0.9 rho2 = 0.073138) eps=2.0013e-04 -> HIT
+  n=2 lab=[0, 1] start=18 E4=0.081265 s=-0.0000 rho4=0.081265 (0.9 rho2 = 0.073138) eps=2.0013e-04 -> HIT
+  n=3 lab=[0, 1, 1] start=46 E4=0.081265 s=-0.0000 rho4=0.081265 (0.9 rho2 = 0.073138) eps=2.0013e-04 -> HIT
+  n=3 lab=[0, 1, 1] start=85 E4=0.081265 s=0.0000 rho4=0.081265 (0.9 rho2 = 0.073138) eps=2.0013e-04 -> HIT
+  n=3 lab=[0, 1, 1] start=108 E4=0.081265 s=0.0000 rho4=0.081265 (0.9 rho2 = 0.073138) eps=2.0013e-04 -> HIT
+reported, unscored: rho4 within 20% of 0.081 (DERIVATION.md:122 original line): [True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True]
+CLASS: HIT
