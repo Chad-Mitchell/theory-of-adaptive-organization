@@ -131,11 +131,13 @@ for i in "${!CHECKS[@]}"; do
   while (( $(jobs -rp | wc -l) >= JOBS )); do wait -n; done
   ST=(); [[ "$USE_CACHE" == 1 && -z "${UNTRACED[$i]:-}" ]] && mkdir -p "$WORK/trace/$i" && \
     ST=(strace -ff -xx -y -s 8192 --seccomp-bpf -qq -o "$WORK/trace/$i/t" \
-        -e trace=%file,%process,%network,getdents,getdents64,fchdir)
+        -e trace=%file,%process,%network,getdents,getdents64,fchdir,flistxattr,fgetxattr)
   # Each job runs in its own checkout of $SHA (objects shared with the reference clone, which no job touches), so
   # no job sees another's writes and the cache can read every tree path's starting state in the reference.
-  ( git clone -q --shared --no-checkout "$WORK/repo" "$WORK/job/$i/tree" && git -C "$WORK/job/$i/tree" checkout -q --detach "$SHA" \
-      || { echo "premerge: could not make the job's checkout" > "$WORK/out/$i"; echo 98 > "$WORK/out/$i.rc"; exit; }
+  ( { git clone -q --shared --no-checkout "$WORK/repo" "$WORK/job/$i/tree" &&
+      git -C "$WORK/job/$i/tree" fetch -q "$WORK/repo" "+refs/remotes/origin/*:refs/remotes/origin/*" &&
+      git -C "$WORK/job/$i/tree" checkout -q --detach "$SHA"; } > "$WORK/out/$i" 2>&1 \
+      || { echo "premerge: could not make the job's checkout" >> "$WORK/out/$i"; echo 98 > "$WORK/out/$i.rc"; exit; }
     cd "$WORK/job/$i/tree" || exit
     date +%s%N > "$WORK/out/$i.start"; s=$SECONDS
     nice -n 19 env -i "${ENVV[@]}" "TMPDIR=$WORK/job/$i/scratch" "${ST[@]}" bash -c "$c" < /dev/null > "$WORK/out/$i" 2>&1

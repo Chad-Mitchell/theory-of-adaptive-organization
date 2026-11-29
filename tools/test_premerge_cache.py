@@ -130,7 +130,7 @@ def test_failures_and_partials_are_never_stored(world):
 
 
 @pytest.mark.parametrize("checks", [
-    "echo x > ../outside.txt",                                       # a write outside the job's scratch
+    "echo x > ../../../../outside.txt",                              # a write outside the job's own folder
     "python3 -c \"import socket; socket.socket().connect_ex(('127.0.0.1', 9))\"",   # a network connection
 ])
 def test_a_job_the_tracer_cannot_account_for_always_reruns(world, checks):
@@ -182,7 +182,7 @@ def _hx(s):
 
 
 @pytest.mark.parametrize("line,problem", [
-    ('lgetxattr(%s, %s, NULL, 0) = -1 ENODATA (No data available)' % (_hx("/x"), _hx("user.a")), "unhandled syscall"),
+    ('chroot(%s) = 0' % _hx("/x"), "unhandled syscall"),
     ('inotify_add_watch(3, %s, IN_MODIFY) = 1' % _hx("/x"), "unhandled syscall"),
     ('open(%s, O_RDONLY) = 3' % _hx("rel.txt"), None),                 # relative, cwd known from the root
     ('openat(5, %s, O_RDONLY) = 3' % _hx("rel.txt"), "cannot resolve"),  # an fd strace did not name
@@ -217,3 +217,18 @@ def test_this_file_runs_untraced():
     see premerge's reuse turned off."""
     tracer = [l.split()[1] for l in open("/proc/self/status") if l.startswith("TracerPid:")][0]
     assert tracer == "0", "this test file ran under a tracer: premerge.sh ignored its untraced line"
+
+
+def test_dotdot_paths_and_a_bare_git_probe_still_allow_reuse_but_git_history_does_not(world):
+    checks = "cat sub/../a.txt && test -d .git\ngit log -1 --format=%H"
+    assert world["pre"](checks).returncode == 0
+    r = world["pre"](checks)
+    assert reused(r, "cat sub/../a.txt") and not reused(r, "git log"), r.stdout
+    world["commit"]("a.txt", "a2\n")
+    assert not reused(world["pre"](checks), "cat sub/../a.txt")
+
+
+def test_xattr_reads_are_inputs(world):
+    checks = "python3 -c \"import os; assert os.listxattr('a.txt') == []\""
+    assert world["pre"](checks).returncode == 0
+    assert reused(world["pre"](checks), "python3 -c")

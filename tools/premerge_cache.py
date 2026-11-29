@@ -99,6 +99,7 @@ class Trace:
     def __init__(self):
         self.inputs = {}
         self.writes = set()
+        self.made_symlink = False
         self.problems = []
 
     def touch(self, path, follow, obs=None, listed=False):
@@ -220,6 +221,20 @@ def _parse_pid(t, pid, ls, cwd, children, shared_fs):
                 mm = FD_TOKEN.match(args[0])
                 cur = unhex(mm.group(2)) if mm and mm.group(2) is not None else None
             continue
+        if call in ("listxattr", "llistxattr", "getxattr", "lgetxattr", "flistxattr", "fgetxattr"):
+            if call.startswith("f"):
+                mm = FD_TOKEN.match(args[0])
+                p = unhex(mm.group(2)) if mm and mm.group(2) is not None else None
+                if p is None:
+                    t.problems.append("xattr read on an unnamed fd"); continue
+                follow = True
+            else:
+                p = _str(t, args[0]); p = _resolve(t, None, p, cur) if p is not None else None
+                if p is None:
+                    continue
+                follow = not call.startswith("l")
+            t.touch(p, "xattr" if follow else "lxattr")
+            continue
         if call in ("getdents", "getdents64"):
             mm = FD_TOKEN.match(args[0])
             if mm and mm.group(2) is not None:
@@ -235,6 +250,8 @@ def _parse_pid(t, pid, ls, cwd, children, shared_fs):
             if call == "connect" and mm and res.split()[:2] == ["-1", "ENOENT"]:
                 t.touch(unhex(mm.group(1)), True, "absent"); continue   # e.g. nscd not running
             t.problems.append("network or socket use (%s)" % call); continue
+        if call in ("symlink", "symlinkat"):
+            t.made_symlink = True
         if call in ("rename", "link", "symlink"):
             for a in (args[0:2] if call != "symlink" else args[1:2]):
                 p = _str(t, a); p = _resolve(t, None, p, cur) if p is not None else None
@@ -304,6 +321,15 @@ class States:
 
     @staticmethod
     def _state(path, follow, listed):
+        if follow in ("xattr", "lxattr"):
+            fl = follow == "xattr"
+            try:
+                names = sorted(os.listxattr(path, follow_symlinks=fl))
+                return ["X", [[n, hashlib.sha256(os.getxattr(path, n, follow_symlinks=fl)).hexdigest()] for n in names]]
+            except (FileNotFoundError, NotADirectoryError):
+                return ["A"]
+            except OSError as e:
+                return ["E", errno.errorcode.get(e.errno, str(e.errno))]
         try:
             st = os.stat(path) if follow else os.lstat(path)
         except (FileNotFoundError, NotADirectoryError):
@@ -443,26 +469,43 @@ def classify(job, tr):
         return None, tr.problems[0]
     tree, jobdir = job["tree"].rstrip("/"), job["job"].rstrip("/")
     inside = lambda p: p == tree or p.startswith(tree + "/")
-    for p in list(tr.writes) + [q for q, _ in tr.inputs]:
+    # ".." inside the job's folder is resolved by text: nothing there is a symlink (the checkout has none, checked
+    # below, and a job that makes one is uncacheable), so the text and the kernel agree.
+    if tr.made_symlink and any(p.startswith(jobdir + "/") for p in tr.writes):
+        return None, "makes a symlink in its own folder"
+    def clean(p):
         if (p == jobdir or p.startswith(jobdir + "/")) and ".." in p.split("/"):
-            return None, "a path with .. in the job's folder: %s" % norm(p, job)
-    if any(p == tree + "/.git" or p.startswith(tree + "/.git/") for p in list(tr.writes) + [q for q, _ in tr.inputs]):
-        return None, "uses git metadata (the history is an input)"
+            return os.path.normpath(p)
+        return p
+    writes = {clean(w) for w in tr.writes}
+    ins = {}
+    for (q, f), e in tr.inputs.items():
+        t = ins.setdefault((clean(q), f), {"list": False, "obs": set()})
+        t["list"] |= e["list"]; t["obs"] |= e["obs"]
+    if any(".." in p.split("/") and (p == jobdir or p.startswith(jobdir + "/")) for p in list(writes) + [q for q, _ in ins]):
+        return None, "a path with .. in the job's folder"
+    gitdir = tree + "/.git"
+    for p in writes:
+        if p == gitdir or p.startswith(gitdir + "/"):
+            return None, "writes git metadata"
+    for (p, f), e in ins.items():
+        if p.startswith(gitdir + "/") or (p == gitdir and (e["list"] or f in ("xattr", "lxattr"))):
+            return None, "reads git metadata (the history is an input)"
     touched = {}
-    for w in sorted(tr.writes):
+    for w in sorted(writes):
         if inside(w):
             touched[(w, False)] = {"list": False, "obs": set()}
             continue
         if w == jobdir or w.startswith(jobdir + "/") or w in ("/dev/null", "/dev/tty", "/dev/stdout", "/dev/stderr"):
             continue
         return None, "writes outside its own folder: %s" % norm(w, job)
-    for k, e in tr.inputs.items():
+    for k, e in ins.items():
         t = touched.setdefault(k, {"list": False, "obs": set()})
         t["list"] |= e["list"]
         t["obs"] |= e["obs"]
     st = States()
     inputs = []
-    for (p, follow), e in sorted(touched.items()):
+    for (p, follow), e in sorted(touched.items(), key=lambda kv: (kv[0][0], str(kv[0][1]))):
         if inside(p):
             n = norm(p, job)
             inputs.append([n, follow, e["list"], st.state(denorm(n, job), follow, e["list"])])
@@ -474,19 +517,20 @@ def classify(job, tr):
             continue
         if pk is False:
             return None, "reads a process path that can reach files: %s" % p
+        sf = follow in (True, "xattr")
         try:
-            before = os.stat(p) if follow else os.lstat(p)
+            before = os.stat(p) if sf else os.lstat(p)
         except OSError:
             before = None
         s = st.state(p, follow, e["list"])
         try:
-            after = os.stat(p) if follow else os.lstat(p)
+            after = os.stat(p) if sf else os.lstat(p)
         except OSError:
             after = None
         sig = lambda x: x and (x.st_dev, x.st_ino, x.st_size, x.st_mtime_ns, x.st_ctime_ns)
         if sig(before) != sig(after):
             return None, "input changed while recording: %s" % norm(p, job)
-        if s[0] in ("F", "L") or (s[0] == "D" and len(s) == 3):
+        if s[0] in ("F", "L", "X") or (s[0] == "D" and len(s) == 3):
             if after.st_ctime_ns >= job["start_ns"] - MARGIN_NS:
                 return None, "input changed during the job: %s" % norm(p, job)
         for o in e["obs"]:
@@ -497,16 +541,19 @@ def classify(job, tr):
 
 
 def reference_clean(repo):
+    """The reference checkout is untouched and holds no symlink (so ".." in a job's tree resolves by text)."""
     r = subprocess.run(["git", "-C", repo, "status", "--porcelain", "--ignored", "--untracked-files=all"],
                        capture_output=True, text=True)
-    return r.returncode == 0 and r.stdout == ""
+    ls = subprocess.run(["git", "-C", repo, "ls-files", "-s"], capture_output=True, text=True)
+    return (r.returncode == 0 and r.stdout == "" and ls.returncode == 0
+            and not any(l.startswith("120000 ") for l in ls.stdout.splitlines()))
 
 
 def record(cache, jobs, sha, pr):
     sv = strace_version()
     stored = 0
     if jobs and not reference_clean(jobs[0]["repo"]):
-        print("premerge cache: the reference checkout changed during the run; nothing stored")
+        print("premerge cache: the reference checkout changed during the run or holds a symlink; nothing stored")
         return
     for job in jobs:
         if job.get("trace") is None or job["rc"] != 0 or job["partial"]:
