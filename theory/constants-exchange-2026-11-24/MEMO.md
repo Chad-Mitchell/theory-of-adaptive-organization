@@ -37,7 +37,7 @@ Scores are the locked rule applied by `dimension_check.py`. The stored run is `d
 | Term | Bridge | Constant | Combination | Score |
 |---|---|---|---|---|
 | Memory erasure | Landauer (`SCALE_ENDS.md:23`) | \(k_B\) | \(k_B T\times\) nats | pass (A) |
-| Ongoing memory heat | Horowitz–Esposito (`CORE.md:70`) | \(k_B\) | \(k_B T\times\) (nats/time) | pass (A) |
+| Ongoing memory heat | Horowitz–Esposito; for diffusions Allahverdyan–Janzing–Mahler, Horowitz–Sandberg (`CORE.md:70`) | \(k_B\) | \(k_B T\times\) (nats/time) | pass (A) |
 | Tracking floors | CT7, OU, telegraph (`THEORY.md:295`, `CORE.md:90`, `CORE.md:94`) | \(k_B\) | \(k_B T\times\) (world rate) | pass (A) |
 | Clock | TUR, Barato–Seifert (`CLOCK_TERM_2026-11-23.md:35`) | \(k_B\) | \(k_B T\times(\omega'^2/D)\) | pass (A) |
 | Speed, mean energy | Margolus–Levitin (`SCALE_ENDS.md:169`) | \(\hbar\) | \(\hbar/(E-E_0)\) | (B) given an imported \(E-E_0\), labeled INPUT; as the tracking term's own time, F3 |

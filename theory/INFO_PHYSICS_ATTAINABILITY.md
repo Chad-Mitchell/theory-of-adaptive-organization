@@ -126,7 +126,7 @@ Duncan's theorem is not this bound. It is the mutual-information rate between th
 
 *Proof.* The equilibrium force is \(F_X=-X/v\), the mobility satisfies \(D_X=av\), and the drift is \(D_X F_X\). The Stratonovich power into the signal is \(D_X\mathbb{E}[F_X^2]+D_X\partial_X F_X\). The first term is \(av\cdot\mathbb{E}[X^2]/v^2=a\). The second is \(av\cdot(-1/v)=-a\). The sum is zero. The force does not depend on \(M\), which is A-X. ∎
 
-Horowitz and Esposito then put the memory-bath heat at least at \(kT\,L\), hence at least at \(kT\,R(\varepsilon)\), for every bipartite memory whose entropy flow is the one their theorem bounds. That implication is theirs. The linear family in §4 does not rely on it: the Sekimoto heat is computed directly and shown to lie above \(L\).
+The subsystem second law (Horowitz and Esposito 2014; for diffusions Allahverdyan, Janzing and Mahler 2009; Horowitz and Sandberg 2014) then puts the memory-bath heat at least at \(kT\,L\), hence at least at \(kT\,R(\varepsilon)\), for every bipartite memory whose entropy flow is the one their theorem bounds. That implication is theirs. The linear family in §4 does not rely on it: the Sekimoto heat is computed directly and shown to lie above \(L\).
 
 ## 4. One linear degree of freedom meets the floor
 
@@ -220,7 +220,7 @@ Bo, Del Giudice, and Celani bound that unused past information by extra entropy 
 
 ## 6. Other implementations
 
-**Nonlinear potentials.** Proposition AT-learn is strict unless the conditional is Gaussian with constant variance. A fast equilibrium in a non-quadratic potential has a non-Gaussian conditional, so its learning rate lies above \(R\) of its own MMSE, and the Horowitz–Esposito inequality puts the heat at least there. **NUMERICAL.** A fast equilibrium in \(V=(m-x)^4/(4\,w^4)\) at \(w=0.45\), \(v=1\), on the grid in the checks, has MMSE \(0.120383\), Fisher information \(11.019370\), and \(1/\mathrm{MMSE}=8.306810\). The learning rate is \(10.019370\), against the Kalman rate \(7.306810\) of that error. The check locks the sign of the excess, not these digits as a closed form.
+**Nonlinear potentials.** Proposition AT-learn is strict unless the conditional is Gaussian with constant variance. A fast equilibrium in a non-quadratic potential has a non-Gaussian conditional, so its learning rate lies above \(R\) of its own MMSE, and the subsystem inequality (Horowitz–Esposito; for diffusions Allahverdyan, Janzing and Mahler 2009; Horowitz and Sandberg 2014) puts the heat at least there. **NUMERICAL.** A fast equilibrium in \(V=(m-x)^4/(4\,w^4)\) at \(w=0.45\), \(v=1\), on the grid in the checks, has MMSE \(0.120383\), Fisher information \(11.019370\), and \(1/\mathrm{MMSE}=8.306810\). The learning rate is \(10.019370\), against the Kalman rate \(7.306810\) of that error. The check locks the sign of the excess, not these digits as a closed form.
 
 **Several degrees of freedom.** The Fisher bound uses the conditional of \(X\) given the whole memory state. Extra coordinates can lower the conditional variance, which raises \(R\), or they can sit at equilibrium and add nothing. They do not open a heat below \(kT\,R(\varepsilon)\). **NUMERICAL.** Embedding the shrunk spring at \(\lambda=10^4\), \(\varepsilon=0.2\), next to an equilibrium second coordinate, gives total heat \(4.00200100\), equal to the one-coordinate heat. Thirty other stable two-memory linear systems, drawn from the box in the checks, all sit above their own learning rate. The closest heat in that draw is \(1.615570\) times the Kalman rate of its conditional error. The draw is not a minimization. The minimizing design is the one coordinate of §4.
 
@@ -282,7 +282,7 @@ The shape is the one a Carnot quantity has inside its class: a floor fixed by th
 
 ## 9. What this note adds
 
-The memory-bath inequality \(\dot Q\ge kT\,L\) is Horowitz and Esposito. The learning-rate form on a sensor is Barato, Hartich, and Seifert (2014). The capacity-1 tradeoff is Hartich, Barato, and Seifert (2016). Duncan is the path mutual information. Bo, Del Giudice, and Celani bound information about the sensory past beyond the present. Mitter and Newton (2005) is the analogy in §2. Sandberg, Delvenne, Newton, and Mitter (2014) are the \(2kT\) transfer-entropy cost of a state that keeps the path. None of those is redone.
+The memory-bath inequality \(\dot Q\ge kT\,L\) is Horowitz and Esposito, and for diffusions Allahverdyan, Janzing and Mahler 2009; Horowitz and Sandberg 2014. The learning-rate form on a sensor is Barato, Hartich, and Seifert (2014). The capacity-1 tradeoff is Hartich, Barato, and Seifert (2016). Duncan is the path mutual information. Bo, Del Giudice, and Celani bound information about the sensory past beyond the present. Mitter and Newton (2005) is the analogy in §2. Sandberg, Delvenne, Newton, and Mitter (2014) are the \(2kT\) transfer-entropy cost of a state that keeps the path. None of those is redone.
 
 What this note adds:
 

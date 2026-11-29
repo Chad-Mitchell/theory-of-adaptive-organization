@@ -36,7 +36,7 @@ axc.text(0.012, 0.5, "THE COST", fontsize=12, fontweight="bold", color=NAVY, va=
 axc.text(0.098, 0.5, "J = heat + w\u00b7E[loss],  cap: P(ruin) \u2264 \u03b5", fontsize=12.4, color=NAVY, va="center",
          transform=axc.transAxes, fontweight="bold")
 axc.text(0.41, 0.5,
-         "Heat \u2265 kT \u00d7 the rate the memory learns its world: KNOWN for bipartite jump processes, PROVED (in-model) for additive-noise diffusions.\n"
+         "Heat \u2265 kT \u00d7 the rate the memory learns its world: KNOWN for bipartite jump processes and additive-noise diffusions (re-derived in-model).\n"
          "REP-R1 (axioms A1\u2013A7, \u22653 essential coordinates) proves only that a continuous representing cost is an additive price sum.\n"
          "In a world it does not steer, memory pays only by cutting decision loss or keeping the system inside the ruin cap. w and the cap are assumed.",
          fontsize=7.2, color=NAVY, va="center", transform=axc.transAxes, linespacing=1.35)
@@ -141,8 +141,8 @@ def sbox(x0, wdt, color, tag, text):
 
 sbox(0.03, 0.335, GREEN, "GENERAL (scope: ledger header)",
      "REP-R1: additive price sum (A1\u2013A7). Heat \u2265 kT \u00d7 information flow\n"
-     "(KNOWN for jump processes; PROVED in-model for diffusions).\n"
-     "Stakes up \u2192 judgment not down (ruin cap slack). A cut screens.")
+     "(KNOWN for jump processes and diffusions; re-derived in-model).\n"
+     "Stakes up \u2192 judgment not down (ruin slack); a cut screens: KNOWN.")
 sbox(0.375, 0.305, BLUE, "WORKED-CLASS-ONLY (curve, panels)",
      "Equilibrium OU signals or a Gaussian field;\n"
      "mean-square error; memory does not move the\n"

@@ -1,6 +1,6 @@
 # The master picture: one cost of judgment, in time and in space
 
-`figures/master_curve.png` (16:9), drawn by `figures/master_curve.py` from `figures/master_curve_math.py` and `figures/master_curve_params.py`. Every plotted or printed number is recomputed by `figures/master_curve_checks.py` (run at `nice -n 19`; FAILS 0). First drawn 22 November 2026 from `main` at `5c36ee4`; redrawn 27 November 2026 to match the current front page: the floor's status (KNOWN for jump processes, PROVED (in-model) for diffusions), the judgment line of `README.md`, the swarm rule, the area cap (T62), and scope labels (GENERAL, WORKED-CLASS-ONLY, SYNTHESIS; defined in the scope header of `measurement/CLAIM_MAP_v2.md`). Relabelled the same day after the review of PR #297: T62 is WORKED-CLASS-ONLY (class AL), and the swarm panel is a SYNTHESIS. `THEORY.md` is not edited. The hypothesis sentence is copied byte for byte and checked against README, CORE, and THEORY.
+`figures/master_curve.png` (16:9), drawn by `figures/master_curve.py` from `figures/master_curve_math.py` and `figures/master_curve_params.py`. Every plotted or printed number is recomputed by `figures/master_curve_checks.py` (run at `nice -n 19`; FAILS 0). First drawn 22 November 2026 from `main` at `5c36ee4`; redrawn 27 November 2026 to match the current front page: the floor's status (relabelled 29 November 2026: KNOWN for jump processes and for diffusions, re-derived in-model; it read PROVED (in-model) for diffusions before the credit fix), the judgment line of `README.md`, the swarm rule, the area cap (T62), and scope labels (GENERAL, WORKED-CLASS-ONLY, SYNTHESIS; defined in the scope header of `measurement/CLAIM_MAP_v2.md`). Relabelled the same day after the review of PR #297: T62 is WORKED-CLASS-ONLY (class AL), and the swarm panel is a SYNTHESIS. `THEORY.md` is not edited. The hypothesis sentence is copied byte for byte and checked against README, CORE, and THEORY.
 
 **The law of adaptive organization (hypothesis): strongly selected systems minimize the cost of judgment.**
 
@@ -18,7 +18,7 @@ From `theory/GENERAL_FORM_PHYSICS_2026-11-22.md` §5 (lines 84–87): blind when
 |---|---|---|
 | Hypothesis sentence | README.md:7, CORE.md:7, THEORY.md:41 (27 Nov) | hypothesis |
 | J = heat + w·E[loss], P(ruin) ≤ ε | README.md:17; theory/GENERAL_FORM_PHYSICS_2026-11-22.md:26 | worked class (physics-grounded); w and cap assumed (GFP:155–158) |
-| heat ≥ kT × learning rate: KNOWN for bipartite jump processes, PROVED (in-model) for additive-noise diffusions | README.md:13 (27 Nov); GFP:21, GFP:29, GFP:56–64 (IP11) | KNOWN / PROVED (in-model) |
+| heat ≥ kT × learning rate: KNOWN for bipartite jump processes and additive-noise diffusions (re-derived in-model) | README.md:13 (29 Nov); GFP:21, GFP:29, GFP:56–64 (IP11); credits in CORE.md:19 and :70 | KNOWN (Horowitz–Esposito 2014, Hartich–Barato–Seifert 2014; Allahverdyan–Janzing–Mahler 2009, Horowitz–Sandberg 2014), re-derived in-model |
 | Memory pays only by cutting decision loss or keeping the system inside the ruin cap, in a world it does not steer | README.md:5 (27 Nov); THEORY.md CT2, CT4, CT5, CT9 | PROVED (in-model) |
 | REP-R1: under A1–A7, ≥3 essential coordinates, a continuous representing cost is an additive price sum, and only that | README.md:29 (27 Nov); theory/REPRESENTATION.md:19 | GENERAL |
 | Curve: x ≤ 1 blind, 2√x − 1 above; error v/√x | GFP:84–87 | worked class (IP11) |
@@ -33,9 +33,9 @@ From `theory/GENERAL_FORM_PHYSICS_2026-11-22.md` §5 (lines 84–87): blind when
 | Field: heat ∝ volume at per-site error; 13 per site, 13·n² | HOLOGRAPHIC_2026-11-22.md:21, :130 | worked class (T41) |
 | Named cut: ≈13.61 per cut site, bound 13 (217.693 vs 208 at n = 16) | HOLOGRAPHIC_2026-11-22.md:17, :130; recomputed with that note's checker functions | worked class (T41) |
 | Boundary: blanket suffices for decisions outside a region; interior not | BOUNDARY_SUFFICIENCY_2026-11-22.md:13, :19, :39 | worked class (T44, Gaussian field) |
-| General: heat ≥ kT × information flow (bipartite chains, additive-noise diffusions) | README.md:30 (27 Nov); GENERALITY_2026-11-22.md:17 | GENERAL |
-| General: stakes up → judgment not down (fixed menu, ruin slack) | README.md:31 (27 Nov) | GENERAL |
-| General: a factorizing cut screens | README.md:32 (27 Nov) | GENERAL |
+| General: heat ≥ kT × information flow (bipartite chains, additive-noise diffusions) | README.md:30 (29 Nov); GENERALITY_2026-11-22.md:17, :70 | GENERAL; KNOWN, re-derived in-model |
+| General: stakes up → judgment not down (fixed menu, ruin slack) | README.md:31 (29 Nov) | GENERAL; KNOWN (Topkis 1978; Milgrom–Shannon 1994), proved again in-model |
+| General: a factorizing cut screens | README.md:32 (29 Nov) | GENERAL; KNOWN (Dawid 1979; Pearl 1988; Lauritzen 1996), proved again in-model |
 | Where real systems sit: not measured; none shown to qualify | README.md:11 (27 Nov) | hypothesis |
 
 ## Considered and not used
