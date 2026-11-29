@@ -1,0 +1,12 @@
+# Python packages for the checks in README.md, "How to check it" (Python 3.13).
+# These are the versions under which the full gate (tools/premerge.sh) passed on 29 November 2026.
+# tools/check_figures.py rebuilds figures/master_curve.png byte for byte, so its pass depends on the matplotlib version.
+numpy==2.5.5
+scipy==1.18.1
+sympy==1.14.0
+mpmath==1.3.0
+matplotlib==3.11.2
+networkx==3.7
+pytest==9.1.1
+# Optional: pycddlib (module cdd). Without it the tests in tools/test_conjecture_c_round12.py skip.
+# Scripts under records/ may also need pandas, statsmodels, lifelines or numba; they are not part of the gate.

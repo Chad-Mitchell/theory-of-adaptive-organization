@@ -10,7 +10,7 @@ Sat 2026-11-14 ET. These are ranked by danger. Citations and DOIs are in `LITMAP
   - **stigmergy and niche construction as "outsourced memory"**: rule 6 and T4's territory;
   - **environment stabilization as a public good that free riders invade unless it is monopolized**. That cuts against rule 6's "no one in charge".
 - **Around it:** Flack 2012 and 2017 (slow variables, coarse-graining, levels from collective estimation) and Krakauer et al. 2020 (the information theory of individuality). Together these cover much of "levels as shared slow memory".
-- **Exposure:** a referee from SFI would say GTAO's √ law, cost of memory, outsourced memory and level story are already published.
+- **Exposure:** a referee from SFI would say GTAO's √ scaling rule, cost of memory, outsourced memory and level story are already published.
 - **What survives** (see PRIOR_ART):
   - the √N fade with N depositors (T4);
   - the T3a threshold;
@@ -47,7 +47,7 @@ These already say "fast learns, slow remembers" and give geometric spacing:
 - Shankar & Howard 2013 (log-spaced bins optimal for power-law signals: the closest to T7b);
 - Murray 2014 (cortical timescale hierarchy).
 
-**T7b's iff, and the 2/3 law, are the only new parts.** Shankar & Howard is a near-miss threat to the "iff" direction.
+**T7b's iff, and the 2/3 scaling rule, are the only new parts.** Shankar & Howard is a near-miss threat to the "iff" direction.
 
 ### A5. Freeze-or-hold and judgment.
 - Freeze-or-hold: Bateson 1963 (somatic vs genetic change economy); Waddington 1953 (genetic assimilation); Ashby's ultrastability; Hannan & Freeman 1984; Kirkpatrick 2017 and Dohare 2024 (plasticity loss).

@@ -116,3 +116,7 @@
 ## 10. Wording rules that still apply
 
 Say **theory**, never "theory of everything". Use "law" only inside the hypothesis sentence or in a prior-art or physics name. Never say "solved". Say **cost**, not "bill". Call a prediction error a **miss**. The gate statuses (`PROXY-FAIL`, `SIM-FAIL`, `NOT A TEST`, `INCONCLUSIVE`, `FIELD-FAIL`) stay as gate classifications (`PROCESS.md` §2).
+
+## 11. Independent read
+
+An **independent read** (also written "independently read", "independently reviewed" or "independent review") is a read of a change by an AI agent session that did not write it. The reader sessions are of the same family as the author sessions: separate sessions, not a different kind of reviewer. A reader works from a fresh clone, re-derives or re-runs what the change claims, and returns PASS or BLOCK with file:line cites; the committed records are in `records/reviews/`. It is not human peer review. No human expert has reviewed the theory yet (`README.md`, row T16), and as of 29 November 2026 the repository holds no record of a line-by-line read by Chad. A gate read or self-check by the author's own session is not an independent read.

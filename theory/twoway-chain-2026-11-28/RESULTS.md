@@ -71,7 +71,7 @@ Linear-Gaussian, full free state (S-INFO, `PREREG.md:13` and `:38`), drag heat q
 
 ## Independent read (28 Nov 2026) and corrections
 
-The independent math read of head `9bbe46c9` (`/workspace/reviews/twoway-reader.md`) re-derived every bar and number and returned BLOCKERS on wording. Corrections made in the commit that follows it:
+The independent math read of head `9bbe46c9` (`records/reviews/pr317_2026-11-28/READER.md`, which also holds the recheck PASS at `f90ee243`) re-derived every bar and number and returned BLOCKERS on wording. Corrections made in the commit that follows it:
 
 - **B1.** The mid-band limit of arm F is \(\tfrac12\operatorname{arcsinh}\sqrt\theta\), not \(\tfrac12\ln(2\sqrt\theta)\) for \(\theta>1/4\) and \(\sqrt\theta/2\) below. I re-ran the reader's roots to \(n=8191\) and agree. It is derived at leading order in \(1/n\) (`DERIVATION.md` section 2) and observed numerically; it is not proved. The "converging from above" reading of 1.080, 1.065, 1.056 is withdrawn: those come from a different pole at each \(n\). Row `TWOWAY-LOGLIMIT-1`.
 - **B2.** No upkeep price on an actuator means \(J_D\le J_E\) by construction; the cost comparison is a gap size, not a choice by \(J\).

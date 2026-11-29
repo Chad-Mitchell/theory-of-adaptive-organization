@@ -44,7 +44,7 @@
 
 ## D6. Corrections after the independent read of PR #321 (28 November 2026, evening)
 
-The independent reader (head `8a19887`, `/workspace/reviews/pr321-reader.md`) blocked on three false or inconsistent statements inside PROVED or KNOWN items. No bar, seed or scored value changed; the locked run and its outputs are untouched.
+The independent reader (head `8a19887`, `records/reviews/pr321_2026-11-28/READER.md`) blocked on three false or inconsistent statements inside PROVED or KNOWN items. No bar, seed or scored value changed; the locked run and its outputs are untouched.
 
 - **B1 (N1 gluing).** The text had P and Q swapped against its own proof. Now \(P-Q=c(u)-d(y)\), \(\Phi=P+d(y)=Q+c(u)\); `Nesting.lean` `glue_potential` and `glue_potential_eq` were restated to match (U moves with P, Y moves with Q) and recompiled in `/tmp/gtao-lean`; axioms unchanged (`checks/lean_axioms.out`).
 - **B2 (Theorem N item 2).** "Nash and the joint optimum coincide" and "convex in each design gives minimizers" are dropped. The proof gives: every minimizer of \(\Phi\) is a Nash point, and the Nash set does not depend on \(\omega\). Counterexample \((xy-1)^2\). Restated in `NESTING.md` (item 2, the proof, "Two accountings"), the ledger rows NEST-TOPDOWN and NEST-SHARES, and the hall-monitor note R1.
