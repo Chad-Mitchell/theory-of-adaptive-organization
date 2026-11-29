@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# premerge: untraced   (the build writes /tmp/gtao-lean, so its PASS is never reused; tracing would only slow it)
 """Build the Lean 4 formalization on the commit under test.
 
 The build runs only in the dedicated checkout at /tmp/gtao-lean (or
