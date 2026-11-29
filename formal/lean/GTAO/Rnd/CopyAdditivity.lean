@@ -47,22 +47,22 @@ theorem average_slice {μ ι : Type*} [Fintype μ] {ΩA : Set VA} {ΩB : Set VB}
     ∑ w ∈ s, p w * M.e m a (ω w) = M.e m a (∑ w ∈ s, p w • ω w) := by
   simp [map_sum, map_smul, smul_eq_mul]
 
-/-- The bookkeeping that ends the argument: if `I(W₁W₂;M) = I(W₁;M) + Σ p(w₁) I(W₂;M | W₁=w₁)`, each
-term is at most `c`, and `p` is a probability vector, then `I(W₁W₂;M) ≤ 2c`. -/
-theorem chain_bound {ι : Type*} (s : Finset ι) (p I2 : ι → ℝ) (I12 I1 c : ℝ)
-    (hchain : I12 = I1 + ∑ w ∈ s, p w * I2 w) (h1 : I1 ≤ c) (h2 : ∀ w ∈ s, I2 w ≤ c)
-    (hp : ∀ w ∈ s, 0 ≤ p w) (hsum : ∑ w ∈ s, p w = 1) : I12 ≤ 2 * c := by
-  have : ∑ w ∈ s, p w * I2 w ≤ ∑ w ∈ s, p w * c :=
+/-- The bookkeeping that ends the argument: if `I(W₁W₂;M) = I(W₁;M) + Σ p(w₁) I(W₂;M | W₁=w₁)`, the
+first term is at most `c1` and each conditional at most `c2`, then `I(W₁W₂;M) ≤ c1 + c2`. -/
+theorem chain_bound {ι : Type*} (s : Finset ι) (p I2 : ι → ℝ) (I12 I1 c1 c2 : ℝ)
+    (hchain : I12 = I1 + ∑ w ∈ s, p w * I2 w) (h1 : I1 ≤ c1) (h2 : ∀ w ∈ s, I2 w ≤ c2)
+    (hp : ∀ w ∈ s, 0 ≤ p w) (hsum : ∑ w ∈ s, p w = 1) : I12 ≤ c1 + c2 := by
+  have : ∑ w ∈ s, p w * I2 w ≤ ∑ w ∈ s, p w * c2 :=
     sum_le_sum fun w hw => mul_le_mul_of_nonneg_left (h2 w hw) (hp w hw)
   rw [← sum_mul, hsum, one_mul] at this
   linarith
 
-/-- The lower-bound bookkeeping, used for the cheapest classical preparation: if each term is at least `c`
-and `p` is a probability vector, then `I(W₁W₂;C) ≥ 2c`. -/
-theorem chain_bound_ge {ι : Type*} (s : Finset ι) (p I2 : ι → ℝ) (I12 I1 c : ℝ)
-    (hchain : I12 = I1 + ∑ w ∈ s, p w * I2 w) (h1 : c ≤ I1) (h2 : ∀ w ∈ s, c ≤ I2 w)
-    (hp : ∀ w ∈ s, 0 ≤ p w) (hsum : ∑ w ∈ s, p w = 1) : 2 * c ≤ I12 := by
-  have : ∑ w ∈ s, p w * c ≤ ∑ w ∈ s, p w * I2 w :=
+/-- The lower-bound bookkeeping, used for the cheapest classical preparation: if the first term is at least
+`c1` and each conditional at least `c2`, then `I(W₁W₂;C) ≥ c1 + c2`. -/
+theorem chain_bound_ge {ι : Type*} (s : Finset ι) (p I2 : ι → ℝ) (I12 I1 c1 c2 : ℝ)
+    (hchain : I12 = I1 + ∑ w ∈ s, p w * I2 w) (h1 : c1 ≤ I1) (h2 : ∀ w ∈ s, c2 ≤ I2 w)
+    (hp : ∀ w ∈ s, 0 ≤ p w) (hsum : ∑ w ∈ s, p w = 1) : c1 + c2 ≤ I12 := by
+  have : ∑ w ∈ s, p w * c2 ≤ ∑ w ∈ s, p w * I2 w :=
     sum_le_sum fun w hw => mul_le_mul_of_nonneg_left (h2 w hw) (hp w hw)
   rw [← sum_mul, hsum, one_mul] at this
   linarith
