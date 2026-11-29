@@ -16,7 +16,7 @@ The repo is honest to a fault: no "law", no "theory of everything" outside negat
 | CLAIM_MAP status spot check (N7, N13, N16, N24–N35, J3, J6, J9, J16, K4, K12, K13, H2, H9, H11, H12, H17–H19, M2, G13, G15) | Every status quoted in README/THEORY/BRIEF/BOOKENDS matches CLAIM_MAP |
 | Wording scan: "law", "theory of everything" in README, THEORY, BRIEF, STATUS, BOOKENDS | Every use is a negation ("not a law", "not a theory of everything"), the second law, a conservation law, or "power law"/"the world's law" (a statistical law of the process) |
 | Withdrawn L^{2/3} | Every occurrence is marked withdrawn: README:71, THEORY:43/:141/:549, BOOKENDS:79/:306/:374, theory/THEOREMS.md:197 (struck through) |
-| Privacy scan of 1,514 tracked files: emails, phones, keys/tokens, street addresses, abs paths, Nelnet/StudentAid/loans/finance, family names, health, Looper content | Clean. See "Privacy" below |
+| Privacy scan of 1,514 tracked files: emails, phones, keys/tokens, street addresses, abs paths, [private terms redacted 29 Nov 2026] | Clean. See "Privacy" below |
 | X handle in README:3 | `@torusflow` matches the authenticated X account (read-only `get_users_me`) |
 
 ## BLOCKERS
@@ -95,7 +95,7 @@ I checked README, THEORY (status block, §0, §1, §2.3, §6, §8, §8b), BRIEF,
 No findings. Details:
 - Emails in file content are only `research@example.invalid` and `box@example.invalid` placeholders (e.g. tests/F1/DATA.md:19). The `*@np.linalg` and `*@users.noreply.github.com` strings are code and bot noreply addresses.
 - No phone numbers, street addresses, tokens, API keys, private keys, `/home/`, `/Users/` or `C:\Users` paths.
-- Matches for "Nelnet", "StudentAid", "student loan", "Laura", spouse, family or finances: none. The word hits were all technical ("token" in dataset names; "paypal" in a GitHub repo name in a data list).
+- Matches for [private terms redacted 29 Nov 2026]: none. The word hits were all technical ("token" in dataset names; "paypal" in a GitHub repo name in a data list).
 - Looper: README.md:118 says no Looper code, store contents or personal data. In the tree, Looper appears only as aggregate counts in reviews/night2/SELF/RESULTS.md:11–14 ("98 items", "264 versions", "1,201 commits"; "Aggregate statistics only; no personal content"). reviews/night2/SELF/explore_postlock.json holds generic discard-reason strings, including "A historical excerpt. It does not change a later cue about Chad's life beyond the store." No store text. The DRIFT1 person arm is redacted (tests/DRIFT1/REDACTION.md). README.md:118 is accurate, but "store contents" is a slightly strong negative given the aggregate stats. Fine if Chad is fine with them.
 - Commit metadata: Chad Mitchell / Chad-Mitchell with chad39@gmail.com and the GitHub noreply address, plus `box <box@localhost>`. No other identities.
 - No raw clinical, survey-microdata or email corpora tracked (no Enron, PIAAC, glucose data files). tests/README.md says so.

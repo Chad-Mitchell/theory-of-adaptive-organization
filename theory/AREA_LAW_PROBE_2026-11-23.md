@@ -86,7 +86,7 @@ The method is the same as everywhere: write the cost, find its minimum, and read
 J=\dot Q_M+w\,\mathbb{E}[\ell]\qquad\text{subject to}\qquad P(\mathrm{ruin})\le\varepsilon_{\mathrm{ruin}}.
 \]
 
-Under a memory/world split and local detailed balance, or the Einstein relation for additive-noise diffusions, \(\dot Q_M\ge kT\,\dot I_M\) in a steady state or a long-run average, with \(\dot I_M\) the *net* learning rate of the memory's own transitions (**KNOWN** for bipartite jumps, Horowitz and Esposito 2014; **PROVED (in-model)** for additive-noise diffusions; the bound is on net flow, not unsigned traffic, T59–T60).
+Under a memory/world split and local detailed balance, or the Einstein relation for additive-noise diffusions, \(\dot Q_M\ge kT\,\dot I_M\) in a steady state or a long-run average, with \(\dot I_M\) the *net* learning rate of the memory's own transitions (**KNOWN** for bipartite jumps, Horowitz and Esposito 2014; **KNOWN** for additive-noise diffusions, Allahverdyan, Janzing and Mahler 2009; Horowitz and Sandberg 2014, and re-derived in-model as EQ-heat (credit added 29 Nov 2026); the bound is on net flow, not unsigned traffic, T59–T60).
 
 Two different information quantities have to be kept apart. Mixing them is the likely place for a false yes.
 

@@ -14,7 +14,7 @@ Reproduced: `python3 tools/check_consistency.py` RESULT: PASS (FAIL 0; advisory 
 
 **B1. A committed review names `/workspace/looper`.** `reviews/pr111_map_2026-11-20/REVIEW28.md:3`.
 
-The sentence is otherwise just the reviewer's setup ("fresh clone … nothing pushed … compute at nice 19"), but it includes "`/workspace/looper` untouched". That is Looper content in a public repository. The PR body already flags the mention and says nothing was stripped. The checklist for this review is that committed reviews contain no private/Looper/personal content. I found no other Looper, Nelnet, personal, or credential material in the added review files (the Crossref scripts use the placeholder `mailto:none@example.com`, which is fine).
+The sentence is otherwise just the reviewer's setup ("fresh clone … nothing pushed … compute at nice 19"), but it includes "`/workspace/looper` untouched". That is Looper content in a public repository. The PR body already flags the mention and says nothing was stripped. The checklist for this review is that committed reviews contain no private/Looper/personal content. I found no other Looper, [private terms redacted 29 Nov 2026], personal, or credential material in the added review files (the Crossref scripts use the placeholder `mailto:none@example.com`, which is fine).
 
 Fix: delete the Looper path phrase from that one sentence. Do not add a substitute that still names the project.
 
