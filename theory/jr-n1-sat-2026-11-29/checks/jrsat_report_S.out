@@ -1,0 +1,12 @@
+arm S: 2992 tasks, interrupted=False , cpu 2068s
+G=1e+02 w/G=0.3: adm 373/374, exceptions 0; J2=4.328494401 E2=rho2=0.068068; J min 4.328494401; tie set 21 (n [2, 3]); s in [-8.05e-09, 2.22e-07]; rho4 in [0.068068, 0.068068] (0.9 rho2 0.061261); best-J gap to J2 by n: n=2 -4.10e-16, n=3 +2.11e-10, n=4 +8.60e-09
+G=1e+02 w/G=1.0: adm 374/374, exceptions 0; J2=6.362962902 E2=rho2=0.163522; J min 6.362962902; tie set 20 (n [2, 3]); s in [-7.64e-08, 9.20e-08]; rho4 in [0.163522, 0.163522] (0.9 rho2 0.147170); best-J gap to J2 by n: n=2 -2.79e-16, n=3 +3.42e-10, n=4 +1.41e-08
+G=1e+02 w/G=3.0: adm 374/374, exceptions 0; J2=9.462823317 E2=rho2=0.310628; J min 9.462823317; tie set 22 (n [2, 3]); s in [-8.98e-08, 6.52e-08]; rho4 in [0.310628, 0.310628] (0.9 rho2 0.279565); best-J gap to J2 by n: n=2 -1.88e-16, n=3 +3.47e-10, n=4 +2.07e-08
+G=1e+04 w/G=0.3: adm 372/374, exceptions 0; J2=9.298724640 E2=rho2=0.033723; J min 9.298724640; tie set 21 (n [2]); s in [-5.64e-07, 1.87e-07]; rho4 in [0.033723, 0.033723] (0.9 rho2 0.030350); best-J gap to J2 by n: n=2 -5.73e-16, n=3 +3.21e-09, n=4 +2.65e-08
+G=1e+04 w/G=3.0: adm 370/374, exceptions 0; J2=14.305270822 E2=rho2=0.155292; J min 14.305270822; tie set 23 (n [2, 3]); s in [-1.84e-07, 4.07e-07]; rho4 in [0.155292, 0.155292] (0.9 rho2 0.139763); best-J gap to J2 by n: n=2 -3.73e-16, n=3 +4.59e-10, n=4 +1.17e-08
+G=1e+06 w/G=0.3: adm 371/374, exceptions 0; J2=13.911421517 E2=rho2=0.021244; J min 13.911421517; tie set 22 (n [2, 3]); s in [-2.75e-07, 1.79e-07]; rho4 in [0.021244, 0.021244] (0.9 rho2 0.019120); best-J gap to J2 by n: n=2 -8.94e-16, n=3 +4.27e-10, n=4 +1.85e-08
+G=1e+06 w/G=1.0: adm 373/374, exceptions 0; J2=15.815449296 E2=rho2=0.052821; J min 15.815449296; tie set 21 (n [2]); s in [-2.50e-07, 1.23e-07]; rho4 in [0.052821, 0.052821] (0.9 rho2 0.047539); best-J gap to J2 by n: n=2 -5.62e-16, n=3 +1.30e-09, n=4 +4.46e-08
+G=1e+06 w/G=3.0: adm 373/374, exceptions 0; J2=18.914073742 E2=rho2=0.102477; J min 18.914073742; tie set 20 (n [2]); s in [-1.27e-07, 8.19e-08]; rho4 in [0.102477, 0.102477] (0.9 rho2 0.092229); best-J gap to J2 by n: n=2 -1.88e-16, n=3 +1.24e-09, n=4 +2.57e-08
+w/G=0.3: rho4 vs 1/ln G over arm S points (G = 1e+02, 1e+04, 1e+06): slope 0.3218, intercept -0.0017
+w/G=1.0: rho4 vs 1/ln G over arm S points (G = 1e+02, 1e+06): slope 0.7647, intercept -0.0025
+w/G=3.0: rho4 vs 1/ln G over arm S points (G = 1e+02, 1e+04, 1e+06): slope 1.4362, intercept -0.0011

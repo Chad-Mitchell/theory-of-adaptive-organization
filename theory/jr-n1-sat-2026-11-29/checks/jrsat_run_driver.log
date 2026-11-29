@@ -1,0 +1,6 @@
+start 2026-11-29 07:59:16 EST head 63ddc7fa12920d522d0660ae9e9951cf482e0959
+arm A exit 0 at 2026-11-29 08:00:04 EST
+arm C exit 0 at 2026-11-29 08:00:36 EST
+done 2026-11-29 08:00:36 EST
+arm S start 2026-11-29 08:05:05 EST
+arm S exit 0 at 2026-11-29 08:11:46 EST
