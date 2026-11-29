@@ -316,7 +316,12 @@ class States:
         self.memo = {}
 
     def state(self, path, follow, listed):
-        k = (path, follow, listed)
+        try:   # the memo is keyed on the file's identity too, so a file that changes is hashed again
+            x = os.stat(path) if follow in (True, "xattr") else os.lstat(path)
+            sig = (x.st_dev, x.st_ino, x.st_size, x.st_mtime_ns, x.st_ctime_ns)
+        except OSError:
+            sig = None
+        k = (path, follow, listed, sig)
         if k not in self.memo:
             self.memo[k] = self._state(path, follow, listed)
         return self.memo[k]
@@ -458,7 +463,7 @@ def lookup(cache, jobs):
                 break
 
 
-def classify(job, tr):
+def classify(job, tr, st=None):
     """(inputs, None) when the job's PASS can be stored, else (None, reason).
 
     Each job runs in its own checkout (job["tree"]) of the commit under test, which nothing else touches. A path
@@ -511,7 +516,7 @@ def classify(job, tr):
         t = touched.setdefault(k, {"list": False, "obs": set()})
         t["list"] |= e["list"]
         t["obs"] |= e["obs"]
-    st = States()
+    st = st or States()
     inputs = []
     for (p, follow), e in sorted(touched.items(), key=lambda kv: (kv[0][0], str(kv[0][1]))):
         if inside(p):
@@ -563,6 +568,7 @@ def reference_clean(repo):
 def record(cache, jobs, sha, pr):
     sv = strace_version()
     stored = 0
+    st = States()      # one memo for the whole run: each library file is hashed once, not once per job
     if jobs and not reference_clean(jobs[0]["repo"]):
         print("premerge cache: the reference checkout changed during the run or holds a symlink; nothing stored")
         return
@@ -570,7 +576,7 @@ def record(cache, jobs, sha, pr):
         if job.get("trace") is None or job["rc"] != 0 or job["partial"]:
             continue
         tr = parse(job["trace"], job["tree"])
-        inputs, why = classify(job, tr)
+        inputs, why = classify(job, tr, st)
         if inputs is None:
             print("premerge cache: not stored  %-60s %s" % (job["name"][:60], why))
             continue
