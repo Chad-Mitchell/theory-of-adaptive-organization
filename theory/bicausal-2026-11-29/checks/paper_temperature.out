@@ -1,0 +1,65 @@
+CF QA = -c_A*gamma_A*(T_A*c_B*gamma_B - T_B*c_A*gamma_A)/(gamma_A + gamma_B)
+CF QB = c_B*gamma_B*(T_A*c_B*gamma_B - T_B*c_A*gamma_A)/(gamma_A + gamma_B)
+CF QA+QB = -(c_A*gamma_A - c_B*gamma_B)*(T_A*c_B*gamma_B - T_B*c_A*gamma_A)/(gamma_A + gamma_B)
+CF heat sum with kA=k(1+u), kB=k(1-u), TA=T(1+d), TB=T(1-d), Gamma=gA+gB: 4*T*k**2*u*(-d + u)/Gamma
+CF argmin over u: [d/2]  min value: -T*d**2*k**2/Gamma
+heat lam=1.0 w=10 wx=0.5 TA/TB=1.5 d=0.2000 cap-slice cA=0.99900 cB=0.83165 signedA=0.0914 A/d=0.4571 J=-2.280744 onesided dJ/d(-lnγ) A,B=3.694,-1.025
+heat lam=1.0 w=10 wx=0.5 TA/TB=2.0 d=0.3333 cap-slice cA=0.99900 cB=0.74918 signedA=0.1429 A/d=0.4287 J=-5.988067 onesided dJ/d(-lnγ) A,B=9.371,-3.005
+heat lam=1.0 w=10 wx=0.5 TA/TB=3.0 d=0.5000 cap-slice cA=0.99900 cB=0.66620 signedA=0.1999 A/d=0.3997 J=-12.155299 onesided dJ/d(-lnγ) A,B=18.68,-6.141
+heat lam=1.0 w=10 wx=1 TA/TB=1.5 d=0.2000 cap-slice cA=0.99900 cB=0.83037 signedA=0.0922 A/d=0.4609 J=-2.241398 onesided dJ/d(-lnγ) A,B=3.53,-0.8224
+heat lam=1.0 w=10 wx=1 TA/TB=2.0 d=0.3333 cap-slice cA=0.99900 cB=0.74866 signedA=0.1432 A/d=0.4297 J=-5.961868 onesided dJ/d(-lnγ) A,B=9.312,-2.92
+heat lam=1.0 w=10 wx=1 TA/TB=3.0 d=0.5000 cap-slice cA=0.99900 cB=0.66594 signedA=0.2000 A/d=0.4001 J=-12.135999 onesided dJ/d(-lnγ) A,B=18.66,-6.099
+heat lam=1.0 w=10 wx=2 TA/TB=1.5 d=0.2000 cap-slice cA=0.99900 cB=0.82794 signedA=0.0936 A/d=0.4682 J=-2.163556 onesided dJ/d(-lnγ) A,B=3.216,-0.4338
+heat lam=1.0 w=10 wx=2 TA/TB=2.0 d=0.3333 cap-slice cA=0.99900 cB=0.74763 signedA=0.1439 A/d=0.4318 J=-5.909630 onesided dJ/d(-lnγ) A,B=9.195,-2.751
+heat lam=1.0 w=10 wx=2 TA/TB=3.0 d=0.5000 cap-slice cA=0.99900 cB=0.66542 signedA=0.2004 A/d=0.4008 J=-12.097444 onesided dJ/d(-lnγ) A,B=18.61,-6.016
+heat lam=1.0 w=3 wx=1 TA/TB=1.5 d=0.2000 cap-slice cA=0.99900 cB=0.83007 signedA=0.0924 A/d=0.4618 J=-2.345292 onesided dJ/d(-lnγ) A,B=3.422,-0.8193
+heat lam=1.0 w=3 wx=1 TA/TB=2.0 d=0.3333 cap-slice cA=0.99900 cB=0.74834 signedA=0.1435 A/d=0.4304 J=-6.071969 onesided dJ/d(-lnγ) A,B=9.194,-2.913
+heat lam=1.0 w=3 wx=1 TA/TB=3.0 d=0.5000 cap-slice cA=0.99900 cB=0.66562 signedA=0.2003 A/d=0.4005 J=-12.253929 onesided dJ/d(-lnγ) A,B=18.53,-6.088
+heat lam=1.0 w=30 wx=1 TA/TB=1.5 d=0.2000 cap-slice cA=0.99900 cB=0.83126 signedA=0.0917 A/d=0.4583 J=-1.944654 onesided dJ/d(-lnγ) A,B=3.836,-0.8314
+heat lam=1.0 w=30 wx=1 TA/TB=2.0 d=0.3333 cap-slice cA=0.99900 cB=0.74956 signedA=0.1427 A/d=0.4280 J=-5.647404 onesided dJ/d(-lnγ) A,B=9.647,-2.941
+heat lam=1.0 w=30 wx=1 TA/TB=3.0 d=0.5000 cap-slice cA=0.99900 cB=0.66684 signedA=0.1994 A/d=0.3988 J=-11.799180 onesided dJ/d(-lnγ) A,B=19.03,-6.132
+ri lam=0.25 w=10 wx=0.5 TA/TB=1.5 d=0.2000 cap-slice cA=0.00432 cB=0.00289 signedA=0.1993 A/d=0.9964 J=0.275789 onesided dJ/d(-lnγ) A,B=0.1651,0.1098
+ri lam=0.25 w=10 wx=0.5 TA/TB=2.0 d=0.3333 cap-slice cA=0.00480 cB=0.00241 signedA=0.3322 A/d=0.9967 J=0.275824 onesided dJ/d(-lnγ) A,B=0.1835,0.09144
+ri lam=0.25 w=10 wx=0.5 TA/TB=3.0 d=0.5000 cap-slice cA=0.00540 cB=0.00181 signedA=0.4986 A/d=0.9972 J=0.275891 onesided dJ/d(-lnγ) A,B=0.2067,0.06852
+ri lam=0.25 w=10 wx=1 TA/TB=1.5 d=0.2000 cap-slice cA=0.00432 cB=0.00289 signedA=0.1993 A/d=0.9963 J=0.282527 onesided dJ/d(-lnγ) A,B=0.1691,0.1125
+ri lam=0.25 w=10 wx=1 TA/TB=2.0 d=0.3333 cap-slice cA=0.00480 cB=0.00241 signedA=0.3322 A/d=0.9966 J=0.282562 onesided dJ/d(-lnγ) A,B=0.188,0.09369
+ri lam=0.25 w=10 wx=1 TA/TB=3.0 d=0.5000 cap-slice cA=0.00540 cB=0.00181 signedA=0.4986 A/d=0.9971 J=0.282629 onesided dJ/d(-lnγ) A,B=0.2117,0.07021
+ri lam=0.25 w=10 wx=2 TA/TB=1.5 d=0.2000 cap-slice cA=0.00432 cB=0.00289 signedA=0.1992 A/d=0.9961 J=0.296004 onesided dJ/d(-lnγ) A,B=0.1772,0.1179
+ri lam=0.25 w=10 wx=2 TA/TB=2.0 d=0.3333 cap-slice cA=0.00480 cB=0.00241 signedA=0.3321 A/d=0.9964 J=0.296038 onesided dJ/d(-lnγ) A,B=0.197,0.09818
+ri lam=0.25 w=10 wx=2 TA/TB=3.0 d=0.5000 cap-slice cA=0.00539 cB=0.00181 signedA=0.4985 A/d=0.9970 J=0.296105 onesided dJ/d(-lnγ) A,B=0.2218,0.07358
+ri lam=0.25 w=3 wx=1 TA/TB=1.5 d=0.2000 cap-slice cA=0.00130 cB=0.00087 signedA=0.1997 A/d=0.9987 J=0.094289 onesided dJ/d(-lnγ) A,B=0.05654,0.03767
+ri lam=0.25 w=3 wx=1 TA/TB=2.0 d=0.3333 cap-slice cA=0.00145 cB=0.00072 signedA=0.3330 A/d=0.9989 J=0.094292 onesided dJ/d(-lnγ) A,B=0.06283,0.03139
+ri lam=0.25 w=3 wx=1 TA/TB=3.0 d=0.5000 cap-slice cA=0.00163 cB=0.00054 signedA=0.4995 A/d=0.9990 J=0.094298 onesided dJ/d(-lnγ) A,B=0.0707,0.02353
+ri lam=0.25 w=30 wx=1 TA/TB=1.5 d=0.2000 cap-slice cA=0.01277 cB=0.00855 signedA=0.1978 A/d=0.9892 J=0.817891 onesided dJ/d(-lnγ) A,B=0.4871,0.3227
+ri lam=0.25 w=30 wx=1 TA/TB=2.0 d=0.3333 cap-slice cA=0.01417 cB=0.00714 signedA=0.3300 A/d=0.9900 J=0.818198 onesided dJ/d(-lnγ) A,B=0.5424,0.2683
+ri lam=0.25 w=30 wx=1 TA/TB=3.0 d=0.5000 cap-slice cA=0.01591 cB=0.00536 signedA=0.4958 A/d=0.9916 J=0.818797 onesided dJ/d(-lnγ) A,B=0.6118,0.2007
+ri lam=1.0 w=10 wx=0.5 TA/TB=1.5 d=0.2000 cap-slice cA=0.00109 cB=0.00073 signedA=0.1998 A/d=0.9990 J=0.276139 onesided dJ/d(-lnγ) A,B=0.1656,0.1103
+ri lam=1.0 w=10 wx=0.5 TA/TB=2.0 d=0.3333 cap-slice cA=0.00121 cB=0.00060 signedA=0.3331 A/d=0.9992 J=0.276147 onesided dJ/d(-lnγ) A,B=0.184,0.09193
+ri lam=1.0 w=10 wx=0.5 TA/TB=3.0 d=0.5000 cap-slice cA=0.00136 cB=0.00045 signedA=0.4997 A/d=0.9993 J=0.276164 onesided dJ/d(-lnγ) A,B=0.2071,0.06893
+ri lam=1.0 w=10 wx=1 TA/TB=1.5 d=0.2000 cap-slice cA=0.00109 cB=0.00073 signedA=0.1998 A/d=0.9991 J=0.282877 onesided dJ/d(-lnγ) A,B=0.1696,0.113
+ri lam=1.0 w=10 wx=1 TA/TB=2.0 d=0.3333 cap-slice cA=0.00121 cB=0.00060 signedA=0.3331 A/d=0.9992 J=0.282885 onesided dJ/d(-lnγ) A,B=0.1885,0.09417
+ri lam=1.0 w=10 wx=1 TA/TB=3.0 d=0.5000 cap-slice cA=0.00136 cB=0.00045 signedA=0.4996 A/d=0.9993 J=0.282902 onesided dJ/d(-lnγ) A,B=0.2121,0.07061
+ri lam=1.0 w=10 wx=2 TA/TB=1.5 d=0.2000 cap-slice cA=0.00109 cB=0.00073 signedA=0.1998 A/d=0.9991 J=0.296352 onesided dJ/d(-lnγ) A,B=0.1777,0.1184
+ri lam=1.0 w=10 wx=2 TA/TB=2.0 d=0.3333 cap-slice cA=0.00121 cB=0.00060 signedA=0.3330 A/d=0.9991 J=0.296361 onesided dJ/d(-lnγ) A,B=0.1975,0.09867
+ri lam=1.0 w=10 wx=2 TA/TB=3.0 d=0.5000 cap-slice cA=0.00136 cB=0.00045 signedA=0.4996 A/d=0.9992 J=0.296378 onesided dJ/d(-lnγ) A,B=0.2222,0.07398
+ri lam=1.0 w=3 wx=1 TA/TB=1.5 d=0.2000 cap-slice cA=0.00033 cB=0.00022 signedA=0.1999 A/d=0.9997 J=0.094321 onesided dJ/d(-lnγ) A,B=0.05659,0.03772
+ri lam=1.0 w=3 wx=1 TA/TB=2.0 d=0.3333 cap-slice cA=0.00036 cB=0.00018 signedA=0.3333 A/d=0.9998 J=0.094321 onesided dJ/d(-lnγ) A,B=0.06288,0.03143
+ri lam=1.0 w=3 wx=1 TA/TB=3.0 d=0.5000 cap-slice cA=0.00041 cB=0.00014 signedA=0.4999 A/d=0.9998 J=0.094323 onesided dJ/d(-lnγ) A,B=0.07074,0.02357
+ri lam=1.0 w=30 wx=1 TA/TB=1.5 d=0.2000 cap-slice cA=0.00325 cB=0.00217 signedA=0.1995 A/d=0.9973 J=0.820978 onesided dJ/d(-lnγ) A,B=0.4917,0.3273
+ri lam=1.0 w=30 wx=1 TA/TB=2.0 d=0.3333 cap-slice cA=0.00361 cB=0.00181 signedA=0.3325 A/d=0.9975 J=0.821056 onesided dJ/d(-lnγ) A,B=0.5466,0.2726
+ri lam=1.0 w=30 wx=1 TA/TB=3.0 d=0.5000 cap-slice cA=0.00406 cB=0.00136 signedA=0.4989 A/d=0.9979 J=0.821208 onesided dJ/d(-lnγ) A,B=0.6153,0.2043
+ri lam=4.0 w=10 wx=0.5 TA/TB=1.5 d=0.2000 cap-slice cA=0.00027 cB=0.00018 signedA=0.2000 A/d=0.9998 J=0.276226 onesided dJ/d(-lnγ) A,B=0.1657,0.1105
+ri lam=4.0 w=10 wx=0.5 TA/TB=2.0 d=0.3333 cap-slice cA=0.00030 cB=0.00015 signedA=0.3332 A/d=0.9997 J=0.276229 onesided dJ/d(-lnγ) A,B=0.1841,0.09205
+ri lam=4.0 w=10 wx=0.5 TA/TB=3.0 d=0.5000 cap-slice cA=0.00034 cB=0.00011 signedA=0.4999 A/d=0.9998 J=0.276233 onesided dJ/d(-lnγ) A,B=0.2072,0.06903
+ri lam=4.0 w=10 wx=1 TA/TB=1.5 d=0.2000 cap-slice cA=0.00027 cB=0.00018 signedA=0.2000 A/d=0.9998 J=0.282964 onesided dJ/d(-lnγ) A,B=0.1698,0.1132
+ri lam=4.0 w=10 wx=1 TA/TB=2.0 d=0.3333 cap-slice cA=0.00030 cB=0.00015 signedA=0.3332 A/d=0.9997 J=0.282967 onesided dJ/d(-lnγ) A,B=0.1886,0.0943
+ri lam=4.0 w=10 wx=1 TA/TB=3.0 d=0.5000 cap-slice cA=0.00034 cB=0.00011 signedA=0.4999 A/d=0.9999 J=0.282971 onesided dJ/d(-lnγ) A,B=0.2122,0.07072
+ri lam=4.0 w=10 wx=2 TA/TB=1.5 d=0.2000 cap-slice cA=0.00027 cB=0.00018 signedA=0.2000 A/d=0.9998 J=0.296440 onesided dJ/d(-lnγ) A,B=0.1778,0.1185
+ri lam=4.0 w=10 wx=2 TA/TB=2.0 d=0.3333 cap-slice cA=0.00030 cB=0.00015 signedA=0.3333 A/d=0.9998 J=0.296442 onesided dJ/d(-lnγ) A,B=0.1976,0.09879
+ri lam=4.0 w=10 wx=2 TA/TB=3.0 d=0.5000 cap-slice cA=0.00034 cB=0.00011 signedA=0.4999 A/d=0.9998 J=0.296447 onesided dJ/d(-lnγ) A,B=0.2223,0.07409
+ri lam=4.0 w=3 wx=1 TA/TB=1.5 d=0.2000 cap-slice cA=0.00008 cB=0.00005 signedA=0.2000 A/d=0.9998 J=0.094329 onesided dJ/d(-lnγ) A,B=0.0566,0.03773
+ri lam=4.0 w=3 wx=1 TA/TB=2.0 d=0.3333 cap-slice cA=0.00009 cB=0.00005 signedA=0.3334 A/d=1.0001 J=0.094329 onesided dJ/d(-lnγ) A,B=0.06289,0.03144
+ri lam=4.0 w=3 wx=1 TA/TB=3.0 d=0.5000 cap-slice cA=0.00010 cB=0.00003 signedA=0.5000 A/d=1.0000 J=0.094329 onesided dJ/d(-lnγ) A,B=0.07075,0.02358
+ri lam=4.0 w=30 wx=1 TA/TB=1.5 d=0.2000 cap-slice cA=0.00082 cB=0.00054 signedA=0.1999 A/d=0.9994 J=0.821766 onesided dJ/d(-lnγ) A,B=0.4928,0.3284
+ri lam=4.0 w=30 wx=1 TA/TB=2.0 d=0.3333 cap-slice cA=0.00091 cB=0.00045 signedA=0.3331 A/d=0.9994 J=0.821785 onesided dJ/d(-lnγ) A,B=0.5477,0.2737
+ri lam=4.0 w=30 wx=1 TA/TB=3.0 d=0.5000 cap-slice cA=0.00102 cB=0.00034 signedA=0.4997 A/d=0.9995 J=0.821823 onesided dJ/d(-lnγ) A,B=0.6162,0.2052

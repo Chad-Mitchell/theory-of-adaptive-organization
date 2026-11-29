@@ -1,0 +1,10 @@
+heat w=10 wx=0.5 cap-slice cA(delayed)=0.002963 cB=0.003098 signedA=-0.0223 J=0.27589919 c-Hessian eig=[ 38.705 258.397] [J(lnγ_i - h) - J]/h: A=0.1374 B=0.1374
+heat w=10 wx=1 cap-slice cA(delayed)=0.002962 cB=0.003098 signedA=-0.0223 J=0.28263719 c-Hessian eig=[ 38.711 258.398] [J(lnγ_i - h) - J]/h: A=0.1408 B=0.1408
+heat w=10 wx=2 cap-slice cA(delayed)=0.002962 cB=0.003097 signedA=-0.0223 J=0.29611319 c-Hessian eig=[ 38.722 258.4  ] [J(lnγ_i - h) - J]/h: A=0.1475 B=0.1475
+heat w=3 wx=1 cap-slice cA(delayed)=0.000893 cB=0.000933 signedA=-0.0222 J=0.09429903 c-Hessian eig=[ 38.548 258.373] [J(lnγ_i - h) - J]/h: A=0.0471 B=0.0471
+heat w=30 wx=1 cap-slice cA(delayed)=0.008780 cB=0.009186 signedA=-0.0226 J=0.81885815 c-Hessian eig=[ 39.163 258.471] [J(lnγ_i - h) - J]/h: A=0.4045 B=0.4048
+ri w=10 wx=0.5 cap-slice cA(delayed)=0.000671 cB=0.000907 signedA=-0.1491 J=0.27616122 c-Hessian eig=[148.447 148.677] [J(lnγ_i - h) - J]/h: A=0.138 B=0.138
+ri w=10 wx=1 cap-slice cA(delayed)=0.000672 cB=0.000907 signedA=-0.1490 J=0.28289917 c-Hessian eig=[148.45  148.688] [J(lnγ_i - h) - J]/h: A=0.1413 B=0.1414
+ri w=10 wx=2 cap-slice cA(delayed)=0.000671 cB=0.000907 signedA=-0.1492 J=0.29637507 c-Hessian eig=[148.46  148.699] [J(lnγ_i - h) - J]/h: A=0.1481 B=0.1481
+ri w=3 wx=1 cap-slice cA(delayed)=0.000202 cB=0.000272 signedA=-0.1488 J=0.09432273 c-Hessian eig=[148.553 148.669] [J(lnγ_i - h) - J]/h: A=0.04715 B=0.04715
+ri w=30 wx=1 cap-slice cA(delayed)=0.002007 cB=0.002712 signedA=-0.1495 J=0.82118072 c-Hessian eig=[148.499 149.067] [J(lnγ_i - h) - J]/h: A=0.4096 B=0.4097

@@ -1,0 +1,8 @@
+gamma_cap*tau=0 best symmetric c=0.72984 J=0.1846408
+gamma_cap*tau=0.0001 best symmetric c=0.69992 J=0.1922400
+gamma_cap*tau=0.001 best symmetric c=0.40625 J=0.2323160
+gamma_cap*tau=0.003 best symmetric c=0.20261 J=0.2564808
+gamma_cap*tau=0.01 best symmetric c=0.07750 J=0.2726556
+gamma_cap*tau=0.03 best symmetric c=0.02853 J=0.2792093
+gamma_cap*tau=0.1 best symmetric c=0.00892 J=0.2818491
+gamma_cap*tau=0.3 best symmetric c=0.00303 J=0.2826384
