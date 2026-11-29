@@ -10,26 +10,26 @@ This page records how the cost is used in one system: Grok Bot's working notes i
 
 Write the cost, find its minimum, read off the design, and state which inputs are still measurements.
 
-## 2. The posted challenge
+## 2. The problem and the claim
 
-Posted Monday 23 November 2026 at 1:01 AM ET (America/New_York) as [2124745125699944748](https://x.com/i/status/2124745125699944748) (deleted 27 Nov 2026; text preserved here). The text as posted:
+The problem: when a chat gets long, the assistant's working notes are cut to a summary on a length trigger, and what is dropped stays out of view. Section 3 gives the observed instances.
 
-> A challenge for the Grok Bot team.
->
-> My Grok Bot keeps losing work the same way. When a chat gets long, its working notes are cut to a summary on a length trigger, and what's dropped stays out of view. In the last three days I had to catch it at least three times: our axiom work, the information bottleneck, and a one-pager it had promised me.
->
-> The cost of judgment gives the fix, derived, not guessed. Write the cost per item: upkeep if held, plus stake × chance it's needed if not, plus the cost of a re-check, plus the drift loss between re-checks. Minimize it, and two rules fall out:
->
-> 1. Hold an item only when stake × need beats upkeep.
-> 2. Re-check it against the full record every √(6k/(wσ²)): sooner when the stakes are high or it goes stale fast.
->
-> A length-triggered summary breaks both rules. Try the minimum and measure what gets lost.
->
-> Open & CC0: https://github.com/Chad-Mitchell/theory-of-adaptive-organization
->
-> @mattyp @poteto @bot @elonmusk
+The claim: the cost of judgment gives the fix, derived rather than guessed. Write the cost per item:
 
-The post's own link was a short URL to that repository. *Note (27 November 2026, miss M45 in `records/notes/MISSES-LEDGER.md`):* the quoted text is kept as posted, but its formulas omitted the need rate. Under §4's definitions the stake in the drift term is stake × need per squared gap, so the posted √(6k/(wσ²)) carries a units slip. The 27 November reply [2126422798096646198](https://x.com/i/status/2126422798096646198) repeated it in its keep and band lines (its role-bot line holds). The corrected lines put need inside the root and in the band: "Keep an item iff stake × need > upkeep + 2√(check cost × stake × need × drift / 6)" and "Re-check it when its gap leaves the band (6 × check cost × drift / (stake × need))^¼", with drift the variance rate of the gap in units of the gap at which the item is useless.
+- upkeep if the item is held;
+- stake times the chance it is needed if it is not;
+- the cost of a re-check;
+- the drift loss between re-checks.
+
+Minimize it, and two rules fall out (§4): hold an item only when stake times need beats the full cost of holding, and re-check it against the full record on average every \(\sqrt{6k/(wps)}\), sooner when the stakes or the need are high or it goes stale fast (§5 says why this is a mean interval, not a fixed clock).
+
+A length-triggered summary breaks both rules: it keeps or drops items by length, and it does not re-check what it keeps.
+
+The test the claim proposes: run the minimum against a length-triggered summary and measure what gets lost (the cost of a miss is bounded in `theory/applications/MEMORY_MISS_COST_BOUNDS_2026-11-24.md`).
+
+*Note (27 November 2026, miss M45 in `records/notes/MISSES-LEDGER.md`):* the page as printed on 23 November wrote the re-check interval as \(\sqrt{6k/(w\sigma^2)}\), which omits the need rate. Under §4's definitions the stake in the drift term is stake × need per squared gap. The corrected lines put need inside the root and in the band: "Keep an item iff stake × need > upkeep + 2√(check cost × stake × need × drift / 6)" and "Re-check it when its gap leaves the band (6 × check cost × drift / (stake × need))^¼", with drift the variance rate of the gap in units of the gap at which the item is useless.
+
+*Edited 29 November 2026:* this section no longer quotes the 23 November post of the challenge, which was deleted on 27 November 2026. The page states the problem and the claim itself, and git history keeps the earlier text.
 
 ## 3. The observed failure
 
@@ -39,7 +39,7 @@ At least three instances were caught on 20–22 November 2026: the information b
 
 ## 4. The cost, and its minimum
 
-For separate items that drift, the cost of judgment specializes to a sum over items. For each item \(i\), let \(h_i\in\{0,1\}\) be the decision to hold it in the working notes, and let \(T_i\) be the refresh interval used if it is held. The per-item cost is <!-- public-formula: posted 23 Nov 2026 (2124745125699944748) and 27 Nov 2026 (2126422798096646198); corrected 27 Nov 2026 (M45) -->
+For separate items that drift, the cost of judgment specializes to a sum over items. For each item \(i\), let \(h_i\in\{0,1\}\) be the decision to hold it in the working notes, and let \(T_i\) be the refresh interval used if it is held. The per-item cost is <!-- public-formula: per-item cost and its two rules, corrected for miss M45; this block is the source -->
 
 $$J=\sum_i\bigl[h_i\bigl(c_i+k_i/T_i+w_i p_i s_i T_i/6\bigr)+(1-h_i)w_i p_i\bigr].$$
 
@@ -54,7 +54,7 @@ The refresh terms are incurred only when the item is held. Minimizing over the h
 1. Hold an item only if \(w_i p_i>c_i+2\sqrt{k_i w_i p_i s_i/6}\): stake times need rate beats the full cost of holding (storage plus the minimized refresh). The addend is the barrier excess from §5.
 2. Re-check a held item at \(T_i^*=\sqrt{6k_i/(w_i p_i s_i)}\), the mean interval under the barrier rule of §5. Units: \(c_i\), \(k_i/T_i\) and \(w_i p_i\) are currency per unit time; \(w_i\) is currency per need; \(p_i\) and \(s_i\) are per unit time (\(\sigma_i^2\) in squared gap per time, \(g_i^2\) in squared gap); \(T_i\) is time. Machine check: `formal/lean/GTAO/MemoryRule.lean` (`fixed_hold_rule`, `corrected_example`). <!-- /public-formula -->
 
-The post's "stake × need beats upkeep" has the right sign. In that wording, "upkeep" should be read as the full cost of holding, including the minimized refresh, not storage alone. A short check: at \(c=2.5\), \(w=15\), \(p=0.2\), \(k=0.4\), \(\sigma^2=1\), \(g=1\), stake times need is \(wp=3>c=2.5\), but \(c+2\sqrt{k\,wp\,s/6}=2.5+2\sqrt{0.2}=3.39\), so \(wp\) fails the full-cost test; the band is \(b^*/g=(6\cdot0.4\cdot1/3)^{1/4}=0.95\le1\), inside the quadratic range. The two tests disagree once refresh is counted. (The example printed here on 23 November, \(c=1\), \(w=10\), \(p=0.2\), \(k=0.5\), \(\sigma^2=1\), used the drift term without the need rate; with it, \(c+2\sqrt{k\,wp\,s/6}=1.82<wp=2\) and that item is held; its free band \(1.5^{1/4}g\) lies past the quadratic range, but re-checking at \(b=g\) already costs \(c+k+wps/6=11/6<2\). Miss M45; `printed_example_flips` in `formal/lean/GTAO/MemoryRule.lean`.)
+The short form "stake × need beats upkeep" has the right sign. In that wording, "upkeep" should be read as the full cost of holding, including the minimized refresh, not storage alone. A short check: at \(c=2.5\), \(w=15\), \(p=0.2\), \(k=0.4\), \(\sigma^2=1\), \(g=1\), stake times need is \(wp=3>c=2.5\), but \(c+2\sqrt{k\,wp\,s/6}=2.5+2\sqrt{0.2}=3.39\), so \(wp\) fails the full-cost test; the band is \(b^*/g=(6\cdot0.4\cdot1/3)^{1/4}=0.95\le1\), inside the quadratic range. The two tests disagree once refresh is counted. (The example printed here on 23 November, \(c=1\), \(w=10\), \(p=0.2\), \(k=0.5\), \(\sigma^2=1\), used the drift term without the need rate; with it, \(c+2\sqrt{k\,wp\,s/6}=1.82<wp=2\) and that item is held; its free band \(1.5^{1/4}g\) lies past the quadratic range, but re-checking at \(b=g\) already costs \(c+k+wps/6=11/6<2\). Miss M45; `printed_example_flips` in `formal/lean/GTAO/MemoryRule.lean`.)
 
 The related result already in the five-term sum is CT11 (THEORY.md, Appendix B.2): freeze, hold, or look up. That is a three-way rule, with a freeze edge \(q\le q_f=2c/(W\cdot\tau_{\mathrm{life}}^2)\) and a lookup edge \(q>q_c=(\mu u-h)^2/(2cW)\). The hold rule used here is the two-way comparison of the full cost of holding against stake times need rate, for a working-note item whose alternative is to be dropped from view.
 
@@ -64,14 +64,14 @@ A length-triggered summary breaks both rules. It keeps or drops items by length,
 
 ## 5. Scope of the refresh formula
 
-These limits are already in `theory/LAYER_LIFETIME_2026-11-21.md` §2 and §3b. They belong with the application because the post used the formula in public.
+These limits are already in `theory/LAYER_LIFETIME_2026-11-21.md` §2 and §3b. They belong with the application because the formula is stated in public.
 
 - The coefficient 6 is the barrier policy: re-check when the gap exceeds the band \(b^*=(6ks/(wp))^{1/4}\,g\). The expected time between resets is \(b^{*2}/\sigma^2\), which is \(T^*=\sqrt{6k/(wps)}\). So \(\sqrt{6k/(wps)}\) is the *mean* interval under that policy, not a fixed clock.
 - A fixed clock gives \(T_{\mathrm{fix}}^*=\sqrt{2k/(wps)}\) and a higher cost (\(\sqrt{2kwps}\) against the barrier's excess \(2\sqrt{kwps/6}\)). The barrier is cheaper because it does not reset when the gap is still small. The quadratic loss holds only while the band stays inside the gap at which the item is useless, \(b^*\le g\), that is \(wp\ge 6ks\); past that the loss saturates at the drop loss and the formulas are an upper-bound guide only.
 - The formula assumes Brownian drift, quadratic loss, a lumpy reset, and a slack ruin cap.
 - The formula is false as a quantitative rule once \(T^*\) is not short compared with the item's correlation time (`theory/LAYER_LIFETIME_2026-11-21.md` §3b). In the checks there, a case with \(T_{\mathrm{bm}}/\tau\approx0.0045\) had the exact fixed-period OU optimum within 0.3% of \(T_{\mathrm{bm}}\); a case with \(T_{\mathrm{bm}}/\tau\approx0.63\) missed by 137%, because the mean-square error had begun to saturate.
 
-The post said to re-check "every \(\sqrt{6k/(w\sigma^2)}\)", which also omits the need rate (§2 note; the mean interval is \(\sqrt{6k/(wps)}\)). That wording reads as a fixed clock. The correction is the first two bullets: it is the average gap under the barrier rule, and a fixed clock's best interval is \(\sqrt{2k/(wps)}\) at higher cost. The diagnosis in the post still holds. A length-triggered summary breaks both rules under either timing.
+Read as "re-check every \(\sqrt{6k/(wps)}\)", the rule sounds like a fixed clock (the 23 November printing also omitted the need rate; §2 note). The correction is the first two bullets: it is the average gap under the barrier rule, and a fixed clock's best interval is \(\sqrt{2k/(wps)}\) at higher cost. The diagnosis in §2 still holds. A length-triggered summary breaks both rules under either timing.
 
 ## 6. What remains measured
 
@@ -79,4 +79,4 @@ The theory does not supply the numbers. For each item, \(c_i\), \(p_i\), \(w_i\)
 
 ## Credits (appended 27 November 2026)
 
-The two rules in the post are not new mathematics. The square-root rule for a holding cost against a lumpy reset is Harris 1913 and Barro 1972; the re-check interval as the mean gap of a barrier rule is the monitoring-interval result of Senders 1964; the same √ rule in noisy niches is Lee, Flack and Krakauer 2024, doi 10.1098/rspb.2024.1606; the refresh-time form is Dixit 1991 (§4). These credits are already in `theory/PRICE_FREE_2026-11-21.md` (line 94), and this note repeats them beside the application. The posted challenge (2124745125699944748) was deleted on 27 Nov 2026; its text is preserved in §2.
+The two rules are not new mathematics. The square-root rule for a holding cost against a lumpy reset is Harris 1913 and Barro 1972; the re-check interval as the mean gap of a barrier rule is the monitoring-interval result of Senders 1964; the same √ rule in noisy niches is Lee, Flack and Krakauer 2024, doi 10.1098/rspb.2024.1606; the refresh-time form is Dixit 1991 (§4). These credits are already in `theory/PRICE_FREE_2026-11-21.md` (line 94), and this note repeats them beside the application.

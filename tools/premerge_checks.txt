@@ -6,3 +6,4 @@ python3 tools/verify_locks.py
 python3 tools/check_consistency.py
 python3 tools/facts.py --check
 python3 tools/check_figures.py
+python3 tools/check_post_links.py
