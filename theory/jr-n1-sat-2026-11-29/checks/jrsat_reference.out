@@ -1,0 +1,17 @@
+JR-N1-SAT closed-form two-state reference (no search)
+G, w/G, wall, eps*, eps*/wall, J2, E2 (= rho2), own-scan eps*, own-scan E2, rel. diff E2
+PRIMARY: G=1e+04 w/G=1.0 wall=9.998000e-05 eps*=2.001344e-04 eps*/wall=2.0017 J2=11.206055634 E2=0.081265 | own eps*=2.001344e-04 own E2=0.081265 rel.diff=3.40e-08
+secondary: G=1e+02 w/G=0.3 wall=9.803922e-03 eps*=4.943683e-02 eps*/wall=5.0426 J2=4.328494401 E2=0.068068 | own eps*=4.943683e-02 own E2=0.068068 rel.diff=1.66e-08
+secondary: G=1e+02 w/G=1.0 wall=9.803922e-03 eps*=2.045824e-02 eps*/wall=2.0867 J2=6.362962902 E2=0.163522 | own eps*=2.045824e-02 own E2=0.163522 rel.diff=8.89e-10
+secondary: G=1e+02 w/G=3.0 wall=9.803922e-03 eps*=1.318806e-02 eps*/wall=1.3452 J2=9.462823317 E2=0.310628 | own eps*=1.318806e-02 own E2=0.310628 rel.diff=1.58e-08
+secondary: G=1e+04 w/G=0.3 wall=9.998000e-05 eps*=4.349215e-04 eps*/wall=4.3501 J2=9.298724640 E2=0.033723 | own eps*=4.349215e-04 own E2=0.033723 rel.diff=3.00e-09
+PRIMARY: G=1e+04 w/G=1.0 wall=9.998000e-05 eps*=2.001344e-04 eps*/wall=2.0017 J2=11.206055634 E2=0.081265 | own eps*=2.001344e-04 own E2=0.081265 rel.diff=3.40e-08
+secondary: G=1e+04 w/G=3.0 wall=9.998000e-05 eps*=1.333285e-04 eps*/wall=1.3336 J2=14.305270822 E2=0.155292 | own eps*=1.333285e-04 own E2=0.155292 rel.diff=2.44e-09
+secondary: G=1e+06 w/G=0.3 wall=9.999980e-07 eps*=4.333594e-06 eps*/wall=4.3336 J2=13.911421517 E2=0.021244 | own eps*=4.333594e-06 own E2=0.021244 rel.diff=7.99e-08
+secondary: G=1e+06 w/G=1.0 wall=9.999980e-07 eps*=2.000023e-06 eps*/wall=2.0000 J2=15.815449296 E2=0.052821 | own eps*=2.000023e-06 own E2=0.052821 rel.diff=2.35e-08
+secondary: G=1e+06 w/G=3.0 wall=9.999980e-07 eps*=1.333334e-06 eps*/wall=1.3333 J2=18.914073742 E2=0.102477 | own eps*=1.333334e-06 own E2=0.102477 rel.diff=2.59e-08
+exact chain check at the primary point (two-state copy at eps*):
+  heat=9.204711180 (closed 9.204711180)  eps=2.001344454e-04 (eps* 2.001344454e-04)
+  idot_M=8.512912217  r L(eps*)=8.512912217
+  E=0.081265  rho=0.081265  (closed E2 = rho2 = 0.081265)
+  bars derived from rho2: HIT needs rho4 >= 0.9*rho2 = 0.073138; s line 0.10 on E2 = 0.081265
