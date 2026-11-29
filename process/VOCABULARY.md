@@ -109,6 +109,10 @@
 
 *State* is the world's state \(X_t\) in `THEORY.md:207` and `:220`. The memory is \(M_t\). `theory/INTERNAL_MODEL.md` also says "the agent's state". In new text, say **world state** for \(X_t\), **memory** for \(M_t\), and keep **causal state** as the computational-mechanics term (**KNOWN**; `theory/INTERNAL_MODEL.md:110`). In that file, "miss" means the forecast shortfall \(\delta\), an unsigned predictive information in nats (`THEORY.md:408`). In new text write **predictive shortfall** for it, and keep **miss** for the signed gap between a locked prediction and its outcome (`PROCESS.md` §1 item 1).
 
+## 9b. Stationary (a collision to avoid)
+
+*Stationary* has two meanings in this repository. A **stationary distribution** is the distribution a dynamics settles into when its rates do not change: the Boltzmann distribution of CA1 and Theorem N item 4 (`theory/nesting-2026-11-28/NESTING.md:48`), and N2b's concentration, are statements about it. A **stationary world** is a world whose statistics do not change: the equilibrium OU signal of the worked class (`CORE.md:86`). The two are independent. A drifting world with no stationary distribution of its own can give a dynamics that has one (CA7, N4 (c), DS1), and a dynamics whose rates change in time has no stationary distribution even in a fixed world (annealing, `theory/nesting-2026-11-28/TIME.md` T2). In new text, say **stationary distribution** or **long-run distribution** for the first and **stationary world** or **fixed world** for the second. The time scope of each nesting result is the table in `theory/nesting-2026-11-28/TIME.md` §0 (`process/FAILURES.md`, `STATIONARY-SCOPE-2`).
+
 ## 10. Wording rules that still apply
 
 Say **theory**, never "theory of everything". Use "law" only inside the hypothesis sentence or in a prior-art or physics name. Never say "solved". Say **cost**, not "bill". Call a prediction error a **miss**. The gate statuses (`PROXY-FAIL`, `SIM-FAIL`, `NOT A TEST`, `INCONCLUSIVE`, `FIELD-FAIL`) stay as gate classifications (`PROCESS.md` §2).

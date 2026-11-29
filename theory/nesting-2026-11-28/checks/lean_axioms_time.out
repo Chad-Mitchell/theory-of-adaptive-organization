@@ -1,0 +1,3 @@
+'GTAO.NestingTime.log_schedule_sum_diverges_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTAO.NestingTime.log_schedule_summable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTAO.NestingTime.tv_lag_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
