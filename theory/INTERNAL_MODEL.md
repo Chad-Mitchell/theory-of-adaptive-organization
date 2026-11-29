@@ -262,7 +262,7 @@ How it could fail:
 
 **Biology**
 - Palmer et al. 2015; Mattingly et al. 2021; Kussell & Leibler 2005.
-- Mayer, Balasubramanian, Mora & Walczak 2015 (PNAS 112:5950): optimal immune repertoires over-represent rare antigens. That is *not* the water-filling pattern, so the allocation law differs; noted as a tension.
+- Mayer, Balasubramanian, Mora & Walczak 2015 (PNAS 112:5950): optimal immune repertoires over-represent rare antigens. That is *not* the water-filling pattern, so the allocation rule differs; noted as a tension.
 - Laughlin et al. 1998; Kimura 1961.
 
 **Physics and information theory**

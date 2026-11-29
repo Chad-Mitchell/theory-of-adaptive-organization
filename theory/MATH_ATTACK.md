@@ -33,7 +33,7 @@ Written Sat 2026-11-14, about 10:15 PM to midnight ET, by a Grok Bot executor, f
    - The hazard must be h = F(z)/τ with z = B/(σ√τ). This holds for *any* fix mechanism.
    - Hence the elasticities obey **ε_B = −ε_σ** and **ε_τ = ε_σ/2 − 1**.
    - C3's preregistered ratio r_τ = ½ is only the z → ∞ limit (or the "discrete incident" regime). In general r_τ = ½ − 1/ε_σ, which is 0 in the hot regime.
-4. **Exact failure laws (KNOWN/PROOF/NUMERIC).** The tail shape depends on *how* fixing works:
+4. **Exact failure-time distributions (KNOWN/PROOF/NUMERIC).** The tail shape depends on *how* fixing works:
    - fixed delay: erfc-type, e^{−z²/2};
    - proportional restoring (OU/Kramers): e^{−z²};
    - fixing at a Poisson rate (Evans–Majumdar resetting): e^{−√2·z}, a fat exponential tail;
@@ -151,7 +151,7 @@ So r_B = ε_B/ε_σ = −1 exactly, and r_τ = ½ − 1/ε_σ. Finite difference
   - This sign is model-free given one τ. It is used in §5.
 - (d) **A second time scale changes the identity.** Suppose shocks arrive as discrete incidents at rate λ ≪ 1/τ, each opening a fix window. Then h = λP(z), giving ε_τ = ε_σ/2 and r_τ = ½ exactly. C3's prereg value ½ is this incident regime (or z → ∞).
 
-### 2.2 Exact laws for three fix mechanisms (two-sided |X| ≥ B, start at the set point)
+### 2.2 Exact distributions for three fix mechanisms (two-sided |X| ≥ B, start at the set point)
 
 | Fix mechanism | MFPT / hazard | Large-z tail | Status |
 |---|---|---|---|
