@@ -7,7 +7,7 @@ It proves four steps and nothing about the Riccati cost of a sparse placement (t
 1. a larger actuator set cannot raise an infimum cost (the monotone step behind AC-1, the dense end);
 2. the priced minimizer's count is non-increasing in the price (comparative statics behind AC-2, AC-3);
 3. a mode whose shape has a node at every actuator site makes the placement unstabilizable (the integer test);
-4. if the cost per store of a cell of length l is A l^2 + c / l (a stated model law, from the hand estimate in
+4. if the cost per store of a cell of length l is A l^2 + c / l (a stated model form, from the hand estimate in
    PREREG.md, not a theorem about the chain), its minimizer l with 2 A l^3 = c does not depend on n. -/
 
 open Real

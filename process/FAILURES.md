@@ -396,3 +396,13 @@ Ledger, continued (27 Nov 2026: the process rows of `records/notes/MISSES-LEDGER
 1. **Locked prediction and risk.** The count of prices in the locked grid matches the explicit set (`PREREG.md` section 2). Risk low.
 2. **Miss and location.** Process (arithmetic). The text says 16 values; the explicit half-decade set from \(10^{-3}\) to \(10^{4}\) has 15. No bar depends on the count.
 3. **Update.** `DEVIATIONS.md` 1 records it before the run; `PREREG.md` stays unedited.
+
+### 2026-11-29 `APC-GATE-1` (medium)
+1. **Locked prediction and risk.** The G1 to G5 gate of `theory/actuator-price-chain-2026-11-28/PREREG.md` has a separate reader before the scored run, and a run that skipped it says so in its `RESULTS.md` and is a process miss (`process/PREREG_GATE.md:23`). Risk medium: every scored row rests on a gate read by its own author.
+2. **Miss and location.** Process (R5), the second time after `OSC-GATE-1`. Only a same-agent pass was made (`PREREG.md`, section Gate); no `gate_read*.md` is in the folder. `RESULTS.md:3` says so, but no row was logged here until the independent read found it.
+3. **Update.** Cause: the update to `OSC-GATE-1` (the next prereg commits its gate read before RESULTS) did not take; this prereg's order of work went lock, helpers, run, with no gate-read step. No new rule: the next prereg commits its `gate_read*.md` before the run.
+
+### 2026-11-29 `APC-LAW-1` (medium)
+1. **Locked prediction and risk.** New text uses "law" only inside the hypothesis sentence or in a prior-art or physics name (`process/VOCABULARY.md` section 10). Risk medium: the slip reaches the ledger and a relay.
+2. **Miss and location.** Process (R3), the same slip that blocked #323 hours earlier (reader B4 there, fixed in `972c983`). In #324 the independent read found "the scaling law" (`RESULTS.md:39`), "the model law" (`DERIVATION.md:15`) and "a stated model law" (`lean/APC.lean:10`). Cause: `tools/banned_words.py` does not flag "law" outside the hypothesis sentence, so the rule rests on the author's memory and on the reader.
+3. **Update.** The three uses are now "scaling exponent", "model form" and "stated model form". The fix at the cause is a check that flags "law" in added lines outside the hypothesis sentence and prior-art or physics names: pending, separate PR.
