@@ -1,6 +1,6 @@
 # Nesting in time: escape time, and worlds that change (T0–T4)
 
-*Saturday 28 November 2026, night America/New_York. Branch `nesting-time-2026-11-28` off `main` `5192a02`. A sibling of [`NESTING.md`](NESTING.md); it does not edit `README.md`, `CORE.md`, `THEORY.md` or Theorem N. A self-check by the author, not an independent read: an independent math read is required before merge. No prediction was locked: every numerical item is a `CONSISTENCY_CHECK` (`process/PREREG_GATE.md` §2, G2), because each value follows from a cited theorem or a proof on this page. Checks: `checks/time_checks.py` (toy output `checks/time_toy.out`, full output `checks/time_checks.out`, hashes `checks/SHA256SUMS_time`), DOIs `checks/crossref_time.out` (15 of 15 resolve). Lean: `formal/lean/GTAO/NestingTime.lean`.*
+*Saturday 28 November 2026, night America/New_York. Branch `nesting-time-2026-11-28` off `main` `5192a02`. A sibling of [`NESTING.md`](NESTING.md); it does not edit `README.md`, `CORE.md`, `THEORY.md` or Theorem N. Independently read (PASS, 29 Nov 2026) and merged in [PR #323](https://github.com/Chad-Mitchell/theory-of-adaptive-organization/pull/323); the author's self-check came first. No prediction was locked: every numerical item is a `CONSISTENCY_CHECK` (`process/PREREG_GATE.md` §2, G2), because each value follows from a cited theorem or a proof on this page. Checks: `checks/time_checks.py` (toy output `checks/time_toy.out`, full output `checks/time_checks.out`, hashes `checks/SHA256SUMS_time`), DOIs `checks/crossref_time.out` (15 of 15 resolve). Lean: `formal/lean/GTAO/NestingTime.lean`.*
 
 The law of adaptive organization (hypothesis): strongly selected systems minimize the cost of judgment.
 
@@ -183,7 +183,7 @@ FAILS 0. Reproduce: `nice -n 19 python3 theory/nesting-2026-11-28/checks/time_ch
 
 ## 8. Status
 
-- T0, Lemma T2a, T3 (a), (c), T4: PROVED (in-model); self-check; an independent read is required before merge.
+- T0, Lemma T2a, T3 (a), (c), T4: PROVED (in-model); independently read (PASS, 29 Nov 2026) and merged in [PR #323](https://github.com/Chad-Mitchell/theory-of-adaptive-organization/pull/323).
 - T1, T2, T3 (b): KNOWN, credited, applied to the hierarchy.
 - The reading of T3 (b) as heat in the cost: INTERPRETATION.
 - Open: §5.
