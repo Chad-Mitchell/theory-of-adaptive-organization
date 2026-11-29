@@ -15,8 +15,10 @@
 # run side by side (GTAO_JOBS at a time, default the CPU count), each at nice 19 with one BLAS thread, a fixed
 # environment, its own checkout of the commit and its own scratch folder (TMPDIR and pytest's basetemp).
 # Reuse: each job runs under strace, and tools/premerge_cache.py (beside this script, never the copy under test)
-# stores a passing job's inputs: every path its processes read, listed, ran or found absent. A later run reuses
-# that PASS only for the same command and environment with every input byte-identical; otherwise the job runs.
+# stores a passing job's inputs: every path its processes read, listed (names and entry types), ran or found absent,
+# each folder a ".." stepped out of, and the #! and ELF interpreters the kernel loaded. A later run reuses that PASS
+# only for the same command and environment with every traced input unchanged; otherwise the job runs. The clock,
+# randomness and CPU count are not inputs: a job whose result depends on them could reuse a stale PASS.
 # A test file with a line starting "# premerge: untraced" (it needs ptrace itself) always runs. GTAO_PREMERGE_CACHE=0,
 # a missing strace, or a premerge that is itself traced turns reuse off: every job runs.
 # Each run has its own clone in $GTAO_PREMERGE_DIR/runs/<pid> and removes it on exit; a run directory whose

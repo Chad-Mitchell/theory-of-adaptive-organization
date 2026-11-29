@@ -1,17 +1,22 @@
 #!/usr/bin/env python3
-"""premerge_cache.py: reuse a premerge job's PASS only when every file the job read is byte-identical.
+"""premerge_cache.py: reuse a premerge job's PASS only when every traced input of the job is unchanged.
 
 tools/premerge.sh runs each job under `strace -ff` and, when the job passes, this script stores one entry:
 the job's command and environment (the key) and the state of every path any process of the job opened,
 stat-ed, listed, executed, or probed and found absent (the inputs). A later premerge reuses that PASS only if
 its own command and environment give the same key and every input is in the same state now:
   absent stays absent; a regular file has the same bytes (sha256) and permission bits; a directory listed by
-  the job has the same entries; a symlink read as a link has the same target; any other path has the same type.
+  the job has the same entries, each with the same type; a symlink read as a link has the same target; any other
+  path has the same type. Two inputs the kernel uses without a traced call are added: each folder a ".." in a
+  checkout path steps out of (it must still be a folder, not a link), and each #! interpreter (recursively) and
+  ELF loader (PT_INTERP) of every file the job ran. Not inputs: the clock, randomness and the CPU count, so a job
+  whose result depends on them could reuse a stale PASS (no job of the gate does today).
 Each job runs in its own checkout of the commit; paths inside it are stored relative to it, with their
 state in the run's untouched reference checkout, so a PASS on one commit is reused on another commit only
 where the job could not see the difference. A job that uses git metadata (history) always runs. Anything the tracer cannot account for makes the job
 uncacheable (it simply reruns next time): a write outside the job's own folder (its tree and scratch), a network or
-socket connection, an unknown file syscall, a path it cannot resolve, an input that changed while the job
+socket connection, an unknown file syscall, openat2 with RESOLVE_ flags, execveat, running a file it wrote, a
+#! line the kernel would cut or a file that is neither #! nor ELF, a path it cannot resolve, an input that changed while the job
 ran (ctime at or after the job's start), or a state that disagrees with what strace observed.
 A damaged entry (bad JSON, wrong checksum, wrong key) is ignored and removed; the job reruns.
 
@@ -28,11 +33,12 @@ import json
 import os
 import re
 import stat
+import struct
 import subprocess
 import sys
 import time
 
-VERSION = 1
+VERSION = 2
 KEEP_PER_KEY = 8
 MAX_AGE_S = 14 * 86400
 MARGIN_NS = 1_000_000_000        # an input whose ctime is within 1 s of the job's start counts as changed
@@ -101,6 +107,7 @@ class Trace:
         self.writes = set()
         self.symlinks = []
         self.problems = []
+        self.execs = []         # (path, cwd, succeeded) of every execve: the kernel loads the #! or ELF interpreter untraced
 
     def touch(self, path, follow, obs=None, listed=False):
         e = self.inputs.setdefault((path, follow), {"list": False, "obs": set()})
@@ -279,11 +286,15 @@ def _parse_pid(t, pid, ls, cwd, children, shared_fs):
                 t.writes.add(p)
             else:
                 t.touch(p, kind, observe(res, call, args))
+                if call == "execve":
+                    t.execs.append((p, cur, res.startswith("0")))
             continue
         if call in AT_CALLS:
             if call == "name_to_handle_at":
                 t.problems.append("name_to_handle_at"); continue
             fd, p = args[0], _str(t, args[1])
+            if call == "execveat":
+                t.problems.append("execveat"); continue   # rare; fexecve's file has no name to check
             if p is None:
                 if call == "utimensat":
                     continue                                 # futimens on an fd already opened for writing
@@ -292,6 +303,11 @@ def _parse_pid(t, pid, ls, cwd, children, shared_fs):
             if path is None:
                 continue
             flags = ",".join(args[2:])
+            if call == "openat2" and "RESOLVE_" in flags:
+                # RESOLVE_IN_ROOT reads a different file than the path says; the other RESOLVE_ flags make the
+                # result depend on symlinks along the path, which a followed state does not show
+                t.problems.append("openat2 with %s" % ",".join(sorted(set(re.findall(r"RESOLVE_[A-Z_]+", flags)))))
+                continue
             if call in ("mkdirat", "unlinkat", "fchmodat", "fchmodat2", "fchownat", "utimensat", "futimesat",
                         "mknodat") or (call in ("openat", "openat2") and _writes(flags)):
                 t.writes.add(path); continue
@@ -356,8 +372,10 @@ class States:
         if stat.S_ISDIR(m):
             if not listed:
                 return ["D", stat.S_IMODE(m)]
-            try:
-                names = sorted(os.listdir(path))
+            try:   # each entry's type too: os.walk, glob and pytest take it from getdents (d_type), not a stat
+                with os.scandir(path) as it:
+                    names = sorted(e.name + "/" + ("L" if e.is_symlink() else "D" if e.is_dir(follow_symlinks=False)
+                                                   else "F" if e.is_file(follow_symlinks=False) else "O") for e in it)
             except OSError as e:
                 return ["E", errno.errorcode.get(e.errno, str(e.errno))]
             return ["D", stat.S_IMODE(m), hashlib.sha256("\0".join(names).encode("utf-8", "surrogateescape")).hexdigest()]
@@ -448,6 +466,8 @@ def lookup(cache, jobs):
     sv = strace_version()
     st = States()
     for job in jobs:
+        if not job.get("trace"):
+            continue          # an untraced job is never stored, so never looked up either
         key = key_of(job, sv)
         for f in entries(cache, key):
             body = load(f, key)
@@ -483,9 +503,17 @@ def classify(job, tr, st=None):
     if links_in_tree:
         return None, "makes a symlink in its checkout"
 
+    prefixes = set()   # every folder a ".." steps out of: the kernel needed it to be a folder, not a link
+
     def clean(p):
         if (p == jobdir or p.startswith(jobdir + "/")) and ".." in p.split("/"):
             if inside(p) or not links_elsewhere:
+                parts = p.split("/")
+                for k in range(1, len(parts)):
+                    if parts[k] == "..":
+                        pre = os.path.normpath("/".join(parts[:k]))
+                        if inside(pre):
+                            prefixes.add(pre)
                 return os.path.normpath(p)
         return p
     writes = {clean(w) for w in tr.writes}
@@ -493,6 +521,27 @@ def classify(job, tr, st=None):
     for (q, f), e in tr.inputs.items():
         t = ins.setdefault((clean(q), f), {"list": False, "obs": set()})
         t["list"] |= e["list"]; t["obs"] |= e["obs"]
+    # The kernel loads a #! interpreter and an ELF's PT_INTERP (ld.so) without a traced call: add them as inputs.
+    real = lambda x: denorm(norm(clean(x), job), job) if inside(clean(x)) else x
+    for p, cwd, ran in tr.execs:
+        p = clean(p)
+        if p in writes or ((p == jobdir or p.startswith(jobdir + "/")) and not inside(p)):
+            return None, "runs a file it wrote itself: %s" % norm(p, job)
+        if ran and not os.path.isfile(real(p)):
+            return None, "ran a file that is not there now: %s" % norm(p, job)
+        try:
+            chain = interpreters(p, cwd, real)
+        except ValueError as e:
+            return None, "%s: %s" % (e, norm(p, job))
+        for q in chain:
+            q = clean(q)
+            if (q == jobdir or q.startswith(jobdir + "/")) and not inside(q):
+                return None, "an interpreter in its own folder: %s" % norm(q, job)
+            if q in writes:
+                return None, "runs an interpreter it wrote itself: %s" % norm(q, job)
+            ins.setdefault((q, True), {"list": False, "obs": set()})
+    for pre in prefixes:
+        ins.setdefault((pre, False), {"list": False, "obs": set()})
     if any(".." in p.split("/") and (p == jobdir or p.startswith(jobdir + "/")) for p in list(writes) + [q for q, _ in ins]):
         return None, "a path with .. in the job's folder"
     gitdir = tree + "/.git"
@@ -554,6 +603,60 @@ def classify(job, tr, st=None):
                 return None, "trace and file disagree: %s" % norm(p, job)
         inputs.append([norm(p, job), follow, e["list"], s])
     return inputs, None
+
+
+def interpreters(path, cwd, real=lambda x: x, depth=0):
+    """The files the kernel itself opens to run `path`: a #! interpreter (recursively) and an ELF PT_INTERP.
+    A file it cannot read was not run (the exec failed); a format it does not know raises ValueError."""
+    if depth > 4:
+        raise ValueError("#! chain too deep")
+    try:
+        with open(real(path), "rb") as f:
+            head = f.read(256)
+            if head[:4] == b"\x7fELF":
+                return _elf_interp(f, head)
+    except (FileNotFoundError, NotADirectoryError, IsADirectoryError, PermissionError):
+        return []
+    if head[:2] == b"#!":
+        if b"\n" not in head:
+            raise ValueError("#! line longer than the kernel reads")
+        line = head[2:head.index(b"\n")].lstrip(b" \t").split()
+        if not line:
+            raise ValueError("empty #! line")
+        q = os.fsdecode(line[0])
+        if not q.startswith("/"):
+            if cwd is None:
+                raise ValueError("relative #! interpreter with an unknown cwd")
+            q = cwd.rstrip("/") + "/" + q
+        return [q] + interpreters(q, cwd, real, depth + 1)
+    if not head:
+        return []
+    raise ValueError("runs a file that is neither #! nor ELF (binfmt_misc)")
+
+
+def _elf_interp(f, head):
+    if len(head) < 64 or head[4] not in (1, 2) or head[5] not in (1, 2):
+        raise ValueError("unreadable ELF header")
+    e = "<" if head[5] == 1 else ">"
+    if head[4] == 2:
+        phoff, = struct.unpack_from(e + "Q", head, 32); phentsize, phnum = struct.unpack_from(e + "HH", head, 54)
+    else:
+        phoff, = struct.unpack_from(e + "I", head, 28); phentsize, phnum = struct.unpack_from(e + "HH", head, 42)
+    for k in range(phnum):
+        f.seek(phoff + k * phentsize); ph = f.read(phentsize)
+        if len(ph) < phentsize:
+            raise ValueError("unreadable ELF program header")
+        if struct.unpack_from(e + "I", ph, 0)[0] != 3:            # PT_INTERP
+            continue
+        if head[4] == 2:
+            off, = struct.unpack_from(e + "Q", ph, 8); size, = struct.unpack_from(e + "Q", ph, 32)
+        else:
+            off, = struct.unpack_from(e + "I", ph, 4); size, = struct.unpack_from(e + "I", ph, 16)
+        f.seek(off); q = f.read(size).split(b"\0")[0]
+        if not q.startswith(b"/"):
+            raise ValueError("relative ELF interpreter")
+        return [os.fsdecode(q)]
+    return []
 
 
 def reference_clean(repo):

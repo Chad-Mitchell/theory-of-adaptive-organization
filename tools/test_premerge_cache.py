@@ -232,3 +232,178 @@ def test_xattr_reads_are_inputs(world):
     checks = "python3 -c \"import os; assert os.listxattr('a.txt') == []\""
     assert world["pre"](checks).returncode == 0
     assert reused(world["pre"](checks), "python3 -c")
+
+
+# ---- the independent read's adversarial cases (29 Nov 2026): commit A passes, a change breaks the job; a warm run
+# ---- must rerun it (and so FAIL), never reuse the old PASS.
+
+def _commit_many(world, files=(), rm=(), links=()):
+    repo = world["repo"]
+    for p in rm:
+        full = os.path.join(repo, p)
+        shutil.rmtree(full) if os.path.isdir(full) and not os.path.islink(full) else os.remove(full)
+    for p, t in files:
+        os.makedirs(os.path.dirname(os.path.join(repo, p)) or repo, exist_ok=True)
+        open(os.path.join(repo, p), "w").write(t)
+    for p, target in links:
+        os.symlink(target, os.path.join(repo, p))
+    return world["commit"]()
+
+
+BROKEN = {   # name: (job, files for A, change to B as (files, rm, links))
+    "dotdot": ("python3 -c \"assert open('dd/sub/../x.txt').read() == 'ok'\"",
+               [("dd/sub/keep", ""), ("dd/x.txt", "ok")], ([], ["dd/sub"], [])),
+    "dtype": ("python3 -c \"import os; assert not [f for r, ds, fs in os.walk('dt') for f in fs if f.endswith('.md')]\"",
+              [("dt/notes", "x")], ([("dt/notes/x.md", "BAD")], ["dt/notes"], [])),
+    "subprocess": ("python3 -c \"import subprocess; assert subprocess.run(['cat', 's.txt'], capture_output=True, "
+                   "text=True).stdout == 'ok'\"", [("s.txt", "ok")], ([("s.txt", "no")], [], [])),
+    "import": ("python3 -c \"import sys; sys.path.insert(0, 'imp'); import mymod; assert mymod.OK\"",
+               [("imp/mymod.py", "OK = True\n")], ([("imp/mymod/__init__.py", "OK = False\n")], [], [])),
+    "mmap": ("python3 -c \"import mmap; f = open('m.bin', 'rb'); assert mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ)"
+             "[:2] == b'ok'\"", [("m.bin", "ok")], ([("m.bin", "no")], [], [])),
+    "symlink": ("python3 -c \"assert open('y/x').read() == 'ok'\"", [("y/x", "ok"), ("y/z", "no")],
+                ([], ["y/x"], [("y/x", "z")])),
+}
+
+
+@pytest.mark.parametrize("case", sorted(BROKEN))
+def test_a_change_that_breaks_the_job_is_never_covered_by_a_reused_pass(world, case):
+    job, a_files, (b_files, b_rm, b_links) = BROKEN[case]
+    _commit_many(world, a_files)
+    assert world["pre"](job).returncode == 0
+    assert reused(world["pre"](job), job[:20]) or case == "symlink"     # (sanity: the A run is reusable)
+    _commit_many(world, b_files, b_rm, b_links)
+    off = world["pre"](job, GTAO_PREMERGE_CACHE="0")
+    assert off.returncode == 1, off.stdout                                # ground truth: B breaks the job
+    r = world["pre"](job)
+    assert r.returncode == 1 and not reused(r, job[:20]), r.stdout
+
+
+def test_dotdot_reuse_still_works_while_the_folder_it_steps_out_of_stays_a_folder(world):
+    _commit_many(world, [("dd/sub/keep", ""), ("dd/x.txt", "ok")])
+    job = "cat dd/sub/../x.txt"
+    assert world["pre"](job).returncode == 0
+    _commit_many(world, [("unrelated.txt", "u")])
+    assert reused(world["pre"](job), "cat dd/sub")
+
+
+def _outside_world(world, interp_src="/bin/sh"):
+    d = world["d"]
+    os.makedirs(os.path.join(d, "bin"), exist_ok=True)
+    shutil.copy(interp_src, os.path.join(d, "bin", "mysh"))
+    open(os.path.join(d, "out.txt"), "w").write("ok")
+    old = 1_700_000_000
+    for p in ("bin/mysh", "out.txt"):
+        os.utime(os.path.join(d, p), (old, old))
+    _commit_many(world, [("sb/run.sh", "#!%s/bin/mysh\nexit 0\n" % d)])
+    os.chmod(os.path.join(world["repo"], "sb/run.sh"), 0o755)
+    world["commit"]()
+    import time
+    time.sleep(1.2)                     # outside inputs must predate the job by more than a second to be stored
+    return d
+
+
+def test_a_replaced_shebang_interpreter_outside_the_tree_reruns_the_job(world):
+    d = _outside_world(world)
+    job = "sb/run.sh"
+    assert world["pre"](job).returncode == 0
+    assert reused(world["pre"](job), job)
+    tmp = os.path.join(d, "bin", "mysh.new")
+    shutil.copy("/bin/false", tmp)
+    os.utime(tmp, (1_700_000_000, 1_700_000_000))                       # same old mtime: only the bytes differ
+    os.replace(tmp, os.path.join(d, "bin", "mysh"))
+    import time
+    time.sleep(1.2)
+    r = world["pre"](job)
+    assert r.returncode == 1 and not reused(r, job), r.stdout
+
+
+@pytest.mark.parametrize("how", ["content", "created"])
+def test_an_outside_file_that_changes_or_appears_reruns_the_job(world, how):
+    d = _outside_world(world)
+    target = os.path.join(d, "out.txt" if how == "content" else "flag")
+    job = ("grep -qx ok %s" % target) if how == "content" else ("test ! -e %s" % target)
+    assert world["pre"](job).returncode == 0
+    assert reused(world["pre"](job), job[:12])
+    open(target, "w").write("no")
+    os.utime(target, (1_700_000_000, 1_700_000_000))
+    import time
+    time.sleep(1.2)
+    r = world["pre"](job)
+    assert r.returncode == 1 and not reused(r, job[:12]), r.stdout
+
+
+@pytest.mark.parametrize("job,why", [
+    ("python3 -c \"import ctypes, os; d = os.open('.', os.O_RDONLY); how = (ctypes.c_uint64 * 3)(0, 0, 0x10); "
+     "fd = ctypes.CDLL(None, use_errno=True).syscall(437, d, b'/a.txt', how, 24); assert fd >= 0\"",
+     "openat2 with RESOLVE_IN_ROOT"),
+    ("cat /proc/self/cwd/a.txt", "process path"),
+    ("printf '#!/bin/sh\\nexit 0\\n' > \"$TMPDIR/s\" && chmod +x \"$TMPDIR/s\" && \"$TMPDIR/s\"", "runs a file it wrote"),
+])
+def test_jobs_whose_reads_the_trace_cannot_pin_down_are_never_stored(world, job, why):
+    r = world["pre"](job)
+    assert r.returncode == 0, r.stdout
+    log = glob.glob(os.path.join(world["ok"], "cache-*.log"))
+    assert log and why in open(log[0]).read(), open(log[0]).read() if log else r.stdout
+    assert not reused(world["pre"](job), job[:12])
+
+
+def test_interpreters_lists_the_elf_loader_and_a_shebang_chain(tmp_path):
+    import sys
+    sys.path.insert(0, HERE)
+    import premerge_cache
+    sh = os.path.realpath(shutil.which("sh"))
+    loader = premerge_cache.interpreters(sh, "/")
+    assert loader and loader[0].startswith("/") and "ld" in os.path.basename(loader[0])
+    (tmp_path / "s").write_text("#!  %s -e\nexit 0\n" % sh)
+    assert premerge_cache.interpreters(str(tmp_path / "s"), "/") == [sh] + loader
+    (tmp_path / "r").write_text("#!s\n")
+    assert premerge_cache.interpreters(str(tmp_path / "r"), str(tmp_path))[0] == str(tmp_path / "s")
+    (tmp_path / "b").write_bytes(b"MZ\x90\x00")
+    with pytest.raises(ValueError):
+        premerge_cache.interpreters(str(tmp_path / "b"), "/")
+    assert premerge_cache.interpreters(str(tmp_path / "missing"), "/") == []
+
+
+def _entry(cache, job, sv, version=None):
+    import sys
+    sys.path.insert(0, HERE)
+    import premerge_cache as pc
+    key = pc.key_of(job, sv)
+    body = {"v": pc.VERSION if version is None else version, "key": key, "cmd": job["cmd"], "sha": "0" * 40,
+            "pr": "none", "created": __import__("time").time(), "created_iso": "x", "seconds": 0, "inputs": []}
+    h = __import__("hashlib").sha256(pc.canon(body).encode()).hexdigest()
+    os.makedirs(os.path.join(cache, key[:2], key), exist_ok=True)
+    f = os.path.join(cache, key[:2], key, h + ".json")
+    open(f, "w").write(json.dumps({"body": body, "sha256": h}))
+    return pc, f
+
+
+def test_lookup_skips_untraced_jobs_and_entries_of_an_older_version(tmp_path):
+    job = dict(i=0, name="j", cmd="true", repo=str(tmp_path), tree=str(tmp_path / "t"), work=str(tmp_path),
+               job=str(tmp_path / "j"), out=str(tmp_path / "out0"), trace=str(tmp_path / "tr"), env={})
+    cache = str(tmp_path / "cache")
+    pc, f = _entry(cache, job, "sv")
+    pc.strace_version = lambda: "sv"
+    pc.lookup(cache, [dict(job, trace=None)])
+    assert not os.path.exists(job["out"] + ".hit")                       # untraced: never looked up
+    pc.lookup(cache, [job])
+    assert os.path.exists(job["out"] + ".hit")                           # (the same entry serves a traced job)
+    os.remove(job["out"] + ".hit"); os.remove(f)
+    _entry(cache, job, "sv", version=pc.VERSION - 1)
+    pc.lookup(cache, [job])
+    assert not os.path.exists(job["out"] + ".hit")                       # an older format is never trusted
+
+
+def test_the_parser_refuses_openat2_resolve_flags_and_execveat(tmp_path):
+    import sys
+    sys.path.insert(0, HERE)
+    import premerge_cache
+    for ln, why in (('openat2(AT_FDCWD<%s>, %s, {flags=O_RDONLY, resolve=RESOLVE_IN_ROOT}, 24) = 3'
+                     % ("".join("\\x%02x" % b for b in b"/repo"), _hx("/etc/hostname")), "RESOLVE_IN_ROOT"),
+                    ('openat2(AT_FDCWD<%s>, %s, {flags=O_RDONLY, resolve=RESOLVE_NO_SYMLINKS}, 24) = 3'
+                     % ("".join("\\x%02x" % b for b in b"/repo"), _hx("a")), "RESOLVE_NO_SYMLINKS"),
+                    ('execveat(3, %s, [], 0x7ffd /* 0 vars */, AT_EMPTY_PATH) = 0' % _hx(""), "execveat")):
+        (tmp_path / "t.100").write_text(ln + "\n")
+        tr = premerge_cache.parse(str(tmp_path / "t"), "/repo")
+        assert tr.problems and why in tr.problems[0], (ln, tr.problems)
