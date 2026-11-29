@@ -1,0 +1,34 @@
+A_lemma0_tree_form: OK (534 (state, chain) pairs over 120 chains, |log error| below 1e-09)
+B_S1_upper: OK (1083 states with U finite, violations 0, median slack 0.61 nats)
+B_S1_lower: OK (2208 states, violations 0)
+C_S2_path_form_known: OK (1584 states, violations 0, median upper slack 1.32 nats)
+D_S3prime: OK (219 single-basin draws without ties, S3' applies to 196, bound violations 0, certificate failures 0)
+E_eps0_tie: J=[[0.0, 1.0, 1.0], [2.0, 3.0, 3.0]], party 2 on the complete graph, c=(1,3), Metropolis, unit clocks; eps0 at lambda=10,100,1000: 1.000e+00, 1.000e+00, 1.000e+00
+E_eps0_no_tie: J=[[0.0, 1.0, 1.5], [2.0, 3.0, 3.5]], party 2 on the complete graph, c=(1,3), Metropolis, unit clocks; eps0 at lambda=10,100,1000: 3.080e-07, 7.175e-66, 0.000e+00
+E_tie_blocks_decay: OK (with the tie eps0 stays at 1; without it, it decays)
+F_plain_bound_for_scale: 201 single-basin draws, pi(x)/pi(x*) <= exp(-gamma_min*Delta) misses in 69, largest miss 0.52 nats
+G_lemmaM_identity: OK (SP_1(x)-SP_1(x*) = J(x)-J* on 189 multi-basin instances)
+G_M2_bound: OK (189 instances (c ratio up to 6), worse-basin winners 26, violations 0, largest (J-J*)/bound among worse winners 0.71)
+G_M2_corollary_weak_minima: OK (hypothesis c_max/c_min < 1 + g/SP_1(x*) met in 86 instances, optimum not the unique winner in 0)
+G_I1_example: J=[[0.0, 10.0, 10.0], [1.0, 0.1, 0.1]] (path graphs); strict local minima [(0, 0)]; zero-resistance recurrent states [(0, 0), (1, 1), (1, 2)]; SP_1(x*)=0.9000; g over weak minima 0.1000; argmin SP_c at c=(1,3): [(1, 1), (1, 2)]
+G_I1_mass lambda=5: pi(x*) mismatched c=(1,3) 1.017e-04; matched 0.4505
+G_I1_mass lambda=10: pi(x*) mismatched c=(1,3) 2.070e-08; matched 0.5761
+G_I1_mass lambda=20: pi(x*) mismatched c=(1,3) 8.570e-16; matched 0.7870
+G_I1_mass lambda=40: pi(x*) mismatched c=(1,3) 1.469e-30; matched 0.9647
+H_s9_reparam: J=[[0.0, 10.0], [1.0, 0.1]], c=(1,3), 3 rules x lambda 5,10,20,40 x clocks (1,1),(1,50),(30,1): (1/lambda) log(pi_B/pi_A) in [1.7000, 1.7000]
+H_s9_matched: c=(1,1): (1/lambda) log(pi_B/pi_A) in [-0.1000, -0.1000]
+H_resistances: OK (R(A->B) = min(c1*1, c2*10) = 1, R(B->A) = min(c2*0.9, c1*9.9) = 2.7, difference 1.7)
+H_s9_finite_lambda_clocks: OK (TV between clocks (1,1), (1,100), (100,1) below 1e-15 at every rule and lambda: on this landscape the finite-lambda masses are clock-free too)
+H_generic_2x2_clocks: 200 random 2x2 landscapes, mismatched strengths: TV between clock settings above 1e-6 in 200, largest 0.1470
+I_family_grid: h=1, eps in [0.01,0.99] (50), H in [1,40] (100; H >= h, so (1,0) is the low corner), c2/c1 in [1.01,40] (80); 400000 points with R(A->B) != R(B->A)
+I_M2_never_violated: OK (B wins only where M2 allows it, both orientations)
+I_subfamily_exact: OK (on H-eps >= (c2/c1)(h-eps), weak party exits A: B wins iff eps < h(1-c1/c2) at 262341 of 262341 points)
+I_outside_subfamily: 137659 points; M2 (and h(1-c1/c2)) allow B but A wins at 27442 (27442 of them below h(1-c1/c2))
+I_other_orientation: strong party makes A's exit: B wins at 0 of 400000 points; M2 allows B at 293900
+I_exact_numerics_sample: OK (sign of log(pi_B/pi_A) matches the resistance prediction at 200 of 200 sampled grid points (Metropolis, large lambda))
+I_case267: h=1.9711, H=2.9819, eps=1.0253, c=(1,6.537); h(1-c1/c2)=1.670; M2 bound 5.237; H-eps=1.957 < (c2/c1)(h-eps)=6.183; R(B->A)-R(A->B)=-0.0145
+I_case267_exact lambda=10: (1/lambda) log(pi_B/pi_A) = -0.0145
+I_case267_exact lambda=40: (1/lambda) log(pi_B/pi_A) = -0.0145
+I_case267_exact lambda=160: (1/lambda) log(pi_B/pi_A) = -0.0145
+J_I2_tanh: OK (TV(pi_1, pi_0) <= tanh(a/2) when W_1/W_0 lies in [e^-a, e^a], 2000 draws)
+FAILS 0
