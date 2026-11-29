@@ -7,9 +7,10 @@ stat-ed, listed, executed, or probed and found absent (the inputs). A later prem
 its own command and environment give the same key and every input is in the same state now:
   absent stays absent; a regular file has the same bytes (sha256) and permission bits; a directory listed by
   the job has the same entries; a symlink read as a link has the same target; any other path has the same type.
-Paths inside the clone are stored relative to it, so a PASS on one commit is reused on another commit only
-where the job could not see the difference. Anything the tracer cannot account for makes the job
-uncacheable (it simply reruns next time): a write outside the job's own scratch folder, a network or
+Each job runs in its own checkout of the commit; paths inside it are stored relative to it, with their
+state in the run's untouched reference checkout, so a PASS on one commit is reused on another commit only
+where the job could not see the difference. A job that uses git metadata (history) always runs. Anything the tracer cannot account for makes the job
+uncacheable (it simply reruns next time): a write outside the job's own folder (its tree and scratch), a network or
 socket connection, an unknown file syscall, a path it cannot resolve, an input that changed while the job
 ran (ctime at or after the job's start), or a state that disagrees with what strace observed.
 A damaged entry (bad JSON, wrong checksum, wrong key) is ignored and removed; the job reruns.
@@ -17,8 +18,9 @@ A damaged entry (bad JSON, wrong checksum, wrong key) is ignored and removed; th
   premerge_cache.py lookup <cache> <jobs.jsonl>     writes <out>.hit for each job that can reuse a PASS
   premerge_cache.py record <cache> <jobs.jsonl>     stores an entry for each traced job that passed
 
-jobs.jsonl: one JSON object per job: i, cmd, env (dict), repo, work, job (scratch dir), out, trace (prefix or
-null), start_ns, rc, partial.
+jobs.jsonl: one JSON object per job: i, name, cmd, env (dict), repo (reference checkout), tree (the job's own
+checkout), work, job (the job's folder: tree, scratch, pytest basetemp), out, trace (prefix or null), and after
+the run start_ns, rc, partial, seconds.
 """
 import errno
 import hashlib
@@ -351,13 +353,15 @@ def proc_ok(path):
 # ---------------------------------------------------------------- keys and entries
 
 def norm(s, job):
-    for real, ph in ((job["job"], "<JOB>"), (job["repo"], "<REPO>"), (job["work"], "<WORK>")):
+    """Job tree -> <REPO>, the rest of the job folder (scratch) -> <JOB>, the run folder -> <WORK>."""
+    for real, ph in ((job["tree"], "<REPO>"), (job["job"], "<JOB>"), (job["work"], "<WORK>")):
         s = s.replace(real.rstrip("/"), ph)
     return s
 
 
 def denorm(s, job):
-    for real, ph in ((job["job"], "<JOB>"), (job["repo"], "<REPO>"), (job["work"], "<WORK>")):
+    """<REPO> is read in the run's untouched reference checkout (job["repo"]), never in a job's own tree."""
+    for real, ph in ((job["repo"], "<REPO>"), (job["job"], "<JOB>"), (job["work"], "<WORK>")):
         s = s.replace(ph, real.rstrip("/"))
     return s
 
@@ -427,17 +431,42 @@ def lookup(cache, jobs):
 
 
 def classify(job, tr):
-    """(inputs, None) when the job's PASS can be stored, else (None, reason)."""
+    """(inputs, None) when the job's PASS can be stored, else (None, reason).
+
+    Each job runs in its own checkout (job["tree"]) of the commit under test, which nothing else touches. A path
+    in that tree is recorded with its state in the reference checkout (job["repo"], identical at the start and
+    untouched by any job): that is what the job saw before its own writes, and what it saw after them follows
+    from what it saw before. Every touched tree path counts, written or read, so the record is a superset of the
+    job's real inputs. A path outside the tree is recorded with its state now, and only if it did not change
+    while the job ran (ctime) and agrees with what strace saw."""
     if tr.problems:
         return None, tr.problems[0]
-    jobdir = job["job"].rstrip("/")
+    tree, jobdir = job["tree"].rstrip("/"), job["job"].rstrip("/")
+    inside = lambda p: p == tree or p.startswith(tree + "/")
+    for p in list(tr.writes) + [q for q, _ in tr.inputs]:
+        if (p == jobdir or p.startswith(jobdir + "/")) and ".." in p.split("/"):
+            return None, "a path with .. in the job's folder: %s" % norm(p, job)
+    if any(p == tree + "/.git" or p.startswith(tree + "/.git/") for p in list(tr.writes) + [q for q, _ in tr.inputs]):
+        return None, "uses git metadata (the history is an input)"
+    touched = {}
     for w in sorted(tr.writes):
+        if inside(w):
+            touched[(w, False)] = {"list": False, "obs": set()}
+            continue
         if w == jobdir or w.startswith(jobdir + "/") or w in ("/dev/null", "/dev/tty", "/dev/stdout", "/dev/stderr"):
             continue
-        return None, "writes outside its scratch folder: %s" % norm(w, job)
+        return None, "writes outside its own folder: %s" % norm(w, job)
+    for k, e in tr.inputs.items():
+        t = touched.setdefault(k, {"list": False, "obs": set()})
+        t["list"] |= e["list"]
+        t["obs"] |= e["obs"]
     st = States()
     inputs = []
-    for (p, follow), e in sorted(tr.inputs.items()):
+    for (p, follow), e in sorted(touched.items()):
+        if inside(p):
+            n = norm(p, job)
+            inputs.append([n, follow, e["list"], st.state(denorm(n, job), follow, e["list"])])
+            continue
         if p == jobdir or p.startswith(jobdir + "/"):
             continue
         pk = proc_ok(p)
@@ -467,13 +496,22 @@ def classify(job, tr):
     return inputs, None
 
 
+def reference_clean(repo):
+    r = subprocess.run(["git", "-C", repo, "status", "--porcelain", "--ignored", "--untracked-files=all"],
+                       capture_output=True, text=True)
+    return r.returncode == 0 and r.stdout == ""
+
+
 def record(cache, jobs, sha, pr):
     sv = strace_version()
     stored = 0
+    if jobs and not reference_clean(jobs[0]["repo"]):
+        print("premerge cache: the reference checkout changed during the run; nothing stored")
+        return
     for job in jobs:
         if job.get("trace") is None or job["rc"] != 0 or job["partial"]:
             continue
-        tr = parse(job["trace"], job["repo"])
+        tr = parse(job["trace"], job["tree"])
         inputs, why = classify(job, tr)
         if inputs is None:
             print("premerge cache: not stored  %-60s %s" % (job["name"][:60], why))

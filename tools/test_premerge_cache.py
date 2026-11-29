@@ -145,11 +145,24 @@ def test_scratch_writes_are_allowed_and_reused(world):
     assert reused(world["pre"](checks), "echo x")
 
 
-def test_an_input_changed_by_another_job_while_it_ran_is_not_stored(world):
-    checks = "sleep 1; echo changed > b.txt\ngrep -q . b.txt; sleep 3; cat b.txt"
+def test_each_job_has_its_own_checkout_so_another_jobs_write_is_never_seen(world):
+    checks = "echo changed > b.txt; sleep 2\nsleep 1; grep -qx b b.txt"
     assert world["pre"](checks).returncode == 0
     r = world["pre"](checks)
-    assert not reused(r, "grep -q"), r.stdout
+    assert r.returncode == 0 and reused(r, "echo changed") and reused(r, "sleep 1"), r.stdout
+
+
+def test_an_outside_input_changed_while_the_job_ran_is_not_stored(world):
+    f = os.path.join(world["d"], "outside.txt")
+    open(f, "w").write("x\n")
+    checks = "cat %s; sleep 3" % f
+    # change it while the job runs: wait for the job's own process, then write
+    p = subprocess.Popen(["bash", "-c", "until pgrep -f '[c]at %s; sleep 3' > /dev/null; do sleep 0.1; done; "
+                                        "sleep 1.5; echo y > %s" % (f, f)])
+    assert world["pre"](checks).returncode == 0
+    p.wait()
+    r = world["pre"](checks)
+    assert not reused(r, "cat "), r.stdout
 
 
 def test_cache_off_runs_everything(world):
@@ -185,3 +198,22 @@ def test_the_parser_flags_what_it_cannot_account_for(tmp_path, line, problem):
         assert tr.problems == [] and ("/repo/rel.txt", True) in tr.inputs
     else:
         assert tr.problems and problem in tr.problems[0], tr.problems
+
+
+def test_a_job_that_rewrites_tree_files_is_reused_and_reruns_when_their_committed_state_changes(world):
+    checks = "grep -qx a a.txt && echo z > a.txt && echo out > gen.txt && grep -qx out gen.txt"
+    assert world["pre"](checks).returncode == 0
+    assert reused(world["pre"](checks), "grep -qx a")
+    world["commit"]("gen.txt", "committed\n")            # a file the job only wrote now exists at the start
+    r = world["pre"](checks)
+    assert r.returncode == 0 and not reused(r, "grep -qx a"), r.stdout
+    world["commit"]("a.txt", "x\n")                       # the file it read before rewriting it changed
+    r = world["pre"](checks)
+    assert r.returncode == 1 and not reused(r, "grep -qx a"), r.stdout
+
+
+def test_this_file_runs_untraced():
+    """premerge.sh must honour the "# premerge: untraced" line above; under strace every reuse test here would
+    see premerge's reuse turned off."""
+    tracer = [l.split()[1] for l in open("/proc/self/status") if l.startswith("TracerPid:")][0]
+    assert tracer == "0", "this test file ran under a tracer: premerge.sh ignored its untraced line"

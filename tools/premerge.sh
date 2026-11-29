@@ -13,11 +13,11 @@
 #
 # Jobs: every line of tools/premerge_checks.txt in the commit being checked, plus one pytest per tools/test_*.py,
 # run side by side (GTAO_JOBS at a time, default the CPU count), each at nice 19 with one BLAS thread, a fixed
-# environment and its own scratch folder (TMPDIR and pytest's basetemp).
+# environment, its own checkout of the commit and its own scratch folder (TMPDIR and pytest's basetemp).
 # Reuse: each job runs under strace, and tools/premerge_cache.py (beside this script, never the copy under test)
 # stores a passing job's inputs: every path its processes read, listed, ran or found absent. A later run reuses
 # that PASS only for the same command and environment with every input byte-identical; otherwise the job runs.
-# A test file with the line "# premerge: untraced" (it needs ptrace itself) always runs. GTAO_PREMERGE_CACHE=0,
+# A test file with a line starting "# premerge: untraced" (it needs ptrace itself) always runs. GTAO_PREMERGE_CACHE=0,
 # a missing strace, or a premerge that is itself traced turns reuse off: every job runs.
 # Each run has its own clone in $GTAO_PREMERGE_DIR/runs/<pid> and removes it on exit; a run directory whose
 # process is gone is removed by the next run. There is no shared lock and nothing in /tmp. The Lean build holds
@@ -81,7 +81,7 @@ cd "$WORK/repo" || exit 2
 if [[ -n "$PR" ]]; then git fetch -q origin "pull/$PR/head" 2>/dev/null || true; fi
 git checkout -q --detach "$SHA" 2>/dev/null || { git fetch -q origin "$SHA" && git checkout -q --detach "$SHA"; } || {
   echo "premerge: $SHA not found"; exit 2; }
-SHA="$(git rev-parse HEAD)"; CLONED_NS=$(date +%s%N)
+SHA="$(git rev-parse HEAD)"
 echo "premerge: $SHA${PR:+ (#$PR)} on a fresh clone, $JOBS jobs at a time"
 CHECKS=(); NAMES=(); declare -A UNTRACED=()
 if [[ -n "${GTAO_PREMERGE_CHECKS:-}" ]]; then
@@ -96,7 +96,7 @@ else
   shopt -s nullglob
   for t in tools/test_*.py; do
     CHECKS+=("python3 -m pytest -q -p no:cacheprovider --basetemp $WORK/job/${#CHECKS[@]}/pt $t"); NAMES+=("pytest $t")
-    grep -qx '# premerge: untraced' "$t" && UNTRACED[$((${#CHECKS[@]} - 1))]=1
+    grep -q '^# premerge: untraced' "$t" && UNTRACED[$((${#CHECKS[@]} - 1))]=1
   done
 fi
 mkdir -p "$WORK/out" "$WORK/trace"
@@ -107,20 +107,18 @@ ENVV=(); for v in PATH HOME USER LOGNAME LANG LC_ALL TZ OMP_NUM_THREADS OPENBLAS
 ENVV+=(PYTHONDONTWRITEBYTECODE=1)
 JOBSFILE="$WORK/jobs.jsonl"; : > "$JOBSFILE"
 jobline() {   # one JSON line per job for tools/premerge_cache.py
-  python3 -c 'import json,sys; a=sys.argv; e=dict(x.split("=",1) for x in a[9:])
-print(json.dumps(dict(i=int(a[1]),name=a[2],cmd=a[3],repo=a[4],work=a[5],job=a[6],out=a[7],trace=a[8] or None,env=e)))' "$@"
+  python3 -c 'import json,sys; a=sys.argv; e=dict(x.split("=",1) for x in a[10:])
+print(json.dumps(dict(i=int(a[1]),name=a[2],cmd=a[3],repo=a[4],tree=a[5],work=a[6],job=a[7],out=a[8],trace=a[9] or None,env=e)))' "$@"
 }
 for i in "${!CHECKS[@]}"; do
   [[ -z "${CHECKS[$i]}" ]] && continue
   mkdir -p "$WORK/job/$i/scratch"
   tr="$WORK/trace/$i/t"; [[ "$USE_CACHE" == 1 && -z "${UNTRACED[$i]:-}" ]] || tr=""
-  jobline "$i" "${NAMES[$i]}" "${CHECKS[$i]}" "$WORK/repo" "$WORK" "$WORK/job/$i" "$WORK/out/$i" "$tr" \
+  jobline "$i" "${NAMES[$i]}" "${CHECKS[$i]}" "$WORK/repo" "$WORK/job/$i/tree" "$WORK" "$WORK/job/$i" "$WORK/out/$i" "$tr" \
     "${ENVV[@]}" "TMPDIR=$WORK/job/$i/scratch" >> "$JOBSFILE"
 done
 if [[ "$USE_CACHE" == 1 ]]; then
   python3 "$HERE/premerge_cache.py" lookup "$CACHE" "$JOBSFILE" || echo "premerge: cache lookup failed; every job runs"
-  # every clone file must be older than any job's start by more than the cache's 1 s margin
-  w=$(( 2000000000 - ($(date +%s%N) - CLONED_NS) )); (( w > 0 )) && sleep "$(printf '%d.%09d' $((w / 1000000000)) $((w % 1000000000)))"
 fi
 declare -A HIT=()   # decided here, before any job runs; a job cannot add to it
 for i in "${!CHECKS[@]}"; do
@@ -134,9 +132,15 @@ for i in "${!CHECKS[@]}"; do
   ST=(); [[ "$USE_CACHE" == 1 && -z "${UNTRACED[$i]:-}" ]] && mkdir -p "$WORK/trace/$i" && \
     ST=(strace -ff -xx -y -s 8192 --seccomp-bpf -qq -o "$WORK/trace/$i/t" \
         -e trace=%file,%process,%network,getdents,getdents64,fchdir)
-  ( date +%s%N > "$WORK/out/$i.start"; s=$SECONDS
+  # Each job runs in its own checkout of $SHA (objects shared with the reference clone, which no job touches), so
+  # no job sees another's writes and the cache can read every tree path's starting state in the reference.
+  ( git clone -q --shared --no-checkout "$WORK/repo" "$WORK/job/$i/tree" && git -C "$WORK/job/$i/tree" checkout -q --detach "$SHA" \
+      || { echo "premerge: could not make the job's checkout" > "$WORK/out/$i"; echo 98 > "$WORK/out/$i.rc"; exit; }
+    cd "$WORK/job/$i/tree" || exit
+    date +%s%N > "$WORK/out/$i.start"; s=$SECONDS
     nice -n 19 env -i "${ENVV[@]}" "TMPDIR=$WORK/job/$i/scratch" "${ST[@]}" bash -c "$c" < /dev/null > "$WORK/out/$i" 2>&1
-    echo $? > "$WORK/out/$i.rc"; echo $((SECONDS - s)) > "$WORK/out/$i.sec" ) &
+    echo $? > "$WORK/out/$i.rc"; echo $((SECONDS - s)) > "$WORK/out/$i.sec"
+    cd "$WORK" && rm -rf "$WORK/job/$i/tree" ) &
 done
 wait
 FAILED=0; LOG="$WORK/log.txt"; : > "$LOG"; n=0; reused=0
