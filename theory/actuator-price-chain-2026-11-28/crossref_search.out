@@ -1,0 +1,36 @@
+Q: Design of optimal sparse feedback gains via the alternating direction method of multipliers Lin Fardad Jovanovic
+    10.1109/tac.2013.2257618 | Lin 2013 | Design of Optimal Sparse Feedback Gains via the Alternating Direction Method of Multipliers | IEEE Transactions on Automatic Control
+    10.1109/acc.2012.6315694 | Fu Lin 2012 | Sparse feedback synthesis via the alternating direction method of multipliers | 2012 American Control Conference (ACC)
+Q: Linear-quadratic optimal actuator location Morris
+    10.1109/tac.2010.2052151 | Morris 2011 | Linear-Quadratic Optimal Actuator Location | IEEE Transactions on Automatic Control
+    10.1109/acc.2012.6314992 | Darivandi 2012 | LQ optimal actuator location in structures | 2012 American Control Conference (ACC)
+Q: An algorithm for LQ optimal actuator location Darivandi Morris Khajepour
+    10.1109/acc.2012.6314992 | Darivandi 2012 | LQ optimal actuator location in structures | 2012 American Control Conference (ACC)
+    10.1088/0964-1726/22/3/035001 | Darivandi 2013 | An algorithm for LQ optimal actuator location | Smart Materials and Structures
+Q: Optimal shape and position of the actuators for the stabilization of a string Hebrard Henrot
+    10.1016/s0167-6911(02)00265-7 | Hébrard 2003 | Optimal shape and position of the actuators for the stabilization of a string | Systems &amp; Control Letters
+    10.3233/asy-2001-465 | Ammari 2001 | Asymptotic behaviour of the solutions and optimal location of the actuator for the pointwise st | Asymptotic Analysis
+Q: A spillover phenomenon in the optimal location of actuators Hebrard Henrot
+    10.1137/s0363012903436247 | Hébrard 2005 | A Spillover Phenomenon in the Optimal Location of Actuators | SIAM Journal on Control and Optimization
+    10.1007/978-3-642-85095-0_19 | Holnicki-Szulc 1994 | Optimal Location of Piezoelectric Actuators | Discrete Structural Optimization
+Q: Controller architectures: tradeoffs between performance and structure Jovanovic Dhingra
+    10.1016/j.ejcon.2016.05.003 | Jovanović 2016 | Controller architectures: Tradeoffs between performance and structure | European Journal of Control
+    10.1109/pact.1996.552552 | Bekerman None | Performance and hardware complexity tradeoffs in designing multithreaded architectures | Proceedings of the 1996 Conference on Paralle
+Q: Submodularity of energy related controllability metrics Summers Cortesi Lygeros
+    10.1109/cdc.2014.7039832 | Cortesi 2014 | Submodularity of energy related controllability metrics | 53rd IEEE Conference on Decision and Control
+    10.1109/tcns.2015.2453711 | Summers 2016 | On Submodularity and Controllability in Complex Dynamical Networks | IEEE Transactions on Control of Network Syste
+Q: Minimal controllability problems Olshevsky
+    10.1109/tcns.2014.2337974 | Olshevsky 2014 | Minimal Controllability Problems | IEEE Transactions on Control of Network Syste
+    10.1109/acc.2015.7171062 | Olshevsky 2015 | Minimum input selection for structural controllability | 2015 American Control Conference (ACC)
+Q: Optimal observation of the one-dimensional wave equation Privat Trelat Zuazua
+    10.1007/s00041-013-9267-4 | Privat 2013 | Optimal Observation of the One-dimensional Wave Equation | Journal of Fourier Analysis and Applications
+    10.1109/acc.2014.6858664 | Privat 2014 | Optimal shape and location of sensors or actuators in PDE models | 2014 American Control Conference
+Q: Optimal actuator and sensor placement vibrating structures review van de Wal de Jager
+    10.1109/cdc.1997.649593 | van de Wal None | Actuator and sensor selection for robust performance | Proceedings of the 36th IEEE Conference on De
+    10.1109/cdc.1998.761984 | De Jager None | Large-scale rigorous actuator and sensor selection | Proceedings of the 37th IEEE Conference on De
+Q: Sparsity-promoting optimal control of systems with symmetries consensus and synchronization networks Fardad Lin Jovanovic
+    10.1109/acc.2014.6859497 | Wu 2014 | Sparsity-promoting optimal control of consensus and synchronization networks | 2014 American Control Conference
+    10.1016/j.sysconle.2017.02.007 | Wu 2017 | Sparsity-promoting optimal control of systems with symmetries, consensus and synchronization ne | Systems &amp; Control Letters
+Q: Actuator placement for sparse controllability Zhang Pasqualetti minimal
+    10.2514/6.1982-1435 | LINDBERG, JR. 1982 | Optimization of actuator placement via degree of controllability criteria including spillover c | Astrodynamics Conference
+    10.1109/camsap.2013.6714096 | Pequito 2013 | A framework for actuator placement in large scale power systems: Minimal strong structural cont | 2013 5th IEEE International Workshop on Compu
