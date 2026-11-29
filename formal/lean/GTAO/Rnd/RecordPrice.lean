@@ -188,7 +188,7 @@ theorem affineIndependent_of_distinguishable {ι E : Type*} [Fintype ι] [Decida
   have := congrArg (e i) heq
   rwa [key w1 hw1, key w2 hw2] at this
 
-/-- Contrapositive, the form C3 uses: affinely dependent states admit no perfectly distinguishing
+/-- Contrapositive, the form C3 uses: affinely dependent states have no perfectly distinguishing
 measurement by affine effects. -/
 theorem not_distinguishable_of_dependent {ι E : Type*} [Fintype ι] [DecidableEq ι]
     [AddCommGroup E] [Module ℝ E] (ω : ι → E) (hdep : ¬ AffineIndependent ℝ ω) :
