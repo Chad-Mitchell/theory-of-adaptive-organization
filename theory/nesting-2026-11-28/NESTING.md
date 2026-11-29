@@ -101,7 +101,7 @@ and zero for unrelated pairs.
 
 *Check.* P3_LQ: the identity \(\mathrm{Tr}(S\Sigma)=d\) behind (b) holds to \(1.2\times10^{-14}\) over 300 draws (INFO `P3_LQ_excess`). P7: with \(K=S+A\) and \(A\) antisymmetric inside the team block, \(\mathrm{Tr}(S\Sigma)=d\) holds to \(3.6\times10^{-15}\) (c).
 
-*Scope.* "Non-stationary" here is CA7's drifting world with a constant drift covariance: the world has no stationary distribution, and the selection dynamics still has one. Strengths and stakes that change in time while matched, escape time, annealing, tracking of a world that changes, and a speed limit are in [`TIME.md`](TIME.md) (T0–T4, self-check). Mismatched strengths that change in time, shares that adapt, and drift that is not a translation are not shown yet (`TIME.md` §5).
+*Scope.* "Non-stationary" here is CA7's drifting world with a constant drift covariance: the world has no stationary distribution, and the selection dynamics still has one. Strengths and stakes that change in time while matched, escape time, annealing, tracking of a world that changes, and a speed limit are in [`TIME.md`](TIME.md) (T0–T4, independently read (PASS, 29 Nov 2026) and merged in PR #323). Mismatched strengths that change in time, shares that adapt, and drift that is not a translation are not shown yet (`TIME.md` §5).
 
 ## 6. N5: where nesting fails (PROVED (in-model), each with a number)
 
@@ -174,7 +174,7 @@ Four searches (hierarchical and Stackelberg potential games; nested potential ga
 1. **Non-monotone, non-potential coupling across levels.** F1 (opposed coupling cycles), F2 (spiral, closed-form band above), F4 (delay) are counterexamples. A settling bound for that class is not shown yet; the next testable step is a class with a Lyapunov function that is neither a potential nor monotone (for instance a Hodge-split game, Candogan et al. 2011, with a bounded harmonic part), and the question whether the excess in C3 is bounded by the harmonic part's norm.
 2. **Noisy marginals of non-potential nested systems** in closed form (C3 gives the failure, not the formula). Next step: the Lyapunov solution for a team block with antisymmetric part in terms of speeds.
 3. **The rate** of the minimum fold against the free-energy marginal for a general smooth team curvature (D1).
-4. **Time-varying** stakes, strengths and drift; shares that adapt. Matched strengths and stakes that change in time, escape time, annealing and tracking on finite menus are in [`TIME.md`](TIME.md) (self-check); mismatched time-varying strengths, shares that adapt, and tracking on continuous menus outside the linear–quadratic class are not shown yet (`TIME.md` §5).
+4. **Time-varying** stakes, strengths and drift; shares that adapt. Matched strengths and stakes that change in time, escape time, annealing and tracking on finite menus are in [`TIME.md`](TIME.md) (independently read (PASS, 29 Nov 2026) and merged in PR #323); mismatched time-varying strengths, shares that adapt, and tracking on continuous menus outside the linear–quadratic class are not shown yet (`TIME.md` §5).
 5. **Non-tree nesting** (overlapping teams, a member in two teams). The four-cycle criterion (N1) is exact on any graph; the top-down construction needs ancestors.
 6. **Lean** covers algebra (N1, shares, \(m\)-transfer, weighted potential step); the theorem statements N, N3, N6 are checked in prose and numerically, not formalized.
 7. **A real swarm.** Qualification and one preregistrable measurement are in `theory/applications/HALL_MONITOR_2026-11-28.md`.
