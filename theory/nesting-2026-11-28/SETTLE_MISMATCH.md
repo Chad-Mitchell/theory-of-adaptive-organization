@@ -1,6 +1,6 @@
 # Settling under mismatched β·ω on finite menus (S1–S3, M2)
 
-*Sunday 29 November 2026, America/New_York. Branch `settle-mismatch-2026-11-29` off `main` `88daeee`. A sibling of [`NESTING.md`](NESTING.md) and [`TIME.md`](TIME.md). The author's result was read by a hostile non-author reader before this page was written, and every finding of that read is applied here (§9 lists the changes); a fresh independent read is confirming the fixes. No prediction was locked: every numerical item is a `CONSISTENCY_CHECK` of a statement proved or cited on this page (`checks/settle_checks.py`, output `checks/settle_checks.out`). This page does not edit `README.md`, `CORE.md` or `THEORY.md`, and does not change the status of CX1, CX2, CT31, CT32 or CT34.*
+*Sunday 29 November 2026, America/New_York. Branch `settle-mismatch-2026-11-29` off `main` `88daeee`. A sibling of [`NESTING.md`](NESTING.md) and [`TIME.md`](TIME.md). The author's result was read by a hostile non-author reader before this page was written, and every finding of that read is applied here (§9 lists the changes); independently read (PASS WITH FIXES → PASS, 29 Nov 2026). No prediction was locked: every numerical item is a `CONSISTENCY_CHECK` of a statement proved or cited on this page (`checks/settle_checks.py`, output `checks/settle_checks.out`). This page does not edit `README.md`, `CORE.md` or `THEORY.md`, and does not change the status of CX1, CX2, CT31, CT32 or CT34.*
 
 Labels as in `NESTING.md:7`: **PROVED (in-model)**, **KNOWN** (published, credited), **INTERPRETATION**, **OPEN** (*not shown yet*, with the next testable step). "Not found in the cited literature" means what it says: the sources in §8 were read for it, and an expert may know a source.
 
@@ -187,5 +187,5 @@ One wording point where this page differs from the reader: the reader describes 
 ## 12. Status
 
 - Lemma 0, S2, M1, Lemma M: KNOWN, credited in §8.
-- S1, S1′, S3, S3′, M2 and its corollary: PROVED (in-model); not found in the cited literature; read by a hostile non-author reader (its findings applied, §9); a fresh independent read is confirming the fixes.
+- S1, S1′, S3, S3′, M2 and its corollary: PROVED (in-model); not found in the cited literature; read by a hostile non-author reader (its findings applied, §9); independently read (PASS WITH FIXES → PASS, 29 Nov 2026).
 - This page is not a test of the hypothesis sentence and does not change CX2 (classified, no general theorem), CT31, CT32 or CT34.
