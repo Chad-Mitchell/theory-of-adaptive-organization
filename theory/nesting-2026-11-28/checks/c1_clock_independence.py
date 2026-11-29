@@ -5,14 +5,14 @@ exp(-beta_v J_v), -log pi is an exact potential for (beta_v J_v), and the chain 
 game (Theorem N's hierarchy included) that forces beta_v omega_v to be constant on each connected part of the coupling
 graph. Contrapositive: a mismatch on a coupled pair makes the stationary distribution depend on the clocks.
 
-CONSISTENCY_CHECK (process/PREREG_GATE.md G2): a self-check by the author of the proof step, not preregistered and not
-yet independently read. It checks the statement on random small games; it proves nothing beyond them.
+CONSISTENCY_CHECK (process/PREREG_GATE.md G2): the author's self-check of the proof step, not preregistered; the step
+and this check were independently read on 29 Nov 2026 (PASS WITH FIXES). It checks the statement on random small games; it proves nothing beyond them.
 
 Model: finite games on path move graphs (2 to 4 designs per party), one party moves at a time along one edge, rate
 u_v * r(beta_v * dJ_v) with r(z) = min(1, e^-z) (Metropolis) or 1/(1 + e^z) (edge logit); both have the ratio
 e^(-beta_v dJ_v) that CA-E needs. Families: (A) Theorem N two- and three-level trees, J_v = omega_v G_v, with
 matched beta_v omega_v; (B) the same trees with one coupled pair mismatched; (C) generic games (independent random
-cost tables). Each draw is solved at 5 clock vectors (the first is all ones; the others are random positive vectors,
+cost tables). Each draw is computed at 5 clock vectors (the first is all ones; the others are random positive vectors,
 linearly independent with probability one).
 
 Output lines `CHECK <id> OK|FAIL ...` and a final `FAILS <n>`.
