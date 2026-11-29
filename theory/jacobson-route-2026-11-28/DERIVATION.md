@@ -70,7 +70,7 @@ Clausius with the flux reading gives, in the saturated regime, \(\dot Q=kT\,\var
 - The area theorem (\(\delta A\ge0\), no erasure): supplies zero leak, which is the loophole, and is a geometric statement of general relativity, so using it would assume part of what is to be derived.
 - Finite signal speed (T44, `theory/BOUNDARY_SUFFICIENCY_2026-11-22.md`): blanket thickness is horizon times speed; a continuous-time kernel has no finite shell; not a blocker of free storage.
 
-**Result C2: open miss** (no G-free, cost-derived horizon property found; not shown yet that none exists). Quantum media in 3D are open in T63 and stay open here.
+**Result C2: open miss** (no G-free, cost-derived horizon property found; not shown yet that none exists). The quantum 3D case is not covered by `theory/RECORD_REPAIR_FLOOR_2026-11-23.md:113` and is not shown yet here.
 
 ## 5. (d) Einstein equation: what stays as input
 
@@ -82,7 +82,7 @@ Given Clausius with the Unruh \(T\) explicit, \(S=\eta A\) with universal \(\eta
 |---|---|
 | Unruh temperature (bath of the horizon memory at \(T_U\)); \(\hbar\); \(c\); \(k_B\) | no; the bath temperature is not derived |
 | Equivalence principle: local flatness, local Rindler horizons through every point and every null direction | no |
-| Local Lorentz symmetry (boost Killing flow, Unruh effect) | no |
+| Local Lorentz symmetry (boost flow, Unruh effect; the field is called `Killing`) | no |
 | Lorentzian metric, Levi-Civita connection, Raychaudhuri focusing | no |
 | Local equilibrium (\(\theta=\sigma=0\) at the point) | not shown yet; the limit \(g/r\to\infty\) is a thermodynamic condition on the memory (section 1) |
 | Conserved symmetric stress tensor, definition of \(T_{ab}\) | no |
