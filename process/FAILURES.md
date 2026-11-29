@@ -11,7 +11,7 @@ Each entry records:
 - the location;
 - the update, scaled to size, repetition and stake (`PROCESS.md` §1 items 2–3).
 
-Low-stake entries stop at the ledger row. Medium and high entries add the short block below the row. Entries are appended and are not edited after the fact. A correction is a new entry that points back to the earlier one.
+Low-stake entries stop at the ledger row. Medium and high entries add the short block below the row. Entries are appended and are not edited after the fact. A correction is a new entry that points back to the earlier one. Local `git merge` of this file uses the union driver in `.gitattributes`, which concatenates both sides' appends; merges on GitHub are server-side and do not use that driver, and any append-only check still guards the result.
 
 ## Ledger
 
