@@ -18,17 +18,19 @@
 
 In that class, the search found no 3- or 4-state memory that costs less than the symmetric two-state copy. At the cost minimum, the excess over the telegraph floor and the Clausius deficit both equal the two-state values: s = 0 within 6.5 × 10⁻⁷, and ρ₄ = 0.081265 = ρ₂.
 
-So N1's candidate number, the two-state Clausius deficit with its 1/ln G scaling (`theory/jacobson-route-2026-11-28/DERIVATION.md:110`, `:120`), is not an effect of restricting the memory to two states, for n ≤ 4 at this point. The eight secondary points (arm S, reported only) show the same.
+So N1's candidate number, the two-state Clausius deficit with its 1/ln G scaling (`theory/jacobson-route-2026-11-28/DERIVATION.md:110`, `:120`), was not found to be an effect of restricting the memory to two states, at the best design found for n ≤ 4 at this point. The eight secondary points (arm S, reported only) show the same.
 
 **The search is one-sided.** A HIT means no better design was found among n ≤ 4 with the locked starts. It does not prove that none exists.
 - **Not shown yet:** n ≥ 5 or continuous-state memories; a proof for general n; that the exit cap is the right physical speed cap (an assumption, PREREG section 6).
 - **Nothing here touches the horizon mapping,** which stays an input. Nothing here derives gravity, Jacobson's equation, quantum mechanics or holography.
 
+This is a Part 1 search result in a toy class we built, inside the stated model (G4 reach (a)); it is one application, not a test of the hypothesis.
+
 ## Ledger
 
 | prediction_id | locked_prediction (value/band; odds) | outcome (OBSERVED) | miss (signed size & direction, or HIT + info) | location | stake_x_info | update | breach_check |
 |---|---|---|---|---|---|---|---|
-| JR-N1-SAT (TEST, headline) | HIT iff \|s\| ≤ 0.10 with ρ₄ ≥ 0.9 ρ₂ for every design in the arm A tie set, given that G-R, G-C and the code gates pass and there is no interruption. Otherwise MISS-LOW (s > 0.10, or \|s\| ≤ 0.10 with ρ₄ < 0.9 ρ₂), MISS-HIGH (s < −0.10), or INCONCLUSIVE. Odds unconditional: INCONCLUSIVE 0.27, HIT 0.45, MISS-LOW 0.24, MISS-HIGH 0.04. Given the gates pass: 0.62 / 0.33 / 0.05 | The tie set is 24 designs within 10⁻⁹ of J_min = 11.206055634 = J₂: 21 with n = 2 and 3 with n = 3. s spans \|s\| ≤ 6.5 × 10⁻⁷. ρ₄ ranges from 0.0812646 to 0.0812647, against 0.9 ρ₂ = 0.073138. All 24 are in HIT, so there is no straddle. **CLASS: HIT** | HIT. Information −ln 0.45 = 0.80 nats unconditional, or −ln 0.62 = 0.48 nats given the gates | — | medium × 0.80 | N1's register row (`DERIVATION.md:98`) narrows to n ≤ 4 at G = 10⁴, as PREREG G5 says. It is not removed | Lock hashes verified before each run step; outputs committed before scoring; no edits to locked files |
+| JR-N1-SAT (TEST, headline) | HIT iff \|s\| ≤ 0.10 with ρ₄ ≥ 0.9 ρ₂ for every design in the arm A tie set, given that G-R, G-C and the code gates pass and there is no interruption. Otherwise MISS-LOW (s > 0.10, or \|s\| ≤ 0.10 with ρ₄ < 0.9 ρ₂), MISS-HIGH (s < −0.10), or INCONCLUSIVE. Odds unconditional: INCONCLUSIVE 0.27, HIT 0.45, MISS-LOW 0.24, MISS-HIGH 0.04. Given the gates pass: 0.62 / 0.33 / 0.05 | The tie set is 24 designs within 10⁻⁹ of J_min = 11.206055634 = J₂: 21 with n = 2 and 3 with n = 3. s spans \|s\| ≤ 6.5 × 10⁻⁷. ρ₄ ranges from 0.0812646 to 0.0812647, against 0.9 ρ₂ = 0.073138. All 24 are in HIT, so there is no straddle. **CLASS: HIT** | HIT. Information −ln 0.45 = 0.80 nats unconditional, or −ln 0.62 = 0.48 nats given the gates | — | medium | N1's register row (`DERIVATION.md:98`) narrows to n ≤ 4 at G = 10⁴, as PREREG G5 says. It is not removed | Lock hashes verified before each run step; outputs committed before scoring; no edits to locked files |
 | G-R (gate, arm A) | Each of n = 3 and n = 4 has ≥ 5 random starts within 10⁻⁶ of that n's best J, and the random-only best is within 10⁻⁶ of J_min | n = 3: 132; n = 4: 153. The random-only best is 11.206055634, equal to J_min | pass | — | — | — | — |
 | G-C (gate, arm C, edge cap) | s ≥ 0.20 at the J minimum, smallest s over arm C's tie set (D1); the gain was expected, not known | s = 0.4342. The tie set is one n = 4 design with E = 0.045983 and J = 10.707298 (4.7% below J₂) | pass | — | — | — | — |
 | Code gates 1–5 (PREREG section 4) | (1) n = 2 numeric J within 10⁻⁶ of closed form; (2) tie set admissible; (3) no E or ρ below −10⁻⁶, no ρ > E + 10⁻⁶, no non-finite value; (4) recomputed reference equals `jrsat_reference.out`; (5) no empty arm | (1) gap 4.8 × 10⁻¹⁶. (2) holds by construction. (3), (4) and (5) printed no reason. Admissible: arm A 371 of 374 (3 n = 4 tasks over the cap tolerance, `capviol` 1.5 × 10⁻⁷ to 5.3 × 10⁻⁶); arm C 374 of 374. **Recorded task exceptions (D1): 0 in A, 0 in C** | pass | — | — | — | — |
@@ -40,11 +42,11 @@ So N1's candidate number, the two-state Clausius deficit with its 1/ln G scaling
   - Every point finished with 0 task exceptions and 370 to 374 of 374 admissible.
   - At every point the J minimum equals the closed-form J₂, |s| ≤ 5.7 × 10⁻⁷, and ρ₄ equals ρ₂ to the printed digits.
   - The best n = 3 J is 2 × 10⁻¹⁰ to 3 × 10⁻⁹ above J₂, and the best n = 4 J is 9 × 10⁻⁹ to 4.5 × 10⁻⁸ above. No design anywhere is below J₂.
-- **Slope of ρ₄ against 1/ln G** over arm S, by least squares:
-  - w/G = 0.3: 0.3218 (intercept −0.0017; three G values);
-  - w/G = 1: 0.7647 (−0.0025; G = 10² and 10⁶ only, since G = 10⁴ is the primary point in arm A);
+- **Slope of ρ₄ against 1/ln G** over arm S:
+  - w/G = 0.3: 0.3218 (intercept −0.0017; three G values, least squares);
+  - w/G = 1: 0.7647 (−0.0025; the two-point line through G = 10² and 10⁶, since G = 10⁴ is the primary point in arm A);
   - w/G = 3: 1.4362 (−0.0011).
-  - The intercepts near 0 fit ρ ∝ 1/ln G over G = 10² to 10⁶. This repeats the two-state values, since every optimum here is the copy.
+  - The intercepts near 0 are consistent with ρ ∝ 1/ln G over G = 10² to 10⁶; with every optimum the copy, this restates the closed form and is not a separate test.
 
 ## Speed (investigated; changes no class)
 
@@ -71,7 +73,7 @@ PREREG section 5 estimated "roughly 3 CPU-hours" for arm A. The run took 283 CPU
   - SC-B2's Q_frac = 0 for n ≤ 4 at fixed ε and G ≤ 1000 (`speed-cost RESULTS.md`).
 - **What this run adds, in the class:**
   - At the J minimum, not at a fixed ε, and at G = 10⁴ (secondary 10² and 10⁶), no 3- or 4-state memory under the exit cap was found below the two-state copy.
-  - So the excess and the Clausius deficit at the cost minimum are the copy's.
+  - So the excess and the Clausius deficit at the cost minimum, at the best design found for n ≤ 4, are the copy's.
   - Under the per-edge cap the same code finds a 43% excess reduction, so the result depends on the cap.
 - **Not shown yet:** n ≥ 5 or continuous-state memories; a bound for general n; the physical status of the exit cap; any horizon step. Rung 3 (Q-RECORD) still has no logged outcome. This test ran ahead of it on Chad's OK, and the rung order in `theory/PHYSICS_CHAIN_2026-11-23.md:112` is otherwise unchanged.
 
@@ -98,5 +100,6 @@ PREREG section 3 G5 says that after a HIT the N1 register row narrows to n ≤ 4
    - cover n = 5 and 6;
    - record SLSQP exit status and iteration counts;
    - raise the iteration cap for n ≥ 4, or require convergence status 0 for G-R;
-   - add a reproduction requirement on the control arm's optimum.
-3. Route 5 (`DERIVATION.md:122`, second step), only if item 1 holds.
+   - add a reproduction requirement on the control arm's optimum;
+   - take the runtime estimate from the toy run's recorded CPU time (`cpu_s`).
+3. Route 5 (`DERIVATION.md:122`, second step), if item 1 holds.
