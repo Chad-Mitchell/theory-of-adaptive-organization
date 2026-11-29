@@ -1,0 +1,8 @@
+post_lock_checks.py
+CHECK C1a_ancestor_descendant_identity OK max_pair_diff=3.55271e-15 max_unrelated_mixed=8.88178e-16
+CHECK C1b_fold_of_subtree_is_potential OK folds=150 max_potential_residual=5.32907e-15
+CHECK C2_share_gap_closed_form OK max_form_err=3.55271e-15 max_x_err=8.88178e-16 min_gap=0.000634266 eps_min_above_1=0 aligned_gap=8.88178e-16
+CHECK C3_world_as_root_weighted_potential OK max_potential_residual=6.39488e-14 max_det_error=3.55271e-15 det_sign_matches_1_minus_g=1
+CHECK C4_fold_potential_iff_reduced_game_potential OK draws=200 agree=200 not_potential=61
+FAILS 0
+DONE
