@@ -57,6 +57,8 @@ INFO T3_nested omega=0.003 gap_end=0.0542308 max_tv=0.00366816 worst_tv_over_bou
 INFO T3_nested omega=0.03 gap_end=0.0542279 max_tv=0.0330613 worst_tv_over_bound=0.14693 gamma_W_diss=0.0526981 kl_end=0.00138062 int_sigma=0.0510431
 INFO T3_nested omega=0.3 gap_end=0.0542279 max_tv=0.0809114 worst_tv_over_bound=0.185302 gamma_W_diss=0.197073 kl_end=0.00196105 int_sigma=0.195085
 CHECK T3_nested_bound_holds OK 
+CHECK T4_nested_qbar_per_edge_clock_bound OK observed_qbar=8.83932 bound_sum_u_delta=12 clock_sum=6
+CHECK T4_qbar_per_edge_clock_bound OK observed_qbar=2 bound=2
 CHECK T4_speed_limit OK max_speed=0.204525 qbar=2 best_lower_bound_on_max_lag=0.370912 observed_max_lag=0.59335
 CHECK T4_bound_bites OK best_lower_bound_on_max_lag=0.370912
 FAILS 0

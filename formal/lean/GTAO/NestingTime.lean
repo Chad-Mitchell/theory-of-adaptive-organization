@@ -17,8 +17,8 @@ public import Mathlib.Tactic.Linarith
   the annealing chain reaches the global minimizers in probability iff
   `∑_k exp (-d* γ_k) = ∞`, `d*` the critical depth.  The probabilistic theorem
   itself is cited, not formalized.
-* `tv_lag_lower_bound`: the triangle-inequality step of the speed limit T3:
-  if the tracked law moves at most `v·τ` and the instantaneous Gibbs law moves
+* `tv_lag_lower_bound`: the triangle-inequality step of the speed limit T4:
+  if the tracked distribution moves at most `v·τ` and the instantaneous Gibbs distribution moves
   `D`, then the two lags at the ends of the window sum to at least `D - v·τ`.
 -/
 
@@ -51,7 +51,7 @@ theorem log_schedule_sum_diverges_iff {c d : ℝ} (hc : 0 < c) :
     ¬ Summable (fun k : ℕ => Real.exp (-(Real.log ((k:ℝ) + 1) / c) * d)) ↔ d ≤ c := by
   rw [log_schedule_summable_iff hc, not_lt]
 
-/-- The speed-limit step of T3, for any pseudo-distance obeying the triangle
+/-- The speed-limit step of T4, for any pseudo-distance obeying the triangle
 inequality: `dist(π_s,π_t) ≤ lag_s + dist(ρ_s,ρ_t) + lag_t`, and
 `dist(ρ_s,ρ_t) ≤ v τ`, give `lag_s + lag_t ≥ D - v τ`. -/
 theorem tv_lag_lower_bound {lagS lagT move D v τ : ℝ}

@@ -101,7 +101,7 @@ and zero for unrelated pairs.
 
 *Check.* P3_LQ: the identity \(\mathrm{Tr}(S\Sigma)=d\) behind (b) holds to \(1.2\times10^{-14}\) over 300 draws (INFO `P3_LQ_excess`). P7: with \(K=S+A\) and \(A\) antisymmetric inside the team block, \(\mathrm{Tr}(S\Sigma)=d\) holds to \(3.6\times10^{-15}\) (c).
 
-*Scope.* "Non-stationary" here is CA7's drifting world with a constant drift covariance: the world has no stationary law, and the selection dynamics still has one. Strengths and stakes that change in time while matched, escape time, annealing, tracking of a world that changes, and a speed limit are in [`TIME.md`](TIME.md) (T0–T4, self-check). Mismatched strengths that change in time, shares that adapt, and drift that is not a translation are not shown yet (`TIME.md` §5).
+*Scope.* "Non-stationary" here is CA7's drifting world with a constant drift covariance: the world has no stationary distribution, and the selection dynamics still has one. Strengths and stakes that change in time while matched, escape time, annealing, tracking of a world that changes, and a speed limit are in [`TIME.md`](TIME.md) (T0–T4, self-check). Mismatched strengths that change in time, shares that adapt, and drift that is not a translation are not shown yet (`TIME.md` §5).
 
 ## 6. N5: where nesting fails (PROVED (in-model), each with a number)
 
