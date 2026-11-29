@@ -1,12 +1,12 @@
-"""Near-potential bound (Candogan, Ozdaglar & Parrilo 2013, GEB 82:66-90, Thm 5.1 and Cor 5.2) at the P5 case of C1.
+"""Near-potential bound (Candogan, Ozdaglar & Parrilo 2013, GEB 82:66-90, Thm 4.1 and Cor 4.2; Thm 5.1 and Cor 5.2 in arXiv:1107.4386v1) at the P5 case of C1.
 
 Added 29 Nov 2026 after the independent read of NESTING.md; not a locked prediction. The author locked a prediction
-before computing (bound covers P5, bound vacuous) in a box scratch file that is not in this repo, so this is a
-CONSISTENCY_CHECK of one case, a self-check. Model: nest_checks.two_level, seed 1105, gamma 3, member strengths x3,
+before computing (bound covers P5, bound vacuous) in a box scratch file that is not in this repo, so this is
+INFO (self-check; prediction locked in box scratch, not committed) for one case. Model: nest_checks.two_level, seed 1105, gamma 3, member strengths x3,
 clocks (1,1,1) against (1,20,20), as in NESTING.md:108. Utilities u_a = -beta_a J_a, tau = 1. delta* is the maximum
 pairwise difference (COP Def 2.3) to the nearest exact potential game, by linear programming. Route B applies COP
-Thm 5.1 to this file's Metropolis chain with alpha = e^delta (min(1, e^x) is 1-Lipschitz in log). Route A is COP
-Cor 5.2 for logit dynamics with player-selection probabilities proportional to the clocks, alpha = e^(2 delta).
+Thm 4.1 to this file's Metropolis chain with alpha = e^delta (min(1, e^x) is 1-Lipschitz in log). Route A is COP
+Cor 4.2 for logit dynamics with player-selection probabilities proportional to the clocks, alpha = e^(2 delta).
 The per-state bounds of each clock setting around the Gibbs distribution nu are combined into a TV bound
 B = 1/2 sum_p min(U_p - L_p, 2(A-1)/(A+1)), A = alpha^(h-1). Run: nice -n 19, thread variables 1.
 The last line scores the scratch predictions: L1 bound covers the observed TV, L2 bound vacuous (B >= 0.9), and
@@ -52,7 +52,7 @@ def bound(alpha):
     pw=2*(A-1)/(A+1)
     return 0.5*np.minimum(Up-Lp,pw).sum(), A
 BB,AB=bound(np.exp(delta)); BA,AA=bound(np.exp(2*delta))
-print(f"Route B (Metropolis, Thm 5.1, alpha=e^delta): A=alpha^(h-1)={AB:.3e}  bound B={BB:.4f}")
+print(f"Route B (Metropolis, Thm 4.1, alpha=e^delta): A=alpha^(h-1)={AB:.3e}  bound B={BB:.4f}")
 # sanity: Route B premise holds on the actual chains
 for r in (1.0,20.0):
     Q1,_=L.build_chain(Js,mism,[1,r,r])
@@ -78,7 +78,7 @@ def stat_P(P):
     return np.linalg.lstsq(A,b,rcond=None)[0]
 muA={r:stat_P(logit_P(U,[1,r,r])) for r in (1.0,20.0)}
 obsA=L.tv(muA[1.0],muA[20.0])
-print(f"Route A (COP logit, Cor 5.2, alpha=e^(2delta)): A={AA:.3e} bound={BA:.4f}; observed logit TV={obsA:.4f};"
+print(f"Route A (COP logit, Cor 4.2, alpha=e^(2delta)): A={AA:.3e} bound={BA:.4f}; observed logit TV={obsA:.4f};"
       f" TV(muA_1,nu)={L.tv(muA[1.0],nu):.4f} TV(muA_20,nu)={L.tv(muA[20.0],nu):.4f}")
 # what delta would make the bound informative here
 for target in (0.5,obs):
