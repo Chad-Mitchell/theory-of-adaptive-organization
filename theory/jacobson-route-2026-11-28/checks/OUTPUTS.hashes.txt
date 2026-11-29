@@ -1,0 +1,2 @@
+efb8bbcabd5f2b216396f77ac4313e1c992eba353459c109c7b7ca3e13837748  checks/jr_study.py
+b58f28222814bd4d2e89c9c64b9bf0fe9d242a5678661879de201cb81e00561e  checks/toy_checks.out

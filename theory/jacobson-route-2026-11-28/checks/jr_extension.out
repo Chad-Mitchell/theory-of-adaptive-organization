@@ -1,0 +1,36 @@
+exploratory extension (not scored): rho at the J minimum when it sits at fraction f of the derived capacity
+G, f, w/G, eps*G, rho, rho*ln(G)
+G=1e+02 f=0.5: w/G=0.2129 eps*G=6.797 rho=0.051926 rho*ln(G)=0.2391 (frac check 0.5000)
+G=1e+02 f=0.9: w/G=2.048 eps*G=1.482 rho=0.25331 rho*ln(G)=1.167 (frac check 0.9000)
+G=1e+02 f=0.99: w/G=23.56 eps*G=1.022 rho=0.69439 rho*ln(G)=3.198 (frac check 0.9900)
+G=1e+04 f=0.5: w/G=0.01194 eps*G=91.06 rho=0.0023116 rho*ln(G)=0.02129 (frac check 0.5000)
+G=1e+04 f=0.9: w/G=0.666 eps*G=2.505 rho=0.061412 rho*ln(G)=0.5656 (frac check 0.9000)
+G=1e+04 f=0.99: w/G=10.39 eps*G=1.096 rho=0.26674 rho*ln(G)=2.457 (frac check 0.9900)
+G=1e+08 f=0.5: w/G=0.0001004 eps*G=9981 rho=1.0875e-05 rho*ln(G)=0.0002003 (frac check 0.5000)
+G=1e+08 f=0.9: w/G=0.1883 eps*G=6.31 rho=0.010408 rho*ln(G)=0.1917 (frac check 0.9000)
+G=1e+08 f=0.99: w/G=4.944 eps*G=1.202 rho=0.097737 rho*ln(G)=1.8 (frac check 0.9900)
+G=1e+16 f=0.5: w/G=1e-08 eps*G=1e+08 rho=5.4287e-10 rho*ln(G)=2e-08 (frac check 0.5000)
+G=1e+16 f=0.9: w/G=0.02577 eps*G=39.81 rho=0.00076725 rho*ln(G)=0.02827 (frac check 0.9000)
+G=1e+16 f=0.99: w/G=2.245 eps*G=1.445 rho=0.032273 rho*ln(G)=1.189 (frac check 0.9900)
+G=1e+32 f=0.5: w/G=1e-16 eps*G=1e+16 rho=0 rho*ln(G)=0 (frac check 0.5000)
+G=1e+32 f=0.9: w/G=0.0006314 eps*G=1585 rho=9.5176e-06 rho*ln(G)=0.0007013 (frac check 0.9000)
+G=1e+32 f=0.99: w/G=0.918 eps*G=2.089 rho=0.0089285 rho*ln(G)=0.6579 (frac check 0.9900)
+G=1e+61 f=0.5: w/G=3.162e-31 eps*G=3.162e+30 rho=0 rho*ln(G)=0 (frac check 0.5000)
+G=1e+61 f=0.9: w/G=7.943e-07 eps*G=1.259e+06 rho=6.2837e-09 rho*ln(G)=8.826e-07 (frac check 0.9000)
+G=1e+61 f=0.99: w/G=0.3253 eps*G=4.074 rho=0.0020256 rho*ln(G)=0.2845 (frac check 0.9900)
+fixed stake ratio w/G = 0.1, 1, 10: rho and fraction
+G=1e+04 w/G=0.1: eps*G=11.13 rho=0.013816 frac=0.7368
+G=1e+04 w/G=1.0: eps*G=2.001 rho=0.081265 frac=0.9245
+G=1e+04 w/G=10.0: eps*G=1.1 rho=0.26302 frac=0.9896
+G=1e+08 w/G=0.1: eps*G=11 rho=0.0059484 frac=0.8698
+G=1e+08 w/G=1.0: eps*G=2 rho=0.0391 frac=0.9624
+G=1e+08 w/G=10.0: eps*G=1.1 rho=0.13085 frac=0.9948
+G=1e+16 w/G=0.1: eps*G=11 rho=0.0027671 frac=0.9349
+G=1e+16 w/G=1.0: eps*G=2 rho=0.019175 frac=0.9812
+G=1e+16 w/G=10.0: eps*G=1.1 rho=0.065256 frac=0.9974
+G=1e+32 w/G=0.1: eps*G=11 rho=0.001337 frac=0.9675
+G=1e+32 w/G=1.0: eps*G=2 rho=0.0094965 frac=0.9906
+G=1e+32 w/G=10.0: eps*G=1.1 rho=0.032586 frac=0.9987
+G=1e+61 w/G=0.1: eps*G=11 rho=0.00069035 frac=0.9829
+G=1e+61 w/G=1.0: eps*G=2 rho=0.0049594 frac=0.9951
+G=1e+61 w/G=10.0: eps*G=1.1 rho=0.017084 frac=0.9993
