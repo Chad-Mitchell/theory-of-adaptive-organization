@@ -208,7 +208,7 @@ Check C6 confirms this on 51 cases. Tightening the cap from \(\eta\) to \(\eta/1
 
 | Item | Label |
 |---|---|
-| \(\dot Q_M\ge kT\dot I_M\) | KNOWN (jumps), PROVED (in-model, diffusions; EQ-heat) |
+| \(\dot Q_M\ge kT\dot I_M\) | KNOWN (jumps; diffusions: Allahverdyan, Janzing and Mahler 2009; Horowitz and Sandberg 2014), re-derived in-model for diffusions (EQ-heat) |
 | Van Trees, Stam, lautum, Donsker–Varadhan, Bretagnolle–Huber, Shannon lower bound, relaxation entropy | KNOWN |
 | Destruction identity for non-equilibrium, switching, and jump worlds (A1, B1, C1, C6) | PROVED (in-model); ELEMENTARY given BHS |
 | Floors A2, B2, C2, C5, C7 | PROVED (in-model) |

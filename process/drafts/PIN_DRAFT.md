@@ -25,7 +25,7 @@ That sentence is a bet about nature. It is untested, and no real system has yet 
 What holds, inside stated math models (not real systems):
 
 1. Memory pays only when the stake on being wrong is high enough against its price. Below that threshold the cheapest design spends nothing on memory. A ruin cap that acting blind cannot meet is the one exception: then some memory is needed at any price.
-2. Tracking a changing world costs heat: at least kT times the net rate at which the memory learns that world. This is published physics for bipartite jump processes (Horowitz and Esposito 2014) and proved here for additive-noise diffusions.
+2. Tracking a changing world costs heat: at least kT times the net rate at which the memory learns that world. This is published physics, for bipartite jump processes (Horowitz and Esposito 2014) and for additive-noise diffusions (Allahverdyan, Janzing and Mahler 2009; Horowitz and Sandberg 2014), re-derived here.
 3. Storage is cheap; tracking change is what costs. A record of an unchanging world can be kept at vanishing ongoing heat after a one-time write.
 4. How the cost grows with the stake depends on how the world moves. In continuously drifting worlds the minimum cost grows like the square root of the stake. In worlds hit by rare reset shocks it grows only like its logarithm at high stakes, and the best memory keeps a small uncommitted reserve.
 5. When a system steers its world, the heat bound on learning still holds, but there is no design-independent floor on memory heat alone. Some steering designs have vanishing ongoing memory heat; in the linear-feedback class, acting does not cut the tracking floor, and acting costs heat of its own.
