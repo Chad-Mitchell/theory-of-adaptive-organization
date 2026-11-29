@@ -146,8 +146,8 @@ In particular, if \(R\) is purely rotational around \(x^\star\) (\((x-x^\star)\c
 
 We now return to the discrete substitution chain (§2–§3) for one team cost \(J\) shared across \(n\) parties with unequal strengths \(\gamma_i=\beta_i s_i\).
 
-**Theorem CA6 (perturbative tree bound and low-temperature limit; PROVED (in-model)).**
-1. *(a) Perturbative Markov-chain-tree bound.* Let \(Q_0\) be a reversible matched reference chain at strength \(\bar\gamma\) (\(\pi_0\propto e^{-\bar\gamma J}\)) and \(Q_1\) a mismatched chain on the same connected graph of \(|S|\) states, with \(|\log(q_1(x\to y)/q_0(x\to y))|\le\eta\) on every directed edge and \(a=(|S|-1)\eta\). Then for every state \(x\),
+**Theorem CA6 (perturbative tree bound and low-temperature limit; (a) KNOWN in its per-state form, Candogan, Ozdaglar & Parrilo 2013, Theorem 5.1, re-derived in-model; (b) PROVED (in-model)).**
+1. *(a) Perturbative Markov-chain-tree bound.* *(Credit added 29 Nov 2026.)* The tree-weight step and the per-state bounds are KNOWN: Candogan, Ozdaglar & Parrilo 2013 (*Games Econ. Behav.* 82:66–90, doi 10.1016/j.geb.2013.07.001), Theorem 5.1, with \(\alpha=e^{\eta}\) and \(h=|S|\), so \(\alpha^{h-1}=e^{a}\); its part (ii) bounds each \(|\pi_1(x)-\pi_0(x)|\) by \(\tanh(a/2)\), and its part (i) is sharper than \(e^{\pm 2a}\). They credit a looser multiplicative bound of the same kind to Freidlin & Wentzell (1998). Their theorem is stated for discrete-time chains and its proof uses only off-diagonal entries. The TV form and the excess bound below follow in-model. Let \(Q_0\) be a reversible matched reference chain at strength \(\bar\gamma\) (\(\pi_0\propto e^{-\bar\gamma J}\)) and \(Q_1\) a mismatched chain on the same connected graph of \(|S|\) states, with \(|\log(q_1(x\to y)/q_0(x\to y))|\le\eta\) on every directed edge and \(a=(|S|-1)\eta\). Then for every state \(x\),
 \[
 e^{-2a}\le \frac{\pi_1(x)}{\pi_0(x)}\le e^{2a},\qquad \mathrm{TV}(\pi_1,\pi_0)\le\tanh\frac{a}{2}\le\tanh a,\qquad \mathbb{E}_{\pi_1}[J-J^\star]\le e^{2a}\,\mathbb{E}_{\pi_0}[J-J^\star].
 \]
@@ -271,7 +271,7 @@ so the worse basin \(B\) is selected iff \(\sum_i c_i b_i>\sum_i c_i a_i\).
 |---|---|---|
 | Logit (log-linear) revision in a potential game has a Boltzmann stationary distribution in the potential | KNOWN | Blume 1993; potential games, Monderer & Shapley 1996; textbook treatment, Sandholm 2010 (book, no Crossref DOI found) |
 | Stochastic stability and resistance trees (\(\min\mathrm{SP}\) as noise vanishes) | KNOWN | Freidlin & Wentzell 1984 / 2012; Young 1993 |
-| Near-potential games and Markov perturbation comparison | KNOWN | Candogan, Ozdaglar & Parrilo 2013 |
+| Near-potential games and Markov perturbation comparison | KNOWN | Candogan, Ozdaglar & Parrilo 2013 (their Theorem 5.1 is CA6 (a) in its per-state form; noted 29 Nov 2026) |
 | The weak-mutation fixation ratio \(\exp(-\beta\Delta J)\), \(\beta=\alpha\nu\) | KNOWN | Sella & Hirsh 2005; the selection note SA1 |
 | Reversibility iff cycle products balance | KNOWN | Kolmogorov 1936; Kelly 1979 (book) |
 | Gibbs form and potential-maximizer selection depend on asynchronous revision | KNOWN | Alós-Ferrer & Netzer 2010 |
@@ -286,7 +286,7 @@ so the worse basin \(B\) is selected iff \(\sum_i c_i b_i>\sum_i c_i a_i\).
 | CA3 bracket for one team cost with mismatched strengths; CA7 drift + co-adaptation | PROVED (in-model); not found in the sources searched (a short search, not a review) | this note |
 | CA4 lift of CT34: upkeep plus scatter; free energy; bracket | PROVED (in-model); new packaging of standard statistical mechanics | this note |
 | CA5 / CA5′ Hodge split (radial-only shift) and regret bound for strongly monotone games | PROVED (in-model); application of standard monotone-operator / Itô bounds | this note |
-| CA6 / P1–P3 discrete mismatch results and refutation of the finite-\(\gamma\) single-basin bracket | PROVED (in-model); new packaging (P2 constants loose) | this note |
+| CA6 / P1–P3 discrete mismatch results and refutation of the finite-\(\gamma\) single-basin bracket | CA6 (a): KNOWN in its per-state form (Candogan, Ozdaglar & Parrilo 2013, Theorem 5.1), its TV and excess forms in-model; CA6 (b), P1–P3 and the refutation: PROVED (in-model); new packaging (P2 constants loose). Corrected 29 Nov 2026; was "PROVED (in-model); new packaging" for all of CA6 | this note; Candogan, Ozdaglar & Parrilo 2013 for CA6 (a) |
 | F6 / P4 gatekeeper selection across basins under mismatched selection | PROVED (in-model); application of Young 1993 and Freidlin–Wentzell, not a new method | this note |
 
 A prior-art search on 21 November 2026 found no source stating CA3, CA4, or CA7 in this co-adaptation setting. That search was short, so "new" here means "not found", and any expert reader may know a source.
