@@ -401,7 +401,7 @@ Setting: S with renewal checks (A3). A copy taken at age 0 is used by the Bayes 
 
 **What is new versus known:**
 - **New as a theorem (UNCONFIRMED novelty, elementary):**
-  - P0–P3 as packaged: minimum viable predictive information R(y − c̄), the lead-time cap, and the "first bit must pay" threshold with the logarithmic model-size law;
+  - P0–P3 as packaged: minimum viable predictive information R(y − c̄), the lead-time cap, and the "first bit must pay" threshold with the logarithmic model-size rule;
   - G2's λ_c = Φ/c for general Markov worlds and arbitrary loss;
   - R4's calendar-time exponent ratio;
   - S3's exponent −p/(1 + pH) as a classification.

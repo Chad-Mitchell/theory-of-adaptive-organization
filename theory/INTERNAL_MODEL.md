@@ -39,7 +39,7 @@ It also extends the work to random-walk and unstable worlds (§4).
    - The Kalman filter meets the Gaussian version *with equality*, consistent with Mitter–Newton and Horowitz–Sandberg.
    - Corollary (PROOF): there is a **precision ceiling**. With inflow r bits/step in an AR(a) world, I ≤ r + ½log₂(1/(1 − a²)).
    - For a random walk or an unstable world (|a| ≥ 1), the needed rate is ≥ log₂|a| + ½log₂(1 + q/(a²P)). That is the Nair–Evans data-rate floor (KNOWN), checked by Monte Carlo with real quantizers.
-5. **Throughput scaling: a definite, testable cross-scale law.**
+5. **Throughput scaling: a definite, testable cross-scale scaling rule.**
    - Model the world as modes with variance spectrum λ_i ∝ i^(−β), set stakes ∝ throughput Q (an *assumption*), and charge bits at a fixed price.
    - Stationary (mean-reverting) world: optimal model bits ∝ Q^(1/β) (PROOF; reverse water-filling, a KNOWN tool).
    - Random-walk (drifting) world: the information *rate* ∝ Q^(min(1/2, 1/β)) (PROOF). For β ≤ 2 the rate is dominated by the many slowly drifting modes and follows the square-root/EOQ law.
@@ -50,7 +50,7 @@ It also extends the work to random-walk and unstable worlds (§4).
      - a 1/f^α field in d dimensions gives β = α/d (PROOF);
      - natural images give β = 1.81/2 = 0.905 (Ruderman & Bialek 1994, KNOWN);
      - 1/f temporal noise gives β = 1.
-6. **Existing data is consistent with the law but does not discriminate it (honest).**
+6. **Existing data is consistent with the rule but does not discriminate it (honest).**
    - Brain mass ∝ M^0.75 ∝ BMR (Martin 1981): implied β = 1.
    - Brain energy ∝ brain volume^0.86 (Karbowski 2007): implied β ≈ 1.16.
    - City administrative staff ∝ N^~1.2 (Hutcheson & Prather 1979, abstract-level only) against GDP ∝ N^1.13–1.26 (Bettencourt et al. 2007): admin ∝ GDP^0.94–1.05, so β ≈ 1.
@@ -68,7 +68,7 @@ It also extends the work to random-walk and unstable worlds (§4).
 
 **Net: what survives the new prior art?**
 1. The quantitative structural internal-model theorem (I3). Modest.
-2. The spectrum→exponent scaling law with its regime split, its non-viability result and its minimum-size result (§4–5). This is the only genuinely *cross-scale, testable* claim. Its ingredients are KNOWN, but I did not find the assembly as an organizational scaling law (UNCONFIRMED).
+2. The spectrum→exponent scaling rule with its regime split, its non-viability result and its minimum-size result (§4–5). This is the only genuinely *cross-scale, testable* claim. Its ingredients are KNOWN, but I did not find the assembly as an organizational scaling rule (UNCONFIRMED).
 3. Everything else is KNOWN, packaging, or FAILS. I say so where it applies.
 
 ---
@@ -191,7 +191,7 @@ It also extends the work to random-walk and unstable worlds (§4).
 - For β ≥ 1 the share falls monotonically: economies of scale in "cognition".
 - CONJECTURE (empirical): environments with steeper spectra or more instability set larger minimum viable sizes.
 
-## 5. Stationary scaling law and the spectral bridge
+## 5. Stationary scaling rule and the spectral bridge
 
 - **Reverse water-filling [PROOF; the tool is KNOWN].**
   - With λ_i = i^(−β), the water level is θ = κ/(2 ln2 · w) and n* = θ^(−1/β).
@@ -247,7 +247,7 @@ How it could fail:
 
 **Reading.**
 - Above the cell, the thermodynamic second law constrains the *currency* (a floor on κ) and the *throughput* (via networks), but not the *exponents*.
-- The one law that is truly the same at every scale is the growth/disequilibrium/information inequality. It is a known isomorphism.
+- The one relation that is truly the same at every scale is the growth/disequilibrium/information inequality. It is a known isomorphism.
 - The objection is answered only in that weak sense. I am not claiming more.
 
 ## 9. Prior art across fields (all fetched)
@@ -262,7 +262,7 @@ How it could fail:
 
 **Biology**
 - Palmer et al. 2015; Mattingly et al. 2021; Kussell & Leibler 2005.
-- Mayer, Balasubramanian, Mora & Walczak 2015 (PNAS 112:5950): optimal immune repertoires over-represent rare antigens. That is *not* the water-filling pattern, so the allocation law differs; noted as a tension.
+- Mayer, Balasubramanian, Mora & Walczak 2015 (PNAS 112:5950): optimal immune repertoires over-represent rare antigens. That is *not* the water-filling pattern, so the allocation rule differs; noted as a tension.
 - Laughlin et al. 1998; Kimura 1961.
 
 **Physics and information theory**
@@ -279,11 +279,11 @@ Cited via the reviewer's fetch only, not re-fetched by me: Stratonovich 1965 and
 ## 10. Red team
 
 1. **I3 is elementary**, Pinsker plus a union bound, so it is likely known in some form. Its √ is loose by an order of magnitude in practice.
-2. **The scaling law rests on assumption A-w (stakes ∝ throughput)** and on a single price per bit. Mixed currencies break it, as Theorem S showed.
+2. **The scaling rule rests on assumption A-w (stakes ∝ throughput)** and on a single price per bit. Mixed currencies break it, as Theorem S showed.
 3. **β is not yet measured for any organization.** Without that, §6 is curve-matching against a null that predicts the same thing.
 4. **The city row rests on an abstract-level reading of a 1979 study.** The full text was not fetched.
 5. **Brain mass and brain energy give different exponents (1.0 vs 0.86).** Which one is the "model size" is a choice, and that choice moves the implied β by 16%.
-6. **The random-walk regime gives exponent ½ for most β.** If real organizations live there, the clean 1/β law is the exception. Which regime applies is decided by mean-reversion time against model refresh time, an extra parameter.
+6. **The random-walk regime gives exponent ½ for most β.** If real organizations live there, the clean 1/β scaling is the exception. Which regime applies is decided by mean-reversion time against model refresh time, an extra parameter.
 7. **The data-rate floors assume linear dynamics.** For nonlinear worlds the analogue is topological or metric entropy. It is plausible but not checked here.
 8. **Self-checks only.** An independent, blind grader should rerun `checks/i1–i4` and audit §2–4.
 

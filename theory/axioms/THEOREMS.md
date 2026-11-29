@@ -60,7 +60,7 @@ Within 𝒜₁ every statement below is an exact "iff". (T3a in the repo was "su
 **Statement.**
 1. **Single crossing.** G is strictly convex in N, with G(N) < 0 for small N when h > 0 or a > 0. So N\* is unique and the level is optimal **iff N > N\***.
 2. **Exact onset (h = 0, equal prices):** **N\* = [ρ^b / ((1+ρ)^b − 1)]^{1/(1−a)}.** At a = b = ½ this is T3a's (√(1+ρ)+1)²/ρ, identically.
-3. **Small-share law (h = 0):** **N\*·ρ^{(1−b)/(1−a)} → Π\* = b^{−1/(1−a)}** as ρ → 0. So e_g → −(1−b)/(1−a) and e_u → +(1−b)/(1−a). At a = b = γ: Π\* = γ^{−1/(1−γ)} (4 at γ = ½).
+3. **Small-share rule (h = 0):** **N\*·ρ^{(1−b)/(1−a)} → Π\* = b^{−1/(1−a)}** as ρ → 0. So e_g → −(1−b)/(1−a) and e_u → +(1−b)/(1−a). At a = b = γ: Π\* = γ^{−1/(1−γ)} (4 at γ = ½).
 4. **Exact elasticity (h = 0):** e_g(ρ) = [b/(1−a)]·[1 − ρ(1+ρ)^{b−1}/((1+ρ)^b − 1)], which is negative for all ρ > 0. It tends to −(1−b)/(1−a) as ρ → 0 and to 0 as ρ → ∞, and N\* → 1 as ρ → ∞.
 5. **Upkeep (h > 0), ρ → 0:** e_g → −(1−b)/(1−a) if a > b, and e_g → −1 if a ≤ b. In the intermediate regime 1 ≪ ρ ≪ h′^{1/γ} at a = b = γ, e_g ≈ −γ (the "duplicated-effort" value).
 6. **Prices:** at h = 0 and first order in ρ, N\* ∝ p_g/p.
@@ -84,8 +84,8 @@ Within 𝒜₁ every statement below is an exact "iff". (T3a in the repo was "su
 **Counterexamples (each hypothesis is needed).**
 - a = 1 (cost linear in stakes): G = N[φ(q_g+q_u) − φ(q_u) − φ(q_g)] − h ≤ −h, by subadditivity of a concave φ with φ(0) = 0. **No level at any N** (s2 §2: N\* = ∞). Concavity *in stakes* is necessary for pooling. This is POOLING_REVIEW's corrected Corollary 2.
 - b = 1 (cost linear in drift, e.g. hard tolerance): e_u = 0 (s2 §2). The private-drift effect vanishes.
-- κ_b > 0: see Theorem 2. The ρ^{−…} law is replaced by a ρ threshold.
-- ρ not small: e_g → 0 (h = 0) or ≈ −γ (h′ large). The −1 is a small-share law only.
+- κ_b > 0: see Theorem 2. The ρ^{−…} scaling is replaced by a ρ threshold.
+- ρ not small: e_g → 0 (h = 0) or ≈ −γ (h′ large). The −1 is a small-share rule only.
 
 **Status.** The ρ^{−1} onset for a = b with large upkeep is KNOWN in substance: Veldkamp & Wolfers 2007, Prop. 2 (static, entropy cost; verified by POOLING_REVIEW), and Wilson 1975. The exact closed form in P(a, b), the general exponent −(1−b)/(1−a) with its upkeep dichotomy (item 5), and the scale effects (item 7) are NEW as far as we know. They are elementary.
 

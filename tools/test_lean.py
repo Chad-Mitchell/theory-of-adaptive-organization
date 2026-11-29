@@ -160,7 +160,8 @@ def test_lean_build_if_available():
     Two premerges share /tmp/gtao-lean, so the sync and the build hold a lock on that folder (cloned there if missing)."""
     import fcntl
     import json
-    assert _lake_on_path() is not None, "Lean 4 / lake is not installed; the Lean build did not run"
+    assert _lake_on_path() is not None, ("Lean NOT checked: Lean 4 / lake is not installed, so no Lean proof was built; "
+                                         "this test fails rather than skips (install Lean with elan; README.md, How to check it)")
     os.makedirs(LEAN_HOME, exist_ok=True)
     lock = os.open(LEAN_HOME, os.O_RDONLY)     # the lock is on the checkout folder itself: no lock file to delete
     fcntl.flock(lock, fcntl.LOCK_EX)

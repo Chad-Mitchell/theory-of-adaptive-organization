@@ -55,8 +55,8 @@ lake build
 sources (not in `.lake/` or `lake-packages/`), then runs the axiom audit
 (`lake env lean scripts/AxiomAudit.lean`).  Builds run at `nice -n 19`.
 The pytest wrapper `tools/test_lean.py` runs that script whenever `lake`
-is on `PATH` or in `~/.elan/bin`, and skips cleanly if Lean is not
-installed.
+is on `PATH` or in `~/.elan/bin`; if Lean is not installed it fails with
+"Lean NOT checked" (it never skips, so a run without Lean is never green).
 
 ## Mapping: Lean declarations to THEORY CT numbers
 
