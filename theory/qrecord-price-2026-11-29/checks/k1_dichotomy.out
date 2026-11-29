@@ -1,0 +1,12 @@
+entry                            k       P*_guess         ln k    I_min bound  outcome
+bit                              2   1.0000000000   0.69314718     0.69314718     pass
+triangle                         3   1.0000000000   1.09861229     1.09861229     pass
+square                           4   0.5000000000   1.38629436     0.69314718     pass
+pentagon                         5   0.4472135955   1.60943791     0.80471896     pass
+hexagon                          6   0.3333333333   1.79175947     0.69314718     pass
+disk (rebit), 3 at 120 deg       3   0.6666666667   1.09861229     0.69314718     pass
+qubit pair |<a|b>|=0.6           2   0.9001539527   0.69314718     0.58795771     pass
+qubit trine                      3   0.6668297843   1.09861229     0.69339183     pass
+qubit tetrahedron                4   0.5001084435   1.38629436     0.69336404     pass
+reference: Helstrom pair 0.9, trine 2/3 = 0.6666666667, tetrahedron 1/2 (round-body values; LP is an upper bound)
+K1: PASS
