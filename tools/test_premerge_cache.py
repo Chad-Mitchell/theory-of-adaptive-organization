@@ -407,3 +407,31 @@ def test_the_parser_refuses_openat2_resolve_flags_and_execveat(tmp_path):
         (tmp_path / "t.100").write_text(ln + "\n")
         tr = premerge_cache.parse(str(tmp_path / "t"), "/repo")
         assert tr.problems and why in tr.problems[0], (ln, tr.problems)
+
+
+def test_a_job_using_io_uring_is_never_stored(world):
+    job = "python3 -c \"import ctypes; ctypes.CDLL(None).syscall(425, 4, ctypes.create_string_buffer(120))\""
+    assert world["pre"](job).returncode == 0
+    log = glob.glob(os.path.join(world["ok"], "cache-*.log"))
+    assert log and "unhandled syscall io_uring_setup" in open(log[0]).read(), open(log[0]).read() if log else ""
+    assert not reused(world["pre"](job), job[:12])
+
+
+def test_the_cpu_model_and_flags_are_part_of_the_key(tmp_path):
+    import sys
+    sys.path.insert(0, HERE)
+    import premerge_cache as pc
+    a, b, c = (tmp_path / "a"), (tmp_path / "b"), (tmp_path / "c")
+    a.write_text("processor\t: 0\nmodel name\t: X\nflags\t\t: fpu avx2\ncpu MHz\t\t: 2000\n")
+    b.write_text("processor\t: 0\nmodel name\t: X\nflags\t\t: fpu avx512f\ncpu MHz\t\t: 2000\n")
+    c.write_text("processor\t: 0\nmodel name\t: X\nflags\t\t: fpu avx2\ncpu MHz\t\t: 3100\n")
+    assert pc.cpu_id(str(a)) != pc.cpu_id(str(b))                        # other flags: another key
+    assert pc.cpu_id(str(a)) == pc.cpu_id(str(c))                        # the clock speed is not part of it
+    job = dict(cmd="true", env={}, tree="/t", job="/j", work="/w")
+    k1 = pc.key_of(job, "sv")
+    real = pc.cpu_id
+    try:
+        pc.cpu_id = lambda path="/proc/cpuinfo": real(str(b))
+        assert pc.key_of(job, "sv") != k1
+    finally:
+        pc.cpu_id = real

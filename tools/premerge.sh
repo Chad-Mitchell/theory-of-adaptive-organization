@@ -133,7 +133,7 @@ for i in "${!CHECKS[@]}"; do
   while (( $(jobs -rp | wc -l) >= JOBS )); do wait -n; done
   ST=(); [[ "$USE_CACHE" == 1 && -z "${UNTRACED[$i]:-}" ]] && mkdir -p "$WORK/trace/$i" && \
     ST=(strace -ff -xx -y -s 8192 --seccomp-bpf -qq -o "$WORK/trace/$i/t" \
-        -e trace=%file,%process,%network,getdents,getdents64,fchdir,flistxattr,fgetxattr)
+        -e trace=%file,%process,%network,getdents,getdents64,fchdir,flistxattr,fgetxattr,io_uring_setup,io_uring_enter,io_uring_register)
   # Each job runs in its own checkout of $SHA (objects shared with the reference clone, which no job touches), so
   # no job sees another's writes and the cache can read every tree path's starting state in the reference.
   ( { git clone -q --shared --no-checkout "$WORK/repo" "$WORK/job/$i/tree" &&

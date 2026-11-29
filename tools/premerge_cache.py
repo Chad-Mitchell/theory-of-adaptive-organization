@@ -9,13 +9,13 @@ its own command and environment give the same key and every input is in the same
   the job has the same entries, each with the same type; a symlink read as a link has the same target; any other
   path has the same type. Two inputs the kernel uses without a traced call are added: each folder a ".." in a
   checkout path steps out of (it must still be a folder, not a link), and each #! interpreter (recursively) and
-  ELF loader (PT_INTERP) of every file the job ran. Not inputs: the clock, randomness and the CPU count, so a job
+  ELF loader (PT_INTERP) of every file the job ran. The CPU's model and feature flags are part of the key. Not inputs: the clock, randomness and the CPU count, so a job
   whose result depends on them could reuse a stale PASS (no job of the gate does today).
 Each job runs in its own checkout of the commit; paths inside it are stored relative to it, with their
 state in the run's untouched reference checkout, so a PASS on one commit is reused on another commit only
 where the job could not see the difference. A job that uses git metadata (history) always runs. Anything the tracer cannot account for makes the job
 uncacheable (it simply reruns next time): a write outside the job's own folder (its tree and scratch), a network or
-socket connection, an unknown file syscall, openat2 with RESOLVE_ flags, execveat, running a file it wrote, a
+socket connection, io_uring, an unknown file syscall, openat2 with RESOLVE_ flags, execveat, running a file it wrote, a
 #! line the kernel would cut or a file that is neither #! nor ELF, a path it cannot resolve, an input that changed while the job
 ran (ctime at or after the job's start), or a state that disagrees with what strace observed.
 A damaged entry (bad JSON, wrong checksum, wrong key) is ignored and removed; the job reruns.
@@ -424,10 +424,26 @@ def strace_version():
         return "none"
 
 
+def cpu_id(path="/proc/cpuinfo"):
+    """sha256 of the CPU's model and feature lines (first of each): BLAS and numpy pick their kernels from cpuid,
+    which no trace shows, so a PASS earned on one CPU is not reused on another."""
+    want = ("model name", "flags", "Features", "CPU implementer", "CPU architecture", "CPU variant", "CPU part")
+    got = {}
+    try:
+        for ln in open(path, encoding="utf-8", errors="replace"):
+            k, _, v = ln.partition(":")
+            k = k.strip()
+            if k in want and k not in got:
+                got[k] = v.strip()
+    except OSError:
+        pass
+    return hashlib.sha256(json.dumps(sorted(got.items())).encode()).hexdigest()
+
+
 def key_of(job, sv):
     k = {"v": VERSION, "cmd": norm(job["cmd"], job), "env": sorted((a, norm(b, job)) for a, b in job["env"].items()),
          "uid": os.getuid(), "gid": os.getgid(), "kernel": os.uname().release, "machine": os.uname().machine,
-         "strace": sv}
+         "cpu": cpu_id(), "strace": sv}
     return hashlib.sha256(json.dumps(k, sort_keys=True).encode()).hexdigest()
 
 

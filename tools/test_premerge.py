@@ -85,6 +85,8 @@ def test_merge_uses_a_merge_commit_at_the_checked_head_then_rechecks_main(world)
     assert "pr merge 7 -R Chad-Mitchell/theory-of-adaptive-organization --merge --match-head-commit %s" % world["sha"] in log
     assert "--squash" not in log and "--rebase" not in log
     assert "premerge: RESULT: PASS" in r.stdout
+    recheck = r.stdout.split("re-checking it", 1)[1]
+    assert "(0 reused, 2 run;" in recheck, recheck                  # the new main is checked with every job run
 
 
 def test_runs_outside_a_clone(world):
