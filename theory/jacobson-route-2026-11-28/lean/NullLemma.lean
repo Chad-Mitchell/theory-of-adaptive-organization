@@ -2,7 +2,7 @@ import Mathlib
 
 /-! Standalone Lean check for `theory/jacobson-route-2026-11-28`, bar JR-D2.
 The algebraic step in Jacobson (1995): a symmetric tensor `S` on 4-dimensional Minkowski space (signature -+++) with `S_ab k^a k^b = 0`
-for every null vector `k` is a multiple of the metric. This is a known theorem; the file formalizes it with seven explicit null vectors.
+for every null vector `k` is a multiple of the metric. This is a known theorem; the file formalizes it with nine explicit null vectors.
 It does not prove anything about gravity, the cost of judgment, or Raychaudhuri's equation. Not a module of the `GTAO` library.
 Run from `formal/lean/` of the Lean checkout `/tmp/gtao-lean` with `lake env lean <path>`. -/
 
