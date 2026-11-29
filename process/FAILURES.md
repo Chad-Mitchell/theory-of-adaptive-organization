@@ -377,3 +377,38 @@ Ledger, continued (27 Nov 2026: the process rows of `records/notes/MISSES-LEDGER
 1. **Locked prediction and risk.** A restatement to Chad gives each result's time scope from its source. Risk medium: the restatement was about to become the scope sentence of a CORE section and of an X reply.
 2. **Miss and location.** Process (R3, R7), the second time after `PIN-SCOPE-1`. "Stationary behavior only" understated Theorem N items 1-3, N1, N2a (pointwise in time) and N4 (c) (a drifting world), and the two-item open list left out five items of NESTING.md section 10. The source of the slip is a word with two meanings, read from a summary.
 3. **Update.** The scope in time is now a table at the source (theory/nesting-2026-11-28/TIME.md section 0), with escape time (T1), annealing (T2), tracking (T3) and a speed limit (T4); the word is defined once in process/VOCABULARY.md section 9b. Restatements copy the table.
+
+### 2026-11-28 `NEXT-STEP-STALE-1` (low)
+1. **Locked prediction and risk.** A next-step line in a merged results file points at work that has not been done. Risk low: it sent the controller-price task to a test (#317, the two-way chain) that was already merged and scored.
+2. **Miss and location.** Process (R3). `theory/osc-structure-2026-11-28/RESULTS.md:90` (item 3, "Suggested by the independent reader, not preregistered") named the two-way chain of stores as the next test. #310 merged first (`17a77ca7`); #317 ran that test and merged after it (`b54262e`). The line was true when written and stale from the #317 merge; nothing updated it, and no check compares a next-step line with what has merged since.
+3. **Update.** The pointer is fixed in #322, at the line in `RESULTS.md`, not here; this entry is the record. No new rule: a next-step line is a dated statement, and the fix is to correct it when the work it names lands.
+
+### 2026-11-28 `APC-SEARCH-1` (medium)
+1. **Locked prediction and risk.** AC-8 (`theory/actuator-price-chain-2026-11-28/PREREG.md`, odds 0.85): the locked relocation search reproduces the exhaustive \(J^*(m)\) at \(n=12\) and \(14\) to \(10^{-9}\). Risk medium: every result at \(n\ge16\) rests on that search.
+2. **Miss and location.** Model-search code, not data. At \(n=14\), \(m=6\) the search returned (2, 3, 6, 8, 10, 13) at \(w=1\) (+0.292% over the exhaustive optimum) and (2, 3, 6, 9, 10, 13) at \(w=100\) (+1.484%); the optimum is (1, 4, 6, 9, 11, 14). All other \((n,w,m)\) at \(n=12,14\) agree. Cause: two centred starts plus single-actuator relocation end in a local minimum there; the toy run (\(n=6\)) did not reach a case where that happens (R5, toy coverage).
+3. **Update.** `RESULTS.md` labels every \(n\ge16\) number best found, an upper bound on \(J^*\), as the lock says. Next test: pair-swap moves or branch and bound, scored against the exhaustive table at \(n\le14\) first; the error size at \(n\ge16\) is not shown yet.
+
+### 2026-11-28 `APC-FILTER-1` (medium)
+1. **Locked prediction and risk.** The filters of AC-4, AC-5, AC-6, AC-7a and AC-7b select the prices at which the claim is tested (`PREREG.md` section 3). Risk medium: a filter that admits dense prices makes a bar test nothing.
+2. **Miss and location.** Process, prereg design (R3). AC-4 and AC-6 are NOT SCOREABLE (\(|C_4|=3,2\); AC-6 has 5 prices at \(w=1\) and 2 at \(w=100\)). AC-5 hit, but 8 of 13 (\(w=1\)) and 12 of 15 (\(w=100\)) of its prices have the dense array as the optimum, whose damping does not depend on \(n\) by arm D. AC-7a and AC-7b missed with median \(m\)-slope 1.000 and \(\zeta\)-slope \(-0.002\) over 8 pairs of which 4 are dense; the three sparse pairs give 0.610, 0.517, 0.655 and \(-1.041\), \(-1.642\), \(-1.200\) (post-hoc). Cause: the filters required \(m^*\ge3\) and not \(m^*<n\), and the grid did not extend far enough to give \(w=100\) enough sparse prices. The odds were written without any computed scale.
+3. **Update.** Scored as locked; readings at sparse prices are labelled post-hoc in `RESULTS.md`. The next prereg filters on \(m^*<n\), asks for at least 5 sparse prices per stake and extends the grid first. No new rule.
+
+### 2026-11-28 `APC-BARS-1` (medium)
+1. **Locked prediction and risk.** AC-2, AC-3 and AC-9 of the controller-price chain (`PREREG.md`; odds 0.65, 0.80, 0.55). Risk medium: they describe the shape of the \(J\)-optimal array, and a plain-language reading of "dense to sparse, equally spaced" would overstate them.
+2. **Miss and location.** Model (best-found sets above \(n=14\), see `APC-SEARCH-1`). AC-2: \(n=48\), \(w=100\), \(c=10^4\) gave \(m^*=13\) against the limit 12 (+1). AC-3: \(w=100\) gave 3 interior values of \(m^*\) (13, 19, 28) against 5; \(w=1\) gave 7. AC-9: gap spread \(\le2\) in 3 of 7 cases at \(n=48\) (0.429) and 3 of 4 at \(n=14\) (0.750) against 0.8. Cause: the fall in the count at \(w=100\) is a cliff over the grid (48 to 28 to 19 to 13), and the array is regular at moderate price and irregular when few actuators remain (the gaps are unequal), and at \(n=14\) the exhaustive optimum has actuators at the end stores.
+3. **Update.** Open misses on the bars; the reading in `RESULTS.md` says near-periodic at moderate price, irregular when few remain, and does not say equally spaced. Next test: an exact search first, then a finer grid at \(w=100\).
+
+### 2026-11-28 `APC-GRID-1` (low)
+1. **Locked prediction and risk.** The count of prices in the locked grid matches the explicit set (`PREREG.md` section 2). Risk low.
+2. **Miss and location.** Process (arithmetic). The text says 16 values; the explicit half-decade set from \(10^{-3}\) to \(10^{4}\) has 15. No bar depends on the count.
+3. **Update.** `DEVIATIONS.md` 1 records it before the run; `PREREG.md` stays unedited.
+
+### 2026-11-29 `APC-GATE-1` (medium)
+1. **Locked prediction and risk.** The G1 to G5 gate of `theory/actuator-price-chain-2026-11-28/PREREG.md` has a separate reader before the scored run, and a run that skipped it says so in its `RESULTS.md` and is a process miss (`process/PREREG_GATE.md:23`). Risk medium: every scored row rests on a gate read by its own author.
+2. **Miss and location.** Process (R5), the second time after `OSC-GATE-1`. Only a same-agent pass was made (`PREREG.md`, section Gate); no `gate_read*.md` is in the folder. `RESULTS.md:3` says so, but no row was logged here until the independent read found it.
+3. **Update.** Cause: the update to `OSC-GATE-1` (the next prereg commits its gate read before RESULTS) did not take; this prereg's order of work went lock, helpers, run, with no gate-read step. No new rule: the next prereg commits its `gate_read*.md` before the run.
+
+### 2026-11-29 `APC-LAW-1` (medium)
+1. **Locked prediction and risk.** New text uses "law" only inside the hypothesis sentence or in a prior-art or physics name (`process/VOCABULARY.md` section 10). Risk medium: the slip reaches the ledger and a relay.
+2. **Miss and location.** Process (R3), the same slip that blocked #323 hours earlier (reader B4 there, fixed in `972c983`). In #324 the independent read found "the scaling law" (`RESULTS.md:39`), "the model law" (`DERIVATION.md:15`) and "a stated model law" (`lean/APC.lean:10`). Cause: `tools/banned_words.py` does not flag "law" outside the hypothesis sentence, so the rule rests on the author's memory and on the reader.
+3. **Update.** The three uses are now "scaling exponent", "model form" and "stated model form". The fix at the cause is a check that flags "law" in added lines outside the hypothesis sentence and prior-art or physics names: pending, separate PR.

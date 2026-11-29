@@ -1,0 +1,4 @@
+'APC.inf_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APC.argmin_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APC.node_of_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APC.cell_minimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
