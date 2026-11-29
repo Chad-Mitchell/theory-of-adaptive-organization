@@ -6,7 +6,7 @@
 **Lock provenance:** At lock time this directory was untracked. The lock is witnessed by the SHA-256 hashes, filesystem timestamps (`PREREG.md` mtime 9:19:00 PM EST; predictions 9:19:35 PM EST; `LOCK.txt` 9:19:44 PM EST), the sidecar `PREDICTIONS.sha256`, and the same two hashes baked into the runner and into `run_holo.json` — not by a git commit at lock time. The run began 116 seconds after the hash lock. This commit is after the run and the review.
 **Prereg header time:** `PREREG.md` line 3 says “Locked: … 9:18 PM ET.” That disagrees with the file’s mtime (9:19:00 PM EST) and with the hash-lock time in `LOCK.txt` (9:19:44 PM EST). The lock time used in this file is the hash time, 9:19:44 PM EST. The prereg was not edited to fix the header, because it is hash-locked.
 **Independent review:** `reviews/t20_2026-11-20/REVIEW.md` (started 9:52 PM EST, finished 10:00 PM EST), verdict **CORRECT-WITH-FIXES**. Official fail/pass gates stand. The Family S wording of the observer-pole diagnosis in §2 and §6 is corrected here after that review; no gate, prereg, or prediction was changed.
-**Branch:** this PR, off `main` `8537f39`. The run itself was done in `/workspace/gtao-t20` beside `aa6ab29`. The previous 15 §9 worlds were not re-scored.
+**Branch:** this PR, off `main` `8537f39`. The run itself was done in `<local>/gtao-t20` beside `aa6ab29`. The previous 15 §9 worlds were not re-scored.
 **Independent rescore:** the official gates in `run_holo.py:family_verdicts` recompute from the stored E_K, rates, and locked predictions with zero discrepancies.
 
 Status: **in-model, numerical.** Nothing is PROVED. Field-untested.
