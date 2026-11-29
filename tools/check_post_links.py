@@ -2,8 +2,10 @@
 
 Links run one way (Chad, 29 November 2026): posts point at repo pages, never the reverse. A live page
 (README.md, CORE.md, THEORY.md, theory/, process/ except process/FAILURES.md, formal/, measurement/) carries
-no x.com or twitter.com post URL, or a mirror of one (a path with /status/ or /i/status/, also inside an
-HTML comment), and no standalone 17-19 digit post id. A profile URL with no /status/ path (https://x.com/<handle>) is allowed.
+no x.com or twitter.com post URL, or a mirror of one (fxtwitter, vxtwitter, fixupx, xcancel, any nitter
+instance; a path with /status/ or /i/status/, also inside an HTML comment), no t.co short link, and no
+standalone 17-19 digit post id. Text files are scanned by extension (TEXT), logs and check output included.
+A profile URL with no /status/ path (https://x.com/<handle>) is allowed.
 A decimal fraction (0.12345678901234567) and a DOI suffix are not ids. Dated history (records/ and the
 append-only process/FAILURES.md) is not scanned, so it may still name posts.
 
@@ -20,9 +22,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILES = ["README.md", "CORE.md", "THEORY.md"]
 DIRS = ["theory", "process", "formal", "measurement"]
 SKIP = {"process/FAILURES.md"}
-TEXT = (".md", ".txt", ".lean", ".py", ".tex", ".csv", ".json", ".yaml", ".yml", ".out")
+TEXT = (".md", ".txt", ".lean", ".py", ".tex", ".csv", ".json", ".yaml", ".yml", ".out", ".sh", ".log", ".stdout", ".diff")
 
-STATUS = re.compile(r"(?:https?://)?(?:www\.|mobile\.)?(?:x\.com|twitter\.com|fxtwitter\.com|vxtwitter\.com|nitter\.net)/[^\s)\]>\"'`]*?/status(?:es)?/\d+", re.I)
+# A post host: X, Twitter, their fix-up mirrors, xcancel, and any nitter instance. The left boundary keeps a host
+# that merely ends in x.com (dropbox.com) from matching.
+HOST = r"(?<![\w.-])(?:https?://)?(?:(?:www|mobile)\.)?(?:x\.com|twitter\.com|fxtwitter\.com|vxtwitter\.com|fixupx\.com|xcancel\.com|nitter(?:\.[\w-]+)+)"
+STATUS = re.compile(HOST + r"/[^\s)\]>\"'`]*?/status(?:es)?/\d+", re.I)
+# A t.co short link hides which post it opens, so any t.co link is a post pointer.
+SHORT = re.compile(r"(?<![\w.-])(?:https?://)?t\.co/[A-Za-z0-9]+", re.I)
 BARE_ID = re.compile(r"(?<![\w.\-/])\d{17,19}(?![\w])")
 DOI = re.compile(r"\b10\.\d{4,9}/\S+")
 
@@ -48,8 +55,8 @@ def scanned(root):
 
 def line_fails(line):
     """The post URLs and bare post ids on one line."""
-    found = [m.group(0) for m in STATUS.finditer(line)]
-    rest = DOI.sub(" ", STATUS.sub(" ", line))
+    found = [m.group(0) for m in STATUS.finditer(line)] + [m.group(0) for m in SHORT.finditer(line)]
+    rest = DOI.sub(" ", SHORT.sub(" ", STATUS.sub(" ", line)))
     found += ["post id " + m.group(0) for m in BARE_ID.finditer(rest)]
     return found
 

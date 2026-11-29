@@ -76,3 +76,28 @@ def test_main_exits_one_on_a_planted_url_and_zero_when_clean(capsys):
     finally:
         shutil.rmtree(d)
     assert "RESULT: PASS" in capsys.readouterr().out
+
+
+def test_a_host_that_merely_ends_in_x_com_passes():
+    assert _fails({"theory/c.md": "https://www.dropbox.com/s/abc/status/123 and box.com/a/status/9\n"}) == []
+
+
+def test_fixupx_and_xcancel_fail():
+    out = _fails({"theory/d.md": "https://fixupx.com/u/status/1 and https://xcancel.com/u/status/2\n"})
+    assert len(out) == 2
+
+
+def test_any_nitter_instance_fails():
+    out = _fails({"theory/e.md": "https://nitter.poast.org/u/status/3 and nitter.privacydev.net/u/status/4\n"})
+    assert len(out) == 2
+
+
+def test_a_t_co_short_link_fails_and_a_host_ending_in_t_co_passes():
+    assert len(_fails({"theory/f.md": "see https://t.co/AbC123xyz\n"})) == 1
+    assert _fails({"theory/g.md": "https://www.ercot.com/gridinfo and microsoft.com/x\n"}) == []
+
+
+def test_logs_check_output_scripts_and_diffs_are_scanned():
+    url = "https://x.com/u/status/2125280929967190380\n"
+    for name in ("theory/k/run.sh", "theory/k/run.log", "theory/k/run.stdout", "theory/k/a.diff"):
+        assert len(_fails({name: url})) == 1, name
