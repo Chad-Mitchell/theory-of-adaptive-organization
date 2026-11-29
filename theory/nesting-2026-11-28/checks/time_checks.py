@@ -378,7 +378,7 @@ def dirichlet_hlogh(q, p, r):
 
 
 def track(phi_t, dphi_t, g, tend, dt, qbuild):
-    """Exact law rho_t from rho_0 = pi_0; comparison bound u_t on sqrt(KL) (TIME.md T3 proof); dissipation-lag
+    """Exact distribution rho_t from rho_0 = pi_0; comparison bound u_t on sqrt(KL) (TIME.md T3 proof); dissipation-lag
     identity; speed-limit data."""
     t = 0.0
     f0 = phi_t(0.0)
@@ -518,8 +518,10 @@ def t4_speed():
     rho, pi = r["rho"], r["pi"]
     # TIME.md T4 (c), per-edge clocks (CA-E): qbar <= sum_v u_v * delta_v = 1 * 2 (one party, path degree 2)
     qbar = 1.0 * 2
-    check("T4_qbar_per_edge_clock_bound", r["qbar"] <= qbar + 1e-12, observed_qbar=r["qbar"], bound=qbar)
-    # (i) the tracked law moves at most qbar per unit time in total variation
+    clock_sum = 1.0
+    check("T4_qbar_per_edge_clock_bound", r["qbar"] <= qbar + 1e-12 and r["qbar"] > clock_sum, observed_qbar=r["qbar"], bound=qbar,
+          clock_sum=clock_sum)
+    # (i) the tracked distribution moves at most qbar per unit time in total variation
     sp_ = 0.5 * np.abs(np.diff(rho, axis=0)).sum(axis=1) / dt
     ok1 = bool(sp_.max() <= qbar + 1e-9)
     # (ii) over every window of half a period: lag_s + lag_t >= TV(pi_s, pi_t) - qbar*tau
