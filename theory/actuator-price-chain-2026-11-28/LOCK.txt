@@ -1,0 +1,2 @@
+7b06592a0727720c850f1a7b7ae137f7d1b99a266f3964d2ecb3e1535996304b  theory/actuator-price-chain-2026-11-28/PREREG.md
+lock commit: a6f918c18f5302590e682c8bc2642ffc5e744ba5 (PREREG.md and the Crossref lookup only; pushed; git ls-remote origin actuator-price-chain-2026-11-28 shows it before any helper, derivation file or computation on the scored quantities)
