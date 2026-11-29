@@ -618,3 +618,15 @@ separate tree (`/tmp/gtao-lean2`) and got the same AxiomAudit count, 2333, as
 | `ct12Cost`, `ct12Tstar`, `ct12_min`, `bern`, `ct12Cost_scaled`, `ct12Tstar_pow` | THEORY.md:87 (CT12's cost) | **Faithful** to the minimizer: for `α > 1`, `c, w, q > 0`, `c/T + wqT^{α−1}/α` has the unique minimizer `T* = (αc/((α−1)wq))^{1/α}` on `T > 0` (real Bernoulli inequality). CT12's error-sensitivity remark (a 2× input error costs about 6%) is not a declaration. |
 | `ct17_part_rate`, `ct17_alpha_two` | THEORY.md:384, CT17 (ii) | **Faithful** within CT12's cost: a part that sets its interval with stake `Λᵢ` instead of `Λ` reads at `(Λᵢ/Λ)^{1/α}` of the whole's optimal rate; at `α = 2` that factor is `√(Λᵢ/Λ)`. CT17 (i) (the shared clock and Cauchy–Schwarz) is not formalized. |
 | `watch_sq_prop` | MATH_ATTACK:273 (`f*² ∝ Λ ∂h/∂τ`) | **WEAKER.** Takes `f*² = κΛ` with `κ` fixed as a hypothesis (row 7c's proportionality, `∂h/∂τ` held fixed) and concludes `fᵢ = √(Λᵢ/Λ) f`. Row 7c itself is not formalized. |
+
+## GBIT-ADD: slicing a composite measurement (29 November 2026)
+
+Declarations in `GTAO/Rnd/GbitAdditivity.lean`. They check the GPT-specific step of Wootters' additivity
+argument in `theory/gbit-additivity-2026-11-29/RESULTS.md` (preregistration `PREREG.md` there, locked at
+`787dd94`). Author's self-check; the independent read is pending.
+
+| Declaration | Source sentence | Label |
+|---|---|---|
+| `ProductMeasurement`, `slice_right`, `slice_left` | RESULTS §1 | **WEAKER.** Composite effects are given as bilinear maps on product states, nonnegative there and summing to one; slicing with a fixed state of one copy gives a measurement of the other. The tensor-product construction is not formalized. |
+| `average_slice` | RESULTS §1 | **Faithful.** Averaging the fixed copy over the prior commutes with the slice. |
+| `chain_bound` | RESULTS §1 | **Faithful** to the bookkeeping: from the chain-rule identity and both terms at most `c`, the total is at most `2c`. The chain rule of mutual information is not formalized. |

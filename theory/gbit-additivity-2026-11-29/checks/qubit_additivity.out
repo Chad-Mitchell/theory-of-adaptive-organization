@@ -1,0 +1,3 @@
+pair overlap 0.6  I1 search=0.3680642072 closed=0.3680642072 |diff|=3.7e-13; two copies best found=0.7361284122 2*I1=0.7361284143 excess=-2.2e-09 pass
+trine             I1 search=0.4054651081 closed=0.4054651081 |diff|=4.3e-12; two copies best found=0.8109302158 2*I1=0.8109302162 excess=-4.0e-10 pass
+QUBIT ROWS: PASS

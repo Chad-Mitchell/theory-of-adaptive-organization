@@ -1,0 +1,12 @@
+rays: one gbit 4; maximal product 16; minimal product 24 (locked: 24)
+measurements enumerated: one gbit 2, maximal 122, minimal 4505
+G1 minimal  I1=0.693147180560 I2=1.386294361121 I2-2I1=+1.39e-12 additive
+G1 maximal  I1=0.693147180560 I2=1.386294361121 I2-2I1=+1.39e-12 additive
+G2 minimal  I1=0.086304621736 I2=0.172609243471 I2-2I1=+1.67e-16 additive
+G2 maximal  I1=0.086304621736 I2=0.172609243471 I2-2I1=+1.67e-16 additive
+G3 minimal  I1=0.380395665849 I2=0.760791331697 I2-2I1=+1.11e-16 additive
+G3 maximal  I1=0.380395665849 I2=0.760791331697 I2-2I1=+0.00e+00 additive
+C1 classical I1=0.368064207168 I2=0.736128414337 I2-2I1=+2.22e-16 additive
+C2 classical I1=0.113905651941 I2=0.227811303883 I2-2I1=-2.78e-17 additive
+control CHSH record: minimal I=0.693147180560 (ln2=0.693147180560), maximal I=0.130812035941, copy1 alone 0.0e+00, copy2 alone 0.0e+00: pass
+POLYTOPE ROWS: PASS
