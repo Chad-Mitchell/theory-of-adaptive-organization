@@ -1,0 +1,50 @@
+topdown n=3 dims = [2, 2, 2] parent = [-1, 0, 1]
+topdown n=3 weights = ['2.693495782', '2.183124450', '1.181476733']
+topdown potential residual = 1.776e-15
+wcycle residual = 2.220e-16
+schur_u(M, 1) = [['1.899295775']]
+min_eig_sym(M) = 0.852825807
+f2_band(3.0) = ['0.087624174', '11.412375826']
+f2_stable(3.0, 1.0) = 0.5000000000000002
+nested_shares_gap aligned (gap, F_N/F*) = (0.000e+00, 1.000000000)
+nested_shares_gap mismatched (gap, F_N/F*) = (0.065208462, 1.224744871)
+stationary([[-1,1],[2,-2]]) = ['0.666666667', '0.333333333']
+detailed_balance_residual = 0.000e+00
+boltzmann([0,1,2], 1) = ['0.665240956', '0.244728471', '0.090030573']
+---- nest_checks.py in toy mode ----
+nest_checks.py TOY
+PRED P1 HIT hierarchies=12 max_cycle_residual=2.66454e-15 max_potential_residual=4.44089e-15 threshold=1e-12
+INFO N2_mismatch_identity max_abs_diff=1.77636e-14
+PRED P2a HIT draws=12 max_residual=8.88178e-16 threshold=1e-12
+PRED P2b HIT draws=12 fraction_above_1em6=1 threshold=0.9
+INFO P2c_common_team_term max_residual_vs_Phistar_plus_d=1.77636e-15 fraction_not_potential_for_Phistar=1
+INFO P2d_team_blind_to_u fraction_potential=1
+PRED P3_three_levels HIT max_tv_to_boltzmann=6.97004e-13 threshold=1e-10
+PRED P3_identity HIT max_tv_marginal_vs_free_energy=1.03668e-11 threshold=1e-10
+PRED P4 HIT ratios=1,20,1000 max_detailed_balance=5.68434e-14 max_averaged_chain_detailed_balance=1.38778e-16 max_tv_to_boltzmann=1.03667e-11 threshold=1e-12
+PRED P3_slope MISS slope=-0.50042 band=[-1.3,-0.7]
+INFO P3_tv_values gamma8=0.0337558 gamma16=0.0243546 gamma32=0.0172272 gamma64=0.0119215
+PRED P3_LQ HIT draws=12 max_rel_diff=8.97739e-15 threshold=1e-12
+INFO P3_LQ_excess max_abs_dev_from_d_over_2=5.77316e-15
+PRED P5_clock_dependence HIT tv_between_clock_1_and_20=0.170638 threshold=0.001
+PRED P5_cycle_identity HIT max_abs_diff=3.55271e-15 threshold=1e-12
+INFO P5_reversibility detailed_balance_vs_boltzmann_pi=0.00404747
+INFO P5_matched_control tv_between_clock_1_and_20=1.02571e-14
+INFO P5_context_draws median_tv=0.0198481 min_tv=0.000559139
+PRED P6c_nonlinear_fold HIT max_shortfall=-0.0143515 tolerance=1e-08
+PRED P6a HIT draws=400 violations=0 max_modulus_loss=-0.024029 tolerance=1e-09
+PRED P6b HIT candidates=202 whole_not_monotone=33 fraction=0.163366 threshold=0.005
+INFO EXTRA_levels_monotone_whole_unstable_for_some_speed candidates=68 unstable=1
+INFO P8_stable_flags rho0.01=1 rho0.1=0 rho1.0=0 rho10.0=0 rho30.0=1 rho100.0=1
+INFO P8_thresholds analytic_lo=0.0876242 analytic_hi=11.4124 numeric_lo=0.0876242 numeric_hi=11.4124
+INFO P8_levels reduced_parent_modulus=28 team_stable_all_speeds=1 team_block_monotone=0
+PRED P8 HIT equal_speed_stable=0 stable_at_30_and_100=1 upper_threshold=11.4124
+INFO P8_refinement_lower_edge unstable_at_rho_0p01=0 unstable_at_rho_0p1=1 lower_threshold=0.0876242 product_of_thresholds=1
+PRED P7 HIT draws=20 fraction_marginal_not_boltzmann=1 max_trace_dev=1.11022e-15 threshold=0.9
+INFO P7_speed_dependence fraction_above_1em3=0.95 median_dev=0.192842
+PRED P9 HIT gap_aligned=0 gap_2x=0.489206 gap_half=0.191824 ratio_1p1_over_1p05=4.14192 band=[3.2,4.8]
+INFO P9_context ratio_0p9_over_0p95=4.21999 gap_inner_level_mismatch=0.103709
+INFO NS_potential_any_shares max_abs_residual=9.71445e-16
+TALLY HIT 15 MISS 1
+DONE
+toy exit code 0
