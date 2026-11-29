@@ -99,7 +99,7 @@ class Trace:
     def __init__(self):
         self.inputs = {}
         self.writes = set()
-        self.made_symlink = False
+        self.symlinks = []
         self.problems = []
 
     def touch(self, path, follow, obs=None, listed=False):
@@ -251,7 +251,9 @@ def _parse_pid(t, pid, ls, cwd, children, shared_fs):
                 t.touch(unhex(mm.group(1)), True, "absent"); continue   # e.g. nscd not running
             t.problems.append("network or socket use (%s)" % call); continue
         if call in ("symlink", "symlinkat"):
-            t.made_symlink = True
+            a = args[1] if call == "symlink" else args[2]
+            q = _str(t, a); q = _resolve(t, None if call == "symlink" else args[1], q, cur) if q is not None else None
+            t.symlinks.append(q)
         if call in ("rename", "link", "symlink"):
             for a in (args[0:2] if call != "symlink" else args[1:2]):
                 p = _str(t, a); p = _resolve(t, None, p, cur) if p is not None else None
@@ -471,11 +473,15 @@ def classify(job, tr):
     inside = lambda p: p == tree or p.startswith(tree + "/")
     # ".." inside the job's folder is resolved by text: nothing there is a symlink (the checkout has none, checked
     # below, and a job that makes one is uncacheable), so the text and the kernel agree.
-    if tr.made_symlink and any(p.startswith(jobdir + "/") for p in tr.writes):
-        return None, "makes a symlink in its own folder"
+    links_in_tree = any(q is None or q == tree or q.startswith(tree + "/") for q in tr.symlinks)
+    links_elsewhere = any(q is None or (q.startswith(jobdir + "/") and not q.startswith(tree + "/")) for q in tr.symlinks)
+    if links_in_tree:
+        return None, "makes a symlink in its checkout"
+
     def clean(p):
         if (p == jobdir or p.startswith(jobdir + "/")) and ".." in p.split("/"):
-            return os.path.normpath(p)
+            if inside(p) or not links_elsewhere:
+                return os.path.normpath(p)
         return p
     writes = {clean(w) for w in tr.writes}
     ins = {}
@@ -489,6 +495,8 @@ def classify(job, tr):
         if p == gitdir or p.startswith(gitdir + "/"):
             return None, "writes git metadata"
     for (p, f), e in ins.items():
+        if p.startswith(gitdir + "/") and e["obs"] == {"absent"} and not e["list"]:
+            continue        # a probe for a name git never makes (pytest looks for .git/pyvenv.cfg): checked below
         if p.startswith(gitdir + "/") or (p == gitdir and (e["list"] or f in ("xattr", "lxattr"))):
             return None, "reads git metadata (the history is an input)"
     touched = {}
@@ -508,7 +516,10 @@ def classify(job, tr):
     for (p, follow), e in sorted(touched.items(), key=lambda kv: (kv[0][0], str(kv[0][1]))):
         if inside(p):
             n = norm(p, job)
-            inputs.append([n, follow, e["list"], st.state(denorm(n, job), follow, e["list"])])
+            s = st.state(denorm(n, job), follow, e["list"])
+            if p.startswith(gitdir + "/") and s != ["A"]:
+                return None, "a git metadata probe the reference does not answer the same way: %s" % n
+            inputs.append([n, follow, e["list"], s])
             continue
         if p == jobdir or p.startswith(jobdir + "/"):
             continue
