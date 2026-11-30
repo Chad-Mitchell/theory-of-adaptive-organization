@@ -1,0 +1,5 @@
+ri w=10 wx=0.5 gamma_cap*tau=0.01 cap-slice cA(delayed)=0.000897 cB=0.000906 signedA=-0.0050 J=0.2761350 onesided J(lnγ-h)-J over h: A=0.138 B=0.138
+ri w=10 wx=0.5 gamma_cap*tau=0.1 cap-slice cA(delayed)=0.000820 cB=0.000907 signedA=-0.0500 J=0.2761448 onesided J(lnγ-h)-J over h: A=0.138 B=0.138
+ri w=10 wx=0.5 gamma_cap*tau=0.3 cap-slice cA(delayed)=0.000671 cB=0.000907 signedA=-0.1491 J=0.2761612 onesided J(lnγ-h)-J over h: A=0.138 B=0.138
+ri w=10 wx=0.5 gamma_cap*tau=0.5 cap-slice cA(delayed)=0.000550 cB=0.000907 signedA=-0.2452 J=0.2761723 onesided J(lnγ-h)-J over h: A=0.138 B=0.138
+ri w=10 wx=0.5 gamma_cap*tau=1.0 cap-slice cA(delayed)=0.000333 cB=0.000907 signedA=-0.4623 J=0.2761864 onesided J(lnγ-h)-J over h: A=0.138 B=0.138

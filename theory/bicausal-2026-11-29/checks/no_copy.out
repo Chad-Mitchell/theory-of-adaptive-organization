@@ -1,0 +1,2 @@
+w=10 wx=0.5: no-copy J=0.276256, delay-window local min J=0.275899, below by 0.129%; no delay best symmetric c=0.8000 J=0.168449
+w=10 wx=1: no-copy J=0.282994, delay-window local min J=0.282637, below by 0.126%; no delay best symmetric c=0.7298 J=0.184641

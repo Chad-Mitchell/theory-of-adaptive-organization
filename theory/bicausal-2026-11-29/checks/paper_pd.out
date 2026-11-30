@@ -1,0 +1,6 @@
+CF heat sum (from the unequal-temperature closed form with T_A=1+eta k_B, T_B=1+eta k_A): (k_A - k_B)**2*(eta*k_A + eta*k_B + 1)/Gamma
+CF one-sided (only A's read disturbs B; T_A=1, T_B=1+eta k_A): (k_A - k_B)*(eta*k_A**2 + k_A - k_B)/Gamma  argmin over k_B: [k_A*(eta*k_A + 2)/2]
+eta=0.0 best symmetric on cap c=0.72984 J=0.184641 c-block Hessian eig=[  0.3951 297.0368] antisym curvature (d,-d)=594.0736
+eta=0.001 best symmetric on cap c=0.69296 J=0.204163 c-block Hessian eig=[3.158000e-01 3.580672e+02] antisym curvature (d,-d)=716.1343
+eta=0.01 best symmetric on cap c=0.00000 J=0.282994 c-block Hessian eig=[-1.170000e-01  2.964263e+02] antisym curvature (d,-d)=592.8526
+eta=0.1 best symmetric on cap c=0.00000 J=0.282994 c-block Hessian eig=[ -3.717  292.8263] antisym curvature (d,-d)=585.6526

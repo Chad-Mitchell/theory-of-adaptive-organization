@@ -1,0 +1,23 @@
+(1) min of [Q_X+Q_M-(T_M-T_X) l_M]/(|Q_X|+|Q_M|) over random stable designs: 1.045e-03 (>= 0: bound holds)
+(1) largest engine output -(Q_X+Q_M)/(|T_X-T_M| |l_M|) seen: 0.9973 (bound: 1)
+(2) T_A/T_B = 2, c_A = 0.999, c_B = 0.749, gamma_A = gamma_B = lam:
+    lam=1      J_tot=40.7772  l_B=0.151049  J_tot + |T_A-T_B||l_B|=40.9282
+    lam=10     J_tot=3.4602  l_B=1.51049  J_tot + |T_A-T_B||l_B|=4.97069
+    lam=100    J_tot=-5.8291  l_B=15.1049  J_tot + |T_A-T_B||l_B|=9.27579
+    lam=1000   J_tot=-62.3342  l_B=151.049  J_tot + |T_A-T_B||l_B|=88.7148
+    lam=10000  J_tot=-623.746  l_B=1510.49  J_tot + |T_A-T_B||l_B|=886.744
+    cap C=1    : min over lam of J_tot with |l_B| <= C is 5.76989 >= -|T_A-T_B| C = -1
+    cap C=10   : min over lam of J_tot with |l_B| <= C is -3.497 >= -|T_A-T_B| C = -10
+    cap C=100  : min over lam of J_tot with |l_B| <= C is -41.216 >= -|T_A-T_B| C = -100
+(3) G=gc=-2: a*tau_c b=1: 1.570796, b=10: 1.138309, b=100: 1.199492, b=10000: 1.209100; Hayes (COAD-F4) 1.209200
+(3) G=gc=-4: a*tau_c b=1: 0.604600, b=10: 0.411620, b=100: 0.461251, b=10000: 0.470720; Hayes (COAD-F4) 0.470820
+(3) Euler, a=1 b=10 g=-2 c=1, tau=0.8 x tau_c (1.1383): late/early amplitude 1.76e-08
+(3) Euler, a=1 b=10 g=-2 c=1, tau=1.2 x tau_c (1.1383): late/early amplitude 1.73e+04
+(1b) largest engine output -(Q_X+Q_M)/(|T_X-T_M| |l_M|) in 200000 more draws (seed 7): 0.9998 (bound: 1)
+(3b) Euler at gc = -1 (a=1, g=-1, c=1), late/early amplitude over T=400; < 1 means decay:
+    b=1 tau=2: 2.17e-26
+    b=1 tau=5: 2.84e-05
+    b=1 tau=20: 0.881
+    b=10 tau=2: 1.82e-25
+    b=10 tau=5: 0.000495
+    b=10 tau=20: 0.973

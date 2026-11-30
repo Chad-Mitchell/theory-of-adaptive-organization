@@ -1,0 +1,13 @@
+det M = -a*b*(c*g - 1)
+Sigma = Matrix([[-(T_M*a**2*g**2 - T_X*a*b*c*g + T_X*a*b + T_X*b**2)/(a*b*(a + b)*(c*g - 1)), -(T_M*a**2*g + T_X*b**2*c)/(a*b*(a + b)*(c*g - 1))], [-(T_M*a**2*g + T_X*b**2*c)/(a*b*(a + b)*(c*g - 1)), -(T_M*a**2 - T_M*a*b*c*g + T_M*a*b + T_X*b**2*c**2)/(a*b*(a + b)*(c*g - 1))]])
+Q_X = a*g*(T_M*a*g - T_X*b*c)/(a + b) | check vs -kX(TX kM - TM kX)/(a+b): True
+Q_M = -b*c*(T_M*a*g - T_X*b*c)/(a + b) | check vs +kM(TX kM - TM kX)/(a+b): True
+Sigma_dot = Q_X/T_X + Q_M/T_M = (T_M*a*g - T_X*b*c)**2/(T_M*T_X*(a + b)) | equals (TX kM - TM kX)^2/(TX TM (a+b)): True
+l_M = -(T_M*a*g - T_X*b*c)*(T_M*a**2*g + T_X*b**2*c)/(T_M**2*a**2*g**2 + T_M*T_X*a**2 - 2*T_M*T_X*a*b*c*g + 2*T_M*T_X*a*b + T_M*T_X*b**2 + T_X**2*b**2*c**2)
+l_X + l_M = 0 (steady state: flows cancel)
+Q_M/T_M - l_M = (T_M*a*g - T_X*b*c)**2*(T_M*a**2 - T_M*a*b*c*g + T_M*a*b + T_X*b**2*c**2)/(T_M*(a + b)*(T_M**2*a**2*g**2 + T_M*T_X*a**2 - 2*T_M*T_X*a*b*c*g + 2*T_M*T_X*a*b + T_M*T_X*b**2 + T_X**2*b**2*c**2))
+Q_X/T_X - l_X = (T_M*a*g - T_X*b*c)**2*(T_M*a**2*g**2 - T_X*a*b*c*g + T_X*a*b + T_X*b**2)/(T_X*(a + b)*(T_M**2*a**2*g**2 + T_M*T_X*a**2 - 2*T_M*T_X*a*b*c*g + 2*T_M*T_X*a*b + T_M*T_X*b**2 + T_X**2*b**2*c**2))
+A-C1 (g=0): Q_X = 0 ; Q_M(g=0) = 2.108562 (DEVIATIONS.md:10 logs 2.108563)
+RI held design at g=0.5: Q_M = 1.849987 (DEVIATIONS.md:11 logs 1.849987)
+learning rate at g=0: 1.452622 (RESULTS.md:18 logs about 1.453 at the g=0 optimum)
+min over random stable designs of (Q_i/T_i - l_i): 8.881254312972475e-06 (>= 0 means both per-bath laws hold)
