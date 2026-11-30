@@ -20,7 +20,7 @@ for s in [0.3, 0.1, 0.03, 0.01]:
     y = np.array([(1 - s**4) ** 0.25, s + 0j])
     print("(2) s=%-5g N(y)=%.12f d((1,0),y)=%.6f  s/2=%.6f" % (s, N(y), d(x0, y), s/2))
 
-# (3) Product distance d = max(d1, d2) on Omega1 x Omega2: checked on the l4 body x disk for the pair
+# (3) Prints the numbers only (no check): product distance d = max(d1, d2) on Omega1 x Omega2: checked on the l4 body x disk for the pair
 # ((1,0), q) vs (y, -q), with y on the torus: the formula gives max(d1, 1) = 1.
 a = 2 ** -0.25
 y = np.array([a + 0j, a + 0j])
@@ -34,3 +34,11 @@ for _ in range(1000):
     w, V = np.linalg.eigh(X @ X.T)       # kernel of X = eigenvector of X X^T with eigenvalue 0
     worst = max(worst, np.linalg.norm(X @ V[:, 0]))
 print("(4) max |X k| over 1000 random so(3) generators (k = kernel vector): %.2e" % worst)
+
+# (5) Worst start at T = 2: from the diagonal start (a, a), every midpoint in its G-orbit (phases, swap) costs >= 1.
+A = np.linspace(0, 2*np.pi, 721); P, Q = np.meshgrid(A, A)
+xd = np.array([a + 0j, a + 0j])
+mids = np.stack([a*np.exp(1j*P), a*np.exp(1j*Q)], -1)   # the swap leaves this orbit unchanged
+Nv = lambda z: (np.abs(z[..., 0])**4 + np.abs(z[..., 1])**4) ** 0.25
+cost = (Nv(mids - xd)/2)**2 + (Nv(mids + xd)/2)**2
+print("(5) min over 721^2 midpoints from (a,a) at T=2: %.9f (ball value 1)" % cost.min())
