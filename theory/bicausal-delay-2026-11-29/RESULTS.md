@@ -6,7 +6,7 @@
 
 (Byte for byte from `CORE.md:7`.)
 
-**Headline.** One of three TESTs is resolved: BD-T2 is a hit. BD-T1 and BD-T3 are open misses with label `not settled`, located in measurement/code: the rival's (R1's) search did not pass the locked KKT check (`PREREG.md:62` item (ii)) at two of the five BD-T1 points and at both BD-T3 delays. Every scored point is `near-stop` (`PREREG.md:85`): both optima copy at levels below 0.01. So \(s\) there is a ratio of small copy rates. The outcome says in which proportion each cost lets the last copying go. It says nothing about pairs that copy at a sizeable level, and no part of it is a difference between copying designs. Score: 1 of 3 TESTs resolved (`checks/out/score.out:816`).
+**Headline.** One of three TESTs is resolved: BD-T2 is a hit. BD-T1 is an open miss labeled `mixed` (the locked scorer prints `rival-sensitive`), and BD-T3 is an open miss labeled `mixed / not resolved`; both are located in measurement/code: the rival's (R1's) search did not pass the locked KKT check (`PREREG.md:62` item (ii)) at two of the five BD-T1 points and at both BD-T3 delays. Every scored point is `near-stop` (`PREREG.md:85`): both optima copy at levels below 0.01. So \(s\) there is a ratio of small copy rates. The outcome says in which proportion each cost lets the last copying go. It says nothing about pairs that copy at a sizeable level, and no part of it is a difference between copying designs. Score: 1 of 3 TESTs resolved (`checks/out/score.out:816`).
 
 ## 1. Each prediction, with its outcome
 
