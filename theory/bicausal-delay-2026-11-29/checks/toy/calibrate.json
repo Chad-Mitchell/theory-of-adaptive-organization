@@ -1,0 +1,12 @@
+{
+ "c_heat_sym": 0.6893429015540348,
+ "c_r1_at_lam_1": 0.0004535602694933026,
+ "c_r1_at_lam_1e_8": 0.6893381597410299,
+ "cpu_s": 9.221074433,
+ "found": false,
+ "lam_cal": null,
+ "reason": "bracket: R1 copy level at 1e-8 below heat",
+ "toy": true,
+ "w": 5.0,
+ "wx": 0.7
+}
