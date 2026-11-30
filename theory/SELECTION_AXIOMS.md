@@ -20,7 +20,7 @@
 
 The three axioms are statements about a class of systems, not about the universe. They are the premises from which closeness is derived. They are not themselves derived here.
 
-**A1 (persistence has a cost).** Over any interval of persistence, a design \(\mathcal{D}\) accrues a cost rate \(J(\mathcal{D})\ge 0\), measured in energy, resources, or another booked scarce quantity in the units of the master equation of THEORY §2. A design that cannot cover \(J\) shrinks or is eliminated (ruin). This note uses \(J\) as already defined; it does not reopen the term list.
+**A1 (persistence has a cost).** Over any interval of persistence, a design \(\mathcal{D}\) accrues a cost rate \(J(\mathcal{D})\ge 0\), measured in energy, resources, or another booked scarce quantity in the units of the master equation of THEORY §2. A design that cannot cover \(J\) shrinks or is eliminated (ruin). This note uses \(J\) as already defined; it does not reopen the term list. *Label note (30 Nov 2026):* A1–A3 on this page are selection axioms; they are not A1–A7 of `theory/REPRESENTATION.md` (where A1 is a continuous complete preorder) and not Axioms 1–8 of the frozen `theory/axioms/AXIOMS.md` (where Axiom 1 is the world's drift).
 
 **A2 (copying or retention favors lower cost).** Among available designs, those with lower \(J\) are copied or retained at a higher rate. Three formalizations, of decreasing strength:
 

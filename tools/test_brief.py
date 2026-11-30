@@ -172,3 +172,17 @@ def test_pr_number_covers_merge_handwritten_and_squash_subjects():
     assert brief.pr_number("Merge PR #206: front-page rewrite (reviewed #207)") == 206
     assert brief.pr_number("Update STATUS main pointer for PRs #210-#212 (#213)") == 213
     assert brief.pr_number("Point STATUS at the #209 pointer and record the #206 merge") is None
+
+
+def test_closed_and_done_rows_leave_open_work():
+    text = textwrap.dedent("""\
+        | ID | Item | State |
+        |---|---|---|
+        | C1 | a post | **Closed 27 Nov 2026.** Chad deleted the post. |
+        | C2 | outreach | Draft kept outside the repo, unsent; needs Chad's go |
+        | C9 | x | DONE |
+        | C10 | y | DONE-ish |
+        | C11 | z | Open; closed-form count not required |
+        """)
+    ids = [i for i, _ in brief.open_work_undone(text)]
+    assert ids == ["C2", "C10", "C11"]
