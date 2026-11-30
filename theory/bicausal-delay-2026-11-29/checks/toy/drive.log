@@ -1,0 +1,8 @@
+2026-11-29 21:39:23 drive toy=True items 3
+2026-11-29 21:39:23 start ('heat', 5, 5, 0) pid 2713535
+2026-11-29 21:39:23 start ('r1', 5, 5, 0) pid 2713536
+2026-11-29 21:39:28 done ('heat', 5, 5, 0) cpu 4.8
+2026-11-29 22:30:49 done ('r1', 5, 5, 0) cpu 2480.9
+2026-11-29 22:30:59 calibrate found=False lam_cal=None
+2026-11-29 22:30:59 not run ('r1', 5, 5, 3) (lambda_cal not found)
+2026-11-29 22:31:04 finished interrupted=False cpu_total 2494.9
