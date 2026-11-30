@@ -1,0 +1,1 @@
+8bf7dbdb22def07890ac757974d55554678f220120fcc35ffbcc713095536cb6  theory/commit-continuity-2026-11-29/PREREG.md
