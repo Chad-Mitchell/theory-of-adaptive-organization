@@ -13,3 +13,11 @@
 (3) G=gc=-4: a*tau_c b=1: 0.604600, b=10: 0.411620, b=100: 0.461251, b=10000: 0.470720; Hayes (COAD-F4) 0.470820
 (3) Euler, a=1 b=10 g=-2 c=1, tau=0.8 x tau_c (1.1383): late/early amplitude 1.76e-08
 (3) Euler, a=1 b=10 g=-2 c=1, tau=1.2 x tau_c (1.1383): late/early amplitude 1.73e+04
+(1b) largest engine output -(Q_X+Q_M)/(|T_X-T_M| |l_M|) in 200000 more draws (seed 7): 0.9998 (bound: 1)
+(3b) Euler at gc = -1 (a=1, g=-1, c=1), late/early amplitude over T=400; < 1 means decay:
+    b=1 tau=2: 2.17e-26
+    b=1 tau=5: 2.84e-05
+    b=1 tau=20: 0.881
+    b=10 tau=2: 1.82e-25
+    b=10 tau=5: 0.000495
+    b=10 tau=20: 0.973

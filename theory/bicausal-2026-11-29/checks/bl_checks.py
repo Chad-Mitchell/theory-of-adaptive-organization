@@ -6,9 +6,13 @@
 (2) Two temperatures, shared cost (the STOP-COPY closure with x_A = world, x_B = memory):
     J_tot(lam*speeds) = lam*H + L/lam falls without bound as lam grows when H < 0, and is
     bounded below once |l_M| <= C.
-(3) Delayed read in BL: dx = -a(x - g y), dy = -b(y - c x(t - tau)). Every tau is stable iff |gc| < 1.
+(3) Delayed read in BL: dx = -a(x - g y), dy = -b(y - c x(t - tau)). Every tau is stable iff -1 <= gc < 1
+    (at gc = -1 too: the only point where |(i w + a)(i w + b)| = ab is w = 0, where the right side is -ab).
     For gc < -1 the first crossing tau_c(b) tends to COAD-F4's Hayes bound
-    a*tau < arccos(1/G)/sqrt(G^2 - 1), G = gc, as b grows; a noiseless Euler run checks one b.
+    a*tau < arccos(1/G)/sqrt(G^2 - 1), G = gc, only in the limit b -> infinity (tau_c is not monotone in b);
+    a noiseless Euler run checks one b.
+(1b), (3b) are appended after the original output so its line numbers stay: 200,000 more draws for (1)
+    with a second seed, and noiseless Euler runs at gc = -1 for several delays.
 In-model paper checks only; scores nothing.
 """
 import os
@@ -95,3 +99,23 @@ b, g, c = 10.0, -2.0, 1.0
 tc = tau_c(1.0, b, g*c)
 for f in (0.8, 1.2):
     print("(3) Euler, a=1 b=%g g=%g c=%g, tau=%.1f x tau_c (%.4f): late/early amplitude %.3g" % (b, g, c, f, tc, euler(1.0, b, g, c, f*tc)))
+
+# (1b) more draws for how tight the bound is (appended; the lines above keep their numbers)
+rng2 = np.random.default_rng(7)
+tight2 = 0.0
+for _ in range(200000):
+    a, b = rng2.uniform(0.1, 5, 2)
+    TX, TM = rng2.uniform(0.2, 3, 2)
+    g, c = rng2.uniform(-3, 3, 2)
+    if g*c >= 0.98:
+        continue
+    QX, QM, lM, _ = stats(a, b, g, c, TX, TM)
+    if abs(TX - TM) > 0.05 and abs(lM) > 1e-9 and QX + QM < 0:
+        tight2 = max(tight2, -(QX + QM)/(abs(TX - TM)*abs(lM)))
+print("(1b) largest engine output -(Q_X+Q_M)/(|T_X-T_M| |l_M|) in 200000 more draws (seed 7): %.4f (bound: 1)" % tight2)
+
+# (3b) gc = -1: every delay stable (decay slows as tau grows)
+print("(3b) Euler at gc = -1 (a=1, g=-1, c=1), late/early amplitude over T=400; < 1 means decay:")
+for b in (1.0, 10.0):
+    for tau in (2.0, 5.0, 20.0):
+        print("    b=%g tau=%g: %.3g" % (b, tau, euler(1.0, b, -1.0, 1.0, tau, T=400.0)))
