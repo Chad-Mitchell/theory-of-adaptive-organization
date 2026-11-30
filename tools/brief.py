@@ -255,8 +255,9 @@ def claim_map_tally(text):
 
 
 def is_done_gate(gate):
+    """DONE, or a "Waiting on Chad" State that begins with "Closed" (C1, C3, C6, T72)."""
     s = re.sub(r"[*_`]", "", gate or "").strip()
-    return bool(re.match(r"^DONE(?!-)(\b|$)", s))
+    return bool(re.match(r"^(DONE(?!-)|Closed)(\b|$)", s))
 
 
 def open_work_undone(text):

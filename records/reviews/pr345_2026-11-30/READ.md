@@ -1,0 +1,28 @@
+# Non-author read of PR #345 (orbit-exclusion-2026-11-30)
+
+Reader: separate session; I wrote none of PR #345, #344 or the cited notes. Read on 30 Nov 2026, about 12:15–1:00 AM ET.
+Base main 61991568 (live). Head read 5ddd43b; after my fixes, head d18e451cbacb610dfc234724662381d322bac879 (normal push, no force). The PR is still a draft. I did no premerge, no merge and no posts.
+
+Read in full on a fresh clone: README.md (153 lines) and CORE.md (183 lines) on main. Also commit-continuity PAPER, READ3, RESULTS and PREREG §2; WALLS W13 (:81-84); SR_B §8.3 (:136-147); ROUND10 :9, :17-19, :136, :147; RECORD_COST_CHAIN :11; LEMMA_R :135-138; FAILURES CC-GATE-1; and the PR's PAPER.md, checks.py and checks.out.
+
+## Tools (thread variables at 1, nice 19)
+- checks.py at 5ddd43b reproduced checks.out byte for byte. At d18e451 it was rerun with the new item (5).
+- gate.py, verify_locks.py, check_consistency.py, banned_words.py and check_claims.py all PASS at both heads.
+
+## Per claim
+| claim | result | note |
+|---|---|---|
+| §1 transport fact (ball = T·sin²(π/2T) at every T; L ≤ ball) | PASS, with a FIX | SR_B M2 uses only angles summing to at least π and cost Σ sin²(φ/2), so it carries from the disk to every Bₙ. L's phase path is from READ3:22. FIX: the 1/√2 figure holds from one start only. From the diagonal start (2^-¼, 2^-¼), a grid gives min 1.000000000 at T = 2, so J_every(L,2) = 1, the ball's value. This is now stated, with check (5). |
+| K1 (design-only price) | PASS, with a FIX | (i) The proof holds: J ≤ J(Ω,1) = 1, J′* ≥ a*, and the ratio is at most (m₊+a)/a*. (ii) The factor m₊/m₋ is right. FIX: the title said "empties U"; it means U then selects nothing. Scope note (not fixed): K1 covers only prices that do not depend on T. A price a(Ω)·f(T) that is 0 on ellipsoids and positive on L would separate them, but only by pricing "not an ellipsoid", which moves the input. |
+| K2 (parameter or generator price) | PASS | One generator for L (u_θ, u_π = −1) is right. Every one-parameter subgroup of SO(2k+1) fixes a vector, and check (4) confirms this. It matches ROUND10:136. It holds only for odd-dimensional balls, as stated. |
+| K3 (orbit dimension or codimension) | PASS, with a FIX | The orbit dimensions are right. FIX: the circles have codimension 2. "Codimension 0 means open" needs E to be a manifold, which holds for strictly convex bodies (invariance of domain). Both points are now stated. |
+| K4 (a), (b) | PASS | U_all ⟺ G₀ transitive. Both directions follow READ3:34-35, with η fixed per x₀. |
+| K5 (tracking = transitivity on connected E) | Math PASS; reading FIX | (⇒): η is fixed per start, every point is used as a start, orbits are open and closed, and E is connected. (⇐): the bound on X is uniform, from READ3:34. L fails: y(s) moves off the orbit with d ≈ s/2. FIX: the old line said ROUND10 §3 "already found [CD] gives U directly" (:19). That merges two U's. ROUND10's U is "an infinite reversible group" (README:111). CD (RECORD_COST_CHAIN:11: a compact connected group acting non-trivially) is met by L itself. The line now says that K5 needs a stronger CD: drift that reaches every nearby pure state. |
+| K6 (Roundness) | PASS | The averaging step holds: G₀ is compact, fixes the centroid and has a Haar-invariant inner product. A strictly convex body has E equal to its boundary, so the boundary lies on one sphere and the body is an ellipsoid. The citations match (READ3:20, :79; MMPA 2014). |
+| K7 / PROD | PASS (with one wording FIX) | Faces: the faces of Ω×D are products of faces. The 2-faces {p}×D and the dim-Ω faces Ω×{q} differ in dimension when dim Ω ≥ 3, so g = σ×τ on E×∂D, and that set spans affinely. G = G(Ω)×G(D) and G₀ = G₀(Ω)×SO(2). Distance: the effects are c+φ₁+φ₂ and the widths add, so d = max(d₁,d₂). FIX: only d ≥ d₂ = 1 is needed, and check (3) only prints numbers; both points are now stated. PROD ⇒ uses the Lemma, then K6. PROD ⇐ holds because SO(n)×SO(2) is transitive. I tried counterexamples: dim Ω = 2 is excluded, and the face step fails there only if Ω ≅ D. A segment partner fails. S3 = conv(Clifford torus) = D×D (a polydisc), which is consistent with the text. The free-sum distance (N₁+N₂)/2 = 1 is right; S7 has two orbits (READ3:54). |
+| §5 tensor step, "not shown yet" | Honest; FIX | Typo fixed: the effect is u⊗e, not e⊗u. Prior art the paper had missed: Al-Safi & Richens 2015 (NJP 17:123001, Thm 1). For a max tensor product of non-classical dichotomic parts, every reversible map is trivial. Centrally symmetric bodies with all effects are dichotomic (README:111 already relies on this). So the ⇒ half holds for L⊗_max D. The ⇐ half there (does B₃⊗_max D keep U_every?) is not shown yet, because entangled pure states lie outside the local orbits. This is now written in §5. The min-tensor case stays not shown yet, as before. |
+| Prior art | FIX | Added: Al-Safi–Richens 2015, Galley–Masanes 2021 (context; it assumes transitive dynamics), and the Marcus–Moyls journal and doi. Every DOI given matches the repo's earlier Crossref-checked entries. MMPA, Müller–Ududec and Masanes–Müller are cited correctly. A short search found no published PROD or K5. |
+| Citations file:line | PASS after fixes | All of these match: commit-continuity RESULTS:40-48, PREREG:32-38 and :36, PAPER:16 and :7-12, READ3:20/22/28/34/35/54/74/79/86, WALLS:81-84, SR_B:136-147, ROUND10:136, LEMMA_R:137, CORE:27, CORE:78 (case fixed) and FAILURES CC-GATE-1. ROUND10:19 matched the text but not the claim; that is fixed (see K5). |
+
+## Wording
+I found no banned words. Every claim is labelled PAPER, pending read. No test is locked, so no ledger row is needed.
