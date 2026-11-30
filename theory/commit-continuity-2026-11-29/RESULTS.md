@@ -24,9 +24,9 @@ The setting is any finite-dimensional state space with all effects allowed, move
 
 ## What it means
 
-1. Safe commitment under an unknown horizon rules out every theory with finitely many reversible moves. Classical probability, regular polygons and the stabilizer-like polytopes are all excluded. It does this at the same strength as Hardy's word "continuous" inside Masanes and Müller's requirements (P6).
-2. It does not single out continuous symmetry acting on all pure states. A smooth, round state space with infinitely many separate families of pure states can commit safely too: each pure state only has to reach its own perfectly distinguishable partners cheaply, and need not reach every other pure state.
-3. So the gap between "commits safely" and "continuous" is exactly the bodies with infinitely many pure orbits. With finitely many, the two coincide.
+1. U (one design within a fixed factor of the best at every horizon) rules out every theory with finitely many reversible moves. Classical probability, regular polygons and the stabilizer-like polytopes are all excluded. It does this at the same strength as Hardy's word "continuous" inside Masanes and Müller's requirements (P6).
+2. It does not single out continuous symmetry acting on all pure states. A smooth, round state space with infinitely many separate families of pure states can meet U too: each pure state only has to reach its own perfectly distinguishable partners cheaply, and need not reach every other pure state.
+3. So every body that meets U without being continuous has infinitely many pure orbits; with finitely many, the two coincide. Which of them meet U is what the reduction lemma above states.
 4. On (a), the cap does the work only together with two conditions about the class: how the horizon is unknown, and how fitness depends on cost. Those are things a class would have to measure or lock (`CORE.md:136`). They are not consequences of persistence alone, and calling U derived from persistence would be the misreading `theory/REPRESENTATION.md:348` warns against.
 
 ## Not shown yet
