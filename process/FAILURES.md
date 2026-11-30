@@ -460,6 +460,7 @@ The public source for the chain-rule finding in that row is the first independen
 1. **Locked prediction and risk.** The prereg required KKT at the polished optimum (PREREG.md:62 (ii)) as part of the evidence that each item's optimum is global; risk medium, because it gates the headline TEST.
 2. **Miss and location.** Process (R2). The bar sat at the resolution of the derivative for the R1 cost, whose optimum is flat at copy levels near 1e-3 (curvature about 150, J changes of 1e-12). The toy output showed the margin at 0.65 of the bar and it was not read.
 3. **Update.** No rescoring. The next prereg (new folder) fixes the polish and the check on one quadrature, sets the bar from a measured noise floor, and makes the toy run report each completeness margin.
+
 ### 2026-11-29 `CC-GATE-1` (medium)
 1. **Locked prediction and risk.** Locked: CC-1, U for every target implies Hardy's continuity (theory/commit-continuity-2026-11-29/PREREG.md:61), with rival R0 (U strictly weaker). The gate is meant to stop a TEST a proof decides before any run.
 2. **Miss and location.** Process (R3), a repeat of QREC-NEXT-1. The gate reader's counterexample |z1|^4+|z2|^4 <= 1 in C^2 decided the TEST on paper; CC-T1 was not run, and the gate stop cost a lock and two reads but no compute.
