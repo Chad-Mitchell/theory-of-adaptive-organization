@@ -100,7 +100,7 @@ The distinctive GTAO content, if any, is a *priced* deviation of cutoff or layer
 
 **Separation.** At a locked α = 1.5 or 2.5, 1/α is 0.667 or 0.400, versus R2's 0.500. N51 already treats that contrast as the kill. **No qualifying public dataset with α, rates, and prices was fetched in this session.** Yeast Hog1 (Zi, Liebermeister & Klipp 2010, *PLoS One*, doi 10.1371/journal.pone.0009522, PDF fetched; SN1 system 3) has laboratory pulse periods (activation time "about 1 min"; periodic square pulses) and no measured natural osmotic spectrum, so λ is still missing, as SN1 already said. Candidate 1's near-1/f world is the closest fetched α ≠ 2 spectrum, and under the γ → α map (α = γ) van Hateren's "γ here close to 1" likely puts it at or outside CT12's proved range, which is one reason the CT12 arm is not the primary arm of candidate 1.
 
-**Cost and time.** Designing and running N51 remains the cheapest *clean* exponent test (already in OPEN_WORK as N51-LAB-PREREG), but it does not test the hypothesis. A qualifying microbial or insect version, without a fetched dataset, is a lab or a new data search measured in weeks, not a one-day analysis.
+**Cost and time.** Designing and running N51 remains the cheapest *clean* exponent test (ledger N51; the README work row N51-LAB-PREREG was dropped 30 Nov 2026), but it does not test the hypothesis. A qualifying microbial or insect version, without a fetched dataset, is a lab or a new data search measured in weeks, not a one-day analysis.
 
 ### 4. Social-insect sharing threshold N\*(ρ) versus Beekman / Dornhaus
 
