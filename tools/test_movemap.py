@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def test_map_is_one_to_one_and_round_trips():
     assert mm.check_map() == []
-    assert len(mm.MOVES) == 19
+    assert len(mm.MOVES) == 33
 
 
 def test_longest_prefix_wins_both_ways():
@@ -43,12 +43,40 @@ def test_rewrite_does_not_round_trip_on_text_that_already_names_a_new_path():
     assert mm.unrewrite(mm.rewrite(t)) != t
 
 
+def _live_text(path, text):
+    """Drop append-only / dated-record text. Those pages keep pre-move path citations."""
+    if path == "process/FAILURES.md":
+        return ""
+    if "<!-- history:begin" not in text:
+        return text
+    parts, rest = [], text
+    while True:
+        i = rest.find("<!-- history:begin")
+        if i < 0:
+            parts.append(rest)
+            break
+        parts.append(rest[:i])
+        j = rest.find("<!-- history:end", i)
+        if j < 0:
+            break
+        k = rest.find("-->", j)
+        rest = rest[k + 3:] if k >= 0 else ""
+    return "".join(parts)
+
+
 def test_no_maintained_page_names_a_pre_move_path():
-    """After the move every maintained page names new paths only: rewrite() finds nothing to change."""
+    """After the move every maintained live page names new paths only: rewrite() finds nothing to change.
+
+    process/FAILURES.md is append-only and keeps dated path citations.
+    Ledger history blocks (<!-- history:begin ... -->) stay byte-identical.
+    """
     from check_consistency import MAINTAINED_DOCS
     for p in MAINTAINED_DOCS:
         t = open(os.path.join(ROOT, p), encoding="utf-8").read()
-        assert mm.rewrite(t) == t, p
+        live = _live_text(p, t)
+        if not live:
+            continue
+        assert mm.rewrite(live) == live, p
 
 
 def test_lock_line_resolves_against_the_pre_move_folder():

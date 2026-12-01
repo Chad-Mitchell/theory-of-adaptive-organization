@@ -25,7 +25,7 @@ or why nothing does. Both coefficients are nonnegative, \(P_D\) is the relative 
 On the main this note was first written against (`0f37918`), and still true after the merge of `04e9e5b`:
 
 - `CORE.md:52` and `theory/REPRESENTATION.md:58` name the memory coordinate as Shannon mutual information, or the Gelfand–Yaglom–Dobrushin supremum when that mutual information is finite. Both are classical. `theory/REPRESENTATION.md:60` says the Aczél–Forte–Ng uniqueness is not extended to differential entropy.
-- `theory/DIRECTIONS_2026-11-22.md:58` parks a conjecture that the frontier carries over with a Holevo bound, quantum channel capacities, and a quantum Landauer cost, with a different price on copying. That sentence assumes those floors. It does not derive which functional the record pays. The file says its references are to be checked before any canonical use, so they are not cited here.
+- `records/theory-history/DIRECTIONS_2026-11-22.md:58` parks a conjecture that the frontier carries over with a Holevo bound, quantum channel capacities, and a quantum Landauer cost, with a different price on copying. That sentence assumes those floors. It does not derive which functional the record pays. The file says its references are to be checked before any canonical use, so they are not cited here.
 - `theory/RECORD_REPAIR_FLOOR_2026-11-23.md:114` is the two-dimensional quantum bullet. The three-dimensional repair heat is left open at `:115` and `:174`, and at `theory/PHYSICS_CHAIN_2026-11-23.md:18`. Those lines do not choose among mutual information, a pinch divergence, and dimension.
 
 Brought in by the merge of `04e9e5b` (upstream PR #252, locked head `e584d8b`):
