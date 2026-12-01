@@ -35,7 +35,7 @@ Labels used below for the questions in the task: Q1 is §3, Q2 is §4, Q3 is §5
 
 ## 2. Premises, and the premise that is not used
 
-The selection note's A1 and A2-L take a scalar cost \(J\) as already defined (`theory/SELECTION_AXIOMS.md` §2). This note does not. The representation draft's A1–A8 produce an additive cost only after a complete preorder, expected currency, separability, concatenation, and a sign restriction are assumed. Those are special-case assumptions, catalogued in §5. They are not the starting point.
+The selection note's Sel1 and Sel2-L take a scalar cost \(J\) as already defined (`theory/SELECTION_AXIOMS.md` §2). This note does not. The representation draft's A1–A8 produce an additive cost only after a complete preorder, expected currency, separability, concatenation, and a sign restriction are assumed. Those are special-case assumptions, catalogued in §5. They are not the starting point.
 
 Four premises are used.
 
@@ -45,9 +45,9 @@ Four premises are used.
 
 **S-M (coordinatewise monotone retention).** If \(z\le z'\) and the two are not equal, the retention of the first is at least that of the second. The strict form S-M+ makes the inequality strict. S-M+ does not rank incomparable points. It is what remains of a growth exponent after every feature except the product order has been forgotten.
 
-**S-P (persistence only).** A design is eliminated when a named scarce account hits a ruin set, and designs that do not hit it are not ranked against each other. This is the selection note's A2-P, restated without a scalar \(J\).
+**S-P (persistence only).** A design is eliminated when a named scarce account hits a ruin set, and designs that do not hit it are not ranked against each other. This is the selection note's Sel2-P (formerly A2-P), restated without a scalar \(J\).
 
-**H1–H3, the copying hypotheses used in the lemma.** H1: the environment is exogenous and ergodic, and a pure design's offspring \(W\) depends only on the design and the environment. H2: retention is the Lyapunov exponent \(\lambda=\mathbb{E}[\log W]\), and the expectation is finite. H3: for almost every environment, offspring is strictly decreasing in each coordinate of a chosen bad vector, and \(W>0\). H3 is a monotonicity hypothesis on offspring. It is the vector form of the selection note's A2-M, which that note already labels an axiom. The replicator equation does not supply H3.
+**H1–H3, the copying hypotheses used in the lemma.** H1: the environment is exogenous and ergodic, and a pure design's offspring \(W\) depends only on the design and the environment. H2: retention is the Lyapunov exponent \(\lambda=\mathbb{E}[\log W]\), and the expectation is finite. H3: for almost every environment, offspring is strictly decreasing in each coordinate of a chosen bad vector, and \(W>0\). H3 is a monotonicity hypothesis on offspring. It is the vector form of the selection note's Sel2-M, which that note already labels an axiom. The replicator equation does not supply H3.
 
 ## 3. Q1. What copying produces, and what an observer can identify
 
@@ -196,7 +196,7 @@ Interlacing describes the error-minimizing filter at full degree. It is a fact a
 | \(K^\star(R)\), \(R^\star\), \(K^\star_0(R)\) | The ratio \(R=w E_\infty/h\). The from-0 count also needs the decrement hypotheses of N64 | The curve \(\varepsilon_K\) is a slice of the front. The count is the point the ratio picks |
 | CT24 shares | Linear prices, a price-independent feasible set, differentiability | Euler. A binding ruin constraint is the existing counterexample (shares 0.528 and 0.472, elasticities summing to 1.147) |
 | The ratio \((\alpha-1):1\) | CT12's single exact-read power-law tracker, on top of CT24 | Euler gives shares summing to 1 and does not give that ratio once read noise or further terms are present |
-| \(d/(2\beta)\) | A scalar cardinal cost, A2-L, a quadratic well, whitened coordinates, and the scale fixed if \(\beta\) is held fixed. The fractional form also needs the zero fixed and \(J^\star>0\) | There is no quadratic well on a bare front. A homogeneous cost of degree \(p\) has Gibbs mean \(d/(p\beta)\); the Lean equipartition already records the general \(p\), and the quadratic case is \(p=2\). For \(J=x^4\) the one-dimensional mean is \(1/(4\beta)\), because \(\Gamma(5/4)/\Gamma(1/4)=1/4\), not \(1/(2\beta)\). Checked |
+| \(d/(2\beta)\) | A scalar cardinal cost, Sel2-L, a quadratic well, whitened coordinates, and the scale fixed if \(\beta\) is held fixed. The fractional form also needs the zero fixed and \(J^\star>0\) | There is no quadratic well on a bare front. A homogeneous cost of degree \(p\) has Gibbs mean \(d/(p\beta)\); the Lean equipartition already records the general \(p\), and the quadratic case is \(p=2\). For \(J=x^4\) the one-dimensional mean is \(1/(4\beta)\), because \(\Gamma(5/4)/\Gamma(1/4)=1/4\), not \(1/(2\beta)\). Checked |
 | CT22's multiplier \(\mu_s=-m'/\theta'\) | The scalar path, \(J''>0\) and \((s^2)''>0\) together, and \(\theta'\neq 0\) off the survival endpoint | Without a scalar cost there is no margin \(m=y-J\) and no multiplier. What survives with no prices is antitonicity of a pair \((cost,\rho)\) only after a scalar cost has been chosen |
 | CT7, \(\sigma\sqrt{2kT\cdot w}\) | A price per nat in one random-walk model | It is not the master equation at an arbitrary price vector |
 | CT12's elasticity \(1/\alpha\) | The ratio \(wq/c\) and the power-law plant | No ratio, no elasticity |
@@ -250,7 +250,7 @@ Known, and not claimed as new:
 - Rate-distortion floors and the causal rate (Tatikonda, Sahai and Mitter 2004, doi 10.1109/TAC.2004.834430), already S1 and PD1.
 - Monotone comparative statics (Milgrom and Shannon 1994, doi 10.2307/2951479; Topkis 1978, doi 10.1287/opre.26.2.305). Blackwell 1953 (doi 10.1214/aoms/1177729032).
 
-Already in this repository, and not presented as new: SHANNON S2–S3 for the vector \((I,r,K,D)\); CORE's technical/allocative split; CT33, CT24, CT20, CT22, CT42; PD6's failure of the raw stock; the selection note's refusal to derive the term list from A1–A3.
+Already in this repository, and not presented as new: SHANNON S2–S3 for the vector \((I,r,K,D)\); CORE's technical/allocative split; CT33, CT24, CT20, CT22, CT42; PD6's failure of the raw stock; the selection note's refusal to derive the term list from Sel1–Sel3 (formerly A1–A3).
 
 **What this note adds, as packaging, not as a new theorem of multiobjective optimization.** The Lyapunov comparison under H1–H3, the log-linear corollary and its limit against V1 and V2, and the two counterexamples that separate expected bads from growth. The trichotomy: a known exponent, an identified front, and the viability kernel. The split between a floor that mentions a slot and H3, which is a map into \(\log W\). The exact extra assumption for each named theorem, with \(N^\star\) charged to the drift ratio \(\rho=q_g/q_u\). The warning that an antitone cloud, and excess over an unattainable relaxation, are not a miss of the achievable front. V5 stays the open field claim. Lemma LY does not promote it.
 

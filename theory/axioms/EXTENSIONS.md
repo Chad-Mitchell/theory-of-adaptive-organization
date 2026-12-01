@@ -3,7 +3,7 @@
 Written 15 Nov 2026; final revision 02:22 ET. Notation is from `AXIOMS.md`; theorem numbers are from `THEOREMS.md`. New numbers come from `checks/s10_extremes.py` / `.out`, and earlier ones from s1–s9.
 
 **How to read the labels.**
-- **DERIVED**: follows from the theorems inside the model 𝓜 (Axioms 1–8). For a real system it is **conditional on a mapping (M)**, stated in each row, of that system onto the axioms. The mapping is itself an untested hypothesis. A derived implication can fail in two ways: the mapping is wrong, or the system is not near-optimal (Axiom 7; see §3.0).
+- **DERIVED**: follows from the theorems inside the model 𝓜 (MC1–MC8, formerly Axioms 1–8). For a real system it is **conditional on a mapping (M)**, stated in each row, of that system onto the axioms. The mapping is itself an untested hypothesis. A derived implication can fail in two ways: the mapping is wrong, or the system is not near-optimal (MC7 (formerly Axiom 7); see §3.0).
 - **CONJECTURED**: a plausible consequence that needs a step not proved here, for example an unmodeled mechanism or a parameter value we cannot yet measure.
 - **SPECULATIVE**: an analogy or extrapolation beyond the model.
 
@@ -74,7 +74,7 @@ By T1.8 and T7(b), the **level's** class sets e_g and κ\*. **The class can be m
 ## 3. Implications by substrate
 
 ### 3.0 Scope that applies to every row
-- **Axiom 7 (near-optimal selection).** Expect fits only under strong selection, and fix the classification **before** a test (THEORY §7). A miss under weak selection is weak evidence against the theory.
+- **MC7 (near-optimal selection; formerly Axiom 7).** Expect fits only under strong selection, and fix the classification **before** a test (THEORY §7). A miss under weak selection is weak evidence against the theory.
 - **Not modeled:** strategic members and free-riding, endogenous drift reduction (THEORY §5), and non-Gaussian bundled losses with α-stable drift (T4, open).
 - **"Level"** always means *a tracker of a shared driver whose estimate members use*. It does not mean an authority structure. Whether trackers coincide with bosses is a separate empirical question.
 

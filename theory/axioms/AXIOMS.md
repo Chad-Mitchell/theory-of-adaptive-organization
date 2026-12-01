@@ -6,7 +6,9 @@ Sunday 2026-11-15; final revision 02:22 ET, by a Grok Bot executor for Chad (via
 
 **What this file is.** A minimal, explicit set of assumptions (the model class 𝓜). Every theorem in `THEOREMS.md` is a statement about 𝓜, with the axioms it uses named. Whether a real cell, colony, firm or AI system satisfies these axioms is an empirical question; `CLAIM_MAP.md` keeps that separate. Notation is fixed here once and used unchanged everywhere else.
 
-**What is deliberately not assumed:** that organizations have goals beyond paying for what they track; that they minimize free energy; that thermodynamics binds above the cell; that real organizations are optimal. Optimality enters only through Axiom 7, with an explicit resolution ε.
+**Labels (1 Dec 2026, ET).** The model-class premises on this page are **MC1–MC8**. They were formerly written **Axiom 1–Axiom 8** (and, in the table below, Ax1–Ax8). Those old labels remain aliases, so older citations still resolve, including the frozen `THEORY.md`. They are not A1–A8 of `theory/REPRESENTATION.md` (what `CORE.md` and `README.md` mean by A1–A8) and not **Sel1**, **Sel2-L**, **Sel3** of `theory/SELECTION_AXIOMS.md`. The derivation is unchanged; only the labels change. This page is a working derivation note, not a hash-locked blob.
+
+**What is deliberately not assumed:** that organizations have goals beyond paying for what they track; that they minimize free energy; that thermodynamics binds above the cell; that real organizations are optimal. Optimality enters only through MC7 (formerly Axiom 7), with an explicit resolution ε.
 
 ---
 
@@ -46,36 +48,36 @@ Sunday 2026-11-15; final revision 02:22 ET, by a Grok Bot executor for Chad (via
 
 ---
 
-## 1. The axioms
+## 1. The model-class axioms (MC1–MC8)
 
-**Axiom 1 (World: drift).** Each target is a linear superposition x_i = Σ_m B_im s_m + u_i. The sources s_m and private parts u_i are mutually independent, zero-mean processes with stationary increments. The default drift class is Gaussian with E(Δ_τ)² = q τ^{2H}, with Brownian motion (H = ½) as the baseline. Two other classes appear only where a result says so: α-stable increments (scale (qτ)^{1/α}, used for counterexamples), and Poisson replacement at rate λ (used in the fallback result carried over from T5).
+**MC1 (World: drift; formerly Axiom 1).** Each target is a linear superposition x_i = Σ_m B_im s_m + u_i. The sources s_m and private parts u_i are mutually independent, zero-mean processes with stationary increments. The default drift class is Gaussian with E(Δ_τ)² = q τ^{2H}, with Brownian motion (H = ½) as the baseline. Two other classes appear only where a result says so: α-stable increments (scale (qτ)^{1/α}, used for counterexamples), and Poisson replacement at rate λ (used in the fallback result carried over from T5).
 
-**Axiom 2 (Loss).** Member i pays w_i ℓ(e_i(t)) per unit time, where e_i = x_i − x̂_i is its tracking error. The default is quadratic, ℓ(e) = e². When a member's estimate is assembled from a level's estimate of a source and its own estimate of its residual, the member's true loss is **bundled**: ℓ(e_g + e_u). A **separable** loss ℓ(e_g) + ℓ(e_u) is a modeling shortcut. It is exact for quadratic loss with independent zero-mean errors, and also exact when the shared and private components drive *different* decisions. Otherwise it is an approximation whose consequences are examined in Theorem 4.
+**MC2 (Loss; formerly Axiom 2).** Member i pays w_i ℓ(e_i(t)) per unit time, where e_i = x_i − x̂_i is its tracking error. The default is quadratic, ℓ(e) = e². When a member's estimate is assembled from a level's estimate of a source and its own estimate of its residual, the member's true loss is **bundled**: ℓ(e_g + e_u). A **separable** loss ℓ(e_g) + ℓ(e_u) is a modeling shortcut. It is exact for quadratic loss with independent zero-mean errors, and also exact when the shared and private components drive *different* decisions. Otherwise it is an approximation whose consequences are examined in Theorem 4.
 
-**Axiom 3 (Sensing technologies).** A tracker buys information about one readable object at a price. Three technologies are used:
+**MC3 (Sensing technologies; formerly Axiom 3).** A tracker buys information about one readable object at a price. Three technologies are used:
 - **R1 (reset by complete reads).** A read costs c and returns the object's current value exactly. Between reads the tracker holds the last value (zero-order hold) and reads periodically. For Brownian drift and quadratic loss, periodic reading is optimal among all schedules (Lemma 1(vii)). For H ≠ ½ the hold-and-read estimator is a restriction, because a better predictor exists; R1 is defined with that estimator.
 - **R2 (entropy-priced filtering).** A Kalman–Bucy filter whose information rate ι (nats per unit time) is bought at λ per nat. By Duncan's theorem (Duncan 1970, SIAM J Appl Math 19:215–220, doi 10.1137/0119020 [DOI and abstract verified; the formula "information rate = error variance / (2 × observation-noise intensity)" is from memory of the theorem, consistent with the abstract]) the error variance is q/(2ι) for Brownian drift.
 - **A_θ (precision-priced averaging).** A Kalman–Bucy filter on observations with noise intensity r, where precision is bought at cost c′r^{−θ}, θ > 0. θ = 1 is "cost proportional to samples or receptors".
 
 A technology is in the **power class P(a, b)** if its minimized cost has the form φ(W, q; p) = k p^{1−a} W^a q^b with 0 ≤ a < 1 and 0 < b < 1. Lemma 1 shows R1, R2 and A_θ are in P with known (a, b).
 
-**Axiom 4 (Readability).** A level for source m reads s_m directly, at a price that does not grow with N. Each member reads its own residual component directly (*component readability*). Proposition 11 relaxes this: when members can read only x_i and subtract the level's estimate, the exponents survive but the constants change.
+**MC4 (Readability; formerly Axiom 4).** A level for source m reads s_m directly, at a price that does not grow with N. Each member reads its own residual component directly (*component readability*). Proposition 11 relaxes this: when members can read only x_i and subtract the level's estimate, the exponents survive but the constants change.
 
-**Axiom 5 (One budget, additive costs).** The organization's cost rate is
+**MC5 (One budget, additive costs; formerly Axiom 5).** The organization's cost rate is
   J = Σ_trackers [information spend + pooled expected loss] + h·(number of trackers) + κ_b·(number of member–level links) + Σ_items (users × μ u if looked up).
 All terms are in one currency (heat, attention, money, compute). This is the only sense in which GTAO is "one budget": a single exchange rate between information and loss within one organization. No cross-substrate exchange rate is assumed.
 
-**Axiom 6 (Architectures).** An architecture specifies: (i) the set S of sources with a level (a shared tracker with pooled stakes W_m); (ii) each member's residual tracker for r_i = x_i − Σ_{m∈S} B_im ŝ_m, whose drift rate is R_i(S) = q_ui + Σ_{m∉S} B_im² q_m; (iii) per item, a mode: freeze (read once per lifetime), hold (track), or look up (read the source at each use); (iv) clocks (separately timed components) inside a tracker. Errors of different trackers are independent and zero mean, and different trackers' read schedules have independent uniformly random relative phases. Under Axioms 1, 2 (quadratic) and 4, the costs of an architecture therefore add exactly.
+**MC6 (Architectures; formerly Axiom 6).** An architecture specifies: (i) the set S of sources with a level (a shared tracker with pooled stakes W_m); (ii) each member's residual tracker for r_i = x_i − Σ_{m∈S} B_im ŝ_m, whose drift rate is R_i(S) = q_ui + Σ_{m∉S} B_im² q_m; (iii) per item, a mode: freeze (read once per lifetime), hold (track), or look up (read the source at each use); (iv) clocks (separately timed components) inside a tracker. Errors of different trackers are independent and zero mean, and different trackers' read schedules have independent uniformly random relative phases. Under MC1, MC2 (quadratic) and MC4, the costs of an architecture therefore add exactly.
 
-**Axiom 7 (Selection with finite resolution).** The realized architecture A satisfies J(A) ≤ min J + ε. Here ε ≥ 0 is the resolution of selection, learning or design. It is relative (a fraction of cost) or absolute (cost units). All theorems are stated at ε = 0 unless marked; Proposition 10 gives the ε > 0 consequences. This axiom is the formal content of "selection keeps the cheapest designs, to the resolution selection allows".
+**MC7 (Selection with finite resolution; formerly Axiom 7).** The realized architecture A satisfies J(A) ≤ min J + ε. Here ε ≥ 0 is the resolution of selection, learning or design. It is relative (a fraction of cost) or absolute (cost units). All theorems are stated at ε = 0 unless marked; Proposition 10 gives the ε > 0 consequences. This axiom is the formal content of "selection keeps the cheapest designs, to the resolution selection allows".
 
-**Axiom 8 (Long run).** Costs are long-run time averages under stationarity. The one exception is freezing, which uses an item lifetime H_l.
+**MC8 (Long run; formerly Axiom 8).** Costs are long-run time averages under stationarity. The one exception is freezing, which uses an item lifetime H_l.
 
 ---
 
 ## 2. Which result uses which axiom
 
-| Result (THEOREMS.md) | Ax1 drift | Ax2 loss | Ax3 class | Ax4 read | Ax5 budget | Ax6 arch | Ax7 sel. | Ax8 |
+| Result (THEOREMS.md) | MC1 drift | MC2 loss | MC3 class | MC4 read | MC5 budget | MC6 arch | MC7 sel. | MC8 |
 |---|---|---|---|---|---|---|---|---|
 | L1 sensing classes | Brownian/fBm/stable | any \|e\|^p | R1, R2, A_θ | — | ✓ | — | — | ✓ |
 | T1 pooling onset | ✓ | quadratic or separable | P(a,b) | ✓ | ✓ | flat vs one level | ε = 0 | ✓ |
@@ -94,4 +96,4 @@ All terms are in one currency (heat, attention, money, compute). This is the onl
 
 - **In scope:** design variables under selection whose cost differences exceed the resolution ε: which drivers get a shared tracker, how often each tracker samples, whether an item is frozen, held or looked up, and how many nested scales carry a level.
 - **Out of scope:** failure rates given a design (these are first-passage physics, not GTAO; CORE_AUDIT §1.3); goals; anything in weakly selected systems where ε exceeds the relevant prize (Proposition 10 makes "weakly" quantitative).
-- **The axioms are falsifiable as a description of a substrate.** For example, a substrate where members can read only aggregates of other members violates Axiom 4; one where the level must message each member violates the κ_b = 0 case of Axiom 5. Such substrates are not tests of the results that need those axioms. They *are* tests of Theorem 2, which predicts what happens instead.
+- **The axioms are falsifiable as a description of a substrate.** For example, a substrate where members can read only aggregates of other members violates MC4; one where the level must message each member violates the κ_b = 0 case of MC5. Such substrates are not tests of the results that need those axioms. They *are* tests of Theorem 2, which predicts what happens instead.

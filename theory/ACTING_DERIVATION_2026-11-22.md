@@ -6,7 +6,7 @@ The law of adaptive organization (hypothesis): strongly selected systems minimiz
 
 Labels: **PROVED HERE** (the argument is on this page), **STANDARD** (a cited theorem, or a lemma already proved in this repository, used only for what it states), **CONJECTURE** (named, not proved).
 
-`theory/SELECTION_AXIOMS.md` uses a different A1–A3 (persistence, copying, drift of the optimum). Night-1 Axiom 7 is near-minimization. Neither is the A7 below. The A1–A8 of this note are the axioms of `theory/REPRESENTATION.md`.
+`theory/SELECTION_AXIOMS.md` uses a different Sel1–Sel3 (formerly A1–A3: persistence, copying, drift of the optimum). Night-1 MC7 (formerly Axiom 7) is near-minimization. Neither is the A7 below. The A1–A8 of this note are the axioms of `theory/REPRESENTATION.md`.
 
 ## 0. What is proved
 

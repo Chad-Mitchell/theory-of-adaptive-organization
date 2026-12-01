@@ -125,7 +125,7 @@ Let \(C=aJ+b\) with \(a>0\), and let the menu be fixed, independent of the numer
 
 **Argmin.** \(C(\mathcal{D}_1)\le C(\mathcal{D}_2)\) if and only if \(J(\mathcal{D}_1)\le J(\mathcal{D}_2)\). The argmin is the same set. The additive constant \(b\) does not move it. The scale \(a\) does not move it. Any strictly increasing function of \(J\), affine or not, has the same argmin on that menu.
 
-**Absolute excess.** Under A2-L of `theory/SELECTION_AXIOMS.md`, Malthusian fitness is \(m=m_0-\alpha C\) and the stationary weight on the haploid Moran chain is \(\pi\propto e^{-\beta C}\) with \(\beta=\alpha(N-1)\) (Theorem SA1; the weight is Sella and Hirsh 2005, doi 10.1073/pnas.0501865102). On a nondegenerate quadratic well in \(d\) whitened coordinates, Theorem SA1b gives
+**Absolute excess.** Under Sel2-L of `theory/SELECTION_AXIOMS.md`, Malthusian fitness is \(m=m_0-\alpha C\) and the stationary weight on the haploid Moran chain is \(\pi\propto e^{-\beta C}\) with \(\beta=\alpha(N-1)\) (Theorem SA1; the weight is Sella and Hirsh 2005, doi 10.1073/pnas.0501865102). On a nondegenerate quadratic well in \(d\) whitened coordinates, Theorem SA1b gives
 
 \[
 \mathbb{E}[C]-C^\star=\frac{d}{2\beta}.
@@ -137,7 +137,7 @@ Write \(C=aJ+b\). Then \(C-C^\star=a(J-J^\star)\), so
 \mathbb{E}[J]-J^\star=\frac{d}{2a\beta}=\frac{d}{2\beta_J},\qquad \beta_J=a\beta.
 \]
 
-The formula "excess \(=d/(2\beta)\)" is the excess of whichever numerical cost A2-L is applied to, with \(\beta\) the slope on that cost. If \(\beta\) is held fixed and the cost is replaced by \(aJ+b\), the excess of the new cost is \(a\) times the excess of \(J\). That equals \(d/(2\beta)\) if and only if \(a=1\). The constant \(b\) does not appear in \(\mathbb{E}[C]-C^\star\). Fixing the zero is not required for the absolute excess. Fixing the scale is.
+The formula "excess \(=d/(2\beta)\)" is the excess of whichever numerical cost Sel2-L is applied to, with \(\beta\) the slope on that cost. If \(\beta\) is held fixed and the cost is replaced by \(aJ+b\), the excess of the new cost is \(a\) times the excess of \(J\). That equals \(d/(2\beta)\) if and only if \(a=1\). The constant \(b\) does not appear in \(\mathbb{E}[C]-C^\star\). Fixing the zero is not required for the absolute excess. Fixing the scale is.
 
 If instead \(\beta\) is refit to the new unit, so that the exponent \(-\beta_{\mathrm{old}}J\) is rewritten as \(-\beta_{\mathrm{new}}C\), then \(\beta_{\mathrm{new}}=\beta_{\mathrm{old}}/a\) and the excess of \(C\) is again \(d/(2\beta_{\mathrm{new}})\). The number previously quoted for \(J\) is recovered only at \(a=1\). Refitting \(\beta\) changes the number. It does not cancel the need to name the unit.
 
@@ -147,7 +147,7 @@ If instead \(\beta\) is refit to the new unit, so that the exponent \(-\beta_{\m
 \frac{\mathbb{E}[C]-C^\star}{C^\star}=\frac{a\,(\mathbb{E}[J]-J^\star)}{aJ^\star+b}.
 \]
 
-Pure rescaling (\(b=0\)) leaves the fraction unchanged. A nonzero \(b\) changes it. The absolute excess and the fractional excess do not fix the same part of the affine freedom. The chain from this representation to the number \(d/(2\beta)\), and to the fractional band, needs the scale fixed. The fractional band needs the zero fixed as well. A2-M, monotone copying without the log-linear map, does not give \(d/(2\beta)\) even when the scale is fixed. `theory/SELECTION_AXIOMS.md` already says so.
+Pure rescaling (\(b=0\)) leaves the fraction unchanged. A nonzero \(b\) changes it. The absolute excess and the fractional excess do not fix the same part of the affine freedom. The chain from this representation to the number \(d/(2\beta)\), and to the fractional band, needs the scale fixed. The fractional band needs the zero fixed as well. Sel2-M, monotone copying without the log-linear map, does not give \(d/(2\beta)\) even when the scale is fixed. `theory/SELECTION_AXIOMS.md` already says so.
 
 **When the menu depends on the numerical cost.** The Lundberg certificate in CT22 constrains \(m=y-C\). Replacing \(J\) by \(aJ+b\) changes the margin, the exponent, and the feasible set. The constrained argmin is preserved only for the scale and the zero that match the reserve's currency. Section 4's first bullet is for a menu that does not move with the cost. CT22's menu is not that menu.
 
@@ -202,7 +202,7 @@ R1 fixes a price vector up to one common scale. Most of the theory's structural 
 
 - The argmin itself: layer count, read interval, and the numerical shares beyond the Euler identity all depend on the price ratios.
 - **CT22.** The binding multiplier is a fact about one scalar diffusion path (THEORY Appendix B.9). It is not a fact about every price vector, and it is not a fact about a general design set.
-- **The number \(d/(2\beta)\).** It needs A2-L and a fixed scale (§4). It is not a theorem about every price vector. Rescaling the currency rescales the excess unless \(\beta\) is rescaled with it.
+- **The number \(d/(2\beta)\).** It needs Sel2-L and a fixed scale (§4). It is not a theorem about every price vector. Rescaling the currency rescales the excess unless \(\beta\) is rescaled with it.
 - **CT7's floor** \(J^\star=\sigma\sqrt{2kT\cdot w}\) prices nats acquired in one random-walk model. It is not the master equation evaluated at an arbitrary price vector (`theory/MASTER_EQUATION.md` already marks the match partial).
 
 The core that is actually universal, inside the hypotheses just named, is CT33 for every cost in Class B, CT24 for every price vector in Class L, CT20(ii) for every price ratio with sensing fixed and ruin slack, and the information lower bound CT1 on a stationary exogenous world. Everything beyond that list is a further restriction, a plant calculation, or the hypothesis.
@@ -275,7 +275,7 @@ Needs a price ratio, and does not survive on the bare front:
 
 - \(K^\star\) as a function of \(R=w E_\infty/h\), the threshold \(R^\star\), and the from-0 count \(K^\star_0(R)\) (N60, N64). The curve \(\varepsilon_K\) is a slice of the front. The count is a point picked by \(R\).
 - "\(K=J\) once \(R\) is large enough."
-- CT24's shares, the ratio \((\alpha-1):1\), and \(d/(2\beta)\). Shares need linear prices and Euler. The excess needs a scalar cardinal cost and A2-L.
+- CT24's shares, the ratio \((\alpha-1):1\), and \(d/(2\beta)\). Shares need linear prices and Euler. The excess needs a scalar cardinal cost and Sel2-L.
 
 If a layer raises none of the five bads, it is not dominated. The repository's \(h>0\) makes the layer a bad only inside the scalar cost. On this front that monotonicity is an assumption, not a consequence of the five names.
 

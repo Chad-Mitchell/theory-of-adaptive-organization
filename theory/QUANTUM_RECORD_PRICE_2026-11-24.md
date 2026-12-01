@@ -109,7 +109,7 @@ with \(h\) the binary entropy in nats. No new grid is run. The monotonicity used
 
 **Route.** Let lineages carry different quantum record prices. Eliminate a price when the design that minimizes it misses the ruin cap. Ask whether one price remains.
 
-**Assumes.** Copying favors lower cost once a cost is named (`theory/SELECTION_AXIOMS.md:23-27`): a design that cannot cover the named \(J\) shrinks or is eliminated, and A2-L is the map \(m=m_0-\alpha J\) for that same \(J\). The ruin cap is \(P(\mathrm{ruin})\le\varepsilon\), outside the sum (`theory/REPRESENTATION.md:96`). Ruin, when it is a tail of the currency reserve, depends on the loss and the reserve. It does not depend on which information functional is written beside the loss.
+**Assumes.** Copying favors lower cost once a cost is named (`theory/SELECTION_AXIOMS.md:23-27`): a design that cannot cover the named \(J\) shrinks or is eliminated, and Sel2-L is the map \(m=m_0-\alpha J\) for that same \(J\). The ruin cap is \(P(\mathrm{ruin})\le\varepsilon\), outside the sum (`theory/REPRESENTATION.md:96`). Ruin, when it is a tail of the currency reserve, depends on the loss and the reserve. It does not depend on which information functional is written beside the loss.
 
 **Where it stops.** The cap removes designs. It does not rank the functionals those designs were minimizing.
 
