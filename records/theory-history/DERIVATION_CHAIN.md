@@ -154,7 +154,7 @@ J=\kappa I_{\mathrm{mem}}+hK+w\,\mathbb{E}[\ell]+A+L
 
 **Lean.** `FiniteDesignMenu.J` machine-checks the split \(J=S+wE\) on a finite menu whose feasible set does not depend on the stake (`formal/lean/README.md`). That is the split CT33 uses. The five-term expression and the cap are not that declaration.
 
-**Prior art.** Each term is textbook: Sims 2003, Ortega and Braun 2013, Kalman 1960, Kelly 1956, Landauer 1961, Still et al. 2012, Black and Cox 1976 (THEORY §10; `theory/NOVELTY_NOTE_2026-11-21.md`). The whole objective, as posed, was not found in the repository's searches. Those searches were not exhaustive. The master-equation review calls the package a modest synthesis and, in the same review, a genuine but elementary contribution (`theory/NOVELTY_NOTE_2026-11-21.md`).
+**Prior art.** Each term is textbook: Sims 2003, Ortega and Braun 2013, Kalman 1960, Kelly 1956, Landauer 1961, Still et al. 2012, Black and Cox 1976 (THEORY §10; `records/theory-history/NOVELTY_NOTE_2026-11-21.md`). The whole objective, as posed, was not found in the repository's searches. Those searches were not exhaustive. The master-equation review calls the package a modest synthesis and, in the same review, a genuine but elementary contribution (`records/theory-history/NOVELTY_NOTE_2026-11-21.md`).
 
 ## 8. The principle, and the hypothesis sentence
 
@@ -276,7 +276,7 @@ S-A, the linear read-price assumption, is narrower: it is load-bearing for the a
 
 ## What is ours versus known
 
-Checked against `theory/NOVELTY_NOTE_2026-11-21.md`, THEORY §10, `litmap/PRIOR_ART.md` (14 Nov 2026; "Adds" means not found in that sweep, not proved new), `theory/SHANNON_2026-11-21.md` §6, `theory/SELECTION_AXIOMS.md` §0 and §7, `theory/REPRESENTATION.md` §0, `theory/GENERAL_FORM.md` §8, and `theory/GROWTH_BRIDGE.md` §7. The prior-art search is not exhaustive (THEORY §10).
+Checked against `records/theory-history/NOVELTY_NOTE_2026-11-21.md`, THEORY §10, `litmap/PRIOR_ART.md` (14 Nov 2026; "Adds" means not found in that sweep, not proved new), `theory/SHANNON_2026-11-21.md` §6, `theory/SELECTION_AXIOMS.md` §0 and §7, `theory/REPRESENTATION.md` §0, `theory/GENERAL_FORM.md` §8, and `theory/GROWTH_BRIDGE.md` §7. The prior-art search is not exhaustive (THEORY §10).
 
 **Known, and used as known.**
 
@@ -286,12 +286,12 @@ Checked against `theory/NOVELTY_NOTE_2026-11-21.md`, THEORY §10, `litmap/PRIOR_
 - Kelly 1956, Lundberg, Sella and Hirsh 2005, and the quadratic excess \(d/(2\beta)\) (Tenaillon et al. 2007 and the papers they credit). R1 is **PRIOR ART**.
 - The viability kernel (Aubin). Causal and sequential rate-distortion (Neuhoff and Gilbert; Tatikonda, Sahai and Mitter; Tanaka et al.; Kostina and Hassibi).
 - Monotone comparative statics (Topkis 1978; Milgrom and Shannon 1994). Kalman 1960 and Muth 1960 for the estimator. Landauer 1961 and Still et al. 2012 for the physics floors. Sims 2003 for expected loss plus a price on information.
-- Rules 1–7 taken one by one (`litmap/PRIOR_ART.md`, bottom line). Cache level counts of the Chow type are novelty 0 in that domain (`theory/CACHE_HIERARCHY_PRIOR_ART_2026-11-21.md`, cited from PRIOR_ART).
+- Rules 1–7 taken one by one (`litmap/PRIOR_ART.md`, bottom line). Cache level counts of the Chow type are novelty 0 in that domain (`records/theory-history/CACHE_HIERARCHY_PRIOR_ART_2026-11-21.md`, cited from PRIOR_ART).
 - The lumpy band (Dixit, Chalkley) and the inventory safety factor behind \(B/(\sigma\sqrt{\tau})\).
 
 **Packaging the repository claims, with the review's own limit on the claim.**
 
-- The specific sum — memory price, upkeep per layer, stake-weighted loss at the moment of use with lateness counted as error, read and link costs — under a hard ruin cap, with the measured world as the only input (`theory/NOVELTY_NOTE_2026-11-21.md`). THEORY §10 calls this package the theory's own, as far as anyone has found, and says several one-line results are probably new in form while the economics repeats public-goods, Coase, and Shephard results. The master-equation review, quoted in the novelty note, says "Modest synthesis, not a new result" and, later in the same review, "a genuine but elementary contribution" for the package not found stated together. Both sentences stand. "Not found" is the honest word.
+- The specific sum — memory price, upkeep per layer, stake-weighted loss at the moment of use with lateness counted as error, read and link costs — under a hard ruin cap, with the measured world as the only input (`records/theory-history/NOVELTY_NOTE_2026-11-21.md`). THEORY §10 calls this package the theory's own, as far as anyone has found, and says several one-line results are probably new in form while the economics repeats public-goods, Coase, and Shephard results. The master-equation review, quoted in the novelty note, says "Modest synthesis, not a new result" and, later in the same review, "a genuine but elementary contribution" for the package not found stated together. Both sentences stand. "Not found" is the honest word.
 - The Lyapunov comparison under H1–H3, the trichotomy, the split between a floor that mentions a slot and H3, and the false package sentence that a small-noise limit yields the master equation (`theory/GENERAL_FORM.md` §8; `theory/GROWTH_BRIDGE.md` §7). The geometry is textbook. The hostile reading that says so is accepted in the general-form note.
 - A price per layer and the ruin cap beside the causal rate-distortion program, still without a formula for the fewest layers that reach a given accuracy (`theory/SHANNON_2026-11-21.md` §0 and §7).
 

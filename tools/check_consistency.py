@@ -55,9 +55,9 @@ MAINTAINED_DOCS = [
     "theory/SCALE_ENDS.md", "theory/PHYSICS_CHAIN_2026-11-23.md",
     "theory/applications/README.md", "records/README.md",
     "litmap/LITMAP.md", "litmap/PRIOR_ART.md", "litmap/THREATS.md",
-    "litmap/LEFT_ON_THE_TABLE.md", "theory/BOOKENDS.md",
+    "litmap/LEFT_ON_THE_TABLE.md",
     "theory/REACH.md", "theory/HT_INDEX.md", "theory/COSMIC_WEB.md", "theory/WORMHOLES.md", "theory/TORUS.md",
-    "theory/GENERAL_THEOREM.md", "theory/INTERNAL_MODEL.md", "theory/COADAPTATION.md", "theory/REPRESENTATION.md", "theory/MATH_ATTACK.md",
+    "theory/INTERNAL_MODEL.md", "theory/COADAPTATION.md", "theory/REPRESENTATION.md", "theory/MATH_ATTACK.md",
     "theory/axioms/AXIOMS.md", "theory/axioms/THEOREMS.md", "theory/axioms/checks/README.md",
     "process/LOCK_ERRATA.md",
 ]
