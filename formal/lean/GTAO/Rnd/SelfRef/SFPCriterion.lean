@@ -1,6 +1,6 @@
 /-
 Copyright (c) 2026 Chad Mitchell. Public domain (CC0).
-Side R&D, record-cost: `theory/RECORD_COST_ROUNDS4-9_2026-11-25.md` §5 and §10 (concrete cases of the
+Side R&D, record-cost: `records/notes/RECORD_COST_ROUNDS4-9_2026-11-25.md` §5 and §10 (concrete cases of the
 maximal-torus SFP criterion). Lean round 3 of the side session; written in a private Lake
 project (library `GTAORnd`, same Lean and Mathlib pins) and moved here with only this header
 and the module lines changed.

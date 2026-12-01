@@ -2,7 +2,7 @@
 
 *Thursday 26 November 2026 (America/New_York). Written after a fresh-context hostile review of the record-cost notes, Lean layer and preregs carried in PR #295 (session file `HOSTILE_REVIEW_FOUNDATIONS.md`). Append-only: the notes below are corrected here, and their earlier text is left as committed. `THEORY.md`, `CORE.md`, locked blobs and committed preregs are unchanged. Labels as in the rounds 4–9 note: **PROVED (in-model)**, **OBSERVED (numerical)**, **KNOWN**, **HYPOTHESIS**, **OPEN** and **open miss**.*
 
-## 1. Rounds 4–9 note, `theory/RECORD_COST_ROUNDS4-9_2026-11-25.md:62` (§8 remark)
+## 1. Rounds 4–9 note, `records/notes/RECORD_COST_ROUNDS4-9_2026-11-25.md:62` (§8 remark)
 
 **Overclaimed:** "… without a time-evolution premise."
 

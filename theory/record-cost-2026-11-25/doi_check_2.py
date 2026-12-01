@@ -1,4 +1,4 @@
-"""Crossref check for the DOIs cited in theory/RECORD_COST_ROUNDS4-9_2026-11-25.md (same method as doi_check.py)."""
+"""Crossref check for the DOIs cited in records/notes/RECORD_COST_ROUNDS4-9_2026-11-25.md (same method as doi_check.py)."""
 import json, urllib.request, sys, time
 dois = """10.1007/BF01378063
 10.1007/BF01475864

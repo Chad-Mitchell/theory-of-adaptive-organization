@@ -118,7 +118,7 @@ These are not results. Each says where the repository stands now, what the paper
 - It does not claim GTAO predicts or explains the paper's result. The repository has no neural-network experiment and no derivation of forgetting.
 - It does not claim the hypothesis is supported by this paper. The hypothesis is untested (`THEORY.md:41`); an observation in neural networks is not a qualifying test under `THEORY.md:45-51`.
 - It does not define unified or factored representations. The paper's "factored" is a property of neural features. The repository's nesting results are about time-scale layers, levels and cost nesting (`process/VOCABULARY.md:72`), and are not evidence for UFR.
-- It does not connect GTAO to novelty search or to Stanley and Lehman's earlier work; a search of main found no link (`theory/NOVELTY_NOTE_2026-11-21.md` concerns whether J itself is new).
+- It does not connect GTAO to novelty search or to Stanley and Lehman's earlier work; a search of main found no link (`records/notes/NOVELTY_NOTE_2026-11-21.md` concerns whether J itself is new).
 - UFR-P1 is a hypothesis with a proxy measure. It does not claim a hit in advance, does not claim R equals I_mem − I_pred, and does not cover targets that do not fit the regularity.
 - The three gaps are open questions with candidate forms. None is a theorem, and none changes `THEORY.md` or `CORE.md`.
 - It does not claim the authors have seen, reviewed or endorse this note.

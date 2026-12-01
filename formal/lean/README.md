@@ -256,7 +256,7 @@ of S4; Haar averaging behind `hinv`; the scripted counts (boxworld's 128
 symmetries, the complete-record table, the zero-drift prices). The witness that the
 qubit ball attains `d = N + 1` is in Lean round 3 below (`qubit_bound_tight`).
 
-Rounds 4–9 (`theory/RECORD_COST_ROUNDS4-9_2026-11-25.md` §10): `GTAO/Rnd/SelfRef/SFP.lean`
+Rounds 4–9 (`records/notes/RECORD_COST_ROUNDS4-9_2026-11-25.md` §10): `GTAO/Rnd/SelfRef/SFP.lean`
 and `GTAO/Rnd/SelfRef/Precision.lean`, namespace `GTAORnd.SelfRef.R78`, moved with only the
 header, the module lines and doc-comment wording changed. `SFP G X` says every element of `G`
 fixes some point of `X`.

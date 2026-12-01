@@ -1,6 +1,6 @@
 /-
 Copyright (c) 2026 Chad Mitchell. Public domain (CC0).
-Side R&D, record-cost rounds 4–9: `theory/RECORD_COST_ROUNDS4-9_2026-11-25.md` §10. Moved from a private Lake
+Side R&D, record-cost rounds 4–9: `records/notes/RECORD_COST_ROUNDS4-9_2026-11-25.md` §10. Moved from a private Lake
 project (library `GTAORnd`, same Lean and Mathlib pins). Statements and proofs unchanged; only this header,
 the module lines and doc-comment wording and paths differ.
 -/
@@ -11,7 +11,7 @@ public import Mathlib
 @[expose] public section
 
 /-!
-# SFP: every reversible map fixes some pure state (theory/RECORD_COST_ROUNDS4-9_2026-11-25.md §5)
+# SFP: every reversible map fixes some pure state (records/notes/RECORD_COST_ROUNDS4-9_2026-11-25.md §5)
 
 `SFP G X`: for a group `G` of reversible maps acting on a set `X` of pure states, every
 `g : G` fixes some `x : X`. All results below are PROVED-IN-MODEL; the model is stated in

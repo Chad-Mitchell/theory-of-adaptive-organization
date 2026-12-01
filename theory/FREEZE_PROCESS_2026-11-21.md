@@ -5,7 +5,7 @@ Saturday 21 November 2026, about 10:00 AM to 11:00 AM ET (America/New_York). Wri
 **Question (Chad, 21 Nov).** Protons and crystals were not always here. Frozen states may be held states that froze as their world cooled or slowed. Is freezing a *process* that the same cost equation describes over time, rather than only a static corner?
 
 **Sources read first (from the files).**
-- `theory/GENERAL_THEOREM.md` §3 (G1–G4; G2 hold iff λc < Φ; G3 rise-then-fall).
+- `records/notes/GENERAL_THEOREM.md` §3 (G1–G4; G2 hold iff λc < Φ; G3 rise-then-fall).
 - `theory/axioms/THEOREMS.md` Theorem 8, which is `THEORY.md` CT11 (freeze, hold or look up).
 - `theory/SCALE_ENDS.md` §0 and §2 (E1–E4, the class table, black holes as the extreme of the frozen class).
 - `THEORY.md` §3's freeze-or-hold row and CT11.

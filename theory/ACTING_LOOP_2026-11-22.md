@@ -32,7 +32,7 @@ Feedback shrinks the mutual-information stock \(\tfrac12\log(v/p)\). The learnin
 
 The scored regulation cost is heat plus the probe price plus \(q v+\rho K^2 s\), with \(s=v-p\). The heat is \(kT\,L\), plus \(\gamma_1\theta\), or, when the finite-rate spring is charged, the Sekimoto heat \(Q_{\mathrm{fin}}\) in place of \(kT\,L\). At the frozen point \(L=1\), so the Sekimoto heat and the ratio of that heat to \(kT\,L\) are both \(10/9\). Those two numbers come apart as soon as \(L\neq 1\). AL-H's word "plus" has the wrong relation to that proposition and stays in the locked file. The checks charge \(kT\,L\) and report \(Q_{\mathrm{fin}}\) beside it. Ruin is a constraint. The frozen point is \(a=b=\rho=kT=\theta=1\), \(\alpha=(4-\pi)/(6\pi)\), \(B=16\), \(\varepsilon_r=1/20\).
 
-In the master equation the heat stands where the memory term stands, the probe price where the read term stands, and the actuation price where effort on the drift stands. Layer upkeep and the link term are zero. That placement is this note's. The reduction at \(b=0\) is the proposal `theory/MASTER_EQUATION_ACTING_PROPOSAL_2026-11-22.md`. It does not edit the equation.
+In the master equation the heat stands where the memory term stands, the probe price where the read term stands, and the actuation price where effort on the drift stands. Layer upkeep and the link term are zero. That placement is this note's. The reduction at \(b=0\) is the proposal `records/notes/MASTER_EQUATION_ACTING_PROPOSAL_2026-11-22.md`. It does not edit the equation.
 
 Three arms, one regulation cost. Action alone is a constant \(u_a\) and no observation. Observation alone is \(K=0\). Both together is the separated gain and \(u_o>0\).
 

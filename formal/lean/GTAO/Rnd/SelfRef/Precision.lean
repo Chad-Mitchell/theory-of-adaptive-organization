@@ -1,6 +1,6 @@
 /-
 Copyright (c) 2026 Chad Mitchell. Public domain (CC0).
-Side R&D, record-cost rounds 4–9: `theory/RECORD_COST_ROUNDS4-9_2026-11-25.md` §10. Moved from a private Lake
+Side R&D, record-cost rounds 4–9: `records/notes/RECORD_COST_ROUNDS4-9_2026-11-25.md` §10. Moved from a private Lake
 project (library `GTAORnd`, same Lean and Mathlib pins). Statements and proofs unchanged; only this header,
 the module lines and doc-comment wording and paths differ.
 -/
@@ -11,7 +11,7 @@ public import Mathlib
 @[expose] public section
 
 /-!
-# Finite-precision toy (theory/RECORD_COST_ROUNDS4-9_2026-11-25.md §5) and the mixture no-copy core (§5, sharp records)
+# Finite-precision toy (records/notes/RECORD_COST_ROUNDS4-9_2026-11-25.md §5) and the mixture no-copy core (§5, sharp records)
 
 **Ball.** The true reversible map is a linear isometry `R` with a unit axis `u` (`R u = u`). The tracker
 knows the axis only to angle `δ`: it stores its record at a unit vector `x` with
