@@ -45,6 +45,20 @@ MOVES = (
     ("figures/derivation_map.png", "records/figures/derivation_map.png"),
     ("figures/derivation_map.py", "records/figures/derivation_map.py"),
     ("figures/face", "records/figures/face"),
+    ("theory/BOOKENDS.md", "records/theory-history/BOOKENDS.md"),
+    ("theory/CACHE_HIERARCHY_PRIOR_ART_2026-11-21.md", "records/theory-history/CACHE_HIERARCHY_PRIOR_ART_2026-11-21.md"),
+    ("theory/DERIVATION_CHAIN.md", "records/theory-history/DERIVATION_CHAIN.md"),
+    ("theory/DIRECTIONS_2026-11-22.md", "records/theory-history/DIRECTIONS_2026-11-22.md"),
+    ("theory/DISCRIMINATING_CANDIDATES_2026-11-21.md", "records/theory-history/DISCRIMINATING_CANDIDATES_2026-11-21.md"),
+    ("theory/FIELD2_FEASIBILITY_2026-11-21.md", "records/theory-history/FIELD2_FEASIBILITY_2026-11-21.md"),
+    ("theory/FRONTIER_REREAD_2026-11-22.md", "records/theory-history/FRONTIER_REREAD_2026-11-22.md"),
+    ("theory/GENERAL_THEOREM.md", "records/theory-history/GENERAL_THEOREM.md"),
+    ("theory/MASTER_EQUATION_ACTING_PROPOSAL_2026-11-22.md", "records/theory-history/MASTER_EQUATION_ACTING_PROPOSAL_2026-11-22.md"),
+    ("theory/MATH_COMPLETENESS_AUDIT.md", "records/theory-history/MATH_COMPLETENESS_AUDIT.md"),
+    ("theory/NOVELTY_NOTE_2026-11-21.md", "records/theory-history/NOVELTY_NOTE_2026-11-21.md"),
+    ("theory/RECORD_COST_ROUNDS4-9_2026-11-25.md", "records/theory-history/RECORD_COST_ROUNDS4-9_2026-11-25.md"),
+    ("theory/TEST_SEARCH_2026-11-22.md", "records/theory-history/TEST_SEARCH_2026-11-22.md"),
+    ("theory/VIS1F_DROP_2026-11-21.md", "records/theory-history/VIS1F_DROP_2026-11-21.md"),
 )
 _FWD = sorted(MOVES, key=lambda m: -len(m[0]))
 _BWD = sorted(((n, o) for o, n in MOVES), key=lambda m: -len(m[0]))

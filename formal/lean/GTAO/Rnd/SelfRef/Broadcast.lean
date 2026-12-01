@@ -1,6 +1,6 @@
 /-
 Copyright (c) 2026 Chad Mitchell. Public domain (CC0).
-Side R&D, record-cost rounds 4–9: `records/notes/RECORD_COST_ROUNDS4-9_2026-11-25.md` §10, item L5
+Side R&D, record-cost rounds 4–9: `records/theory-history/RECORD_COST_ROUNDS4-9_2026-11-25.md` §10, item L5
 (copyable records are perfectly distinguishable). Lean round 3 of the side session; written in
 a private Lake project (library `GTAORnd`, same Lean and Mathlib pins) and moved here with only
 this header and the module lines changed.

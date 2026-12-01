@@ -24,7 +24,7 @@
 
 **Definition (DECIDED).** A *record* is one stored state whose content is correlated with the world and can be read later. A memory is what a system holds and acts from; records are the items in it. A record is a correlation that can be read. It is not yet a model (entry 3).
 
-**Test.** Can a reader, later, recover something about the world from the state better than chance? That is the "Correlation" row of the four notions of knowing (`records/notes/BOOKENDS.md:125`: \(I(M;X)>0\), "none needed; nearly universal").
+**Test.** Can a reader, later, recover something about the world from the state better than chance? That is the "Correlation" row of the four notions of knowing (`records/theory-history/BOOKENDS.md:125`: \(I(M;X)>0\), "none needed; nearly universal").
 
 **Cost (cited results, not new).**
 - Acquiring or erasing a nat by a measuring tracker costs at least \(kT\) (**KNOWN**, Landauer 1961; `THEORY.md:36`), and the freeze-or-hold note prices a record's one-time write at that floor (`theory/FREEZE_OR_HOLD_FLOOR_2026-11-23.md:101`). A Landauer cost per irreversible reset as a steady floor is **OPEN** there (`:105`).
@@ -37,11 +37,11 @@
 
 ## 3. Model
 
-**Definition (DECIDED, already decided as N30).** A *model* is a held structure, in a system with something at stake, that contains the dynamics of an outside variable bearing on the system's own persistence and regulates against it by error feedback. It is built from records and is more than a record. The minimal case is integral feedback, the model of a constant or step world. A structure that tracks a variable with nothing at stake is a *regulator without stakes*, outside the theory's sense of knowing (`records/notes/BOOKENDS.md:127`, CLAIM_MAP N30).
+**Definition (DECIDED, already decided as N30).** A *model* is a held structure, in a system with something at stake, that contains the dynamics of an outside variable bearing on the system's own persistence and regulates against it by error feedback. It is built from records and is more than a record. The minimal case is integral feedback, the model of a constant or step world. A structure that tracks a variable with nothing at stake is a *regulator without stakes*, outside the theory's sense of knowing (`records/theory-history/BOOKENDS.md:127`, CLAIM_MAP N30).
 
-**Test (the repo's own).** BK-SEM: scramble the state–drive correlation at fixed fluxes and viability must drop (the survival-relevant step). BK-IMP, all three parts: return to the prior value after a sustained step, robustness to parameter change, and a structural check that the integrated quantity is the error (BK-SEM at `records/notes/BOOKENDS.md:126`, BK-IMP at `:127`). Flames, dunes and hurricanes are expected not to meet (a) (`records/notes/BOOKENDS.md:204`).
+**Test (the repo's own).** BK-SEM: scramble the state–drive correlation at fixed fluxes and viability must drop (the survival-relevant step). BK-IMP, all three parts: return to the prior value after a sustained step, robustness to parameter change, and a structural check that the integrated quantity is the error (BK-SEM at `records/theory-history/BOOKENDS.md:126`, BK-IMP at `:127`). Flames, dunes and hurricanes are expected not to meet (a) (`records/theory-history/BOOKENDS.md:204`).
 
-**Why predictive correlation alone is not enough.** A driven system that retains predictive information has a correlation, and that is nearly universal (`records/notes/BOOKENDS.md:125`). A star is held but carries no model (`theory/SCALE_ENDS.md:83`).
+**Why predictive correlation alone is not enough.** A driven system that retains predictive information has a correlation, and that is nearly universal (`records/theory-history/BOOKENDS.md:125`). A star is held but carries no model (`theory/SCALE_ENDS.md:83`).
 
 **The cost reading, with its limits.**
 - Memory beyond the predictive part pays heat for nothing predictive: at least \(kT(I_{\mathrm{mem}}-I_{\mathrm{pred}})\) (**KNOWN**: Landauer 1961, Still et al. 2012; `THEORY.md:36`).
@@ -62,7 +62,7 @@
 
 **Test.** Name the axis. A time-axis layer is told apart by a separate time scale in the world's spectrum. A level is told apart by a shared driver and members that pay to share one tracker (CT14).
 
-**Status.** Layer count by degree: **PROVED (in-model)** in the linear-Gaussian, squared-error class (CT21; CLAIM_MAP: not yet independently reviewed). Levels of a nested tree fill from the broadest scope down iff \(\chi<\chi^*=(1-a)/(1-b)\): **PROVED (in-model)** (CL15, `THEORY.md:123`). The word "layer" still covers four things in the audit: a first-order store, a McMillan degree, an org-chart level and a lumpy reset (`records/notes/MATH_COMPLETENESS_AUDIT.md:114`). The degree count is not the count of separate stores one would build (`theory/KEYSTONE_NOTE.md:37`). Whether layers must be separate agents or can be stores inside one agent is OPEN (`THEORY.md:180`).
+**Status.** Layer count by degree: **PROVED (in-model)** in the linear-Gaussian, squared-error class (CT21; CLAIM_MAP: not yet independently reviewed). Levels of a nested tree fill from the broadest scope down iff \(\chi<\chi^*=(1-a)/(1-b)\): **PROVED (in-model)** (CL15, `THEORY.md:123`). The word "layer" still covers four things in the audit: a first-order store, a McMillan degree, an org-chart level and a lumpy reset (`records/theory-history/MATH_COMPLETENESS_AUDIT.md:114`). The degree count is not the count of separate stores one would build (`theory/KEYSTONE_NOTE.md:37`). Whether layers must be separate agents or can be stores inside one agent is OPEN (`THEORY.md:180`).
 
 **Say / don't say.** Never use "level" for an org-chart rank without the words "org-chart". "Drift level" (\(q\), `THEORY.md:207`) is a defined quantity, not an organizational level. A *group* of agents is not a layer unless it shares one tracker.
 

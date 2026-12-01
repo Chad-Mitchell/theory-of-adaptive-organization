@@ -1,6 +1,6 @@
 /-
 Copyright (c) 2026 Chad Mitchell. Public domain (CC0).
-Side R&D, record-cost rounds 4–9: `records/notes/RECORD_COST_ROUNDS4-9_2026-11-25.md` §10, the SFP ball cases.
+Side R&D, record-cost rounds 4–9: `records/theory-history/RECORD_COST_ROUNDS4-9_2026-11-25.md` §10, the SFP ball cases.
 Lean round 3 of the side session: controls asked for by a hostile review of the Lean layer. The
 group choice in `R78.odd_ball_SFP` is load-bearing: under the full orthogonal group O(n), which
 contains `-1`, no ball satisfies SFP; and at m = 0, SO(1) is the trivial group.

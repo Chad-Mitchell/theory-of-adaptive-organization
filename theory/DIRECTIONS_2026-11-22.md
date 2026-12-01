@@ -1,3 +1,3 @@
 # Moved (1 Dec 2026)
 
-This note was moved, unchanged, to [`records/notes/DIRECTIONS_2026-11-22.md`](../records/notes/DIRECTIONS_2026-11-22.md) as housekeeping. Pages that still name the old path can use this pointer.
+This note was moved, unchanged, to [`records/theory-history/DIRECTIONS_2026-11-22.md`](../records/theory-history/DIRECTIONS_2026-11-22.md) as housekeeping. Pages that still name the old path can use this pointer.

@@ -47,7 +47,7 @@ Every blocker, major and high finding is addressed here. The disposition, findin
 **Identifiers.** IDs are prefixed with their file: SE- for SCALE_ENDS (SE-E1…SE-E4, SE9), GT- for GENERAL_THEOREM (GT-P0…GT-P3), IM- for INTERNAL_MODEL (IM-I5), CM- for CLAIM_MAP rows (CM-N25, CM-H8), TH- for `theory/THEOREMS.md` (TH-T3a, TH-T7), and H- for the local hypothesis file. This file's own items are BK-….
 
 **Sources read.**
-- Repo: THEORY.md v1.4.19 (status block, §0, §2.1–§2.3, §3–§7, §10); `theory/SCALE_ENDS.md` (all); `records/notes/GENERAL_THEOREM.md` §0–§2 and §5; `theory/axioms/AXIOMS.md`; `theory/THEOREMS.md` T3 and T7; `theory/MATH_ATTACK.md` §3.2–§3.6; `measurement/CLAIM_MAP_v2.md` (rows cited); `measurement/FRAMEWORK.md` §1, §2, §3.10, §3.11; `BRIEF.md` (now [`history/2026-11-18_BRIEF.md`](https://github.com/Chad-Mitchell/theory-of-adaptive-organization/blob/1eed183f3888e8e3eead5956bbf1e8cb4233510a/history/2026-11-18_BRIEF.md)); `litmap/LITMAP.md`, `PRIOR_ART.md`, `THREATS.md`.
+- Repo: THEORY.md v1.4.19 (status block, §0, §2.1–§2.3, §3–§7, §10); `theory/SCALE_ENDS.md` (all); `records/theory-history/GENERAL_THEOREM.md` §0–§2 and §5; `theory/axioms/AXIOMS.md`; `theory/THEOREMS.md` T3 and T7; `theory/MATH_ATTACK.md` §3.2–§3.6; `measurement/CLAIM_MAP_v2.md` (rows cited); `measurement/FRAMEWORK.md` §1, §2, §3.10, §3.11; `BRIEF.md` (now [`history/2026-11-18_BRIEF.md`](https://github.com/Chad-Mitchell/theory-of-adaptive-organization/blob/1eed183f3888e8e3eead5956bbf1e8cb4233510a/history/2026-11-18_BRIEF.md)); `litmap/LITMAP.md`, `PRIOR_ART.md`, `THREATS.md`.
 - Local: the hypothesis files (H1, H2, H8, H9, H37, H80, and C13 in the reviewed core file). No personal content is reproduced.
 - The 12 Nov X post supplies the spine.
 - Primary sources opened by this author are listed under References. Each is marked "abstract", "page" or "metadata only".
@@ -363,7 +363,7 @@ Each step keeps its source label and states where it fails.
   - (iii) **a non-hereditary, non-learning structure whose design sits measurably nearer a GTAO optimum than unselected controls** (a design prediction met without heredity or learning). This miss condition tests "selected models need heredity" (CM-N28 as reworded).
 
   *Reason:* SCALE_ENDS IR-FIX10 found the heredity clause near-definitional under the Axiom-7 reading. Under the response/action split, miss condition (iii) makes it non-definitional. *Applied.*
-- **BK-P5 — THEORY §2.3 ("ends of the scale" bullet), the THEORY status block, SCALE_ENDS §0 item 6, and the CM-N28 text.** "Models switch on only with heredity, …" becomes "*Selected* models (design optimization) switch on only with heredity, a world-dependent action, drift inside the hold band, and a first nat that pays; survival-relevant information and minimal (integral-feedback) models are not excluded earlier (`records/notes/BOOKENDS.md` §2.1)". CM-N28 stays OPEN. *Applied.*
+- **BK-P5 — THEORY §2.3 ("ends of the scale" bullet), the THEORY status block, SCALE_ENDS §0 item 6, and the CM-N28 text.** "Models switch on only with heredity, …" becomes "*Selected* models (design optimization) switch on only with heredity, a world-dependent action, drift inside the hold band, and a first nat that pays; survival-relevant information and minimal (integral-feedback) models are not excluded earlier (`records/theory-history/BOOKENDS.md` §2.1)". CM-N28 stays OPEN. *Applied.*
 - **BK-P6 — CM-N25 note (label unchanged; amended per MATH_LOGIC R2-4 and PHYSICS).** Added note: "Under a response (unselected) reading the conclusion follows from SE-E2 alone: blind persistence is viable, so Theorem P allows I_pred = 0, and semantic information is expected to be 0 (physical argument, not computed; BOOKENDS §2.0.4)." *Applied.*
 - **BK-P7 — CM-N26, THEORY §2.3 and status block, SCALE_ENDS §0 item 3, SE10 and §4.2 (label unchanged; scope narrowed per MATH_LOGIC R2-3).**
   - Condition (i) becomes "SE-E2 + SE-E4 (or the Axiom-7 reading)".
@@ -391,7 +391,7 @@ Each step keeps its source label and states where it fails.
   - N35: microcosm drift substitution: OPEN.
 
   *Applied.*
-- **BK-P14 — `tools/check_consistency.py`.** `records/notes/BOOKENDS.md` is added to MAINTAINED. The script's work moves into `main()` (no `chdir`/`sys.exit` at import), so pytest can collect `tools/`. `test_check_consistency.py` reads the current version instead of a hard-coded one, and exposes a pytest test. *Applied.*
+- **BK-P14 — `tools/check_consistency.py`.** `records/theory-history/BOOKENDS.md` is added to MAINTAINED. The script's work moves into `main()` (no `chdir`/`sys.exit` at import), so pytest can collect `tools/`. `test_check_consistency.py` reads the current version instead of a hard-coded one, and exposes a pytest test. *Applied.*
 
 ---
 

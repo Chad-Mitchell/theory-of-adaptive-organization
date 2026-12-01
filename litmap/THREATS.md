@@ -105,11 +105,11 @@ Against it:
 
 Hierarchy and enforcement appear exactly where shared memory is a public good. **Suggest:** "no one *needs* to be in charge *when* shared memory is privately rewarded; otherwise expect enforcement" (needs Chad's approval).
 
-**Update (18 Nov 2026, THEORY v1.4.20, `records/notes/BOOKENDS.md` BK-P10).** THEORY §6 now reads "otherwise expect shared fate or enforcement, usually both". Shared fate (MATH_ATTACK §3.4's own route) needs no one in charge but is usually partial: relatedness r gives Λ_i ≈ r·Λ_whole. Frank 1995 shows self-restraint through relatedness is not sufficient without policing. CLAIM_MAP J9 stays OPEN.
+**Update (18 Nov 2026, THEORY v1.4.20, `records/theory-history/BOOKENDS.md` BK-P10).** THEORY §6 now reads "otherwise expect shared fate or enforcement, usually both". Shared fate (MATH_ATTACK §3.4's own route) needs no one in charge but is usually partial: relatedness r gives Λ_i ≈ r·Λ_whole. Frank 1995 shows self-restraint through relatedness is not sufficient without policing. CLAIM_MAP J9 stays OPEN.
 
 ### C6. Dissipative adaptation: drive-matched persistence without a model. *(added 18 Nov 2026, BOOKENDS BK-P12)*
 - England 2015 and Perunov, Marsland & England 2016 (LITMAP §1) show driven matter settling into configurations matched to the drive, with no model.
-- Under `records/notes/BOOKENDS.md` §2.0.2 such systems carry correlation and possibly survival-relevant information, but no structural model (K1/K1s): they are expected to fail BK-IMP (CLAIM_MAP N31).
+- Under `records/theory-history/BOOKENDS.md` §2.0.2 such systems carry correlation and possibly survival-relevant information, but no structural model (K1/K1s): they are expected to fail BK-IMP (CLAIM_MAP N31).
 - **The threat stands and is not removed by definition.** It is a physical route to persistence matched to a changing world that needs no prediction. GTAO's claim is only that, where acting late is costly and the world drifts within the hold band, selected structures carry models; dissipative adaptation competes with that wherever drive-matching alone suffices.
 - **What would sharpen it:** a driven, non-modelling system whose persistence under a *drifting* drive matches that of a modelling system at equal throughput.
 
