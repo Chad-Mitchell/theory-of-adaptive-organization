@@ -12,7 +12,7 @@ Sunday 2026-11-15; final revision 02:22 ET. Grok Bot executor for Chad (via Ace)
 
 ---
 
-## Lemma 1 (sensing classes and the power class) — uses Ax1, Ax3, Ax5, Ax8. `s1_classes.out`
+## Lemma 1 (sensing classes and the power class) — uses MC1, MC3, MC5, MC8 (formerly Ax1, Ax3, Ax5, Ax8). `s1_classes.out`
 
 **Statement.** For one tracker with pooled stakes W, drift rate q and information price p:
 
@@ -53,7 +53,7 @@ Within 𝒜₁ every statement below is an exact "iff". (T3a in the repo was "su
 
 ---
 
-## Theorem 1 (pooling onset) — Ax1–Ax8 with quadratic or separable loss, κ_b = 0. `s2_onset.out` §1, §3–§6
+## Theorem 1 (pooling onset) — MC1–MC8 (formerly Ax1–Ax8) with quadratic or separable loss, κ_b = 0. `s2_onset.out` §1, §3–§6
 
 **Hypotheses.** P(a, b) with 0 ≤ a < 1 and 0 < b < 1; h ≥ 0; κ_b = 0.
 
@@ -91,7 +91,7 @@ Within 𝒜₁ every statement below is an exact "iff". (T3a in the repo was "su
 
 ---
 
-## Theorem 2 (the broadcast break) — Ax1–Ax8 with κ_b > 0. `s2_onset.out` §8, `s8_broadcast.out`
+## Theorem 2 (the broadcast break) — MC1–MC8 (formerly Ax1–Ax8) with κ_b > 0. `s2_onset.out` §8, `s8_broadcast.out`
 
 **Statement.**
 - (a) **Per-member link cost per unit time.** In P(a, b), a level is optimal for **some** N iff (1+ρ)^b − 1 > κ′, i.e. **ρ > ρ_b = (1+κ′)^{1/b} − 1** (≈ κ′/b for small κ′). As ρ ↓ ρ_b, N\* → ∞. For ρ ≤ ρ_b there is no level at any N.
@@ -109,7 +109,7 @@ Within 𝒜₁ every statement below is an exact "iff". (T3a in the repo was "su
 
 ---
 
-## Theorem 3 (shared and private drift have opposite effects) — Ax1–Ax8, κ_b = 0. `s2_onset.out` §2
+## Theorem 3 (shared and private drift have opposite effects) — MC1–MC8 (formerly Ax1–Ax8), κ_b = 0. `s2_onset.out` §2
 
 **Hypotheses.** P(a, b) with 0 ≤ a < 1 and 0 < b < 1; any ρ > 0; any h ≥ 0; any prices.
 
@@ -133,11 +133,11 @@ Within 𝒜₁ every statement below is an exact "iff". (T3a in the repo was "su
 
 ---
 
-## Theorem 4 (bundling: the sensing technology, not the loss, sets the exponent) — Ax1 Gaussian, Ax2 bundled, Ax3–Ax8. `s3_bundling.out`
+## Theorem 4 (bundling: the sensing technology, not the loss, sets the exponent) — MC1 Gaussian, MC2 bundled, MC3–MC8 (formerly Ax1, Ax2, Ax3–Ax8). `s3_bundling.out`
 
 **Hypotheses.**
 - (H1) Drift is Gaussian and trackers are linear (R1 hold-and-read, or Kalman–Bucy), so each tracking error is Gaussian with a known, time-varying variance: V_g(t) for the level and V_u(t) for the residual tracker.
-- (H2) The loss is bundled: member i pays w ℓ(e_g + e_u). Errors are independent, with random phases (Ax6).
+- (H2) The loss is bundled: member i pays w ℓ(e_g + e_u). Errors are independent, with random phases (MC6, formerly Ax6).
 - (H3) L(v) = E ℓ(N(0, v)) is differentiable on (0, ∞), and κ_ℓ := E_t[L′(V_u(t))] < ∞, where the average is over the private tracker's cycle. For ℓ = |e|^p with R1 this holds iff p > 0, because E[s^{p/2−1}] < ∞.
 - (H4) Small shared share (ρ → 0); h = 0 for the exponent statement.
 
@@ -185,7 +185,7 @@ The closed form E[(q_g s_g + q_u s_u)^β] = [(q_gT_g + q_uT_u)^{β+2} − (q_gT_
 
 ---
 
-## Theorem 5 (vigilance at birth) — Ax1–Ax8, separable costs. `s2_onset.out` §7, `s8_broadcast.out`
+## Theorem 5 (vigilance at birth) — MC1–MC8 (formerly Ax1–Ax8), separable costs. `s2_onset.out` §7, `s8_broadcast.out`
 
 **Definition.** V(N) = [level effort]/[flat member effort], with effort = spend/price (Lemma 1(viii)). Same technology, so V(N) = (p/p_g)^a N^a (ρ/(1+ρ))^b.
 
@@ -220,10 +220,10 @@ The closed form E[(q_g s_g + q_u s_u)^β] = [(q_gT_g + q_uT_u)^{β+2} − (q_gT_
 
 ---
 
-## Theorem 6 (levels are complements; inclusion; lattice; accretion) — Ax1–Ax8, many sources. `s4_lattice.out`
+## Theorem 6 (levels are complements; inclusion; lattice; accretion) — MC1–MC8 (formerly Ax1–Ax8), many sources. `s4_lattice.out`
 
 **Hypotheses.**
-- (H1) Member i's cost depends on the level set S only through its residual drift R_i(S) = q_ui + Σ_{m∉S} B_im² q_m. This holds when drift rates add (Brownian, or fBm with one common H) **and the member tracks its whole residual as one bundle**, as it does when its reads are indivisible (Ax4, Prop 9). If instead each unleveled source can be read separately at additive cost, the member cost is a sum over sources, J is **modular**, and levels for different sources are independent: no complementarity and no avalanche (`s9_attack.out` (2): marginal values identical to 3×10⁻¹⁴; FIXES F13).
+- (H1) Member i's cost depends on the level set S only through its residual drift R_i(S) = q_ui + Σ_{m∉S} B_im² q_m. This holds when drift rates add (Brownian, or fBm with one common H) **and the member tracks its whole residual as one bundle**, as it does when its reads are indivisible (MC4, formerly Ax4, Prop 9). If instead each unleveled source can be read separately at additive cost, the member cost is a sum over sources, J is **modular**, and levels for different sources are independent: no complementarity and no avalanche (`s9_attack.out` (2): marginal values identical to 3×10⁻¹⁴; FIXES F13).
 - (H2) Each member cost ψ_i is concave and nondecreasing in R. This includes P(a, b) members, and also min(φ, μu) (lookup fallback) and freeze caps.
 - (H3) The total level cost C(S) is submodular. That covers modular costs (one read per source) and economies of scope (bundled reads).
 - (H4) Upkeep h per level (modular).
@@ -253,7 +253,7 @@ The closed form E[(q_g s_g + q_u s_u)^β] = [(q_gT_g + q_uT_u)^{β+2} − (q_gT_
 
 ---
 
-## Theorem 7 (which scales of a nested hierarchy carry a level) — Ax1–Ax8, nested tree. `s6_depth.out`
+## Theorem 7 (which scales of a nested hierarchy carry a level) — MC1–MC8 (formerly Ax1–Ax8), nested tree. `s6_depth.out`
 
 **Setting.** Members sit in a symmetric nested tree. Scale s has groups of size n_s (increasing in s). Every member belongs to exactly one group per scale, with unit loading on that group's driver, at rate q_s = q₀ n_s^{−κ}. A level at scale s means one tracker per group, so it costs (N_tot/n_s)(φ(n_s w, q_s) + h). Level technology P(a, b); member costs ψ concave (H2 of T6).
 
@@ -282,7 +282,7 @@ Let c̃(n) = k p^{1−a} w^a n^{a−1} q(n)^b + h/n be the per-member cost of a 
 
 ---
 
-## Theorem 8 (freeze, hold or look up; the fallback cliff) — Ax1–Ax8, one item. `s5_phase.out`
+## Theorem 8 (freeze, hold or look up; the fallback cliff) — MC1–MC8 (formerly Ax1–Ax8), one item. `s5_phase.out`
 
 **Setting.** R1, quadratic loss, stakes W per user, drift q, read cost c, upkeep h, lifetime H_l, use rate μ, lookup cost u per use (μu > h). Hold cost min_{T ≤ H_l}[c/T + WqT/2] + h; freezing is the corner T = H_l; lookup costs μu.
 
@@ -313,11 +313,11 @@ Let c̃(n) = k p^{1−a} w^a n^{a−1} q(n)^b + h/n be the per-member cost of a 
 
 With K independent, separately readable components at additive read cost in P(γ, γ), separate clocks save **at most 1 − K^{−(1−γ)}** (29.3% for K = 2, γ = ½): 5.1%, 14.3% and 22.6% at separations 2, 4 and 10. With **indivisible** reads (one read returns all components), separate clocks **never** save, because Σ(q_k)^γ ≥ (Σq_k)^γ. Checks: 20,000 random cases, saving in [0, cap), and 0 positive savings with indivisible reads. KNOWN (Cauchy–Schwarz/Hölder; Roundy 1985 [M, unverified]).
 
-## Proposition 10 (selection resolution makes onset a threshold in ρ) — Ax7 with ε > 0. `s7_misc.out` (b)
+## Proposition 10 (selection resolution makes onset a threshold in ρ) — MC7 (formerly Ax7) with ε > 0. `s7_misc.out` (b)
 
 In 𝒜₁, a level's largest possible fractional saving (N → ∞) is **1 − (1+ρ)^{−b} ≤ bρ**. With a relative resolution ε, **no level is selected at any N when ρ ≤ (1−ε)^{−1/b} − 1 ≈ ε/b**: 0.020 at ε = 1% and 0.108 at ε = 5% (b = ½). An absolute resolution acts like upkeep: T1.5 applies, so the exponent survives but the N·ρ collapse does not. Proof: per-member nested cost → φ(w, q_u) as N → ∞ (a < 1). Bernoulli's inequality gives the bound (0/20,000 violations). This is the formal version of POOLSIM's findability rule. Status: elementary; the use is NEW.
 
-## Proposition 11 (readability: the exponent survives, the constant does not) — Ax4 relaxed. `s7_misc.out` (c). NUMERICAL
+## Proposition 11 (readability: the exponent survives, the constant does not) — MC4 (formerly Ax4) relaxed. `s7_misc.out` (c). NUMERICAL
 
 Suppose members can read only x_i, not u_i, and set û_i = x_i(t) − ĝ(t) at their own read times t (R1, quadratic, Brownian, independent phases). The member's error then contains the level's error at the member's read time as well as now. When the member's reads coincide with level reads, the shared term is the component-readable T_g/2 per unit q_g. As T_g/T_u → 0, a level read almost surely falls between member reads, and the shared term approaches E[σ′ + σ] = T_g. That doubles the level's effective stakes and gives Π\* → 2 × 4 = 8. There is no general lower bound: if members read much more often than the level, the shared term is smaller. Numerically, N\*ρ = **7.35 at ρ = 0.03 and 7.28 at ρ = 0.01** (against 4.06 and 4.02 with component readability), so the local e_g = −0.99. **The −1 survives. The constant "4" depends on the readability axiom.** Vigilance under this scheme is not derived.
 
