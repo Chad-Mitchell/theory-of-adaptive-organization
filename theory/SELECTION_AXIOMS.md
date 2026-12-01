@@ -30,7 +30,7 @@ The three axioms (Sel1, Sel2 with maps Sel2-L, Sel2-M, and Sel2-P, and Sel3; for
 
 **Sel3 (the world drifts; formerly A3).** The location of \(\arg\min J\), or the world's statistics that enter \(J\), change with a positive variance rate \(\sigma^2>0\) (Brownian drift of the optimum, unless another process is named). The static world is the special case \(\sigma^2=0\), already treated by the bridge.
 
-**What is not assumed.** Formal MC7 (formerly Axiom 7) of `theory/axioms/AXIOMS.md` says the realized architecture satisfies \(J(A)\le\min J+\varepsilon\). That axiom *assumes* near-minimization. It is not a premise of this note; the point is to derive a scale for \(\varepsilon\). Frequency dependence, strong mutation, and a binding ruin constraint inside the stationary law are not assumed, and the theorems do not cover them.
+**What is not assumed.** Formal MC7 (formerly Axiom 7) of `theory/axioms/AXIOMS.md` says the realized architecture satisfies \(J(A)\le\min J+\varepsilon\). That axiom *assumes* near-minimization. It is not a premise of this note; the point is to derive a scale for \(\varepsilon\). Frequency dependence, strong mutation, and a binding ruin constraint inside the stationary distribution are not assumed, and the theorems do not cover them.
 
 ## 3. Static world: the existing bridge, stated as a theorem
 
