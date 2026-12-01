@@ -197,7 +197,7 @@ What the repository establishes and what it does not, so the claim can be made a
 
 - *Done in v1.4.25:* the prior-art sweeps for K-V3 (§1.5b) and N40 (`COSMIC_WEB.md` §3b); full texts of Benner 2010 and Bull et al. 2007.
 - The prion threshold (K-V4).
-- Measurement under the MV gates for N40 (a measured staleness cost W per system; no data set identified) and for N45 (a system with a measured phase-response curve and coupling cost) before any prereg is locked; the matched-null hub test (`COSMIC_WEB.md` §8) is specified, not run; independent checks of the new in-model derivations (N47, N49) were done in `records/reviews/reach_2026-11-18/INDEPENDENT_REVIEW_2.md` (CLAIM_MAP v2.45); MV9's external timestamp still needs Chad's go.
+- Measurement under the MV gates for N40 (a measured staleness cost W per system; no data set identified) and for N45 (a system with a measured phase-response curve and coupling cost) before any prereg is locked; the matched-null hub test (`COSMIC_WEB.md` §8) is specified, not run; independent checks of the new in-model derivations (N47, N49) were done in `records/reviews/reach_2026-11-18/INDEPENDENT_REVIEW_2.md` (CLAIM_MAP v2.45); an external timestamp is the plan in README `MV9-DECISION` (OpenTimestamps; no account).
 - Real timing logs for N45.
 
 ---
