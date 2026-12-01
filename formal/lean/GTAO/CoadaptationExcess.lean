@@ -35,7 +35,7 @@ CA1c: aligned shares `J_i = s_i J_T + h_i(x_{-i})` give exact potential
 when the potential minimizer is a minimizer of `J_T`.  The fractional
 form `(E[J_T]−J_T*)/J_T* = d/(2σ N_e)` is the cancellation of `J_T*`
 between the two inputs `E[J_T]−J_T* = d/(2γ)` and `γ = σ N_e / J_T*`
-(A2-L itself is not formalized).
+(Sel2-L itself is not formalized).
 -/
 
 @[expose] public section
@@ -149,7 +149,7 @@ theorem ca1c_gap_zero {s : ι → ℝ} {JT : (∀ i, S i) → ℝ} {xPsi : ∀ i
 
 /-- **CA1c, fractional excess.**  This is the cancellation of `J_T*`
 between the two inputs `E[J_T]−J_T* = d/(2γ)` and `γ = σ N_e / J_T*`.
-The A2-L identification of `γ` and the potential excess itself are not
+The Sel2-L identification of `γ` and the potential excess itself are not
 proved here. -/
 theorem ca1c_fraction {d eJT jTstar γ σNe : ℝ}
     (hj : 0 < jTstar)

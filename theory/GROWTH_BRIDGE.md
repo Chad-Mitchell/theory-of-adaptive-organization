@@ -33,7 +33,7 @@ Grep before any new name. The hits that bear on this limit:
 - **Gillespie.** DYNAMICS §3 records Gillespie 1974 as an \(O(1/N)\) correction from within-generation variance in offspring number. That term carries \(1/N\). The expansion in §3 does not.
 - **Lundberg.** Lemma B9 and V2: on the published path, \(\tau_S=0.236207526722\) and \(\tau_E=0.316227766017\). The survival exponent and expected currency have different argmins. THEORY's correction to Theorem L: they agree in the limit where the reserve's own noise dominates. That is a limit inside one model, not an identity of the objectives.
 - **PD6.** In a Gaussian world whose variance diverges, the raw stock \(I(M_t;X_t)\) diverges for every uniformly accurate design. That is a statement about which memory functional can be a viability coordinate. It is not a variance penalty on offspring.
-- **Lande, and the exponential map.** SA3 in `theory/SELECTION_AXIOMS.md`: Lande's gradient of log mean fitness equals the Malthusian gradient only in the weak-selection limit. A2-L puts \(m=m_0-\alpha J\) in by assumption and says the note does not reopen the term list.
+- **Lande, and the exponential map.** SA3 in `theory/SELECTION_AXIOMS.md`: Lande's gradient of log mean fitness equals the Malthusian gradient only in the weak-selection limit. Sel2-L puts \(m=m_0-\alpha J\) in by assumption and says the note does not reopen the term list.
 - **Lemma LY and GF3.** H1–H2 give the complete preorder \(\lambda\). H3, offspring strictly decreasing in each chosen coordinate, is an extra hypothesis. Corollary LY-c gives a nonnegative linear cost in growth units when \(\log W=-\langle c(\omega),z\rangle\). GF3(R-a) and (R-b) are still required before that cost is the master equation.
 
 No existing row derives the master equation as a limit of \(\lambda\). This note does not derive it either.
@@ -127,7 +127,7 @@ has derivative \(0.6/(1+f)-0.4/(1-f)\), zero at \(f^\star=0.2\), and \(\lambda(0
 - It does not match Lundberg. On the pair \((\mu,\sigma^2)=(0.30,0.40)\) and \((0.20,0.10)\), the drift ranks the first higher (\(0.30>0.20\)), the diffusion growth rate ranks the second higher (\(0.10<0.15\)), and the Lundberg exponent \(\theta=2\mu/\sigma^2\) also ranks the second higher (\(1.5<4\)). On the pair \((0.30,0.20)\) and \((0.16,0.08)\), diffusion growth ranks the first higher (\(0.20>0.12\)) and Lundberg ranks the second higher (\(3<4\)). Same ingredients, three different rankings.
 - It does not match PD6. PD6 is the divergence of a mutual-information stock. The penalty here is a moment of offspring.
 
-**The exponential map is a different route, and it assumes the cost.** If \(W=\exp(-\varepsilon C)\) with \(\varepsilon>0\) and \(\mathbb{E}|C|<\infty\), then \(\lambda=-\varepsilon\,\mathbb{E}[C]\) exactly, at every \(\varepsilon\). There is no variance penalty because the logarithm has already been undone. Maximizing \(\lambda\) minimizes expected cost. This is A2-L when \(C=J\), and it is CT43(i) when every term in \(J\) is paid as a fraction of the reserve. Both statements put the cost into the offspring map. Neither one produces the term list. Neither one produces the cap. Corollary LY-c is the same route with a vector score: linearity is the linearity of a logarithm in a score that was supplied from outside.
+**The exponential map is a different route, and it assumes the cost.** If \(W=\exp(-\varepsilon C)\) with \(\varepsilon>0\) and \(\mathbb{E}|C|<\infty\), then \(\lambda=-\varepsilon\,\mathbb{E}[C]\) exactly, at every \(\varepsilon\). There is no variance penalty because the logarithm has already been undone. Maximizing \(\lambda\) minimizes expected cost. This is Sel2-L when \(C=J\), and it is CT43(i) when every term in \(J\) is paid as a fraction of the reserve. Both statements put the cost into the offspring map. Neither one produces the term list. Neither one produces the cap. Corollary LY-c is the same route with a vector score: linearity is the linearity of a logarithm in a score that was supplied from outside.
 
 ## 4. (b) Extinction, a penalty, and a cap
 
@@ -258,7 +258,7 @@ That is the whole of what these two limits derive. The agreement on a gapped fin
 
 **The master equation is not derived, and it is not derived in either limit.**
 
-- The term list is an input. The exponential map and Corollary LY-c produce a linear expected cost only after the cost, or the score, has been put into \(\log W\). The selection note already refuses to reopen the term list from A1–A3. This note does not reopen it either.
+- The term list is an input. The exponential map and Corollary LY-c produce a linear expected cost only after the cost, or the score, has been put into \(\log W\). The selection note already refuses to reopen the term list from Sel1–Sel3. This note does not reopen it either.
 - The cap is an input. Section 4 produces smooth penalties, a half-space in the Lundberg exponent, and a bounded interval of \(\tau\). The published path has \(\tau_S=0.236207526722\), \(\tau_G=0.302668099260\), \(\tau_{\mathrm{cap}}=0.299049733488\), and \(\tau_E=0.316227766017\). The split-cap point \(\tau_J=0.309679835108\) separates expected cost from diffusion growth inside a binding constraint. Thresholding the penalty at a free \(\varepsilon\in(0,1)\) is GF3(R-b).
 - H3 is an input. As a partial with the other bads held fixed, it holds for memory, acquisition, and attention only under a budget map with a positive price. Expected task loss fails by LY-1. A scalar ruin probability is not a pathwise coordinate. "From first principles" stays false. Section 5.
 
@@ -285,7 +285,7 @@ Known, and not claimed as new:
 - Iglehart 1969, doi 10.2307/3211999, "Diffusion approximations in collective risk theory."
 - Cramér, "Collective risk theory: A survey of the theory from the point of view of the theory of stochastic processes," doi 10.1007/978-3-642-40607-2_17, Crossref issued year 1994.
 
-Already in this repository, and not presented as new: Lemma LY and GF3; V2's Kelly and Lundberg numbers; CT42; CT43, including the coin and the pair \(A,B\); PD6; A2-L's refusal to derive the term list; SA3's weak-selection caveat.
+Already in this repository, and not presented as new: Lemma LY and GF3; V2's Kelly and Lundberg numbers; CT42; CT43, including the coin and the pair \(A,B\); PD6; Sel2-L's refusal to derive the term list; SA3's weak-selection caveat.
 
 **What this note adds.** The separation of the two limits as answers about this equation. On a gapped finite menu, weak selection recovers the ranking only. The diffusion limit keeps \(\mu-\sigma^2/2\). The squared-mean obstruction to the unscoped identity. The point \(\tau_G\) and the split cap on the published path, which separate diffusion growth from expected cost inside one model. The coordinate audit in §5: the partial, the budget map, and which witnesses are total derivatives. The package sentence in §6, marked false. The Kelly stake, the Taylor expansion, and the extinction and hitting formulas are the prior art in §7.
 

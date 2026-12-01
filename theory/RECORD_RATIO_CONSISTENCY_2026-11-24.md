@@ -31,7 +31,7 @@ On this main (`0f37918`):
 - `theory/REPRESENTATION.md:177`: one common scale multiplies the whole sum. The ratios inside the sum are the preorder's marginal rates (`:120`, Cauchy at `:110-111`). No sentence equates two of them.
 - `theory/REPRESENTATION.md:120`: Landauer and the learning-rate papers are floors. They do not produce the sum. Stacking a stock price and a second thermodynamic price double-counts a bound the Shannon note already refuses.
 - `THEORY.md:36`: physics sets floors on prices, not exchange rates between systems. A dimensionless ratio inside one system is still a price ratio. The sentence does not set it.
-- `theory/SELECTION_AXIOMS.md:23`: a design that cannot cover the named \(J\) shrinks. The axiom uses \(J\) as already defined and does not reopen the term list.
+- `theory/SELECTION_AXIOMS.md:23` (Sel1, formerly A1): a design that cannot cover the named \(J\) shrinks. The axiom uses \(J\) as already defined and does not reopen the term list.
 - `theory/INTERNAL_MODEL.md:66`: "no-arbitrage" there is the market reading that blind persistence in an efficient environment requires information. It is not a conversion between \(P_D\) and \(I(W;M)\).
 
 Off this main, and not re-derived here:

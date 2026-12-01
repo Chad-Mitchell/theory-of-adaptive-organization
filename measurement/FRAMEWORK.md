@@ -39,7 +39,7 @@ Chad asked me to push back where I disagree. I disagree on four points.
    - a test that passes the gates counts **fully**, as a pass or a refutation, with no later appeal to "the measure missed it".
 
    Otherwise relabeling every failure as a proxy failure is exactly the unfalsifiability the free-energy principle has been criticised for (Aguilera et al. 2022 [DOI]; Bruineberg et al. 2022 [DOI]).
-4. **"From atoms to cities."** The cost accounting, including physical floors on what a read or a stored bit costs, applies from atoms up. The *design predictions* (onset, vigilance, freeze/hold/lookup) need Axiom 7, a process that selects cheaper designs. An atom or a crystal has physics but no selection over tracking designs. So I would state the scope as: **physical floors at every scale; design predictions wherever there is selection, from cells (and arguably self-replicating chemistry) upward.** This is a scope disagreement worth Chad's call, not a correction. *Resolved 18 Nov 2026 (Chad, t1927):* the costs apply from atoms to the cosmos. `theory/SCALE_ENDS.md` (independently refereed, PASS-WITH-FIXES; THEORY v1.4.18 §2.3; CLAIM_MAP N25–N29) shows the two readings agree: the costs are physically priced at every scale, and what vanishes where nothing selects is the value of a model (N25, PROVED in-model, partly definitional under Axiom 7).
+4. **"From atoms to cities."** The cost accounting, including physical floors on what a read or a stored bit costs, applies from atoms up. The *design predictions* (onset, vigilance, freeze/hold/lookup) need MC7 (formerly Axiom 7), a process that selects cheaper designs. An atom or a crystal has physics but no selection over tracking designs. So I would state the scope as: **physical floors at every scale; design predictions wherever there is selection, from cells (and arguably self-replicating chemistry) upward.** This is a scope disagreement worth Chad's call, not a correction. *Resolved 18 Nov 2026 (Chad, t1927):* the costs apply from atoms to the cosmos. `theory/SCALE_ENDS.md` (independently refereed, PASS-WITH-FIXES; THEORY v1.4.18 §2.3; CLAIM_MAP N25–N29) shows the two readings agree: the costs are physically priced at every scale, and what vanishes where nothing selects is the value of a model (N25, PROVED in-model, partly definitional under MC7 (formerly Axiom 7)).
 
 ### 1.3 Where I think Chad is more right than the night-1 map
 - **"Killed" was the wrong word for P1, Enron, LANG1, the τ tests and inventory buffering.** In every case at least one gate in §2 fails. The v2 map relabels them all as **PROXY-FAIL**.
@@ -118,7 +118,7 @@ Notation follows `AXIOMS.md` §0. Scales:
 Each table cell is an **operational proposal** [PROPOSAL] unless it cites a dataset or a published measurement. Mappings that are hypotheses are marked "(mapping hypothesis)". They need their own validity check before use.
 
 ### 3.0 Prerequisites: target, pool and level (Q0)
-**Definition.** Target x_i is the quantity whose error costs member i (Axiom 2). The pool is the set of members sharing a source. A **level** is a tracker of a source whose estimate is consumed by ≥ 2 members (Axiom 6).
+**Definition.** Target x_i is the quantity whose error costs member i (MC2 (formerly Axiom 2)). The pool is the set of members sharing a source. A **level** is a tracker of a source whose estimate is consumed by ≥ 2 members (MC6 (formerly Axiom 6)).
 
 | Scale | Target x_i | Pool | Level (consumption evidence required) |
 |---|---|---|---|
@@ -210,7 +210,7 @@ Each table cell is an **operational proposal** [PROPOSAL] unless it cites a data
 | City | Service failure cost vs forecast error |
 | AI | Task reward lost vs stale state (directly measurable) |
 
-**Validity checks.** Construct: the error is error *in the target*, and the cost is *caused* by it (use designed or natural-experiment variation). Convergent: two outcome measures. Known-groups: designed AI tasks with a known ℓ. **Bundled vs separable** (Axiom 2, T4): record whether shared and private errors feed **one decision** (bundled) or different decisions (separable). T4's loss-irrelevance claim depends on it.
+**Validity checks.** Construct: the error is error *in the target*, and the cost is *caused* by it (use designed or natural-experiment variation). Convergent: two outcome measures. Known-groups: designed AI tasks with a known ℓ. **Bundled vs separable** (MC2 (formerly Axiom 2), T4): record whether shared and private errors feed **one decision** (bundled) or different decisions (separable). T4's loss-irrelevance claim depends on it.
 
 **Failure modes.** Loss measured only at the extremes. Survivorship (units with high stakes and poor tracking are gone). Confounding stakes with drift.
 
@@ -371,7 +371,7 @@ Measure q per item (§3.1), μ from use logs, u from lookup latency or cost, c f
 **Failure modes.** Few scopes (≤ 3) make κ̂ poorly determined. Scopes defined by org chart rather than measured pools.
 
 ### 3.10 Selection resolution ε (Q10; the gate for every design prediction)
-**Definition (Axiom 7).** The realized design satisfies J(A) ≤ min J + ε. Prop 10: no level is detectable for ρ ≲ ε/b.
+**Definition (MC7 (formerly Axiom 7)).** The realized design satisfies J(A) ≤ min J + ε. Prop 10: no level is detectable for ρ ≲ ε/b.
 
 **Procedure.**
 1. Among comparable units, compute the dispersion of realized designs around the predicted optimum (e.g. the residual SD of ln effort after the class fit).
@@ -403,7 +403,7 @@ Measure q per item (§3.1), μ from use logs, u from lookup latency or cost, c f
 
 **What this changes.** The physics claim becomes testable in one place: at the cell scale, if β_phys ≈ 1–10 for a sensing system, the thermodynamically priced class should be the one selected. That would **fix (a, b) and so the exponent** (J11). The cell value is now computed but INCONCLUSIVE (above), so J11 is still owed: the matched measurement is the single most valuable physics derivation still open.
 
-**The "same three costs at every level" statement.** Axiom 5 builds the same decomposition (reads, error, upkeep) into every level. So the *form* of the budget is universal by construction. The *exchange rates* (prices) are not. The universal content is that the same **relations** hold at every level with that level's own measured prices and class. That is testable (§6.1) and not yet tested.
+**The "same three costs at every level" statement.** MC5 (formerly Axiom 5) builds the same decomposition (reads, error, upkeep) into every level. So the *form* of the budget is universal by construction. The *exchange rates* (prices) are not. The universal content is that the same **relations** hold at every level with that level's own measured prices and class. That is testable (§6.1) and not yet tested.
 
 ### 3.12 Self-application: the AI scale, applied to this bot (Chad, t1908)
 The same quantities apply to the system writing this file. [PROPOSAL; descriptive, not evidence.]

@@ -1,6 +1,6 @@
 # Drift selection: closeness to a moving cost minimum
 
-*Saturday 21 November 2026, evening, America/New_York. Branch `drift-selection-2026-11-21`, draft PR. Written by one executor for Chad Mitchell; revised after the independent review of PR #146 (`records/reviews/drift_selection_2026-11-21/REVIEW.md`, verdict NOT READY). The revisions are a self-check of those fixes, not independently reviewed. Builds on `theory/SELECTION_AXIOMS.md` (A1, A2-L, SA1–SA4) and `theory/DYNAMICS.md` (CL19). It does not change the Part 2 hypothesis sentence, THEORY §4, CORE (beyond a one-line pointer), the locked factor of 10, or any locked preregistration or hash file.*
+*Saturday 21 November 2026, evening, America/New_York. Branch `drift-selection-2026-11-21`, draft PR. Written by one executor for Chad Mitchell; revised after the independent review of PR #146 (`records/reviews/drift_selection_2026-11-21/REVIEW.md`, verdict NOT READY). The revisions are a self-check of those fixes, not independently reviewed. Builds on `theory/SELECTION_AXIOMS.md` (Sel1, Sel2-L, SA1–SA4) and `theory/DYNAMICS.md` (CL19). It does not change the Part 2 hypothesis sentence, THEORY §4, CORE (beyond a one-line pointer), the locked factor of 10, or any locked preregistration or hash file.*
 
 ## 0. Bottom line
 
@@ -30,20 +30,20 @@ As in `theory/SELECTION_AXIOMS.md` §1. **PROVED (in-model)** means proved insid
 
 ## 2. Model
 
-Everything in SA1 is kept: A1 (persistence has a cost), A2-L (Wrightian birth rate \(r=\exp(m_0-\alpha J)\), \(\alpha\) constant), a haploid Moran population of size \(N\), weak mutation \(N\mu\ll 1\) per generation so the population is typically monomorphic, no frequency dependence. \(\beta=\alpha(N-1)\). The design space is a uniform lattice \(\delta\mathbb{Z}^d\) in coordinates \(\theta\) where mutation clocks are equal (SA1b's whitened coordinates): a mutant steps \(\pm\delta\) along one of the \(2d\) axes, each with probability \(1/(2d)\).
+Everything in SA1 is kept: Sel1 (persistence has a cost), Sel2-L (Wrightian birth rate \(r=\exp(m_0-\alpha J)\), \(\alpha\) constant), a haploid Moran population of size \(N\), weak mutation \(N\mu\ll 1\) per generation so the population is typically monomorphic, no frequency dependence. \(\beta=\alpha(N-1)\). The design space is a uniform lattice \(\delta\mathbb{Z}^d\) in coordinates \(\theta\) where mutation clocks are equal (SA1b's whitened coordinates): a mutant steps \(\pm\delta\) along one of the \(2d\) axes, each with probability \(1/(2d)\).
 
 **DS-A (quadratic cost with a moving centre).** \(J(\theta,t)=J^\star+\tfrac12(\theta-\theta^\star_t)^\top H(\theta-\theta^\star_t)\), with \(H\) constant and symmetric positive definite and \(J^\star\) constant. Only the centre moves. (A moving \(J^\star\) adds nothing to the excess; a moving \(H\) is not covered.)
 
 **DS-B (the world).** The centre follows one of:
 - Ornstein–Uhlenbeck: \(\mathrm{d}\theta^\star=-\gamma\theta^\star\,\mathrm{d}t+\sqrt{2Q}\,\mathrm{d}B\), \(\gamma>0\), \(Q\) symmetric positive semidefinite (stationary covariance \(Q/\gamma\));
-- Brownian: the same with \(\gamma=0\) (A3 of `SELECTION_AXIOMS.md`, with variance rate \(2Q\); in one coordinate A3's \(\sigma^2\) is \(2D\));
+- Brownian: the same with \(\gamma=0\) (Sel3 of `SELECTION_AXIOMS.md`, with variance rate \(2Q\); in one coordinate Sel3's \(\sigma^2\) is \(2D\));
 - constant velocity: \(\theta^\star_t=\theta^\star_0+vt\).
 
 The world is exogenous: the lineage does not move \(\theta^\star\) (CX2 excluded).
 
 **The chain.** A mutant arising in direction \(e\) from the fixed design \(\theta\) fixes with the exact Moran probability \(\varphi(x)=(1-e^{x})/(1-e^{Nx})\), \(x=\alpha\,[J(\theta+\delta e)-J(\theta)]\). Origination in each direction is at rate \(N\mu/(2d)\). The jump rate in direction \(e\) is therefore \(\tfrac{N\mu}{2d}\varphi(x_e)\); the neutral substitution rate is \(\mu\).
 
-**Symbols.** \(D_m=\mu\delta^2/(2d)\) is the per-coordinate diffusion coefficient of the neutral substitution walk. \(\lambda\) is an eigenvalue of \(H\). The chain's relaxation rates are \(a=D_m\beta\lambda\). \(\varepsilon_{\mathrm{lat}}=\delta^2\beta\lambda_{\max}(1+\mathrm{tr}\,Q/(d D_m))\) is the squared fitness step at a typical lag: \((N|x_e|)^2\sim\varepsilon_{\mathrm{lat}}\) in one coordinate with \(Q=DI\). It is the small parameter for the linearization of \(\varphi\). The geometric ratio of lattice spacing to scatter is \(\delta^2/\mathrm{Var}(L)=\varepsilon_{\mathrm{lat}}/(1+D/D_m)^2\), which gets smaller as \(D\) grows while \(\varepsilon_{\mathrm{lat}}\) gets larger. \(\sigma\), \(N_e\) are THEORY §3's elasticity and effective size, as in SA1c; they are not A3's drift rate.
+**Symbols.** \(D_m=\mu\delta^2/(2d)\) is the per-coordinate diffusion coefficient of the neutral substitution walk. \(\lambda\) is an eigenvalue of \(H\). The chain's relaxation rates are \(a=D_m\beta\lambda\). \(\varepsilon_{\mathrm{lat}}=\delta^2\beta\lambda_{\max}(1+\mathrm{tr}\,Q/(d D_m))\) is the squared fitness step at a typical lag: \((N|x_e|)^2\sim\varepsilon_{\mathrm{lat}}\) in one coordinate with \(Q=DI\). It is the small parameter for the linearization of \(\varphi\). The geometric ratio of lattice spacing to scatter is \(\delta^2/\mathrm{Var}(L)=\varepsilon_{\mathrm{lat}}/(1+D/D_m)^2\), which gets smaller as \(D\) grows while \(\varepsilon_{\mathrm{lat}}\) gets larger. \(\sigma\), \(N_e\) are THEORY §3's elasticity and effective size, as in SA1c; they are not Sel3's drift rate.
 
 ## 3. The diffusion limit of the chain (KNOWN technique)
 
@@ -126,7 +126,7 @@ In words: a lineage that improves only by substitutions cannot follow an optimum
 **DS3 (OPEN; SKETCH where stated).** Between the linear regime of DS1 and the hard limit of DS2:
 - *Velocity.* For \(\mu\delta/(2d)\lesssim v<v_{\max}\), a stationary lag exists in the simulation (DS2's \(v=5<v_{\max}=10\) case), but its size is not derived. SKETCH: the forward–backward rate difference \(\tfrac{N\mu}{2d}[\varphi(-x)-\varphi(x)]\) stays close to linear in \(x\) up to \(x\sim1\) while the sum of rates grows, so the restoring drift is nearly the DS1 one but the noise is larger, and the excess should exceed DS1(c). The simulation agrees in sign (+4.1% at \(N x=0.2\), +5.8% at \(N x=0.4\), of which about 2.5 points is time-step bias; §7).
 - *Brownian world, coarse steps.* No hard threshold exists for a Brownian optimum (a bounded restoring speed still gives a stationary lag). SKETCH lower bound in one coordinate: with restoring speed at most \(v_{\max}\), the lag cannot be tighter than the Laplace distribution of a diffusion with drift \(-v_{\max}\,\mathrm{sign}(L)\), giving excess at least of order \(h D^2/v_{\max}^2\). The comparison argument is not written out. In the simulation DS1(b) stays within 0.2–3% up to \(\varepsilon_{\mathrm{lat}}\approx1\), so the stated condition \(\varepsilon_{\mathrm{lat}}\ll1\) is conservative for this fitness-step quantity. At \(D/D_m=50\) the cloud is still wide, with an rms lag of about 50 lattice spacings on that run.
-- *Not covered at all:* non-quadratic \(J\) with several basins under drift (metastability, SA4), a moving Hessian, frequency dependence, strong mutation and clonal interference, the persistence-only case A2-P, a world the lineage shapes (CX2), and Theorem P for drifting worlds (CX1).
+- *Not covered at all:* non-quadratic \(J\) with several basins under drift (metastability, SA4), a moving Hessian, frequency dependence, strong mutation and clonal interference, the persistence-only case Sel2-P, a world the lineage shapes (CX2), and Theorem P for drifting worlds (CX1).
 
 ## 7. Simulation check (NUMERICAL)
 
