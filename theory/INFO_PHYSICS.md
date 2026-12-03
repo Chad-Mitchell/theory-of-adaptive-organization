@@ -123,7 +123,7 @@ CT4, CT7, Theorem S1, PD1–PD7, and FLOOR.md stay as they are. What is calculat
 - No proved constant upkeep inside the information floor: the Shannon note's memoryless counterexample, \(K=0\) with \(I_{\mathrm{mem}}>0\).
 - The cap and the term list as inputs: GF3, GB5, `theory/GROWTH_BRIDGE.md`.
 - One tracker for one process, and a joint reset against a stack: `CORE.md` and `theory/LAYER_LIFETIME_2026-11-21.md`.
-- A slow drive whose dissipation per cycle falls while the memory still holds information: `theory/SCALE_ENDS.md` SE3, to \(0.026\,kT\) at \(\omega/\gamma=0.01\). That is the quasi-static direction. The ray in §4 is the other direction, at fixed \(\gamma>0\): no ceiling. Barato, Hartich and Seifert 2014 is the same pair of facts for a bacterium, and their receptor can learn while the cell's own dissipation is zero because another bath pays. Horowitz and Esposito 2014, their subsystem balance, is what makes "which bath" a hypothesis rather than a slogan.
+- A slow drive whose dissipation per cycle falls while the memory still holds information: `archive/physics-tabled/SCALE_ENDS.md` SE3, to \(0.026\,kT\) at \(\omega/\gamma=0.01\). That is the quasi-static direction. The ray in §4 is the other direction, at fixed \(\gamma>0\): no ceiling. Barato, Hartich and Seifert 2014 is the same pair of facts for a bacterium, and their receptor can learn while the cell's own dissipation is zero because another bath pays. Horowitz and Esposito 2014, their subsystem balance, is what makes "which bath" a hypothesis rather than a slogan.
 
 The assembly of those refusals with the two-state floor and the stake table is the claim. The ingredients listed above are not.
 

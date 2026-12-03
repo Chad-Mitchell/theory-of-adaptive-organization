@@ -381,7 +381,7 @@ for kappa in [0.0, 1.0, 3.0]:
 # ---------------------------------------------------------------- 13. note text
 print("== 13. note text")
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-note = os.path.join(ROOT, "theory", "RECORD_REPAIR_FLOOR_2026-11-23.md")
+note = os.path.join(ROOT, "archive", "physics-tabled", "RECORD_REPAIR_FLOOR_2026-11-23.md")
 with open(note, encoding="utf-8") as fh:
     txt = fh.read()
 hyp = "The law of adaptive organization (hypothesis): strongly selected systems minimize the cost of judgment."

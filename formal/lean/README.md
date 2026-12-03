@@ -1,7 +1,7 @@
 # Lean 4 formalization of the GTAO core (T19)
 
 This directory is a Lean 4 + Mathlib project.  It machine-checks a
-finite-menu fragment of the core in `THEORY.md` (canonical) and `CORE.md`,
+finite-menu fragment of the core in `THEORY.md` (frozen archive) and `CORE.md` (governs),
 and (since 21 November 2026, PR #147) four further core results: the
 layer-lifetime optimum `T* = √(6k/(wσ²))` as the minimizer of the
 repository's zero-discount average cost, the local-vs-shared crossing

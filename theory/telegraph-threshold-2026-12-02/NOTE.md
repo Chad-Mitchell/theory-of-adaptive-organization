@@ -1,0 +1,11 @@
+# Telegraph: memory pays at every positive stake (CONSISTENCY_CHECK)
+
+*Wednesday 2 December 2026 (America/New_York). Scope fix for the "blind below x = 1" rule. It follows from the locked telegraph floor (`CORE.md:74`), so by `process/PREREG_GATE.md` G2 it is a `CONSISTENCY_CHECK`: information about 0, one ledger line (TEL-PAYS), not scored as a test. Self-check, not an independent review.*
+
+**Result.** The threshold "memory pays only above \(x=wv/(kT\,a)=1\); at or below it the cheapest design is blind" is proved for one exogenous equilibrium OU signal (`theory/GENERAL_FORM_PHYSICS_2026-11-22.md` §5, `CORE.md:91`). It is not true of the two-state telegraph.
+
+**Why.** On the telegraph (rate \(\gamma\), Hamming loss, blind error \(1/2\)) the heat floor at error \(\varepsilon\) is \(kT\gamma L(\varepsilon)\), \(L(\varepsilon)=(1-2\varepsilon)\ln\frac{1-\varepsilon}{\varepsilon}\) (`CORE.md:74`). Put \(\varepsilon=\tfrac12-d\). Then L(1/2−d) = 8d² + O(d⁴), that is \(L=8d^2+O(d^4)\): the floor is quadratic in the gain \(d\), and the loss saved is linear, \(wd\). So \(J(d)=kT\gamma\,8d^2+\tfrac w2-wd\) falls below the blind cost \(w/2\) for every \(w>0\): \(d^\*=w/(16\,kT\gamma)\), gain \(w^2/(32\,kT\gamma)\) at small \(w\). For the OU signal the floor \(kT\,a(v-\varepsilon)/\varepsilon\) leaves zero linearly at \(\varepsilon=v\), which is what sets the threshold \(wv=kT\,a\).
+
+**Check.** `python3 theory/telegraph-threshold-2026-12-02/telegraph_threshold_check.py` minimizes \(kT\gamma L(\varepsilon)+w\varepsilon\) numerically for \(w\) from \(10^{-6}\) to 50 (gain positive at every \(w\); matches \(w^2/32\) to 1e-9 relative at \(w=10^{-4}\)), at other \(\gamma\) and \(kT\), and reruns the OU frontier (blind iff \(w\le kT a/v\)). Exit 0 means all pass.
+
+**Limits of this note.** It is about the heat-floor frontier (the infimum, approached as memory rates diverge), the same object as the OU threshold. A finite-rate, finite-capacity memory pays an excess over the floor and can still be blind at small stake; a priced bit with a fixed cost (CT4, "the first bit must pay") also has a threshold. The minimum over \(\varepsilon\) has no closed form here. Nothing else in the repo changes status.

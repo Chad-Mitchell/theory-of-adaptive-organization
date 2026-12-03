@@ -14,7 +14,7 @@ None of the following is rediscovered here. Pointers:
 
 - Floors on the prices in \(J\): THEORY, “one currency” paragraph; CORE.md, definition section; SCALE_ENDS E3 / SE3 / SE7; FRAMEWORK §3.11 (\(\beta_{\mathrm{phys}}\)).
 - Predictive information-bottleneck curve and “first bit must pay”: CT4 (THEORY Result 1 / GENERAL_THEOREM); Still 2020 derivation of the bottleneck from a dissipation bound, already credited there; Bialek, Nemenman & Tishby 2001 and the causal-state conjecture, THEORY §9.
-- Atoms and the switch-on: `theory/SCALE_ENDS.md` (E1, E2, S1–S4); Kelly-type existence condition \(E_{\mathrm{gen}}>\beta_{\mathrm{phys}}kT\).
+- Atoms and the switch-on: `archive/physics-tabled/SCALE_ENDS.md` (E1, E2, S1–S4); Kelly-type existence condition \(E_{\mathrm{gen}}>\beta_{\mathrm{phys}}kT\).
 - Operational “strongly selected,” \(\sigma\) (the cost-to-fitness map of THEORY §3 / FRAMEWORK §9; **not** the shock scale in the line below), \(N_e\), drift barrier \(s N_e\approx 1\), band \(\varepsilon=10/(\sigma N_e)\): THEORY §3; FRAMEWORK §9 (around the qualification protocol).
 - Ruin-constraint “temperature” \(z=B/(\sigma\tau^H)\): THEORY (iv), CT18, CT25. Here \(\sigma\) is the **CT18 shock scale**, a different symbol from the cost-to-fitness map above. Field tests C3, F1 and DECISIVE were PROXY-FAIL and are not part of the structural core. Drăgulescu & Yakovenko (2000) is credited as an analogy only ([`history/2026-11-12_X_POST.md`](https://github.com/Chad-Mitchell/theory-of-adaptive-organization/blob/1eed183f3888e8e3eead5956bbf1e8cb4233510a/history/2026-11-12_X_POST.md); THEORY (iv)).
 
