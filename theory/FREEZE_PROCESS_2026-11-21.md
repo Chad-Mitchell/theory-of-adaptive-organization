@@ -7,7 +7,7 @@ Saturday 21 November 2026, about 10:00 AM to 11:00 AM ET (America/New_York). Wri
 **Sources read first (from the files).**
 - `records/theory-history/GENERAL_THEOREM.md` §3 (G1–G4; G2 hold iff λc < Φ; G3 rise-then-fall).
 - `theory/axioms/THEOREMS.md` Theorem 8, which is `THEORY.md` CT11 (freeze, hold or look up).
-- `theory/SCALE_ENDS.md` §0 and §2 (E1–E4, the class table, black holes as the extreme of the frozen class).
+- `archive/physics-tabled/SCALE_ENDS.md` §0 and §2 (E1–E4, the class table, black holes as the extreme of the frozen class).
 - `THEORY.md` §3's freeze-or-hold row and CT11.
 - `theory/MASTER_EQUATION.md` (j) (dynamics; Dixit hysteresis; redesign record length).
 - C6/H9 as `SCALE_ENDS.md` quotes them. The longform `HYPOTHESES.md` is off-repo and was not reread.
@@ -257,7 +257,7 @@ None is preregistered or qualified.
 ## 9. Proposed follow-ups (not started; nothing edited outside this file)
 
 1. Independent review completed in `records/reviews/freeze_2026-11-21/REVIEW.md` (READY-WITH-FIXES; S1–S3 applied on branch).
-2. If confirm passes, a one-line pointer from `theory/SCALE_ENDS.md` §2 (E4) and `THEORY.md` CT11 to this file. That would be a separate PR and needs the usual review and confirm.
+2. If confirm passes, a one-line pointer from `archive/physics-tabled/SCALE_ENDS.md` §2 (E4) and `THEORY.md` CT11 to this file. That would be a separate PR and needs the usual review and confirm.
 3. Targeted prior-art search for §4 completed in review (see §4 and §8; downgraded to KNOWN in substance, novelty 0–1).
 
 ---

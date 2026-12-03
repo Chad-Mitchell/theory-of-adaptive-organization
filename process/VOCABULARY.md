@@ -6,7 +6,7 @@
 
 **Labels.** **DECIDED** is a naming decision, not a claim about the world (the CLAIM_MAP status of N30). **PROVED (in-model)**, **KNOWN**, **CONJECTURE**, **OPEN**, **INTERPRETATION**, **FAILS**, **SIM-FAIL** are used as in `CORE.md` §Status words (the scope words GENERAL, WORKED-CLASS-ONLY, SYNTHESIS and CONJECTURE: the scope header of `measurement/CLAIM_MAP_v2.md`), `theory/swarm/SWARM_RULE.md:7` and the CLAIM_MAP. Each entry says which words are the decision and which are the cited results.
 
-**Scope.** Nothing here says anything about experience or consciousness. That question is parked (`theory/IIT_PATH_2026-11-23.md`; [`OPEN_WORK.md:107`](https://github.com/Chad-Mitchell/theory-of-adaptive-organization/blob/1eed183f3888e8e3eead5956bbf1e8cb4233510a/OPEN_WORK.md#L107), T56: "Open (exploration path, not a result)"). "A person is a model of their world" is an INTERPRETATION, not a measured result (entry 3).
+**Scope.** Nothing here says anything about experience or consciousness. That question is parked (`archive/physics-tabled/IIT_PATH_2026-11-23.md`; [`OPEN_WORK.md:107`](https://github.com/Chad-Mitchell/theory-of-adaptive-organization/blob/1eed183f3888e8e3eead5956bbf1e8cb4233510a/OPEN_WORK.md#L107), T56: "Open (exploration path, not a result)"). "A person is a model of their world" is an INTERPRETATION, not a measured result (entry 3).
 
 ## 1. Memory
 
@@ -16,7 +16,7 @@
 
 **Status.** That the cost's memory coordinate is mutual information, for a system meeting A1–A7: **PROVED (in-model)** (Theorem R1; it does not choose the coordinate list, and the quantum case is not covered).
 
-**Cites.** `THEORY.md:208` (Agent: a memory \(M_t\) updated from observations), `THEORY.md:220` and `:245` (symbols), `CORE.md:52` (R1, A6), `theory/QUANTUM_RECORD_PRICE_2026-11-24.md:27` (both named coordinates are classical).
+**Cites.** `THEORY.md:208` (Agent: a memory \(M_t\) updated from observations), `THEORY.md:220` and `:245` (symbols), `CORE.md:52` (R1, A6), `archive/physics-tabled/QUANTUM_RECORD_PRICE_2026-11-24.md:27` (both named coordinates are classical).
 
 **Say / don't say.** Say "memory" for the whole store and for \(I_{\mathrm{mem}}\). Do not use it for "answering from memory" in process text; say "without opening the file".
 
@@ -31,9 +31,9 @@
 - In a frozen or disconnected world a static record can beat a no-memory guess at vanishing ongoing memory-bath heat after the one-time write (**PROVED (in-model)** in the named classes, T57, T59, T60; T59 is on main after independent review, [`OPEN_WORK.md:110`](https://github.com/Chad-Mitchell/theory-of-adaptive-organization/blob/1eed183f3888e8e3eead5956bbf1e8cb4233510a/OPEN_WORK.md#L110); passive retention over a horizon short against the leak time, `theory/FREEZE_OR_HOLD_FLOOR_2026-11-23.md:103`). In the words of `CORE.md:78`: "Storage is cheap. Tracking a changing, connected world is what costs."
 - Keeping a record current against a changing, connected world costs heat of at least \(kT\) times the net learning rate (`CORE.md:70`): **KNOWN** for bipartite jump processes and for additive-noise diffusions (Allahverdyan, Janzing and Mahler 2009; Horowitz and Sandberg 2014), re-derived in-model for diffusions (EQ-heat), open beyond those classes. When the memory also steers the world, the thermodynamic step still holds but the exogenous floor is not inherited (`CORE.md:80`).
 
-**Example.** A crystal's isotope ratios are a frozen record of its formation. It is memory in the theory's sense with keeping cost 0, and it is not a model (`theory/SCALE_ENDS.md:106`).
+**Example.** A crystal's isotope ratios are a frozen record of its formation. It is memory in the theory's sense with keeping cost 0, and it is not a model (`archive/physics-tabled/SCALE_ENDS.md:106`).
 
-**Say / don't say.** Say "record" for the stored, readable item. For a time series write "data series" or "observation record" (legacy uses: `THEORY.md:166`, `:470`). For documentation write "the repository history" or "the published record". Say "quantum record price" only as the open row T74, which names no unique price (`theory/QUANTUM_RECORD_PRICE_2026-11-24.md:9`).
+**Say / don't say.** Say "record" for the stored, readable item. For a time series write "data series" or "observation record" (legacy uses: `THEORY.md:166`, `:470`). For documentation write "the repository history" or "the published record". Say "quantum record price" only as the open row T74, which names no unique price (`archive/physics-tabled/QUANTUM_RECORD_PRICE_2026-11-24.md:9`).
 
 ## 3. Model
 
@@ -41,7 +41,7 @@
 
 **Test (the repo's own).** BK-SEM: scramble the state–drive correlation at fixed fluxes and viability must drop (the survival-relevant step). BK-IMP, all three parts: return to the prior value after a sustained step, robustness to parameter change, and a structural check that the integrated quantity is the error (BK-SEM at `records/theory-history/BOOKENDS.md:126`, BK-IMP at `:127`). Flames, dunes and hurricanes are expected not to meet (a) (`records/theory-history/BOOKENDS.md:204`).
 
-**Why predictive correlation alone is not enough.** A driven system that retains predictive information has a correlation, and that is nearly universal (`records/theory-history/BOOKENDS.md:125`). A star is held but carries no model (`theory/SCALE_ENDS.md:83`).
+**Why predictive correlation alone is not enough.** A driven system that retains predictive information has a correlation, and that is nearly universal (`records/theory-history/BOOKENDS.md:125`). A star is held but carries no model (`archive/physics-tabled/SCALE_ENDS.md:83`).
 
 **The cost reading, with its limits.**
 - Memory beyond the predictive part pays heat for nothing predictive: at least \(kT(I_{\mathrm{mem}}-I_{\mathrm{pred}})\) (**KNOWN**: Landauer 1961, Still et al. 2012; `THEORY.md:36`).
@@ -49,7 +49,7 @@
 - What is forced is only what decisions use. Under Hamming loss on the Even process a memoryless agent that always says "1" is exactly optimal. Only log-loss, or another strictly proper score, forces the full causal state. History length is the wrong measure of a model (`theory/INTERNAL_MODEL.md:32`: **FAILS** for general losses).
 - So the working paraphrase "a model is the cheapest record that still gets the decisions right" is a *reading* of these results at the minimum of the cost. It holds inside the proved classes, and only for a system that meets the stakes and error-feedback conditions in the definition above; a copy of the causal state with nothing at stake is a regulator without stakes. That real systems sit at that minimum is Part 2 of the theory and is untested. Do not shorten it to "the cheapest record that predicts".
 
-**A person.** "A person is a model of their world" is an INTERPRETATION. Cells and every level above are the *candidate* held models, and earlier cases are OPEN (`theory/SCALE_ENDS.md:78`). Nothing here speaks to experience.
+**A person.** "A person is a model of their world" is an INTERPRETATION. Cells and every level above are the *candidate* held models, and earlier cases are OPEN (`archive/physics-tabled/SCALE_ENDS.md:78`). Nothing here speaks to experience.
 
 **Say / don't say.** In new text bare "model" means this entry. For the theory's mathematical setting write "in-model" or "model class" (the label PROVED (in-model)). For code that imitates a world write "simulator". In the miss ledger, `location: model` means the in-model math or a Part-2 prediction (`PROCESS.md` §1 item 6). That is a third use, and the column name stays as is. `theory/INTERNAL_MODEL.md` and CL10 use 'model' for the memory's decoded state ('P(model ≠ world's causal state)'). In new text write 'decoded state' or 'internal-model bound'; that result is about a memory, not about entry 3's model.
 

@@ -35,3 +35,5 @@ Each path below is named in `THEORY.md` at the lines shown and is not at that pa
 | `theory/BOOKENDS.md` | 552 | `records/theory-history/BOOKENDS.md` |
 | `theory/GENERAL_THEOREM.md` | 240, 267, 332, 398, 400, 404 … | `records/theory-history/GENERAL_THEOREM.md` |
 | `theory/SWARM_RULE_2026-11-23.md` | 119 | `theory/swarm/SWARM_RULE.md` |
+
+Paths of `theory/` files that moved again on 2 December 2026 (physics cluster, litmap, four application notes) resolve through `archive/MOVES.tsv`; see `archive/INDEX.md`.

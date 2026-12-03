@@ -43,6 +43,29 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import movemap  # noqa: E402  the one move map: lock lines and pins resolve across the 27 Nov layout move
 
+# The 2 Dec 2026 archive move (archive/MOVES.tsv: old path -> new path, one row per file). A lock line written with the
+# old root-relative path of a file that moved there still resolves; no locked file is edited.
+def _archive_map(root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))):
+    f = os.path.join(root, "archive", "MOVES.tsv")
+    out = {}
+    if os.path.isfile(f):
+        for line in open(f, encoding="utf-8").read().splitlines()[1:]:
+            a, _, b = line.partition("\t")
+            if a:
+                out[a] = b
+    return out
+
+
+_ARCHIVE = _archive_map()
+
+
+def _resolve_lock_line(lock_file, line_path):
+    out = list(movemap.resolve_lock_line(lock_file, line_path))
+    for c in list(out):
+        if c in _ARCHIVE and _ARCHIVE[c] not in out:
+            out.append(_ARCHIVE[c])
+    return out
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOCK_FILE_RE = re.compile(r"(\.sha256|SHA256SUMS[^/]*|LOCK[^/]*\.txt|SHA256[^/]*\.txt|[^/]*SHA256\.txt)$")
 LINE_RE = re.compile(r"^\s*([0-9a-f]{64})\s+\*?(\S.*?)\s*$")
@@ -126,7 +149,7 @@ def _resolve(lf, token, root):
     token = token[2:] if token.startswith("./") else token
     if not token:
         return None
-    hit = next((c for c in movemap.resolve_lock_line(lf, token) if os.path.isfile(os.path.join(root, c))), None)
+    hit = next((c for c in _resolve_lock_line(lf, token) if os.path.isfile(os.path.join(root, c))), None)
     if hit or "." not in os.path.basename(token):
         return hit
     # A lock written from another working tree (`waterfill/worlds.py` for a file now beside the lock): the one file of
@@ -165,7 +188,7 @@ def entries(root):
                 p = p[2:] if p.startswith("./") else p
                 # As written (relative to the lock file, then root-relative), then against the lock file's folder before
                 # the move, mapped forward: a moved lock file keeps lines written relative to where it was.
-                cands = movemap.resolve_lock_line(lf, p)
+                cands = _resolve_lock_line(lf, p)
                 hit = _resolve(lf, p, root)
                 out.append((lf, hit, hx, cands[0]))
                 continue

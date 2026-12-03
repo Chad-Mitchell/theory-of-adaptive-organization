@@ -151,6 +151,27 @@ def added_lines(root, base, globs=("*.md",)):
     return _drop_path_only(out, removed)
 
 
+def _archive_rewrite(text):
+    """Rewrite the root-relative old paths of the 2 Dec 2026 archive move (archive/MOVES.tsv) to their new paths."""
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    f = os.path.join(root, "archive", "MOVES.tsv")
+    if not os.path.isfile(f):
+        return text
+    pre = {}
+    for line in open(f, encoding="utf-8").read().splitlines()[1:]:
+        a, _, b = line.partition("\t")
+        if b.startswith("archive/physics-tabled/tools/"):
+            pre[a] = b
+        elif b.startswith("archive/physics-tabled/"):
+            top = b[len("archive/physics-tabled/"):].split("/")[0]
+            pre["theory/" + top] = "archive/physics-tabled/" + top
+        else:
+            pre[a] = b
+    keys = sorted(pre, key=len, reverse=True)
+    rx = re.compile(r"(?<![\w./\-])(" + "|".join(re.escape(k) for k in keys) + ")")
+    return rx.sub(lambda m: pre[m.group(1)], text)
+
+
 def _drop_path_only(out, removed):
     """Drop added lines that are the move-map rewrite of a removed line. Only a base line that the rewrite changes
     counts, so copying an old line unchanged into a new place is still new text."""
@@ -160,7 +181,9 @@ def _drop_path_only(out, removed):
         return out
     res = {}
     for p, rows in out.items():
-        moved = {movemap.rewrite(x) for x in removed.get(p, []) if movemap.rewrite(x) != x}
+        def rw(x):
+            return _archive_rewrite(movemap.rewrite(x))
+        moved = {rw(x) for x in removed.get(p, []) if rw(x) != x}
         keep = [(n, t) for n, t in rows if t not in moved]
         if keep:
             res[p] = keep

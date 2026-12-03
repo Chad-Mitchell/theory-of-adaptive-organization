@@ -280,8 +280,8 @@ def test_work_ids_come_from_readme():
 
 def test_work_row_copied_to_another_page_fails():
     plants = [("process/PROCESS.md", "| T72 | A copied work row | open |\n"),
-              ("theory/PHYSICS_CHAIN_2026-11-23.md", "1. **BICAUSAL** first.\n"),
-              ("CORE.md", "| STOP-COPY | 2 | math |\n"),
+              ("archive/physics-tabled/PHYSICS_CHAIN_2026-11-23.md", "1. **BICAUSAL** first.\n"),
+              ("CORE.md", "| BICAUSAL | 2 | math |\n"),
               ("measurement/FRAMEWORK.md", "2. MV9-DECISION: needs Chad.\n")]
     for rel, line in plants:
         root = copy_tree()
