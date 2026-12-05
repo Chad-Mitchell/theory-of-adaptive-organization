@@ -391,3 +391,17 @@ tools/test_transport_barrier_checks.py	archive/physics-tabled/tools/test_transpo
 theory/transport_barrier_checks/crossref.out	archive/physics-tabled/transport_barrier_checks/crossref.out
 theory/transport_barrier_checks/transport_barrier_checks.out	archive/physics-tabled/transport_barrier_checks/transport_barrier_checks.out
 theory/transport_barrier_checks/transport_barrier_checks.py	archive/physics-tabled/transport_barrier_checks/transport_barrier_checks.py
+theory/math-checks/c3_diagnostics.out	archive/unreferenced/math-checks/c3_diagnostics.out
+theory/math-checks/c3_diagnostics.py	archive/unreferenced/math-checks/c3_diagnostics.py
+theory/math-checks/coarse_grain_checks.out	archive/unreferenced/math-checks/coarse_grain_checks.out
+theory/math-checks/coarse_grain_checks.py	archive/unreferenced/math-checks/coarse_grain_checks.py
+theory/math-checks/fpt_checks.out	archive/unreferenced/math-checks/fpt_checks.out
+theory/math-checks/fpt_checks.py	archive/unreferenced/math-checks/fpt_checks.py
+theory/math-checks/fpt_core.py	archive/unreferenced/math-checks/fpt_core.py
+theory/math-checks/jumps_checks.out	archive/unreferenced/math-checks/jumps_checks.out
+theory/math-checks/jumps_checks.py	archive/unreferenced/math-checks/jumps_checks.py
+theory/math-checks/objective_checks.out	archive/unreferenced/math-checks/objective_checks.out
+theory/math-checks/objective_checks.py	archive/unreferenced/math-checks/objective_checks.py
+theory/math-checks/run_all.sh	archive/unreferenced/math-checks/run_all.sh
+theory/math-checks/toy_reversal_check.out	archive/unreferenced/math-checks/toy_reversal_check.out
+theory/math-checks/toy_reversal_check.py	archive/unreferenced/math-checks/toy_reversal_check.py

@@ -75,6 +75,14 @@ One file or folder: `git mv archive/physics-tabled/<name> theory/<name>` (tests:
 - `archive/litmap/LITMAP.md`, `archive/litmap/THREATS.md`, `archive/litmap/LEFT_ON_THE_TABLE.md` (all dated 14 November 2026, before the heat and OU work, not independently reviewed) to `archive/litmap/`. `litmap/PRIOR_ART.md` stays.
 - Four interpretation-only application notes to `archive/applications/`, collapsed on one page: `theory/applications/READINGS.md`.
 
+## Moved 4 December 2026 (packaging)
+
+Packaging pass of 4 December 2026 (local branch `package-2026-12-04`): only a folder that no live page, tool, test, ledger row, lock or preregistration names was moved. Restore with `git mv archive/unreferenced/<name> theory/<name>`.
+
+| was | files | now | why |
+|---|---|---|---|
+| `theory/math-checks` | 14 | `archive/unreferenced/math-checks` | First-passage, jump and coarse-graining check scripts from the initial import (`54ae2ce`); no live page, tool, test, ledger row or lock cites them (only frozen records do, and those resolve through `MOVES.tsv`); `run_all.sh` needs a `../.venv` that the repository does not have. |
+
 ## Parked README rows
 
 Moved out of the front page's (BICAUSAL, DATA-ONE and RS-SCREEN stay there: the repo's checks require them) "Ranked gaps" and "Open, not ranked" tables with their full text (rank `parked`, or tabled physics). They resume on Chad's word.
