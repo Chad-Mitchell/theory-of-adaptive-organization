@@ -1,0 +1,34 @@
+case              C          C*Phi_k      heat          P(a=1)
+BSC               9.000000     1.6714059   1.714907135   0.50000000
+BAC1              7.580754     1.4078351   1.491717216   0.52102998
+BAC2              5.719503     1.0621790   1.205797351   0.53578021
+bin3 outputs      6.250000     1.1606985   1.188029171   0.50000000
+bin3 trials       3.168267     0.5883844   0.598315029   0.50000000
+BAC1 steered      7.580754     3.7542270   3.967436353   0.51686238
+BSC harvest       9.000000    -1.1142706  -0.013414388   0.50000000
+BAC1 naive transferred heat=3.977912576, ratios exact/factor=2.659643739/2.666666667
+BAC1 k=-0.5 derivative of heat/current: analytic=0.02095824 finite-difference=0.02095824
+BAC1 k=+0.0 derivative of heat/current: analytic=0.03272094 finite-difference=0.03272094
+BAC1 k=+0.2 derivative of heat/current: analytic=0.04035005 finite-difference=0.04035008
+Phi=0.185711763  price=9.234240804; finite m=2,4 above by 0.502669, 0.045306
+linear-response heat/Phi at M=.001: 9.000002400002064
+max difference vs independent c minimization (20 cases): 5.68e-12
+BSC harvest L<=.35: heat=-0.013414388, M=0.3000000; fixed L=.35 heat=-0.013414388
+ladder BSC         n= 16 heat=1.721409490  gap=0.0065  balance=3.3e-15
+ladder BSC         n= 64 heat=1.715311197  gap=0.000404  balance=1.3e-14
+ladder BSC         n=256 heat=1.714932382  gap=2.52e-05  balance=8.4e-14
+ladder BAC steered n= 16 heat=3.979866239  gap=0.0124  balance=4.7e-15
+ladder BAC steered n= 64 heat=3.968220138  gap=0.000784  balance=3.3e-14
+ladder BAC steered n=256 heat=3.967485494  gap=4.91e-05  balance=1.2e-13
+ladder harvest     n= 16 heat=-0.013412558  gap=1.83e-06  balance=3.1e-15
+ladder harvest     n= 64 heat=-0.013414272  gap=1.16e-07  balance=8.1e-15
+ladder harvest     n=256 heat=-0.013414381  gap=7.27e-09  balance=4.8e-14
+ladder k=-1        n= 16 heat=5.171063885  gap=0.0125  balance=1e-14
+ladder k=-1        n= 64 heat=5.159346853  gap=0.000795  balance=7.8e-14
+ladder k=-1        n=256 heat=5.158601711  gap=4.99e-05  balance=2.9e-13
+ladder k=+1        n= 16 heat=-0.046946505  gap=3.85e-06  balance=6.6e-15
+ladder k=+1        n= 64 heat=-0.046950116  gap=2.42e-07  balance=2.5e-14
+ladder k=+1        n=256 heat=-0.046950343  gap=1.52e-08  balance=1.6e-13
+KL-matched BSC trials=2 e=0.22542364 heat=2.131667
+KL-matched BSC trials=3 e=0.17383780 heat=1.381964
+away1/toward3 D=.12: noiseless memory heat=1.036064, total EP=0.464785

@@ -1,0 +1,9 @@
+fast: 84 cyclic steered designs, positive learning=84, min C=2.256488, min H-CI=1.153914, min raw/corrected edge=-0.580638/0.000320, max transport residual=7.11e-15
+binary prior=0.5: fixed-channel well value=3.429814, uniform budget lower=0.640000
+binary prior=0.9: fixed-channel well value=8.453833, uniform budget lower=5.760000
+binary prior=0.99: fixed-channel well value=71.694776, uniform budget lower=63.360000
+refresh: fast EP=2.559294, added world KL=0.458479, physical limit errors=0.795/0.1087/0.0113/0.001134
+XOR: 64 finite generators, max E(F-Fy)=-0.000043, min H-Phi=0.726780; excluded full-read face at u=.65: F-Fy=0.120198
+causal feedback: path KL=0.649597873 bits, port sum=0.649597873; fair BSC tight=0.278071905 bits
+tariff LP (minutes,dollars) at D=.5,.375,.25,.125,0: [(0.0, 0.0), (0.5, 0.5), (1.0, 1.0), (1.5, 2.0), (2.0, 3.0)]
+PASS
