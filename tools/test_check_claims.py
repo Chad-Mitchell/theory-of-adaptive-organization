@@ -540,7 +540,7 @@ def _readme():
 
 def test_front_results_pass_on_the_repo():
     assert _front() == []
-    assert len(cc.front_result_items(_readme())) == 13
+    assert len(cc.front_result_items(_readme())) == 14  # 4 Dec 2026: + "The exact floor for a fully read finite world" (FLUX-FLOOR)
 
 
 def test_a_new_readme_result_with_no_ledger_row_fails():
