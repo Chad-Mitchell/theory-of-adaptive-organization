@@ -1,4 +1,4 @@
-# Telegraph: memory pays at every positive stake (CONSISTENCY_CHECK)
+# Symmetric telegraph, Hamming loss: memory pays at every positive stake (CONSISTENCY_CHECK)
 
 *Wednesday 2 December 2026 (America/New_York). Scope fix for the "blind below x = 1" rule. It follows from the locked telegraph floor (`CORE.md:74`), so by `process/PREREG_GATE.md` G2 it is a `CONSISTENCY_CHECK`: information about 0, one ledger line (TEL-PAYS), not scored as a test. Self-check, not an independent review.*
 
@@ -9,3 +9,5 @@
 **Check.** `python3 theory/telegraph-threshold-2026-12-02/telegraph_threshold_check.py` minimizes \(kT\gamma L(\varepsilon)+w\varepsilon\) numerically for \(w\) from \(10^{-6}\) to 50 (gain positive at every \(w\); matches \(w^2/32\) to 1e-9 relative at \(w=10^{-4}\)), at other \(\gamma\) and \(kT\), and reruns the OU frontier (blind iff \(w\le kT a/v\)). Exit 0 means all pass.
 
 **Limits of this note.** It is about the heat-floor frontier (the infimum, approached as memory rates diverge), the same object as the OU threshold. A finite-rate, finite-capacity memory pays an excess over the floor and can still be blind at small stake; a priced bit with a fixed cost (CT4, "the first bit must pay") also has a threshold. The minimum over \(\varepsilon\) has no closed form here. Nothing else in the repo changes status.
+
+**Scope (4 December 2026).** Everything above is the symmetric telegraph scored by Hamming loss, where the two blind actions tie. The missing threshold comes from that tie, not from the telegraph: the same telegraph scored by squared error has threshold \(w^*=2r\,kT\), and telegraphs with unequal rates \((1,3)\) and \((1,1.5)\) under Hamming loss have \(w^*/kT=8.729469\) and \(2.026969\). In a finite world with finitely many actions a threshold exists iff the best blind action is unique (`theory/flux-floor-2026-12-04/NOTE.md`, ledger rows BLIND-RULE and TEL-SQ). The title was narrowed the same day; the result and its check are unchanged.
