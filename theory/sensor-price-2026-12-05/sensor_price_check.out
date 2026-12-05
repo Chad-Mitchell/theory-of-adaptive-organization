@@ -1,0 +1,37 @@
+1. Psi_cont(e, D): explicit minimiser against a numerical minimisation over c > ln((1-D)/D)
+  e=0.2 D=0.35: Psi_cont=1.714907135  numeric min=1.714907135  Phi_X=0.185712  ratio=9.23
+  [ok] closed form = numeric min = 1.71490713525 (e=0.2, D=0.35)
+  e=0.3 D=0.35: Psi_cont=4.390459424  numeric min=4.390459424  Phi_X=0.185712  ratio=23.64
+  [ok] closed form = numeric min = 4.39045942357 (e=0.3, D=0.35)
+  e=0.2 D=0.4: Psi_cont=0.737900353  numeric min=0.737900353  Phi_X=0.081093  ratio=9.10
+  [ok] closed form = numeric min = 0.737900353 (e=0.2, D=0.4)
+  e=0.3 D=0.4: Psi_cont=1.885174021  numeric min=1.885174021  Phi_X=0.081093  ratio=23.25
+  [ok] closed form = numeric min = 1.885174021 (e=0.3, D=0.4)
+  e=0.1 D=0.3: Psi_cont=1.405907173  numeric min=1.405907173  Phi_X=0.338919  ratio=4.15
+  [ok] closed form = numeric min = 1.405907173 (e=0.1, D=0.3)
+2. Bounds and constants
+  [ok] Psi_cont > Phi_X/(1-2e)^2 > Phi_X on a 23x23 grid with D > e
+  small e at D=.35: (Psi_cont - Phi_X)/sqrt(e) = 0.756302, 0.754919, 0.754780; 4(1-2D)^2/sqrt(D(1-D)) = 0.754765
+  [ok] small-e coefficient 0.754765 at D = .35
+  e=0.05: Psi_cont*(1-2e)^2/Phi_X at D=.5-1e-4 = 2.061780; g(e) = 2.061780
+  [ok] D -> 1/2 constant g(e) (e=0.05)
+  e=0.2: Psi_cont*(1-2e)^2/Phi_X at D=.5-1e-4 = 3.240000; g(e) = 3.240000
+  [ok] D -> 1/2 constant g(e) (e=0.2)
+  e=0.3: Psi_cont*(1-2e)^2/Phi_X at D=.5-1e-4 = 3.673030; g(e) = 3.673030
+  [ok] D -> 1/2 constant g(e) (e=0.3)
+3. Symmetric two-state memory at finite nu: closed-form heat and loss against the direct 4-state chain
+  [ok] closed forms agree with the chain over 200 random (r, e, nu, alpha, beta) to 1e-10
+4. Flicker threshold: the 2-state integrator beats the snapshot reader iff nu > nu*
+  nu*(e=.2, D=.35) = 2.976074
+  [ok] nu* = 2.976074
+5. More memory states help: a 3-state design beats every 2-state design (e=.3, nu=20, D=.35)
+  3-state: heat=7.219107 loss=0.350000;  best 2-state: heat=7.998650
+  [ok] 3-state 7.219107 < 2-state 7.998650 at loss <= .35
+6. Symmetric extreme-LLR reduction: binomial sensors k = 3, 4, 5 (p = .3/.7) give Psi_cont(e*), e* = 1/(1+e^Lambda)
+  k=3: Lambda=1.694596 e*=0.155172 Psi_cont(e*)=1.1880292  (continuum program, continuum_program_check.out: 1.1880292)
+  [ok] k=3 matches the continuum program value 1.1880292
+  k=4: Lambda=2.541894 e*=0.072973 Psi_cont(e*)=0.5983150  (continuum program, continuum_program_check.out: 0.598315)
+  [ok] k=4 matches the continuum program value 0.598315
+  k=5: Lambda=3.389191 e*=0.032635 Psi_cont(e*)=0.3949490  (continuum program, continuum_program_check.out: 0.394949)
+  [ok] k=5 matches the continuum program value 0.394949
+RESULT: PASS

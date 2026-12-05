@@ -1,0 +1,14 @@
+1. Converse: 3000 random steered worlds and random memories (nx, nm in 2..4)
+  min(total EP - S_F(p_realized)) = 1.095e-06; max world-marginal balance residual = 2.4e-14
+  [ok] total EP >= S_F(p_realized) and p_realized is balanced
+2. Achievability: realize a balanced p with tree-routed memory currents at traffic t
+  t=   1: max|p_realized - p| = 4.4e-16  total EP = 2.816768  S_F(p) = 1.772714  memory EP = 1.044054
+  t=  10: max|p_realized - p| = 1.1e-15  total EP = 1.909202  S_F(p) = 1.772714  memory EP = 0.136488
+  t= 100: max|p_realized - p| = 2.7e-15  total EP = 1.786853  S_F(p) = 1.772714  memory EP = 0.014139
+  t=1000: max|p_realized - p| = 3.5e-14  total EP = 1.774133  S_F(p) = 1.772714  memory EP = 0.001419
+  [ok] p is realized exactly; memory EP falls as 1/t; total EP -> S_F(p)
+3. Convexity of S_F: midpoint test on 2000 random pairs of positive joint laws
+  [ok] S_F((p1+p2)/2) <= (S_F(p1)+S_F(p2))/2 (min slack 3.06e-03)
+4. One-way limit: exogenous world (rates independent of m), p = pi o q
+  [ok] S_F(pi o q) = world EP + sum pi_x L_xy KL(q_x||q_y) over 500 random worlds (max error 2.7e-15)
+RESULT: PASS
