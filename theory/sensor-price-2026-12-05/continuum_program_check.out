@@ -1,0 +1,21 @@
+A. Corridor values for seven binary sensors (r = 1), and their ratio to the floor Phi_X(D)
+  bsc2     D=0.35: corridor heat=1.7149071 loss=0.350000 floor=0.185712 ratio=9.23
+  bsc3     D=0.35: corridor heat=4.3904594 loss=0.350000 floor=0.185712 ratio=23.64
+  bin3     D=0.35: corridor heat=1.1880292 loss=0.350000 floor=0.185712 ratio=6.40
+  bac13    D=0.35: corridor heat=1.4917172 loss=0.350000 floor=0.185712 ratio=8.03
+  bac0535  D=0.35: corridor heat=1.2057974 loss=0.350000 floor=0.185712 ratio=6.49
+  steer-   D=0.35: corridor heat=4.5730857 loss=0.350000 floor=0.495231 ratio=9.23
+  steer+   D=0.2: corridor heat=1.4231591 loss=0.200000 floor=0.138629 ratio=10.27
+B. Steering scale: corridor value = ((1-2D-kappa)/(1-2D)) Psi_cont(e, D)
+  e=0.20 kappa=-0.5 D=0.35: program=4.5730857 formula=4.5730857 agree=True
+  e=0.20 kappa=+0.5 D=0.20: program=1.4231591 formula=1.4231591 agree=True
+  e=0.10 kappa=+0.3 D=0.25: program=0.9348397 formula=0.9348397 agree=True
+  e=0.30 kappa=-0.3 D=0.40: program=4.7129351 formula=4.7129351 agree=True
+  e=0.20 kappa=+0.8 D=0.05: program=4.9829911 formula=4.9829911 agree=True
+  e=0.05 kappa=-0.8 D=0.30: program=2.6574330 formula=2.6574330 agree=True
+C. Extreme-LLR invariance: a 3-output sensor with bac13's two extreme LLRs and a neutral middle output
+  bac13, 2 outputs           LLRs=[-1.0986, 1.9459] value=1.4917172
+  3 outputs, same extremes   LLRs=[-1.0986, 0.0, 1.9459] value=1.4917172
+D. The steering scale needs a symmetric sensor: steered/unsteered corridor value at kappa = -0.5, D = .35
+  BSC(.2)   : ratio=2.666667  factor (1-2D-kappa)/(1-2D)=2.666667
+  BAC(.1,.3): ratio=2.659644  factor (1-2D-kappa)/(1-2D)=2.666667

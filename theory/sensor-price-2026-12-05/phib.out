@@ -1,0 +1,9 @@
+nu=5.0 du=0.01: Phi^B=0.185712 at (c0,c1)=(0.65000,0.65000); Phi_X=0.185712; full-read point in filter set: True; KS(n|filter)=0.3367; P(n=0) check=0.79980
+nu=5.0 du=0.003: Phi^B=0.185712 at (c0,c1)=(0.65000,0.65000); Phi_X=0.185712; full-read point in filter set: True; KS(n|filter)=0.3360; P(n=0) check=0.79994
+nu=5.0 du=0.001: Phi^B=0.185712 at (c0,c1)=(0.65000,0.65000); Phi_X=0.185712; full-read point in filter set: True; KS(n|filter)=0.3358; P(n=0) check=0.79998
+nu=1.0 du=0.01: Phi^B=0.345012 at (c0,c1)=(0.70511,0.42956); Phi_X=0.185712; full-read point in filter set: False; KS(n|filter)=0.1625; P(n=0) check=0.79973
+nu=1.0 du=0.003: Phi^B=0.347056 at (c0,c1)=(0.70546,0.42815); Phi_X=0.185712; full-read point in filter set: False; KS(n|filter)=0.1614; P(n=0) check=0.79992
+nu=1.0 du=0.001: Phi^B=0.347647 at (c0,c1)=(0.70557,0.42774); Phi_X=0.185712; full-read point in filter set: False; KS(n|filter)=0.1611; P(n=0) check=0.79997
+nu=0.5 du=0.01: Phi^B=0.386898 at (c0,c1)=(0.71761,0.37957); Phi_X=0.185712; full-read point in filter set: False; KS(n|filter)=0.1181; P(n=0) check=0.79972
+nu=0.5 du=0.003: Phi^B=0.389616 at (c0,c1)=(0.71806,0.37775); Phi_X=0.185712; full-read point in filter set: False; KS(n|filter)=0.1167; P(n=0) check=0.79992
+nu=0.5 du=0.001: Phi^B=0.390399 at (c0,c1)=(0.71819,0.37723); Phi_X=0.185712; full-read point in filter set: False; KS(n|filter)=0.1163; P(n=0) check=0.79997
