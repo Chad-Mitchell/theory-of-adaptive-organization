@@ -1,0 +1,6 @@
+500 cyclic graphs: min raw edge slack=-1.360660; potential-corrected=0.000389
+min heat minus conditional bound=0.665958; max stationarity residual=1.6e-15
+local BAC delta=0.1: H/I=7.62257048 (C=7.58075361)
+local BAC delta=0.01: H/I=7.58116935 (C=7.58075361)
+local BAC delta=0.001: H/I=7.58075776 (C=7.58075361)
+local BAC delta=0.0001: H/I=7.58075364 (C=7.58075361)

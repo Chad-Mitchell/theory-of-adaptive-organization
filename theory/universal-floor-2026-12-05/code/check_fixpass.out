@@ -1,0 +1,5 @@
+continuous sensor C,heat,flow,slack: 9.00000000 5.55913988 0.11575478 4.51734687
+at one bit, unmixed/public-mixed: 2 1.0
+at one bit, unmixed/public-mixed: 2 1.5
+at zero error, C*(1), true least charge: 1.0 3.0
+PASS

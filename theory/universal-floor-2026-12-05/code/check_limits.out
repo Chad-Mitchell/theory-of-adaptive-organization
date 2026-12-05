@@ -1,0 +1,5 @@
+atomic LP: 130 columns, optimum over dictionary=2.21915956, realized physical heat=2.21915956
+priced BSC: maximizing prior=0.34736195, derived units/bit=3.47605550
+measurable sensor rates=[2.5, 1.5]; EP full/coarse/hidden=0.54772662/0.27898847/0.26873815; ruin by h=2: 0.60141635
+compact nested prefix (n=32): 0.2222222222, exact limit=0.2222222222
+PASS
