@@ -13,7 +13,7 @@ over joint distributions \(p\) that are balanced (the fixed channels' net probab
 - **Achievability.** For any balanced positive \(p\), route the required block currents on a tree of designable channels with traffic \(t\). This realizes \(p\) exactly, and their production falls as \(1/t\).
 - **Convexity.** Each term \((a-b)\ln(a/b)\) is jointly convex in \((a,b)\), and \(a,b\) are linear in \(p\).
 
-**One-way limit.** If the fixed rates do not depend on the memory (an exogenous world with stationary distribution \(\pi\)), balance forces \(p=\pi\circ q\). Then \(S_F(\pi\circ q)=\sigma_{\rm world}+\sum_{x\ne y}\pi_xL_{xy}\,\mathrm{KL}(q_x\Vert q_y)\) exactly. So \(\Psi\) reduces to the world's own production plus the FLUX-FLOOR program of `theory/flux-floor-2026-12-04/NOTE.md`. Both Mission 2 solves recovered the BLIND-RULE thresholds 8.72945 and 2.02697 from this limit.
+**One-way limit.** If the fixed rates do not depend on the memory (an exogenous world with stationary distribution \(\pi\)), balance forces \(p=\pi\circ q\). Then \(S_F(\pi\circ q)=\sigma_{\rm world}+\sum_{x\ne y}\pi_xL_{xy}\,\mathrm{KL}(q_x\Vert q_y)\) exactly. So \(\Psi\) reduces to the world's own production plus the FLUX-FLOOR program of `theory/flux-floor-2026-12-04/NOTE.md`. Both Mission 2 solves recovered the BLIND-RULE thresholds 8.729469 and 2.026969 from this limit.
 
 ## What is ours and what is not
 
