@@ -30,3 +30,10 @@ print("C. Extreme-LLR invariance: a 3-output sensor with bac13's two extreme LLR
 for label, w in (("bac13, 2 outputs", [[.9, .1], [.3, .7]]), ("3 outputs, same extremes", [[.45, .5, .05], [.15, .5, .35]])):
     w = np.array(w); cs = dict(H=[W2], w=w, xof=[0, 1], K=2)
     print(f"  {label:26s} LLRs={np.round(np.log(w[1] / w[0]), 4).tolist()} value={solve(cs, .35)[0]:.7f}")
+
+print("D. The steering scale needs a symmetric sensor: steered/unsteered corridor value at kappa = -0.5, D = .35")
+from cases import bac, bsc  # noqa: E402
+for label, ch in (("BSC(.2)", bsc(.2)), ("BAC(.1,.3)", bac(.1, .3))):
+    base = solve(dict(H=ch["H"], w=ch["w"], xof=[0, 1], K=2), .35)[0]
+    cs = steer(.2, -.5); cs["w"] = ch["w"]
+    print(f"  {label:10s}: ratio={solve(cs, .35)[0] / base:.6f}  factor (1-2D-kappa)/(1-2D)={(1 - .7 + .5) / .3:.6f}")

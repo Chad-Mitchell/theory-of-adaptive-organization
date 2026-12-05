@@ -19,7 +19,7 @@ def test_committed_outputs_carry_the_stated_values():
     with open(os.path.join(HERE, "continuum_program_check.out"), encoding="utf-8") as fh:
         out = fh.read()
     for value in ("corridor heat=1.7149071", "corridor heat=4.3904594", "corridor heat=1.1880292",
-                  "corridor heat=4.5730857", "corridor heat=1.4231591", "value=1.4917172"):
+                  "corridor heat=4.5730857", "corridor heat=1.4231591", "value=1.4917172", "ratio=2.659644"):
         assert value in out, value
     assert out.count("agree=True") == 6
     with open(os.path.join(HERE, "phib.out"), encoding="utf-8") as fh:
