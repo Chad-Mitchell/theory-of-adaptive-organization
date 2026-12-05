@@ -42,7 +42,7 @@ A memory that reads a flickering \(y\) must make its rate *ratios* depend on \(y
 
 ## 4. Open
 
-- **An all-design lower bound** (at any noise speed) strictly above \(\Phi_X\): R8 (\(\Psi_{\rm cont}\)) or the weaker \(g(e)\Phi_X/(1-2e)^2\). Both are numerical only. Proved so far: R7, inside the 2-state family only. R3 (slow noise) is Mission 4's argument, computed here but not carried.
+- **An all-design lower bound** strictly above \(\Phi_X\), at any noise speed. None is claimed. Candidates: \(\Psi_{\rm cont}\) (no design searched in the toy family goes below it, R8) or the weaker \(g(e)\Phi_X/(1-2e)^2\) (proved only inside the 2-state family, R7). R3 (slow noise) is Mission 4's argument, computed here but not carried.
 - **Finite \(\nu\).** No formula. The best ladder heat at \(e=0.2\), \(D=0.35\) is not monotone in \(\nu\): 1.8628 (\(\nu=20\)), 1.9205 (50), 1.8939 (100), 1.8563 (200), 1.8114 (500), 1.7852 (1000), \(\Psi_{\rm cont}=1.7149\) (\(\infty\)). The limits \(\nu\to\infty\) and \(e\to0\) do not commute (gap \(\propto e\) at finite \(\nu\), \(\propto\sqrt e\) at \(\nu=\infty\)).
 - **The timing (count) sensor** (Poisson clicks at rate 5 or 15 by world state, counted modulo 3): heat 26.45, 19.59, 18.62, 15.34 at \(m=4,6,9,12\) states, still falling. Upper bounds only; none of R6–R11 applies.
 
