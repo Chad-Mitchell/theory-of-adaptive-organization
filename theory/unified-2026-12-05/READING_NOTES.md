@@ -1,6 +1,6 @@
 # Evidence, work orders and reproduction
 
-The [front page](../../README.md) holds the only ranked work list, current dispositions and restart authorities. This note holds their supporting detail, not another priority list. Source locations below refer to `26c68a1`. Scientific statements and the design-rule ledger are in [CORE](../../CORE.md); the proofs are in the [unified note](../../theory/unified-2026-12-05/NOTE.md).
+The [front page](../../README.md) holds the only ranked work list and the unranked register. [Decision history](../../process/DECISIONS_HISTORY.md) holds the closed and parked dispositions. This note holds their supporting detail, not another priority list. Source locations below refer to `26c68a1`. Scientific statements and the design-rule ledger are in [CORE](../../CORE.md); the proofs are in the [unified note](../../theory/unified-2026-12-05/NOTE.md).
 
 ## Sources and evidence
 
@@ -8,11 +8,11 @@ The [front page](../../README.md) holds the only ranked work list, current dispo
 - **General comparisons (KNOWN / PROVED under their hypotheses):** `theory/REPRESENTATION.md:49–62,84–120`; `THEORY.md:495–497`; `theory/GENERALITY_2026-11-22.md:31–74,135–149,175–205`; exact joint rule and conditional sensor test in `theory/unified-2026-12-05/NOTE.md:11–51`; global and first-bit thresholds in `theory/unified-2026-12-05/NOTE.md:103–123`.
 - **Memory, layers and the four spatial results (PROVED-IN-CLASS):** `theory/flux-floor-2026-12-04/NOTE.md:5–9`; `theory/LAYER_CONVEXITY.md:7–17`; `measurement/CLAIM_MAP_v2.md:903–906`; `theory/unified-2026-12-05/NOTE.md:71–81`. The old figure's class-specific results and credits remain in `figures/master_curve.md:19–39`.
 - **Acting, rebuild, swarms, nesting and time (class results; swarm life cycle is SYNTHESIS):** `theory/ACTING_LOOP_2026-11-22.md:11–23,51–79`; `theory/ANTIFRAGILE_LOOP_2026-11-23.md:9–20`; `theory/swarm/SWARM_RULE.md:42–49`; `theory/nesting-2026-11-28/NESTING.md:39–55`; `theory/nesting-2026-11-28/TIME.md:98–106`.
-- **Feedback value, approximate interfaces, quantum readout (PROVED-IN-CLASS; extensions OPEN):** `theory/unified-2026-12-05/NOTE.md:55–95`. **Selection (CONJECTURE) and tests:** `theory/SELECTION_AXIOMS.md:7–33`; `THEORY.md:41–57`; original evidence summary `26c68a1:CORE.md:124–138`.
+- **Feedback value, approximate interfaces, quantum readout (PROVED-IN-CLASS; extensions OPEN):** `theory/unified-2026-12-05/NOTE.md:55–95`. **Selection (CONJECTURE) and tests:** `theory/SELECTION_AXIOMS.md:7–33`; `THEORY.md:41–57`; [simulation evidence](COMPANION.md#selection-and-simulation-evidence).
 
 For the physical cost and representation, [CORE §1](../../CORE.md#1-the-cost) separates charges from loss and ruin. Compare the [price-free predictions](../../theory/PRICE_FREE_2026-11-21.md) and [revealed-price identification](../../theory/REVEALED_PRICES_2026-11-21.md). A closed physical formula for one worked class is not the price of an organization.
 
-The selection bridge requires a cost-to-fitness map, a reachable minimum, and dynamical assumptions. Qualification, excess-cost bands, misses, rivals and redesign times are in [CORE §§5–6](../../CORE.md#6-the-hypothesis-and-how-a-miss-is-read). Log the prediction ID, signed miss size, location and next test. Published proxies and cases do not constitute qualified tests. [Application index](../../theory/applications/README.md). `26c68a1:README.md:69–83`; `26c68a1:CORE.md:124–138`.
+The selection bridge requires a cost-to-fitness map, a reachable minimum, and dynamical assumptions. Qualification, excess-cost bands, misses, rivals and redesign times are in [CORE §§5–6](../../CORE.md#6-the-hypothesis-and-how-a-miss-is-read). Log the prediction ID, signed miss size, location and next test. Published proxies and cases do not constitute qualified tests. [Application index](../../theory/applications/README.md). See [the qualification protocol](../../measurement/FRAMEWORK.md).
 
 ## Work-order details
 
@@ -124,51 +124,39 @@ Extend the T49 result to losses other than mean square or Hamming error
 
 ### T72
 
-Composite contest (upstream PR #253), now on `main` through PR #295, kept there as an open miss (decided 28 Nov 2026)
-
-**Closed 28 Nov 2026** (commit `8b57e37`): kept on `main` as an open miss. The miss (WIN only on a hand-restricted Gmax under the original lock; TIE under the post-result `PREREG_4.md`, process miss `POSTLOCK-1`) is ledger row T72 and [`theory/COMPOSITE_CONTEST_2026-11-24.md`](../../theory/COMPOSITE_CONTEST_2026-11-24.md)
+[Decision and evidence](../../process/DECISIONS_HISTORY.md#t72).
 
 ### C1
 
-X correction / map post behind the theory (gate, map, robustness)
-
-**Closed 27 Nov 2026.** Chad deleted the post. No page depends on it: this page and `CORE.md` state the theory. Was: "Draft text needs Chad's approval of the exact words; nothing posted"
+[Decision and evidence](../../process/DECISIONS_HISTORY.md#c1).
 
 ### C3
 
-"Proposed law" label for the hypothesis sentence (now "The law of adaptive organization (hypothesis)"; CLAIM_MAP J3)
-
-**Closed 29 Nov 2026.** Kept as "The law of adaptive organization (hypothesis)". Was: "Awaiting Chad's decision"
+[Decision and evidence](../../process/DECISIONS_HISTORY.md#c3).
 
 ### C4
 
-Explainer video
-
-On hold (Chad)
+[Decision and evidence](../../process/DECISIONS_HISTORY.md#c4).
 
 ### C5
 
-EVOSIM
-
-Parked. EVO1 (W2) merged as `2c32ade`; it is not the live test
+[Decision and evidence](../../process/DECISIONS_HISTORY.md#c5).
 
 ### C6
 
-Branch cleanup: remote branches whose PRs were merged
-
-**Closed 29 Nov 2026.** The 55 merged branches were deleted; their names, head SHAs and PRs are kept in a backup manifest outside the repo, and every head stays reachable through its merged PR. List the branches left live with `git ls-remote --heads origin`. Was: "Branch deletion still needs Chad"
+[Decision and evidence](../../process/DECISIONS_HISTORY.md#c6).
 
 ### MV9-DECISION
 
 Proof of when a preregistration was locked. Plan: a free external timestamp that needs no account (OpenTimestamps). No OSF or Zenodo account is created. Without an external timestamp, no test reaches Tier 1.
 
-Plan set 30 Nov 2026; not yet tested here
+Plan set 30 Nov 2026; Ace owns the untested plan. Planning a timestamp is not an external lock or a Tier 1 result. The per-lock external-action rule in [FRAMEWORK, MV9](../../measurement/FRAMEWORK.md) still applies; no external action is requested.
 
 ### LOCK-V1.5
 
-Chad's call. Tag v1.5 when he chooses. With it: split THEORY.md into a short canonical file plus cited notes, rename THEORY §1 rows C1–C7, and sort the CLAIM_MAP notes (NARRATIVE §4; LOCK_AUDIT N3, N8).
+The historical v1.5 option bundled a tag with these changes: split THEORY.md into a short canonical file plus cited notes, rename THEORY §1 rows C1–C7, and sort the CLAIM_MAP notes (NARRATIVE §4; LOCK_AUDIT N3, N8).
 
-Awaiting Chad
+Not planned while THEORY.md stays locked. [Errata](../../process/THEORY_ERRATA.md) handle staleness; only Chad can change the lock. No action pending.
 
 ## How to check it
 
@@ -177,7 +165,7 @@ Run from the root of a clone with Python 3.13. The local checks do not require a
 1. **Install.** `pip install -r requirements.txt` installs the versions under which the checks pass. `pycddlib` is optional; without it the tests in `archive/physics-tabled/tools/test_conjecture_c_round12.py` skip.
 2. **Text and locks (about a minute).** `python3 tools/gate.py && python3 tools/verify_locks.py && python3 tools/check_consistency.py && python3 tools/facts.py --check && python3 tools/check_figures.py`. These check that `CORE.md:7` and `README.md:7` are the hypothesis sentence byte for byte, that every hash lock verifies and `THEORY.md` is unchanged, that each preregistration was committed before the results beside it, that statuses and counts match their sources, and that the registered figures reproduce from their scripts.
 3. **The tests behind stated claims.** `python3 -m pytest tools` (tens of minutes on one CPU). It includes the Lean build below, so without Lean one test fails.
-4. **The Lean proofs.** Install Lean with [elan](https://github.com/leanprover/elan); `formal/lean/lean-toolchain` pins `leanprover/lean4:v4.37.0-rc1`. `python3 -m pytest tools/test_lean.py` builds `formal/lean/` in a separate checkout at `/tmp/gtao-lean` (set `GTAO_LEAN_DIR` to move it; the Mathlib cache takes several GB), rejects `sorry`, `axiom` and similar tokens, and checks the axiom audit's declaration count against `formal/lean/AUDIT.json`. Without Lean it fails with "Lean NOT checked"; it never passes without building. Lean covers selected statements, not all the physics or the nesting theorems; see [CORE’s nesting scope](../../CORE.md#the-chain-co-adaptation-swarms-oversight-and-nesting) and the [formal scope of the design comparisons](../../theory/unified-2026-12-05/NOTE.md#6-reproduction-and-formal-scope). The existing mapping is in [`formal/lean/README.md`](../../formal/lean/README.md).
+4. **The Lean proofs.** Install Lean with [elan](https://github.com/leanprover/elan); `formal/lean/lean-toolchain` pins `leanprover/lean4:v4.37.0-rc1`. `python3 -m pytest tools/test_lean.py` builds `formal/lean/` in a separate checkout at `/tmp/gtao-lean` (set `GTAO_LEAN_DIR` to move it; the Mathlib cache takes several GB), rejects `sorry`, `axiom` and similar tokens, and checks the axiom audit's declaration count against `formal/lean/AUDIT.json`. Without Lean it fails with "Lean NOT checked"; it never passes without building. Lean covers selected statements, not all the physics or the nesting theorems; see [the nesting scope and open list](../../CORE.md#7-what-remains) and the [formal scope of the design comparisons](../../theory/unified-2026-12-05/NOTE.md#6-reproduction-and-formal-scope). The existing mapping is in [`formal/lean/README.md`](../../formal/lean/README.md).
 5. **The maintainer's gate.** `tools/premerge.sh --sha <SHA>` (or `tools/premerge.sh <PR>`) runs all of the above on a fresh clone at that commit, side by side, and is what a merge requires (`process/PROCESS.md` §4). It needs the GitHub CLI `gh` and network access for the clone.
 
 
@@ -187,7 +175,7 @@ Claim statuses and scope: [`measurement/CLAIM_MAP_v2.md`](../../measurement/CLAI
 
 ```
 THEORY.md         The v2.9 draft, frozen: proofs and claim index (§3 keeps the five-term sum)
-CORE.md           The cost and the argument in full, with every number (governs)
+CORE.md           The argument; numeric examples and sources are in its linked companion
 theory/           The heat, the designs the minimum gives, the checks, and the cases (theory/applications/)
 records/          Frozen runs, reviews and earlier figure views (derivation_map.png, face.png); never edited
 measurement/      One status per claim

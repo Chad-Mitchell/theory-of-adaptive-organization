@@ -45,7 +45,8 @@ def _init_repo(dest, n_merges=4):
     _git(dest, "config", "user.email", "test@example.com")
     os.makedirs(os.path.join(dest, "measurement"))
     os.makedirs(os.path.join(dest, "tools"))
-    shutil.copy(os.path.join(ROOT, "tools", "brief.py"), os.path.join(dest, "tools"))
+    for name in ("brief.py", "work_registers.py"):
+        shutil.copy(os.path.join(ROOT, "tools", name), os.path.join(dest, "tools"))
 
     def write(rel, body):
         path = os.path.join(dest, rel)
@@ -81,15 +82,19 @@ def _init_repo(dest, n_merges=4):
         textwrap.dedent("""\
         # Front page
 
+        ## Ranked gaps
+
         | ID | Item | State | Gate | Where |
         |---|---|---|---|---|
         | W1 | already shipped | **DONE.** Merged as `abc` | DONE | PR |
         | W2 | still open | in flight | needs reviewer | PR |
         | W3 | also open | notes | in progress | file |
 
+        ## Open, not ranked
+
         | ID | Item | Gate | Where |
         |---|---|---|---|
-        | H1 | leftover | needs Chad (deletion only) | GitHub |
+        | H1 | leftover | untested timestamp plan | GitHub |
         | H2 | finished | **DONE** in this PR | file |
         """),
     )
@@ -155,7 +160,7 @@ def test_brief_lists_merges_hypothesis_and_open_work(tmp_path):
     assert "strongly selected systems minimize the cost of judgment" in out
     assert "W2  needs reviewer" in out
     assert "W3  in progress" in out
-    assert "H1  needs Chad" in out
+    assert "H1  untested timestamp plan" in out
     assert "W1  " not in out.split("Open work")[1]  # DONE row omitted
     assert "H2  " not in out.split("Open work")[1]
 
@@ -176,13 +181,26 @@ def test_pr_number_covers_merge_handwritten_and_squash_subjects():
 
 def test_closed_and_done_rows_leave_open_work():
     text = textwrap.dedent("""\
+        ## Open, not ranked
+
         | ID | Item | State |
         |---|---|---|
-        | C1 | a post | **Closed 27 Nov 2026.** Chad deleted the post. |
-        | C2 | outreach | Draft kept outside the repo, unsent; needs Chad's go |
+        | X1 | prior action | **Closed 27 Nov 2026.** |
+        | X2 | timestamp | Plan; not tested |
         | C9 | x | DONE |
         | C10 | y | DONE-ish |
         | C11 | z | Open; closed-form count not required |
+
+        <!-- history:begin -->
+        | ID | Item | State |
+        |---|---|---|
+        | H1 | dated row | Open at the time |
+        <!-- history:end -->
+
+        ## Decision history
+        | ID | Item | State |
+        |---|---|---|
+        | H2 | old work | Open at the time |
         """)
     ids = [i for i, _ in brief.open_work_undone(text)]
-    assert ids == ["C2", "C10", "C11"]
+    assert ids == ["X2", "C10", "C11"]

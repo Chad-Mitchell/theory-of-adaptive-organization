@@ -20,6 +20,8 @@ import os
 import re
 import sys
 
+from work_registers import HIST_BLOCK, work_lines
+
 import gate  # one sentence: CORE.md:7 is gate.HYPOTHESIS_LINE; this is that line without the bold marks
 HYPOTHESIS = gate.HYPOTHESIS_LINE.strip("*")
 HYP_FILES = [
@@ -411,22 +413,14 @@ def check_direction(root):
 
 
 # ------------------------------------------------------------------ work rows have one home (README.md)
-WORK_SECTIONS = ("## Ranked gaps", "## Waiting on Chad", "## Open, not ranked")
-HIST_BLOCK = re.compile(r"<!-- history:begin.*?<!-- history:end -->", re.S)
-
-
 def work_ids(root):
-    """IDs of the README.md ranked-gaps, Waiting-on-Chad, and Open-not-ranked rows."""
+    """IDs in the README's ranked and unranked work registers, not dated decisions."""
     text = read(root, "README.md") if os.path.isfile(os.path.join(root, "README.md")) else ""
     ids = set()
-    for head in WORK_SECTIONS:
-        m = re.search("^" + re.escape(head) + r".*", text, re.M | re.S)
-        if not m:
-            continue
-        for line in m.group(0).split("\n## ", 1)[0].splitlines():
-            c = split_cells(line) if line.startswith("|") else []
-            if c and c[0] and c[0] not in ("ID",) and not set(c[0]) <= set("-: "):
-                ids.add(c[0].strip("*` "))
+    for line in work_lines(text):
+        cells = split_cells(line) if line.startswith("|") else []
+        if cells and cells[0] and cells[0] != "ID" and not set(cells[0]) <= set("-: "):
+            ids.add(cells[0].strip("*` "))
     return ids
 
 

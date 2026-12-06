@@ -405,3 +405,16 @@ theory/math-checks/objective_checks.py	archive/unreferenced/math-checks/objectiv
 theory/math-checks/run_all.sh	archive/unreferenced/math-checks/run_all.sh
 theory/math-checks/toy_reversal_check.out	archive/unreferenced/math-checks/toy_reversal_check.out
 theory/math-checks/toy_reversal_check.py	archive/unreferenced/math-checks/toy_reversal_check.py
+litmap/PRIOR_ART.md	measurement/PRIOR_ART.md
+litmap/verify/NOTES.md	archive/litmap/verify/NOTES.md
+litmap/verify/VERIFIED_DOIS.txt	archive/litmap/verify/VERIFIED_DOIS.txt
+litmap/verify/all.txt	archive/litmap/verify/all.txt
+litmap/verify/b3.txt	archive/litmap/verify/b3.txt
+litmap/verify/batch3.txt	archive/litmap/verify/batch3.txt
+litmap/verify/cr.py	archive/litmap/verify/cr.py
+litmap/verify/crossref.out	archive/litmap/verify/crossref.out
+litmap/verify/crossref2.out	archive/litmap/verify/crossref2.out
+litmap/verify/crossref3.out	archive/litmap/verify/crossref3.out
+litmap/verify/dois.txt	archive/litmap/verify/dois.txt
+litmap/verify/dois2.txt	archive/litmap/verify/dois2.txt
+litmap/verify/retry.txt	archive/litmap/verify/retry.txt
