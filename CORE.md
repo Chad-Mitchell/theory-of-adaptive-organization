@@ -117,7 +117,8 @@ Not shown yet (the open list of `theory/nesting-2026-11-28/NESTING.md` §10, `:1
 
 <a id="the-chain-co-adaptation-swarms-oversight-and-nesting"></a>
 <a id="where-this-is-going"></a>
-The [nesting and oversight notes](theory/unified-2026-12-05/COMPANION.md#nesting-and-oversight) separate the proved tree results from interpretations. The [tabled physics chain](theory/unified-2026-12-05/COMPANION.md#tabled-physics) distinguishes heat results, open steps and speculation.
+
+**The chain: co-adaptation, swarms, layers and nesting.** This is a map of pages that already exist. It states no new result. [Co-adaptation](theory/COADAPTATION.md) is the setting in which parts, or a part and a world that responds, shape one another's costs; two classes have a shown settling bound (CA1, CA5; PROVED-IN-CLASS). The [swarm rule](theory/swarm/SWARM_RULE.md) is a SYNTHESIS of class results already proved: a shared layer forms once enough parts face a common driver that pooling saves more than it costs (join at the pooling onset, CT14, `theory/swarm/SWARM_RULE.md:42`; that onset is PROVED-IN-CLASS, headline B2). The ant trail is the decentralized limit: where every signal is cheap and local, a trail deposited as a by-product of use means no central tracker pays (CT30, PROVED-IN-CLASS; that real ants implement it is the hypothesis; `THEORY.md:121`). [Layers and nesting](theory/nesting-2026-11-28/NESTING.md) tie the tree's depths together (PROVED-IN-CLASS; OPEN outside that class). [Oversight](archive/applications/AI_AGENT_OVERSIGHT_2026-11-23.md) and the [hall monitor](archive/applications/HALL_MONITOR_2026-11-28.md) are INTERPRETATIONS of the same rule. The full statements, numbers and review provenance are in the [companion](theory/unified-2026-12-05/COMPANION.md#swarm-incentives-and-applications). The [tabled physics chain](theory/unified-2026-12-05/COMPANION.md#tabled-physics) is a separate parked program (`README.md:48`).
 
 ## Status words
 
