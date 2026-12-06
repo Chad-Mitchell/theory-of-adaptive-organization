@@ -1,13 +1,13 @@
 # Preregistration: can a selected sign tracker attain the corrected floor neighborhood?
 
-**Status: draft for a future lock; not executed or scored.** Freeze this text, helper hashes and toy-only checks in a new theory folder; obtain the independent G1–G5 paper check and follow the launch order of `process/PREREG_GATE.md:13–32` before any scored computation. No peeking, pilot on scored inputs, change of threshold or reuse of the historical score.
+**Status: draft for a future lock.** The five θ=16 candidate population costs were inspected before lock and are exploratory ([review, §F1](../open-items-2026-12-05/reviews/XREVIEW.md)). The seeded selector has not run and its median is unscored. The θ=8 miss stands. Freeze this text, helper hashes and toy-only checks in a new theory folder; obtain the independent G1–G5 paper check and follow `process/PREREG_GATE.md:13–32` before running the selector. No further scored-input evaluations or tuning before lock.
 
 ## Gate
 
 | Field | Locked commitment proposed here |
 |---|---|
-| G1. Miss | At fresh θ=16 the primary median achieved cost minus the corrected floor must lie in **(0,0.030]** cost units. A larger median or nonpositive gap misses; invalid reference/implementation is unscorable. Finite training and discrete design selection can move the selected tracker outside this band. |
-| G2. Not an identity | The ideal model implies J*(θ)≥inf C. That is a CONSISTENCY_CHECK, not the test. The scored policy is selected from independent realized sign misses, not an oracle minimization. A finite sample can choose either a near-floor or an inferior design. No draws, grid search, or fresh-θ cost evaluation precedes the lock. |
+| G1. Miss | At θ=16 the primary median achieved cost minus the corrected floor must lie in **(0,0.030]** cost units. A larger median or nonpositive gap misses; invalid reference/implementation is unscorable. Finite training and discrete design selection can move the selected tracker outside this band. |
+| G2. Not an identity | J*(θ)≥inf C is a CONSISTENCY_CHECK. The pre-lock inspection found one of five θ=16 candidates in band; it did not select a policy. The median depends on which candidates the independent training draws select, not on the menu minimum. |
 | G3. Rival | Keep the old fixed fraction r=1/2 without learning. Its gap is 5−F₀+A(1/2)/16 >0.03361645, outside 0.030 even before its positive probe fee. A selected policy that behaves like this fixed design fails. Comparison resolution 10⁻⁸, smaller than the rival's ≥0.0036 separation. |
 | G4. Reach | Addresses the proposed floor comparison for CORE §7's J*(8) miss, in floor-priced AM, not measured bath heat or optimal biological learning. |
 | G5. Update | A hit licenses an achieved near-floor band for this specified finite selector only. On a miss, report the ideal, discrete-menu and selected costs separately: distinguish a bad oracle extrapolation, insufficient menu or selection noise. Do not widen the band or overwrite the old miss. |
@@ -16,7 +16,7 @@
 
 Keep AM-X/Y/H/S/C and the strict ruin event of `theory/acting_memory_checks/PREREG.md:21–59,62–74,78–96`. a=kT=1, w=B=16, εᵣ=1/20, α=(4−π)/(6π). For error fraction r∈(0,1], ψ(r)=asin(√r)/π, C(r)=(1−r)/r+16ψ(r), A(r)=2α(1−r)/r², J(r,θ)=C(r)+A(r)/θ. A single error loses at most B; the cap is unchanged. The reference F₀ is **inf C**, not 5: use the frozen published 4.966383544211 for scoring, with its rounding error ≤10⁻⁹ checked against a certified minimization. Retain the old 4.998066177768 at θ=8 as a historical miss against 5; do not score it a second time (`theory/ACTING_MEMORY_2026-11-22.md:104–110,136`).
 
-Before interpreting the primary result report, as separate diagnostics, continuous J*(θ)−F₀ and fixed-r rival gaps at θ=16,32,64. Lock the prospective oracle prediction 0<J*(θ)−F₀≤0.030 at **each** fresh grid point; report each point and the conjunction, not a new physics test. The sign of the lower gap is not evidence. Compute certified extrema by interval subdivision on [1/10,1] with absolute cost enclosure width <10⁻⁹: smaller r cannot minimize since its first heat term alone is ≥9 and blind costs 8. Also report the achievable menu minimum at θ=16. Future runner must not expose these values to the policy selector. No parameter tuning, extra θ or changed F₀.
+Before interpreting the primary result report, as separate diagnostics, continuous J*(θ)−F₀ and fixed-r rival gaps at θ=16,32,64. Compare each oracle gap with (0,0.030]; report each point and the conjunction, not a new physics test. The sign of the lower gap is not evidence. Compute certified extrema by interval subdivision on [1/10,1] with absolute cost enclosure width <10⁻⁹: smaller r cannot minimize since its first heat term alone is ≥9 and blind costs 8. Also report the achievable menu minimum at θ=16. Future runner must not expose these values to the policy selector. No parameter tuning, extra θ or changed F₀.
 
 ## Primary selector, independent realization and score
 

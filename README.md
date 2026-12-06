@@ -2,13 +2,13 @@
 
 *Chad Mitchell ([@torusflow](https://x.com/torusflow)). Public working draft, CC0.*
 
-**Viability is the boundary.** Survival admits designs; it does not rank the survivors. Inside that boundary, the hypothesis concerns the cost of judgment: what a system spends to act before it knows the outcome, plus what its mistakes cost. [What copying selects](theory/one-objective-2026-12-05/NOTE.md)
+**Viability is the boundary.** Survival admits designs; it does not rank the survivors. Judgment costs what a system spends to act before it knows the outcome, plus what its mistakes cost. [Viability and abundance](theory/one-objective-2026-12-05/NOTE.md)
 
 **The law of adaptive organization (hypothesis): strongly selected systems minimize the cost of judgment.**
 
-The [selection hypothesis](CORE.md#6-the-hypothesis-and-how-a-miss-is-read) is untested. The [floor](theory/universal-floor-2026-12-05/NOTE.md) is PROVED for finite decisions with bounded loss and a deadline: to beat its best choice without a scout’s report, a colony needs information. The task sets a lower bound in bits; the scouting technology prices their delivery.
+The [selection hypothesis](CORE.md#6-the-hypothesis-and-how-a-miss-is-read) is untested. The [floor](theory/universal-floor-2026-12-05/NOTE.md) is PROVED (in-model) for finite decisions with bounded loss and a deadline: beating the best policy with the same free cues but no paid report requires information. The task bounds the bits needed from below; the technology bounds delivery cost from below, not necessarily at a sharp or positive price per bit.
 
-The [structure theorem and its cases](CORE.md#structure) distinguish when work can split, when a shared record pays, and which hierarchy answers a joint task most cheaply. Think of local updates on an ant trail, a swarm pooling reports, and teams nested in a tree. These are class comparisons, not evidence that real colonies attain the minimum.
+The [structure theorem and its cases](CORE.md#structure) compare designs in worked models: local ant-trail updates can match a central tracker, pooling swarm reports pays when savings exceed upkeep and delivery costs, and the task and tariffs determine which tree answers an exact joint query most cheaply. These comparisons are not field evidence.
 
 [Records and physics](theory/oph-bridge-2026-12-05/NOTE.md) are the open frontier: can the cost of a prediction pick out **who read whose record**? The first [journal comparison](theory/oph-journal-order-2026-12-05/PREREG.md) is a draft, not run.
 
@@ -20,12 +20,12 @@ The [structure theorem and its cases](CORE.md#structure) distinguish when work c
 
 [Worked examples and credits](theory/unified-2026-12-05/COMPANION.md)
 
-1. **The cost is a priced sum.** *GENERAL.* [Representation](theory/README.md#priced-sum).
-2. **Memory costs heat.** *GENERAL.* [Heat bound](theory/README.md#heat).
-3. **Higher stakes buy more judgment.** *GENERAL.* [Stake comparison](theory/README.md#stakes).
-4. **A boundary can be enough.** *GENERAL; WORKED-CLASS-ONLY.* [Screening](theory/README.md#screen).
-5. **Convex payoffs gain from shocks, and caps can reverse it.** *GENERAL.* [Cap reversal](theory/README.md#shocks).
-6. **Zero-gain control drops out.** *GENERAL.* [Control identity](theory/README.md#control).
+1. **The cost is a priced sum.** *GENERAL.* Under the representation axioms, on specified coordinates. [Representation](theory/README.md#priced-sum).
+2. **Memory costs heat.** *GENERAL.* The steady-state heat bound is on net learning, not on holding a record. [Heat bound](theory/README.md#heat).
+3. **Higher stakes buy more judgment.** *GENERAL.* Spend does not fall on a fixed menu with a slack or absent ruin cap. [Stake comparison](theory/README.md#stakes).
+4. **A boundary can be enough.** *GENERAL; WORKED-CLASS-ONLY.* For exterior tasks screened by the boundary. [Screening](theory/README.md#screen).
+5. **Convex payoffs gain from shocks, and caps can reverse it.** *GENERAL.* Before the cap, a mean-preserving spread cannot lower expected payoff but can leave it unchanged. [Cap reversal](theory/README.md#shocks).
+6. **Zero-gain control drops out.** *GENERAL.* For well-posed dynamics with control entering only through additive drift. [Control identity](theory/README.md#control).
 
 ## What the minimum buys
 

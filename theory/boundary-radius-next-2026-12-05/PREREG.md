@@ -7,7 +7,7 @@
 | Field | Locked commitment proposed here |
 |---|---|
 | G1. Miss | Primary prediction: integer radius pair **(2,3)**, not (2,2), on the 121-site path at times 1 and 4. Any other pair misses, even if the smooth ratio hits. Moderate miss risk: rounding a crossing near a bin edge can change the second integer by one. |
-| G2. Not an identity | The walk's second moment is 2t; it does not determine the 5% *conditional* variance shell. A fourfold horizon and a finite-path Schur complement set the crossing. No new radii or profiles have been evaluated for this draft. The 61-site follow-up at the original times already ran. |
+| G2. Not an identity | The infinite-path walk has second moment 2t; that identity does not determine the finite-path 5% conditional variance shell. The crossing depends on a finite-path Schur complement at each horizon. No new radii or profiles have been evaluated for this draft. The 61-site follow-up at the original times already ran. |
 | G3. Rival | A plateau extrapolation predicts (2,2); a ballistic smooth width predicts a ratio 4 rather than 2 (extrapolating the previous smooth time-1 crossing to the nearest enclosing site gives 6 at time 4). Primary resolution is one site; the secondary ratio has independent fixed bands below. |
 | G4. Reach | Model check of the integer-scaling reading at CORE §7 and T44, not a test of the exact screening/heat theorem or of a measured physical field. |
 | G5. Update | A primary hit supports a finite-bin explanation that transfers to this longer horizon, not a universal exponent. A miss retains the open integer-radius question and rules out that specific transferred bin prediction; diagnose tails versus bin edges from this run only after scoring. |
