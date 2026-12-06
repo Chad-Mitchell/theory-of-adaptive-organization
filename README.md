@@ -45,7 +45,7 @@ The [structure theorem and its cases](CORE.md#structure) compare designs in work
 
 ## What remains
 
-**Direction (Chad, 5 December 2026):** reopen only the thread from records to the order of who read whose records. First test: [previous-version vs current-version journals](theory/oph-journal-order-2026-12-05/PREREG.md) (draft, not run). The rest of [tabled physics](archive/physics-tabled/) stays archived; real-data work stays parked. This is the only ranked list.
+**Direction (decided by Ace and astra at Chad's request, 5 December 2026):** reopen only the thread from records to the order of who read whose records. First test: [previous-version vs current-version journals](theory/oph-journal-order-2026-12-05/PREREG.md) (draft, not run). The rest of [tabled physics](archive/physics-tabled/) stays archived; real-data work stays parked. This is the only ranked list.
 
 ## Ranked gaps
 
