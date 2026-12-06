@@ -275,14 +275,15 @@ def test_direction_line_missing_from_readme_fails():
 # ---------------------------------------------------------------- work rows have one home (Ace 2d)
 def test_work_ids_come_from_readme():
     ids = cc.work_ids(ROOT)
-    assert {"BICAUSAL", "DATA-ONE", "T72", "LOCK-V1.5"} <= ids
+    assert {"BICAUSAL", "DATA-ONE", "MV9-DECISION", "LOCK-V1.5"} <= ids
+    assert ids.isdisjoint({"T72", "C1", "C3", "C4", "C5", "C6"})
 
 
 def test_work_row_copied_to_another_page_fails():
-    plants = [("process/PROCESS.md", "| T72 | A copied work row | open |\n"),
+    plants = [("process/PROCESS.md", "| LOCK-V1.5 | A copied work row | open |\n"),
               ("archive/physics-tabled/PHYSICS_CHAIN_2026-11-23.md", "1. **BICAUSAL** first.\n"),
               ("CORE.md", "| BICAUSAL | 2 | math |\n"),
-              ("measurement/FRAMEWORK.md", "2. MV9-DECISION: needs Chad.\n")]
+              ("measurement/FRAMEWORK.md", "2. MV9-DECISION: external timestamp plan.\n")]
     for rel, line in plants:
         root = copy_tree()
         try:
@@ -338,7 +339,7 @@ def test_work_id_in_prose_or_history_passes():
     root = copy_tree()
     try:
         with open(os.path.join(root, "process/PROCESS.md"), "a", encoding="utf-8") as fh:
-            fh.write("\n\nT72 is open work (see README.md).\n\n<!-- history:begin -->\n| T72 | old row |\n<!-- history:end -->\n")
+            fh.write("\n\nT13 is open work (see README.md).\n\n<!-- history:begin -->\n| T13 | old row |\n<!-- history:end -->\n")
         assert "work rows" not in fails_of(root)
     finally:
         shutil.rmtree(root)

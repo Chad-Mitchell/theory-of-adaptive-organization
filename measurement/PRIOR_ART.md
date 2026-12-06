@@ -1,6 +1,6 @@
 # PRIOR_ART: closest prior work for each GTAO component, and what GTAO adds
 
-Sat 2026-11-14 ET. **Not independently reviewed.** Full citations and DOIs are in `LITMAP.md`; every DOI was resolved this pass.
+Sat 2026-11-14 ET. **Not independently reviewed.** This is the maintained credit and novelty reference for this dated search, not evidence that an idea is new. The [literature map](../archive/litmap/LITMAP.md) and [verification record](../archive/litmap/verify/NOTES.md) document what was checked; every DOI was resolved in that pass.
 
 **How to read these readings.**
 - **"Adds" means: not found in this sweep.** It does not mean proven new. A sweep of this breadth cannot rule out an obscure precursor.

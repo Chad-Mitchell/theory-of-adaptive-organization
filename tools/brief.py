@@ -11,6 +11,8 @@ from __future__ import annotations
 
 import os
 import re
+
+from work_registers import work_lines
 import shutil
 import subprocess
 import sys
@@ -255,14 +257,14 @@ def claim_map_tally(text):
 
 
 def is_done_gate(gate):
-    """DONE, or a "Waiting on Chad" State that begins with "Closed" (C1, C3, C6, T72)."""
+    """A leading DONE or Closed marks completion; words later in a state do not."""
     s = re.sub(r"[*_`]", "", gate or "").strip()
     return bool(re.match(r"^(DONE(?!-)|Closed)(\b|$)", s))
 
 
 def open_work_undone(text):
-    """Rows whose Gate (or State, if there is no Gate column) is not DONE."""
-    lines = text.splitlines()
+    """Unfinished rows in the ranked and unranked registers, not decision history."""
+    lines = list(work_lines(text))
     i, rows = 0, []
     while i < len(lines):
         cells = split_cells(lines[i]) if lines[i].startswith("|") else []

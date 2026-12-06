@@ -86,3 +86,7 @@ Five records that no lock file covers had raw local `/workspace` paths replaced 
 - `records/notes/rnd-2026-11-26/MANIFEST.md:3`, `:8-10`, `:23` and `records/notes/rnd-2026-11-26-late/MANIFEST.md:3`, `:41`, the source folders of the snapshot. These MANIFEST files are not listed in their `SHA256SUMS`.
 
 The miss row is `ERRATA-SCRUB-1` in `process/FAILURES.md`.
+
+## Reading older front-page line references
+
+A dated note cites the version it was written against. For the 5 December universal-floor proof, read opening-page references on [the pre-merge CORE](https://github.com/Chad-Mitchell/theory-of-adaptive-organization/blob/c8bc60e/CORE.md) or [README](https://github.com/Chad-Mitchell/theory-of-adaptive-organization/blob/c8bc60e/README.md). The unified map explicitly names its base, `26c68a1`. For line references to the unified pages before the prune, use [CORE at ae83f9c](https://github.com/Chad-Mitchell/theory-of-adaptive-organization/blob/ae83f9c/CORE.md) or [README at ae83f9c](https://github.com/Chad-Mitchell/theory-of-adaptive-organization/blob/ae83f9c/README.md). For current claims follow the [theory index](../theory/README.md), [worked companion](../theory/unified-2026-12-05/COMPANION.md) and [claim ledger](../measurement/CLAIM_MAP_v2.md). Frozen records that cite an old file path resolve through [the move map](../archive/MOVES.tsv).

@@ -1,10 +1,10 @@
 # THEORY.md errata (the file is frozen and is not edited)
 
-*Wednesday 2 December 2026 (America/New_York). `THEORY.md` is a frozen archive: `tools/verify_locks.py` fails if its blob changes (`process/LOCKED_BLOBS.txt`), and a change to the frozen row needs Chad's decision (README ranked row LOCK-V1.5). This page records, beside it and without editing it, what is stale in it. It changes no claim, status or proof.*
+*Wednesday 2 December 2026 (America/New_York). `THEORY.md` is a frozen archive: `tools/verify_locks.py` fails if its blob changes (`process/LOCKED_BLOBS.txt`), and only Chad can authorize a change to the frozen row; none is planned ([LOCK-V1.5, unranked register](../README.md#open-not-ranked)). This page records, beside it and without editing it, what is stale in it. It changes no claim, status or proof.*
 
 ## 1. Which file governs
 
-`THEORY.md:3` says "This file is the one canonical statement of the theory; where anything else in the repository disagrees, this file governs." That sentence is stale (v2.4 wording). **`CORE.md` governs the cost and the argument, and the headline ledger in `measurement/CLAIM_MAP_v2.md` governs statuses** (`CORE.md:15`; `README.md` "Where to read"; `process/FAILURES.md` row `T40-STALE-1`, 27 November 2026: "CORE governs the cost, the heat display is adopted, THEORY.md is a frozen archive"). Where `THEORY.md` and `CORE.md` disagree, read `CORE.md`; the main case is §3, which still prints the five-term sum (`CORE.md:15`, §1). The line 3 pointer "`measurement/CLAIM_MAP_v2.md` (v2.89)" is also a version as of freeze; the ledger is live.
+`THEORY.md:3` says "This file is the one canonical statement of the theory; where anything else in the repository disagrees, this file governs." That sentence is stale (v2.4 wording). **`CORE.md` governs the cost and the argument, and the headline ledger in `measurement/CLAIM_MAP_v2.md` governs statuses** (`CORE.md:15`; the [theory index](../theory/README.md); `process/FAILURES.md` row `T40-STALE-1`, 27 November 2026: "CORE governs the cost, the heat display is adopted, THEORY.md is a frozen archive"). Where `THEORY.md` and `CORE.md` disagree, read `CORE.md`; the main case is §3, which still prints the five-term sum (`CORE.md:15`, §1). The line 3 pointer "`measurement/CLAIM_MAP_v2.md` (v2.89)" is also a version as of freeze; the ledger is live.
 
 ## 2. A clause the ledger marks false
 

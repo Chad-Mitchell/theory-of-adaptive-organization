@@ -20,7 +20,7 @@ ax.scatter([1.1, 1.65], [1.65, 2.85], s=260, facecolors="white", edgecolors="#33
 ax.text(1.05, 3.55, "Task minimum", fontsize=22, ha="left", va="center")
 ax.text(2.06, 3.0, "Read\ntechnology", color="#1f4e9c", fontsize=21, ha="left", va="center", fontweight="bold")
 ax.text(2.06, 1.95, "Ideal\nreset", color="#c0392b", fontsize=21, ha="left", va="center", fontweight="bold")
-ax.text(0.5, 2.3, "Too few bits:\ncannot\nbeat blind", fontsize=17, ha="center", va="center", color="#333333", bbox=dict(facecolor="white", edgecolor="none", pad=3))
+ax.text(0.5, 2.3, "Zero error\nunreachable", fontsize=17, ha="center", va="center", color="#333333", bbox=dict(facecolor="white", edgecolor="none", pad=3))
 ax.text(1.03, 2.45, "illustrative\nsystems", fontsize=16, ha="left", va="center", color="#333333")
 ax.annotate("", xy=(1.11, 1.75), xytext=(1.15, 2.25), arrowprops=dict(arrowstyle="-", color="#555555", lw=1.5))
 ax.annotate("", xy=(1.59, 2.83), xytext=(1.45, 2.62), arrowprops=dict(arrowstyle="-", color="#555555", lw=1.5))

@@ -1,6 +1,6 @@
 # THREATS: what could sink, shrink, or embarrass GTAO
 
-Sat 2026-11-14 ET. These are ranked by danger. Citations and DOIs are in `LITMAP.md` and `PRIOR_ART.md`. Items marked *(my reading)* are my analysis, not a published result.
+Sat 2026-11-14 ET. These are ranked by danger. Citations and DOIs are in [the dated survey](LITMAP.md) and [the maintained prior-art page](../../measurement/PRIOR_ART.md). Items marked *(my reading)* are my analysis, not a published result.
 
 ## A. Prior-art threats (novelty)
 
