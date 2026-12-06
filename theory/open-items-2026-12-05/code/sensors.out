@@ -1,0 +1,2 @@
+coverage greedy [0] 5/2 optimum [1, 2] 3
+log-loss bits 4 fee 6/5 optimum [0, 2] entropy count bound 3

@@ -81,3 +81,5 @@ public import GTAO.Universal.Transport
 public import GTAO.Universal.TwoBitPrice
 public import GTAO.Synthesis.Design
 public import GTAO.Synthesis.Onset
+public import GTAO.Synthesis2.Structure
+public import GTAO.Synthesis2.UnknownTasks

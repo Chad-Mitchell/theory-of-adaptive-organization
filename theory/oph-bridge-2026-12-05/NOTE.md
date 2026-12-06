@@ -1,0 +1,19 @@
+# Observer Patch Holography: who read whose record?
+
+**OPEN.** Given a prediction to make, a deadline and independently priced reads, does minimizing the cost of judgment select the order of who read whose records? This is the one reopened [physics question](../../README.md#what-remains).
+
+## Related work: constructing an order
+
+In [Observer Patch Holography](https://github.com/FloatingPragma/observer-patch-holography), each observer starts with its own tagged reading. To make journal version v it takes its neighbors’ entries from version v−1 (or their sealed catalogues), keeps each newly reached origin and credits the lowest eligible gateway slot. The version thus counts hops on the enrolled graph, not elapsed time. The order comes from actual consumption: a supplier’s written version and value must have been read. Equal values, catalogue differences and timestamps alone are not read-from edges.
+
+For fixed preparation, enrollment and slot order, this rule gives the same journal entries, suppliers, supplier versions and seal at each observer across completed schedules. A current-version lookup can keep the same terminal catalogue but change the interim record. In [*An Executable Observer for Observer Patch Holography*](https://github.com/FloatingPragma/observer-patch-holography/blob/main/paper/executable_observer_construction.pdf) (r2077, §6, “The premise that makes the history unique”), observer 0 on the 320-observer sphere has **4 readings under ascending priority and 317 under descending priority, both for the current-version variant**, at its first comparison. These are the authors’ reported simulations, not a new test. [Source checks and review](reviews/XREVIEW.md)
+
+The [earlier record-order note](../../records/notes/rnd-2026-11-26/stepback/C4_RECORD_ORDER.md) also distinguishes dependencies on a supplied graph from a geometry derived from cost. OPH supplies a journal rule and a carrier; neither the rule nor a charge for using its gateways follows from agreement.
+
+## What least cost does and does not identify
+
+**PROVED (in-model).** On a six-observer ring give each observer one independent label with probabilities (1,5,1)/7. Allow only value-independent, addressed copies from a neighbor’s preceding version, at one token per word per hop (including repeats); no coding, broadcast or informative timing. After three versions, a uniformly drawn receiver predicts the label of a uniformly drawn *other* origin. Charge 210 tokens per error; setup and local bookkeeping cost zero and ruin is impossible. Delivering k distinct remote receiver–origin pairs costs at least k. Each missing pair has error 2/7, so expected cost for a fixed routing schedule is at least k + 210(2/7)(30−k)/30 = 60−k. Delivering every pair once attains 30 with no error.
+
+**Unique credited order — FAILS in this class.** At the third version either neighbor can supply the antipodal word. Independent tie choices at the six receivers give 64 labeled supplier histories, all at the minimum of 30; not all are relabelings (their cover outdegrees differ). They agree on entries, values and the subsequent seal. OPH is a minimizer; buying every required value does not select its credited parents. [Ring calculation](code/journal_bridge.py)
+
+**OPEN — first comparison.** On the native journals, compare previous-version reads with current-version reads at observer 0’s first comparison, under the same dispatch priority, deadline, task and meter. Does a cheaper feasible rival exist? If costs tie, do the minimizing histories name different suppliers? A tie can defeat uniqueness of the order without distinguishing any physical observable. [Draft preregistration — not run](../oph-journal-order-2026-12-05/PREREG.md). Neither cost nor this comparison derives the carrier, a clock, heat, or spacetime.
