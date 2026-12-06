@@ -12,7 +12,7 @@ Inside that boundary, what might selection price? Judgment is acting on a model 
 
 The [floor](#3-the-floor-class-by-class) bounds the information a decision needs. In the [worked models](#structure), local records can match a central tracker, sharing pays when its savings exceed upkeep and delivery costs, and an exact joint task can favor one tree over another. Whether selection reaches such a design is a separate [test](#6-the-hypothesis-and-how-a-miss-is-read).
 
-[`THEORY.md`](THEORY.md) is frozen; the physical cost display in §1 is the adopted one (T40, resolved). Where the texts differ, CORE governs the cost and argument; the [headline ledger](measurement/CLAIM_MAP_v2.md) governs statuses. [Errata](process/THEORY_ERRATA.md)
+[`THEORY.md`](THEORY.md) (v2.9 draft, frozen 27 November 2026) keeps its proofs and five-term display; the physical cost display in §1 is the adopted one (T40, resolved). Where the texts differ, CORE governs the cost and argument; the [headline ledger](measurement/CLAIM_MAP_v2.md) governs statuses. [Errata](process/THEORY_ERRATA.md)
 
 ## 1. The cost
 
