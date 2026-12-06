@@ -1,0 +1,5 @@
+central vs separate, 3 stages: {(0, 0): '17/8', (0, 1): '29/8', (1, 0): '27/8', (1, 1): '39/8'}
+independent: 4,3,2 vs shared 3/2; common source: 1 vs 2; parity bills: 1/2 5/8 5/8 1/4 ; row counts 2,4
+layer switch A -> BC; unsafe pair 7/16; optimal safe installs 1; tie regret 2/7 ; marked TV 7/25
+binary topologies: 15 unique cheapest pairing 01/23: 6 cross pairing 02/13: 8
+rare query: positive/zero query widths 1/0; blind error 1/2000

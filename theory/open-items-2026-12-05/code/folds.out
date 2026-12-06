@@ -1,0 +1,6 @@
+gamma=32 TV=0.07043199 scaled=0.3984235
+gamma=128 TV=0.03525042 scaled=0.3988130
+gamma=512 TV=0.01762958 scaled=0.3989118
+gamma=2048 TV=0.00881492 scaled=0.3989179
+two equal wells, TV= 1/6
+two-update TV coefficient 49/90 upper bound 224/225

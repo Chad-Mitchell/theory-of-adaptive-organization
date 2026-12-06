@@ -1,0 +1,2 @@
+H1: actual/blind/oracle-blind errors 1/4, 1/2, 0; paid MI = binary KL = 0.188721876 bits; XOR hidden/revealed 1/2, 0
+H2: exact reusable rows 8; all 8 caches compared: A-only 7, rebuild 8, full record 9
