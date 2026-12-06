@@ -1,0 +1,6 @@
+Task/distractor: separate lower bill = 1; attainable optimum = 3
+Parity Bayes errors: 0.5 0.5 0.5 0.0
+Precommitted noisy reads, total bills: 0.5 0.11 0.12 0.058
+Repair: bill with diagnostic before fee 0.098; maximum fee 0.102
+Two-stage interface: TV = ruin shift = 0.28; sum bound = 0.30
+Sequential qubit read: D=0.275000; loss KL=0.151452 <= transcript I=0.192040 <= Holevo=0.600876 bits

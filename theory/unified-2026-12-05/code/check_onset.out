@@ -1,0 +1,7 @@
+Parity, strict gain at stakes 3.9/4/4.1: no/no/yes
+Nonconvex example, stake 3: a small experiment loses; the full one wins
+CT4 (a=.5, variance=2, unit stake), first-bit value: 0.6931471
+Telegraph w=0.0001: heat/gain=5e-05 < stake; strict improvement
+Telegraph w=0.01: heat/gain=0.0050000026 < stake; strict improvement
+Telegraph w=0.1: heat/gain=0.0500026044 < stake; strict improvement
+Competing blind baselines at stakes 1/2/8: no/yes/no
