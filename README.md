@@ -2,7 +2,7 @@
 
 *Chad Mitchell ([@torusflow](https://x.com/torusflow)). Public working draft, CC0.*
 
-**Viability is the boundary.** Survival admits designs; it does not rank the survivors. Judgment costs what a system spends to act before it knows the outcome, plus what its mistakes cost. [Viability and abundance](theory/one-objective-2026-12-05/NOTE.md)
+**Viability is the boundary.** Survival admits designs; it does not rank the survivors. Inside it, the cost of judgment is what a system spends to act before it knows the outcome, plus what its mistakes cost. [Viability and abundance](theory/one-objective-2026-12-05/NOTE.md)
 
 **The law of adaptive organization (hypothesis): strongly selected systems minimize the cost of judgment.**
 
