@@ -8,7 +8,7 @@ These are dated dispositions, not a work queue. The [live registers](../README.m
 
 ### C1
 
-**Closed 27 November 2026.** The correction and map were withdrawn by the author. The argument, its test and its robustness qualifications stand in the repository; no external text is needed. [Dated record](https://github.com/Chad-Mitchell/theory-of-adaptive-organization/blob/ae83f9c/theory/unified-2026-12-05/READING_NOTES.md#c1).
+**Closed 27 November 2026.** The correction and map were withdrawn by the author. The argument, its test and its robustness qualifications stand in the repository; no external text is needed. Was: "Draft text needs Chad's approval of the exact words; nothing posted." [Dated record](https://github.com/Chad-Mitchell/theory-of-adaptive-organization/blob/ae83f9c/theory/unified-2026-12-05/READING_NOTES.md#c1).
 
 ### C3
 
@@ -24,8 +24,8 @@ These are dated dispositions, not a work queue. The [live registers](../README.m
 
 ### C6
 
-**Closed 29 November 2026.** The 55 merged branches were removed. The off-repo backup manifest records names, head SHAs and pull requests; each head is reachable through its merged pull request. The [dated cleanup record](https://github.com/Chad-Mitchell/theory-of-adaptive-organization/blob/ae83f9c/theory/unified-2026-12-05/READING_NOTES.md#c6) also gives the command for listing surviving remote branches.
+**Closed 29 November 2026.** The 55 merged branches were removed. The off-repo backup manifest records names, head SHAs and pull requests; each head is reachable through its merged pull request. The [dated cleanup record](https://github.com/Chad-Mitchell/theory-of-adaptive-organization/blob/ae83f9c/theory/unified-2026-12-05/READING_NOTES.md#c6) also gives the command for listing surviving remote branches: `git ls-remote --heads origin`. Was: "Branch deletion still needs Chad."
 
 ### T40: why the frozen draft points here
 
-**Display decision, 27 November 2026.** The physical cost display in [CORE §1](../CORE.md#1-the-cost) governs; the five-term sum in the frozen draft is not silently re-derived. Its old link to a decision queue predates this disposition. The [erratum](THEORY_ERRATA.md#1-which-file-governs), ledger row T40, and process record `THEORY-FROZEN` distinguish adoption of the display from the historical request for an intuition check. There is no action pending.
+**Display decision, 27 November 2026.** The physical cost display in [CORE §1](../CORE.md#1-the-cost) governs; the five-term sum in the frozen draft is not silently re-derived. Its old link to a decision queue predates this disposition. The [erratum](THEORY_ERRATA.md#1-which-file-governs), ledger row T40, and process record `THEORY-FROZEN` distinguish adoption of the display from the request for Chad's intuition check, which `THEORY-FROZEN` recorded as pending. On 5 December 2026 Chad said no decision waits on him, so that check is not a gate; the display adoption needs no further edit.

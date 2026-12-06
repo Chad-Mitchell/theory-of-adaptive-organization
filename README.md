@@ -51,14 +51,14 @@ The selection hypothesis is untested. Can a reachable design do as well for less
 
 | ID | rank | tag | gap | work order |
 |---|---|---|---|---|
-| BICAUSAL | parked | math | No general two-way heat/response/capacity result. | [Details](theory/unified-2026-12-05/READING_NOTES.md#bicausal) Restart: a change to the 30 Nov physics direction; decider: Chad (standing hold). |
-| DATA-ONE | parked | data | One qualified field test. | [Details](theory/unified-2026-12-05/READING_NOTES.md#data-one) Restart: owner reopens the data program under its qualification gate; decider: Chad (standing hold, 30 Nov). |
-| RS-SCREEN | parked | data | No candidate passed the screen. | [Details](theory/unified-2026-12-05/READING_NOTES.md#rs-screen) Restart: owner reopens the data program under its qualification gate; decider: Chad (standing hold, 30 Nov). |
+| BICAUSAL | parked | math | No general two-way heat/response/capacity result. | [Details](theory/unified-2026-12-05/READING_NOTES.md#bicausal) Restart: Chad's word (physics tabled 30 Nov 2026, Direction line above); decider: Chad (standing hold, no action pending). |
+| DATA-ONE | parked | data | One qualified field test. | [Details](theory/unified-2026-12-05/READING_NOTES.md#data-one) Restart: Chad's sign-off; decider: Chad (standing hold, no action pending). |
+| RS-SCREEN | parked | data | No candidate passed the screen. | [Details](theory/unified-2026-12-05/READING_NOTES.md#rs-screen) Restart: Chad's sign-off; decider: Chad (standing hold, no action pending). |
 | CL11 | 4 | math | Drift-intensity control, not additive feedback. | [Details](theory/unified-2026-12-05/READING_NOTES.md#cl11) |
 | CX2-SETTLE | 5 | math | Settling beyond proved coupling classes. | [Details](theory/unified-2026-12-05/READING_NOTES.md#cx2-settle) |
-| SENSOR-BOUND | parked | math | Which finite-speed sensors pay a premium, and how much? | [Details](theory/unified-2026-12-05/READING_NOTES.md#sensor-bound) Restart: a change to the 30 Nov physics direction; decider: Chad (standing hold). |
-| SENSOR-NU | parked | math | Least heat at finite noise refresh. | [Details](theory/unified-2026-12-05/READING_NOTES.md#sensor-nu) Restart: a change to the 30 Nov physics direction; decider: Chad (standing hold). |
-| SENSOR-TIMING | parked | math | Large memory limit for a count sensor. | [Details](theory/unified-2026-12-05/READING_NOTES.md#sensor-timing) Restart: a change to the 30 Nov physics direction; decider: Chad (standing hold). |
+| SENSOR-BOUND | parked | math | Which finite-speed sensors pay a premium, and how much? | [Details](theory/unified-2026-12-05/READING_NOTES.md#sensor-bound) Restart: Chad's word (physics tabled 30 Nov 2026, Direction line above); decider: Chad (standing hold, no action pending). |
+| SENSOR-NU | parked | math | Least heat at finite noise refresh. | [Details](theory/unified-2026-12-05/READING_NOTES.md#sensor-nu) Restart: Chad's word (physics tabled 30 Nov 2026, Direction line above); decider: Chad (standing hold, no action pending). |
+| SENSOR-TIMING | parked | math | Large memory limit for a count sensor. | [Details](theory/unified-2026-12-05/READING_NOTES.md#sensor-timing) Restart: Chad's word (physics tabled 30 Nov 2026, Direction line above); decider: Chad (standing hold, no action pending). |
 
 ## Open, not ranked
 

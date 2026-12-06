@@ -63,7 +63,7 @@ Every new test write-up, `DEVIATIONS.md`, or process-miss log records each predi
 
 The gate reads files and git order, never the wording of a process record, and it needs no network after the clone. Nothing else blocks a merge: process records (gate reads, FAILURES rows, review notes) are written because they help, and a missing one is a process miss to log, not a reason to keep a true result off `main`. Live state (open PRs, reviews, heads) is read with `tools/brief.py`.
 
-**Parked work (25 November 2026).** A row tagged `data` in the `README.md` ranked table stays `parked` until its restart condition is met. Each parked row names a restart condition and a decider. DATA-ONE and RS-SCREEN remain parked under the 30 November direction. No restart is requested; the conditions and authority are in the [ranked register](../README.md#ranked-gaps).
+**Parked work (25 November 2026).** A row tagged `data` in the `README.md` ranked table stays `parked` until its restart condition is met. Each parked row names a restart condition and a decider. DATA-ONE and RS-SCREEN remain parked under the 30 November direction. Restart: Chad's sign-off; decider: Chad. No restart is requested ([ranked register](../README.md#ranked-gaps)).
 
 **Rule (24 November 2026):** every process miss gets an entry in [`process/FAILURES.md`](FAILURES.md), logged with `python3 tools/miss.py`, which refuses a row with no root cause and sends a model or measurement/code miss to that test's `DEVIATIONS.md`.
 
