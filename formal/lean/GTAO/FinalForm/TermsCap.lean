@@ -55,7 +55,7 @@ theorem finite_cap_support {I : Type*} [Fintype I] [Nonempty I]
     linarith
 
 /-- A row certificate prices every lottery on the rows, including mixtures
-which have positive weight on individually unsafe implementations. -/
+which have positive weight on individually cap-violating implementations. -/
 theorem mixed_cap_support {I : Type*} [Fintype I] (r J q : I → ℝ)
     (cap V price : ℝ) (hq : ∀ i, 0 ≤ q i) (mass : ∑ i, q i = 1)
     (rows : ∀ i, V ≤ J i + price*(r i-cap)) :
