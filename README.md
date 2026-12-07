@@ -76,7 +76,7 @@ Start with [the two theorems and their cases](theory/final-form-2026-12-07/NOTE.
 
 | ID | Item | State | Note |
 |---|---|---|---|
-| T11 | Drifting worlds | PROVED-IN-CLASS: design under hidden regimes; negative reserve drift on an invariant component forces a hit there. Certain ruin from a negative overall mean FAILS. General sharp distortion and physical stock costs remain OPEN. | [Conditions and counterexample](theory/final-form-2026-12-07/ITEM_03_dynamic.md#t11-what-carries-over-and-what-fails) |
+| T11 | Drifting worlds | PROVED-IN-CLASS: design under hidden regimes; negative reserve drift on an invariant component forces a hit there. Certain ruin from a negative overall mean FAILS. General sharp distortion and physical stock costs remain OPEN. | [Conditions and counterexample](theory/final-form-2026-12-07/ITEM_03_dynamic.md#t11-open-what-carries-over-and-what-fails) |
 | T13 | Robust layers and diversity | Open | [Details](theory/unified-2026-12-05/READING_NOTES.md#t13) |
 | T14 | Does stress strengthen a system? | Open | [Details](theory/unified-2026-12-05/READING_NOTES.md#t14) |
 | T18 | Predictive rhythm count | Open, but deprioritized; a closed-form count is not required for the hypothesis | [Details](theory/unified-2026-12-05/READING_NOTES.md#t18) |
