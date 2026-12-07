@@ -1,0 +1,3 @@
+activation mixed difference=-1; diagonal-only price fits include [('0', '1'), ('1/4', '3/4'), ('1/2', '1/2'), ('3/4', '1/4'), ('1', '0')]
+cap=1/2: pure=3/2, mixed=1, supporting price=2, penalized endpoints=2,2
+one-cap supporting bounds agree with exact vertex minima: 320 finite programs

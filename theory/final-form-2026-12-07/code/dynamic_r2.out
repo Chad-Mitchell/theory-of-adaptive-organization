@@ -1,0 +1,6 @@
+T11: entropy-power floor=3.747189 > income=2; mean increment=-1445/6; eventual ruin=1/2
+UFR: opposite kicks cost 2 in squared steps, 0 in final displacement; inaction interval=[3/8,3/4]; non-band reset decisions=[False, True, False]
+age-only example: p=1/4, fee=3/8, period=2, rate=5/16, never=1/2
+CL11: s=1 Qx=0 Qm=1/2 loss=3/2 fee=0 J=2
+CL11: s=1/2 Qx=0 Qm=1/3 loss=4/3 fee=1/10 J=53/30
+simultaneous response orbit: [(0, 1), (1, 0), (0, 1)]

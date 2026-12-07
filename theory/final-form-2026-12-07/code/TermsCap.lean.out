@@ -1,0 +1,3 @@
+'GTAO.FinalForm.typed_path_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTAO.FinalForm.finite_cap_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTAO.FinalForm.mixed_cap_support' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,6 +1,18 @@
 # Theory: results and where to find them
 
-Start with [CORE](../CORE.md) for the argument and the [claim ledger](../measurement/CLAIM_MAP_v2.md) for status. The [worked companion](unified-2026-12-05/COMPANION.md) holds numbers, counterexamples and credits; the [unified proof note](unified-2026-12-05/NOTE.md) states the hypotheses of each comparison.
+Start with [Designing an adaptive organization](final-form-2026-12-07/NOTE.md) for the two design theorems and their cases, [CORE](../CORE.md) for the argument and the [claim ledger](../measurement/CLAIM_MAP_v2.md) for status. The design question is what one can build from the available parts. Whether selection brings a population to that design is a different question.
+
+## Design from legal parts
+
+| Question | Reviewed result and limit |
+|---|---|
+| When should I replace a design? | [Theorem U: compare complete policies](final-form-2026-12-07/ITEM_01_unifier.md). Among plans that meet the same ruin cap, switch if the mistakes avoided are worth more than the extra charge. The note works through memory, sensors, sharing, layers, splitting, acting, probing, repair and survival. A noninvasive probe can earn its fee by changing a later choice; maximizing survival gives a different objective from minimizing cost under a cap. |
+| Which design can I actually build? | [Theorem D: finite design from parts](final-form-2026-12-07/ITEM_02_design.md). With a finite specification, use only the information each part has when it acts. Exact rational inputs give a policy or certify infeasibility. A shared lottery and independent private coins give different menus. In the two-bit example a shared lottery attains 31/64 against 19/32 for the best safe-enough deterministic build. The information floor does not supply that design. |
+| What changes when the world drifts? | [Hidden regimes, reserve, redesign and steering](final-form-2026-12-07/ITEM_03_dynamic.md). The regime can affect the transitions without being shown to the controller. A negative mean reserve increment does not force ruin on every path. The note separates the discounted and average-cost cases, gives three conditional forgetting results and prices a two-setting mobility control. It does not identify a trained system's update dynamics or a general price of controlling noise. |
+| Which costs and risks are inputs? | [Theorems E and Pε: accounts and the ruin cap](final-form-2026-12-07/ITEM_04_terms_cap.md). Assigning every charge once to keep, obtain, share or act reproduces the total; it does not identify those prices independently. Survival gives a least achievable risk, not the risk one ought to accept. On a finite menu with free shared lotteries, a price can support a specified feasible cap without making every tied plan feasible. |
+| What can I conclude without measuring a system? | [Assumptions and counterexamples](final-form-2026-12-07/ITEM_05_generality.md). Restricting a menu cannot improve its best value at fixed scores. A bound on required information needs the right blind comparison; putting the design's cap on that comparator can give a false one-bit demand. Neither the bound nor the optimum predicts what a population will choose. |
+
+[Review reports](final-form-2026-12-07/reviews/) · [Calculations and compiler outputs](final-form-2026-12-07/code/) · [Earlier worked examples and credits](unified-2026-12-05/COMPANION.md) · [Earlier comparison proofs](unified-2026-12-05/NOTE.md).
 
 ## General results
 
@@ -68,9 +80,10 @@ Start with [CORE](../CORE.md) for the argument and the [claim ledger](../measure
 
 ## Selection, tests and other routes
 
-Selection needs four conditions: strength, reachability, relevant charges, and a coupling that settles; a strongly monotone game need not be reversible. [Evidence, misses and qualifications](../CORE.md#6-the-hypothesis-and-how-a-miss-is-read). [Simulations](unified-2026-12-05/COMPANION.md#selection-and-simulation-evidence) · [Open misses](../CORE.md#7-what-remains).
+The selection hypothesis is untested. After deriving an attainable design benchmark, check four conditions: strength, reachability, relevant charges, and a coupling that settles; a strongly monotone game need not be reversible. Even identical interests can cycle under simultaneous updates. [Evidence, misses and qualifications](../CORE.md#6-the-hypothesis-and-how-a-miss-is-read) · [Simulations](unified-2026-12-05/COMPANION.md#selection-and-simulation-evidence) · [Open misses](../CORE.md#7-what-remains).
 
 - [Flux](flux-floor-2026-12-04/NOTE.md), [steering](network-floor-2026-12-05/NOTE.md), [sensor prices](sensor-price-2026-12-05/NOTE.md) and [the former worked figure](../figures/master_curve.md).
 - [Co-adaptation](COADAPTATION.md), [nesting](nesting-2026-11-28/NESTING.md), [time](nesting-2026-11-28/TIME.md) and [applications](./applications/README.md).
-- [Selection assumptions](SELECTION_AXIOMS.md), [qualification](../measurement/FRAMEWORK.md), [formal coverage](../formal/lean/README.md), [work orders and reproduction](unified-2026-12-05/READING_NOTES.md).
+- [Selection assumptions](SELECTION_AXIOMS.md), [qualification](../measurement/FRAMEWORK.md), [formal coverage](../formal/lean/README.md), [current work register](../README.md#ranked-gaps) and [earlier work orders and reproduction](unified-2026-12-05/READING_NOTES.md).
+- [Records and physics](oph-bridge-2026-12-05/NOTE.md) is a side question. The optional [draft journal comparison](oph-journal-order-2026-12-05/PREREG.md) tests a link to Bernhard Mueller's Observer Patch Holography implementation, not the cost-of-judgment core. It is not locked or run; the other [physics work](../archive/physics-tabled/) stays parked.
 - [Current prior-art comparisons](../measurement/PRIOR_ART.md), [archive index and moved paths](../archive/INDEX.md), [frozen evidence](../records/README.md).
