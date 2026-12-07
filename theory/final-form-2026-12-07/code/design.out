@@ -1,0 +1,7 @@
+encoder placements=529; best deterministic J=19/32
+q=1/2 sensors=XY local=X,X shared=XOR fetch L=('Y:0', 'Y:1') R=('Y:0', 'Y:1') charge=19/32 risk=0
+q=1/2 sensors=X local=X,X shared=- fetch L=() R=() charge=1/4 risk=1/8
+mixed c=27/64 d=r=1/16 J=31/64 sensor bits=3/2
+all rows: c + (11/4)d >= 19/32; binding-cap certificate J >= 31/64
+at optimum: required bits=0.662709933 bit gap=0.837290067 fixed-loss staked floor=0.145338742
+program floor=0.124296931 at d=1/257; optimum minus floor=0.360078069

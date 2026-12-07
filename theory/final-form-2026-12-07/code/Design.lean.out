@@ -1,0 +1,4 @@
+'GTAO.FinalForm.finite_cap_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTAO.FinalForm.restriction_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTAO.FinalForm.probe_two_reports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTAO.FinalForm.survival_loss_order' depends on axioms: [propext, Classical.choice, Quot.sound]
