@@ -1,18 +1,22 @@
 # A Theory of Adaptive Organization
 
-*Chad Mitchell ([@torusflow](https://x.com/torusflow)). Public working draft, CC0.*
+*Chad Mitchell · Public working draft · CC0*
 
-**Viability is the boundary.** Survival admits designs; it does not rank the survivors. Inside it, the cost of judgment is what a system spends to act before it knows the outcome, plus what its mistakes cost. [Viability and abundance](theory/one-objective-2026-12-05/NOTE.md)
+An organization has to act before it knows how things will turn out. Good judgment can mean checking a signal, remembering an earlier answer, or deciding that a guess is good enough. The best design is the one that costs least on average, counting both the work and the mistakes, while keeping the chance of ruin within an acceptable limit.
 
 **The law of adaptive organization (hypothesis): strongly selected systems minimize the cost of judgment.**
 
-The [selection hypothesis](CORE.md#6-the-hypothesis-and-how-a-miss-is-read) is untested. The [floor](theory/universal-floor-2026-12-05/NOTE.md) is PROVED (in-model) for finite decisions with bounded loss and a deadline: beating the best policy with the same free cues but no paid report requires information. The task bounds the bits needed from below; the technology bounds delivery cost from below, not necessarily at a sharp or positive price per bit.
+This is a way to design any adaptive organization: a cell, a colony, a brain, a team, a firm or an AI system. Compare whole plans. A second sensor might tell you nothing useful on its own, yet give you the answer when you combine its reading with the first. A message that arrives after the decision is too late, however accurate it is.
 
-The [structure theorem and its cases](CORE.md#structure) compare designs in worked models: local ant-trail updates can match a central tracker, pooling swarm reports pays when savings exceed upkeep and delivery costs, and the task and tariffs determine which tree answers an exact joint query most cheaply. These comparisons are not field evidence.
+**PROVED-IN-CLASS:** For a fully specified finite design problem with rational inputs, the method finds a cheapest plan the parts can carry out, or shows that none meets the risk limit.
 
-[Records and physics](theory/oph-bridge-2026-12-05/NOTE.md) are the open frontier: can the cost of a prediction pick out **who read whose record**? The first [journal comparison](theory/oph-journal-order-2026-12-05/PREREG.md) is a draft, not run.
+In [one worked design](theory/final-form-2026-12-07/ITEM_02_design.md#a-design-from-parts), the source disappears before anyone knows which question will be asked. One optimal plan stores the answer to the common question near both readers. On half the runs it also stores enough information centrally to answer the rarer question. Only a reader who needs that record pays to fetch it.
 
-[Core argument](CORE.md) · [Theory index](theory/README.md) · [`measurement/CLAIM_MAP_v2.md`](measurement/CLAIM_MAP_v2.md)
+The math does not supply the parts list. You must say how the world responds, who can learn or do what by the deadline, what it costs, what counts as a mistake and how much it matters. You also have to say whose survival is at stake and how much risk is acceptable. When losses are bounded, beating the best guess with the same free clues takes information. The task puts a lower bound on the bits; the technology sets their cost.
+
+The [untested prediction](CORE.md#6-the-hypothesis-and-how-a-miss-is-read) is that strongly selected systems stay within a preset margin of the cheapest safe-enough design they could reach. After the math, test it with independently measured costs and a named rival.
+
+Start with [the two theorems and their cases](theory/final-form-2026-12-07/NOTE.md). [Core argument](CORE.md) · [Theory index](theory/README.md) · Claim statuses: [`measurement/CLAIM_MAP_v2.md`](measurement/CLAIM_MAP_v2.md).
 
 <details><summary>Class results, work registers and reproduction</summary>
 
@@ -20,7 +24,7 @@ The [structure theorem and its cases](CORE.md#structure) compare designs in work
 
 [Worked examples and credits](theory/unified-2026-12-05/COMPANION.md)
 
-1. **The cost is a priced sum.** *GENERAL.* Under the representation axioms, on specified coordinates. [Representation](theory/README.md#priced-sum).
+1. **The cost is a priced sum.** *GENERAL.* Group actual charges once; fixed prices require the representation axioms on specified coordinates. [Representation](theory/README.md#priced-sum).
 2. **Memory costs heat.** *GENERAL.* The steady-state heat bound is on net learning, not on holding a record. [Heat bound](theory/README.md#heat).
 3. **Higher stakes buy more judgment.** *GENERAL.* Spend does not fall on a fixed menu with a slack or absent ruin cap. [Stake comparison](theory/README.md#stakes).
 4. **A boundary can be enough.** *GENERAL; WORKED-CLASS-ONLY.* For exterior tasks screened by the boundary. [Screening](theory/README.md#screen).
@@ -45,7 +49,12 @@ The [structure theorem and its cases](CORE.md#structure) compare designs in work
 
 ## What remains
 
-**Direction (decided by Ace and astra at Chad's request, 5 December 2026):** reopen only the thread from records to the order of who read whose records. First test: [previous-version vs current-version journals](theory/oph-journal-order-2026-12-05/PREREG.md) (draft, not run). The rest of [tabled physics](archive/physics-tabled/) stays archived; real-data work stays parked. This is the only ranked list.
+| Question | What the comparison establishes | What it does not choose |
+|---|---|---|
+| [Five terms](theory/final-form-2026-12-07/ITEM_04_terms_cap.md#what-decomposes) | PROVED (in-model): assign each debit once across keep, obtain, share and act; add staked decision loss. | A joint fee need not split into independent prices. The meter and allocation are inputs. |
+| [Ruin cap](theory/final-form-2026-12-07/ITEM_04_terms_cap.md#what-survival-supplies-and-cappenalty-duality) | PROVED-IN-CLASS: on a finite menu with free common lotteries, a risk penalty supports the optimum at any feasible cap. | Survival gives the least achievable risk, not the acceptable risk. Tied penalty minimizers need not all meet the cap. |
+
+**Direction (7 December 2026):** design math first; field work stays parked. The OPTIONAL [journal comparison](theory/oph-journal-order-2026-12-05/PREREG.md) tests a link to Mueller's model, not the core. It is a draft, not run and off the critical path. Other [tabled physics](archive/physics-tabled/) stays archived. This is the only ranked list.
 
 ## Ranked gaps
 
@@ -54,8 +63,8 @@ The [structure theorem and its cases](CORE.md#structure) compare designs in work
 | BICAUSAL | parked | math | No general two-way heat/response/capacity result. | [Details](theory/unified-2026-12-05/READING_NOTES.md#bicausal) Restart: Chad's word; decider: Chad. |
 | DATA-ONE | parked | data | One qualified field test. | [Details](theory/unified-2026-12-05/READING_NOTES.md#data-one) Restart: Chad's sign-off; decider: Chad (standing hold, no action pending). |
 | RS-SCREEN | parked | data | No candidate passed the screen. | [Details](theory/unified-2026-12-05/READING_NOTES.md#rs-screen) Restart: Chad's sign-off; decider: Chad (standing hold, no action pending). |
-| CL11 | 4 | math | Drift-intensity control, not additive feedback. | [Details](theory/unified-2026-12-05/READING_NOTES.md#cl11) |
-| CX2-SETTLE | 5 | math | Settling beyond proved coupling classes. | [Details](theory/unified-2026-12-05/READING_NOTES.md#cx2-settle) |
+| CL11 | 4 | math | PROVED-IN-CLASS: changing mobility can pay in the two-bath model. OPEN: which intensity settings are available and what they cost beyond it. | [Steering and its meter](theory/final-form-2026-12-07/ITEM_03_dynamic.md#steering-and-settling) |
+| CX2-SETTLE | 5 | math | Settling from aligned costs alone FAILS: simultaneous best replies can cycle. OPEN beyond the specified update rules. | [Two-agent cycle](theory/final-form-2026-12-07/ITEM_03_dynamic.md#steering-and-settling) |
 | SENSOR-BOUND | parked | math | Which finite-speed sensors pay a premium, and how much? | [Details](theory/unified-2026-12-05/READING_NOTES.md#sensor-bound) Restart: Chad's word; decider: Chad. |
 | SENSOR-NU | parked | math | Least heat at finite noise refresh. | [Details](theory/unified-2026-12-05/READING_NOTES.md#sensor-nu) Restart: Chad's word; decider: Chad. |
 | SENSOR-TIMING | parked | math | Large memory limit for a count sensor. | [Details](theory/unified-2026-12-05/READING_NOTES.md#sensor-timing) Restart: Chad's word; decider: Chad. |
@@ -64,12 +73,12 @@ The [structure theorem and its cases](CORE.md#structure) compare designs in work
 
 | ID | Item | State | Note |
 |---|---|---|---|
-| T11 | Drifting-world theorem | Open math | [Details](theory/unified-2026-12-05/READING_NOTES.md#t11) |
+| T11 | Drifting worlds | PROVED-IN-CLASS: design under hidden regimes; negative reserve drift on an invariant component forces a hit there. Certain ruin from a negative overall mean FAILS. General sharp distortion and physical stock costs remain OPEN. | [Conditions and counterexample](theory/final-form-2026-12-07/ITEM_03_dynamic.md#t11-what-carries-over-and-what-fails) |
 | T13 | Robust layers and diversity | Open | [Details](theory/unified-2026-12-05/READING_NOTES.md#t13) |
 | T14 | Does stress strengthen a system? | Open | [Details](theory/unified-2026-12-05/READING_NOTES.md#t14) |
 | T18 | Predictive rhythm count | Open, but deprioritized; a closed-form count is not required for the hypothesis | [Details](theory/unified-2026-12-05/READING_NOTES.md#t18) |
 | T52 | Oversight test | Open; not preregistered. Preregister and hash-lock before any run | [Details](theory/unified-2026-12-05/READING_NOTES.md#t52) |
-| UFR-GAPS | Self-induced drift, redesign and forgetting | Open (independently reviewed, PR #265); needs data (the authors' forgetting curves for gap 3) | [Details](theory/unified-2026-12-05/READING_NOTES.md#ufr-gaps) |
+| UFR-GAPS | Self-induced drift, redesign and forgetting | PROVED-IN-CLASS: conditional variance addition, a directed switching band, and an age-only refresh rule. Which increments, edit costs and cues apply remains OPEN; the locked prediction is unscored. | [Three reductions](theory/final-form-2026-12-07/ITEM_03_dynamic.md#learning-redesign-and-forgetting) |
 | CAUSAL-OVER-RESPONSE | Scoring over-response | Open | [Details](theory/unified-2026-12-05/READING_NOTES.md#causal-over-response) |
 | T21-T24 | Rhythm follow-ups | Open; each needs a new prereg on a fresh confirmation set, not a re-score | [Details](theory/unified-2026-12-05/READING_NOTES.md#t21-t24) |
 | T49-LOSSES | Other task losses | Open | [Details](theory/unified-2026-12-05/READING_NOTES.md#t49-losses) |
@@ -78,6 +87,6 @@ The [structure theorem and its cases](CORE.md#structure) compare designs in work
 
 ## How to check it
 
-[Commands and Lean scope](theory/unified-2026-12-05/READING_NOTES.md#how-to-check-it) · [Sources and repository guide](theory/unified-2026-12-05/READING_NOTES.md#where-to-read) · <a id="waiting-on-chad"></a>[Decision history](process/DECISIONS_HISTORY.md) · [Archive and move map](archive/INDEX.md).
+[Reproduce the finite design and its certificate](theory/final-form-2026-12-07/ITEM_02_design.md#a-design-from-parts) · [What Lean checks](theory/final-form-2026-12-07/ITEM_02_design.md#what-lean-checked-items-1-and-2) · [Earlier checks and repository guide](theory/unified-2026-12-05/READING_NOTES.md#how-to-check-it) · <a id="waiting-on-chad"></a>[Decision history](process/DECISIONS_HISTORY.md) · [Archive and move map](archive/INDEX.md).
 
 </details>
