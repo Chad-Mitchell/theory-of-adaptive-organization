@@ -84,7 +84,9 @@ Each party faces V_ε with the other parties' plans inside the world it faces. T
 
 **Swarms.** A part keeps following the whole iff \(\lambda s_ic<w_i\Phi\) (PROVED-IN-CLASS). When the signal's worth grows with the number of followers, all-follow and all-leave can both be stable, with hysteresis (SWARM-CRED). Whether self-interested parts merge depends on excludability and sub-coalitions; the unqualified merge clause is false (SWARM-MERGE, an open miss). The rule as a whole remains a SYNTHESIS of these class results. [Swarm rule §11](theory/swarm/SWARM_RULE.md#11-completion-results-27-november-2026)
 
-**Not covered.** Predator–prey contests, arms races and pursuit are not potential games (`theory/COADAPTATION.md:296`); no theorem covers arbitrary coupling (CX2, OPEN); frequency dependence inside one population, the evolutionary-game case, is outside CA1.
+**Direct competition (7 Dec 2026; AI-reviewed, [details](theory/strategic-2026-12-07/NOTE.md)).** A best reply to rivals whose full rules are specified is Theorem D on the world that contains them (STRAT-BR, PROVED-IN-CLASS). What one side can guarantee against an opposing coalition is robust D plus von Neumann's minimax; on symmetric zero-sum terms that value is zero, so supremacy needs an asymmetry in caps, information, timing or resources (STRAT-SECURITY, PROVED-IN-CLASS). Opponent-dependent ruin caps can leave no Nash point at all (STRAT-CAP-NASH, false). Under CA1 the cycling (harmonic) part of a game is exactly the steady probability current (STRAT-CURRENT, KNOWN); it moves the long-run spread away from the potential-only distribution by a bounded amount under weak influence, but no bound follows from its size alone (STRAT-HARMONIC-TV, PROVED-IN-CLASS). "Arms race = cycling" FAILS: cycling, escalation and costly stalemate are three different mechanisms (STRAT-ARMS).
+
+**Not covered.** Predator–prey contests, arms races and pursuit are not potential games (`theory/COADAPTATION.md:296`); beyond the cases above, no theorem covers arbitrary coupling (CX2, OPEN); frequency dependence inside one population, the evolutionary-game case, is outside CA1.
 
 <a id="acting-on-the-drift"></a>
 
