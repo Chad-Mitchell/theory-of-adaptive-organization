@@ -1,7 +1,12 @@
-import Mathlib.Data.Set.Finite.Lemmas
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Linarith
+/-
+Copyright (c) 2026 Chad Mitchell. Public domain (CC0).
+Final-form note, `theory/final-form-2026-12-07/`. Lean covers only the finite lemmas stated here.
+-/
+module
 
+public import Mathlib
+
+@[expose] public section
 /-! Finite design: the menu contains implementations, not unimplemented
 bit/charge pairs. The cap is tested on the same row as the objective. -/
 
@@ -50,9 +55,5 @@ theorem survival_loss_order (alive ruined r₁ r₂ : ℝ) (h : alive < ruined) 
   · intro order
     nlinarith [mul_nonneg (sub_nonneg.mpr h.le) (sub_nonneg.mpr order)]
 
-#print axioms finite_cap_optimum
-#print axioms restriction_value
-#print axioms probe_two_reports
-#print axioms survival_loss_order
 
 end GTAO.FinalForm

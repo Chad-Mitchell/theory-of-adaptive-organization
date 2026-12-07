@@ -17,22 +17,23 @@ def information(joint):
 def main():
     cap = F(1, 4)
     channel = {(x, y): (1-cap if x == y else cap)/2 for x, y in product(range(2), repeat=2)}
-    real_risk = sum(p for (x, y), p in channel.items() if x != y)
+    def score(law, action):
+        risk = sum(p for (x, y), p in law.items() if action[y] is not None and action[y] != x)
+        loss = sum(p for (x, y), p in law.items() if action[y] is None)
+        return risk, loss
+
+    real_risk, real_loss = score(channel, (0, 1))  # always guess the paid read
     # Synthetic read independent of X, with the same marginal symbol as the real read.
     blind = {(x, y): F(1, 4) for x, y in channel}
     # A row (risk, loss) for each map {0,1} -> {abort,guess0,guess1}.
-    rows = []
-    for a in product((None, 0, 1), repeat=2):
-        risk = sum(p for (x, y), p in blind.items() if a[y] is not None and a[y] != x)
-        loss = sum(p for (x, y), p in blind.items() if a[y] is None)
-        rows.append((risk, loss))
+    rows = [score(blind, a) for a in product((None, 0, 1), repeat=2)]
     assert all(2*r + d == 1 for r, d in rows)  # preserved by every legal mixture
     uncapped = min(d for _, d in rows)
     capped = min(d for r, d in rows if r <= cap)
-    assert capped == 1-2*cap and real_risk == cap and uncapped == 0
+    assert capped == 1-2*cap and real_risk == cap and real_loss == uncapped == 0
     bits, spurious = information(channel), -log2(1-capped)
     assert 0 < bits < spurious
-    print(f"guarded guess: paid loss=0 risk={real_risk} bits={bits:.9f}; "
+    print(f"guarded guess: paid loss={real_loss} risk={real_risk} bits={bits:.9f}; "
           f"blind minima uncapped={uncapped}, capped={capped}; spurious bit demand={spurious:g}")
     tagged = {(x, (tag, x ^ tag)): F(1, 4) for x, tag in product(range(2), repeat=2)}
     untagged = {}

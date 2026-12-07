@@ -83,3 +83,6 @@ public import GTAO.Synthesis.Design
 public import GTAO.Synthesis.Onset
 public import GTAO.Synthesis2.Structure
 public import GTAO.Synthesis2.UnknownTasks
+public import GTAO.FinalForm.Design
+public import GTAO.FinalForm.Drift
+public import GTAO.FinalForm.TermsCap

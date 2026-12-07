@@ -61,6 +61,17 @@ def main():
     H = k*(v-x)/x
     assert sy.simplify(sy.diff(H,x).subs(x,v)+k/v) == 0
     assert sy.simplify(sy.diff(H,x,2)-2*k*v/x**3) == 0
+    # Review witness: s=2, kBT*a=1, variance per mode=1, stake=2.
+    heats, totals = [], []
+    for copies in (1, 2):
+        heat = copies * H.subs({k: 1, v: 2})
+        total = heat + 2*x
+        x_opt, = sy.solve(sy.diff(total, x), x)  # x is positive, objective strictly convex
+        assert x_opt < 2
+        heats.append(sy.simplify(heat.subs(x, x_opt)))
+        totals.append(sy.simplify(total.subs(x, x_opt)))
+    assert heats[0] > heats[1] and totals[0] < totals[1]
+    print(f"OU at own optima: shared/local heat={heats[0]},{heats[1]}; total={totals[0]},{totals[1]}")
     # Same cost-bit curve, different target relevance, with contingent Bayes guesses.
     res = []
     for i in (0, 1):

@@ -1,5 +1,12 @@
-import Mathlib.Tactic
+/-
+Copyright (c) 2026 Chad Mitchell. Public domain (CC0).
+Final-form note, `theory/final-form-2026-12-07/`. Lean covers only the finite lemmas stated here.
+-/
+module
 
+public import Mathlib
+
+@[expose] public section
 namespace GTAO.FinalForm
 
 /-- Pathwise upper bound for the unabsorbed reserve. No stochastic hypotheses. -/
@@ -28,7 +35,5 @@ theorem drift_component_hit (good bad : ℕ → ℝ) (hg : 0 ≤ good 0)
   · have h := reserve_upper bad (-14) dec n
     linarith
 
-#print axioms reserve_upper
-#print axioms drift_component_hit
 
 end GTAO.FinalForm

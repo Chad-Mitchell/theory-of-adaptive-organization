@@ -1,6 +1,12 @@
-import Mathlib.Tactic
-import Mathlib.Data.Set.Finite.Lemmas
+/-
+Copyright (c) 2026 Chad Mitchell. Public domain (CC0).
+Final-form note, `theory/final-form-2026-12-07/`. Lean covers only the finite lemmas stated here.
+-/
+module
 
+public import Mathlib
+
+@[expose] public section
 open scoped BigOperators
 
 namespace GTAO.FinalForm
@@ -67,8 +73,5 @@ theorem mixed_cap_support {I : Type*} [Fintype I] (r J q : I → ℝ)
           ← Finset.mul_sum, mass]
       ring
 
-#print axioms typed_path_sum
-#print axioms finite_cap_support
-#print axioms mixed_cap_support
 
 end GTAO.FinalForm
