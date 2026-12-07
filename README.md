@@ -8,11 +8,11 @@ An organization has to act before it knows how things will turn out. Good judgme
 
 This is a way to design any adaptive organization: a cell, a colony, a brain, a team, a firm or an AI system. Compare whole plans. A second sensor might tell you nothing useful on its own, yet give you the answer when you combine its reading with the first. A message that arrives after the decision is too late, however accurate it is.
 
-**PROVED-IN-CLASS:** For a fully specified finite design problem with rational inputs, the method finds a cheapest plan the parts can carry out, or shows that none meets the risk limit.
+**PROVED-IN-CLASS:** For a fully specified finite design problem whose numbers are exact fractions, the method finds a cheapest plan the parts can carry out, or shows that none meets the risk limit.
 
 In [one worked design](theory/final-form-2026-12-07/ITEM_02_design.md#a-design-from-parts), the source disappears before anyone knows which question will be asked. One optimal plan stores the answer to the common question near both readers. On half the runs it also stores enough information centrally to answer the rarer question. Only a reader who needs that record pays to fetch it.
 
-The math does not supply the parts list. You must say how the world responds, who can learn or do what by the deadline, what it costs, what counts as a mistake and how much it matters. You also have to say whose survival is at stake and how much risk is acceptable. When losses are bounded, beating the best guess with the same free clues takes information. The task puts a lower bound on the bits; the technology sets their cost.
+The math does not supply the parts list. You must say how the world responds, who can learn or do what by the deadline, what it costs, what counts as a mistake and how much it matters. You also have to say whose survival is at stake and how much risk is acceptable. When losses are bounded, beating the best guess with the same free clues takes information. The task puts a lower bound on the bits. The technology puts a lower bound on what those bits cost, and that bound need not be one price per bit.
 
 The [untested prediction](CORE.md#6-the-hypothesis-and-how-a-miss-is-read) is that strongly selected systems stay within a preset margin of the cheapest safe-enough design they could reach. After the math, test it with independently measured costs and a named rival.
 
