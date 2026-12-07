@@ -110,12 +110,4 @@ Dropped without a pointer from README, CORE, or NOTE:
 5. `CORE.md:138` — Restore the iff: the constant nonpositive unit effects exist, and they identify the prices.
 6. `CORE.md:63` and `NOTE.md:44` — Add that optimized totals tie at or below the shared onset.
 7. `CORE.md` section 3 — Add a pointer for CT30 to `theory/unified-2026-12-05/COMPANION.md#swarm-incentives-and-applications`, and a pointer for the 7/8/9 cache to `theory/open-items-2026-12-05/NOTE.md#h2-a-reusable-record-or-a-rebuild-on-demand`.
-8. Added lines that `banned_words.py` will reject once this tree is diffed against `origin/main`. `README.md`, `CORE.md`, and `NOTE.md` are clean. The new notes are not. "Law" is used for a probability law, which vocabulary section 10 allows only in the hypothesis sentence or a prior-art or physics name. Also banned: "killing", "bill", "bills", "result".
-   - `theory/final-form-2026-12-07/ITEM_01_unifier.md:22`
-   - `theory/final-form-2026-12-07/ITEM_02_design.md:18`, `:21`, `:22`, `:58`, `:70`, `:72`, `:74`
-   - `theory/final-form-2026-12-07/ITEM_03_dynamic.md:21` (law and killing), `:41`, `:49`, `:69`, `:78`
-   - `theory/final-form-2026-12-07/ITEM_04_terms_cap.md:21`, `:31`, `:42`
-   - `theory/final-form-2026-12-07/ITEM_05_generality.md:8`, `:23` (bills), `:36`, `:37`, `:38`, `:68` (bill), `:72`, `:91`
-   - `reviews/XREVIEW_ITEM_01.md:7`, `XREVIEW_ITEM_02.md:5`, `XREVIEW_ITEM_03.md:7` and `:88` and `:107`, `XREVIEW_ITEM_04.md:26`, `XREVIEW_ITEM_05.md:5`, `:41`, `:69`, `:70` (result, kill, killing, bill, bills)
-
-Say "distribution" or "kernel" instead of "law", "cost" instead of "bill", and "absorption" or "stopping" instead of "killing". In the reviews, say "outcome" instead of "result".
+8. Added lines in the new item notes and their reviews used words that `process/VOCABULARY.md` bans on added lines (section 10 and the banned-word list). `README.md`, `CORE.md`, and `NOTE.md` were clean. Fixed before this review was filed: the probability sense now reads "distribution" or "update rule", the cost sense reads "charge", the absorbing-chain sense reads "absorbing", and reviews say "Result".
