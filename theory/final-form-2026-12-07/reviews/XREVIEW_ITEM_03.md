@@ -4,7 +4,7 @@ Hostile referee pass on `TARGET/ITEM.md` against Ace judgment point 3, the cited
 
 Status: complete
 
-Verdict: **PASS WITH FIXES**
+Result: **PASS WITH FIXES**
 
 ## Ratings
 
@@ -67,13 +67,13 @@ This is the local-table path sum already in `theory/universal-floor-2026-12-05/S
 
 ## C3 — L20, discounted cost, undiscounted cap
 
-Restated: under `0<β<1`, `|j_t|≤M`, finite branching and menus, a compact policy space with continuous finite-prefix laws, a common initial law, and prefix-detectable ruin, `J_β=E∑β^t j_t` is continuous and `{P(ever ruin)≤ε}` is compact, so a nonempty feasible set attains its minimum. The cap is on undiscounted ever-ruin. A finite prefix that meets the cap need not extend to a safe policy. `STEP_08` already has the monotone nonnegative case and a non-extendible counterexample.
+Restated: under `0<β<1`, `|j_t|≤M`, finite branching and menus, a compact policy space with continuous finite-prefix distributions, a common initial distribution, and prefix-detectable ruin, `J_β=E∑β^t j_t` is continuous and `{P(ever ruin)≤ε}` is compact, so a nonempty feasible set attains its minimum. The cap is on undiscounted ever-ruin. A finite prefix that meets the cap need not extend to a safe policy. `STEP_08` already has the monotone nonnegative case and a non-extendible counterexample.
 
-Tail: `∑_{t≥n} β^t M = M β^n/(1-β)`. A finite-horizon discounted cost is a finite sum of prefix charges, continuous by the prefix-law hypothesis, so the uniform limit `J_β` is continuous. Signed bounded `j_t` stay inside `[-M/(1-β), M/(1-β)]`.
+Tail: `∑_{t≥n} β^t M = M β^n/(1-β)`. A finite-horizon discounted cost is a finite sum of prefix charges, continuous by the prefix-distribution hypothesis, so the uniform limit `J_β` is continuous. Signed bounded `j_t` stay inside `[-M/(1-β), M/(1-β)]`.
 
 Ever-ruin: prefix detection means the event is `⋃_n F_n` with `F_n={ruin by n}` nested, so `P=sup_n P(F_n)`. Each sublevel `{P(F_n)≤ε}` is closed, and the cap set is their intersection. Closed subset of a compact policy space, continuous objective, nonempty slice: a minimum is attained.
 
-The product of countably many finite local tables is compact (countable Tychonoff product of finite discrete spaces); a cylinder of depth `n` on a finitely branching tree depends on finitely many coordinates, so prefix laws are continuous. Compact simplices with continuous prefix evaluation are the randomized case, assumed rather than derived for arbitrary observation spaces. Finite branching is what makes the prefix a finite sum.
+The product of countably many finite local tables is compact (countable Tychonoff product of finite discrete spaces); a cylinder of depth `n` on a finitely branching tree depends on finitely many coordinates, so prefix distributions are continuous. Compact simplices with continuous prefix evaluation are the randomized case, assumed rather than derived for arbitrary observation spaces. Finite branching is what makes the prefix a finite sum.
 
 `theory/universal-floor-2026-12-05/STEP_08_measurable_and_infinite_limits.md:9–14` is the monotone nonnegative interchange. Line 16 explicitly withholds time averages and signed heat. This argument does not claim that interchange. It uses domination, which signed discounted sums have and unsigned Cesàro means do not. The truncation warning is the same obstruction as STEP_08’s “choose `k` beyond the horizon” example. “Discounting cost does not discount death” is what the constraint says: `ε` multiplies `P(ever)`, not `∑β^t 1_{death}`.
 
@@ -81,11 +81,11 @@ Restrictions match the proof. Not claimed for continuous alphabets or unbounded 
 
 ## C4 — L21, average cost
 
-Restated: finite menu; each controller makes a finite time-homogeneous chain, irreducible on its operating class, bounded stage cost. The Cesàro occupation measure converges to the unique invariant law, including periodic chains. Ruin is the hitting probability from the stated initial law, not a stationary atom. Outside that class a bounded cost need not have a Cesàro limit.
+Restated: finite menu; each controller makes a finite time-homogeneous chain, irreducible on its operating class, bounded stage cost. The Cesàro occupation measure converges to the unique invariant distribution, including periodic chains. Ruin is the hitting probability from the stated initial distribution, not a stationary atom. Outside that class a bounded cost need not have a Cesàro limit.
 
 Occupation identity: `ν_T=(1/T)∑_{t<T} μ_t` satisfies `ν_T P−ν_T=(μ_T−μ_0)/T`. On a finite set every subsequential limit is a probability and is invariant. Irreducibility gives one invariant probability, so every subsequence has the same limit and the Cesàro means converge. Periodicity blocks convergence of `μ_t` and does not block the Cesàro mean. The mean cost is `∑_s π(s) E[j|s,u]` when the stage cost is a function of the operating state and the controller’s action there.
 
-A closed irreducible operating class cannot leak into an external cemetery. The text says so: use the chain before killing when the score continues after the flag, and keep the cemetery weights when absorption is the score. Stationary mass on a cemetery is the wrong substitute for the absorption probability from a specified start, because that probability depends on the start once the chain is no longer irreducible.
+A closed irreducible operating class cannot leak into an external cemetery. The text says so: use the chain before absorbing when the score continues after the flag, and keep the cemetery weights when absorption is the score. Stationary mass on a cemetery is the wrong substitute for the absorption probability from a specified start, because that probability depends on the start once the chain is no longer irreducible.
 
 Finite menu: the best feasible row is a minimum over a finite list. An initial lottery over rows averages those rates and those hitting probabilities because the long-run rate exists on each row.
 
@@ -101,10 +101,10 @@ Checked.
 
 - Differential entropy of uniform length `L` is `ln L`. Given `Z`, `h(X_{t+1}|X^t,Z)=(1/2)ln2+(1/2)ln32=ln8`. Chain rule: `h(X_{t+1}|X^t)≥h(X_{t+1}|X^t,Z)`.
 - Entropy power `e^{2 ln 8}/(2πe)=32/(πe)≈3.747189>2`. PD1a at `r̄=0` (`THEOREM_P_DRIFT.md:56–66`, lemma L1 at L50–51) gives MSE at least that number, because `h(X|M)≤(1/2)log(2πe E[(X−A)^2])`.
-- The law is a mixture of product densities, so finite-dimensional distributions are absolutely continuous. The sequence is strictly stationary, hence has stationary increments, and is not ergodic: `Z` is invariant and the two supports are disjoint.
+- The distribution is a mixture of product densities, so finite-dimensional distributions are absolutely continuous. The sequence is strictly stationary, hence has stationary increments, and is not ergodic: `Z` is invariant and the two supports are disjoint.
 - `E[X^2]=(1/3+1456/3)/2=1457/6` by `(lo^2+lo·hi+hi^2)/3`. Mean increment `2−1457/6=−1445/6`. Pathwise upper bound `(2+(−14))/2=−6<0`. Good increments `2−X^2≥1`. Bad increments `2−X^2≤−14`.
 - From `b≥0`, the good reserve stays nonnegative. On the bad component the unabsorbed reserve is `≤ b−14n`, hence negative for every integer `n>b/14`. `P(ruin)=1/2`.
-- Birkhoff: stationary integrable increments have averages → `E[Δ|I]` a.s. A strictly negative limit sends the partial sums to `−∞`, so every finite unabsorbed reserve becomes negative. That last implication is pathwise and does not use stationarity. Killing would destroy stationarity; the text uses the unabsorbed ledger and only detects the first hit. The inequality is one-sided. Equality holds in the example because the good half has pathwise positive increments, so it contributes no extra ruin.
+- Birkhoff: stationary integrable increments have averages → `E[Δ|I]` a.s. A strictly negative limit sends the partial sums to `−∞`, so every finite unabsorbed reserve becomes negative. That last implication is pathwise and does not use stationarity. Absorbing would destroy stationarity; the text uses the unabsorbed ledger and only detects the first hit. The inequality is one-sided. Equality holds in the example because the good half has pathwise positive increments, so it contributes no extra ruin.
 
 The sentence that positive component drift can still hit is the classical gambler’s-ruin fact. It is not exhibited by a second numerical path. It is not the load-bearing step; the mixture already separates mean drift from certain ruin. PD2’s ergodic half is untouched: this process is stationary and not ergodic, which is the case PD8 left open (`CLAIM_MAP_v2.md:684`, theorem file L157).
 
@@ -142,7 +142,7 @@ Expansion: the cross term `2e(ξ+∑ Uζ)` has conditional mean zero because `e`
 
 `S` then `−S`: squared steps sum to 2 and the telescoping sum is 0, so uncorrelatedness across time is necessary for adding those squares. At `f_i(θ)=θ_1`, a unit step in coordinate 1 changes the output by 1 and a unit step in coordinate 2 changes it by 0.
 
-Archive candidate (`archive/applications/UFR_FORGETTING_2026-11-24.md:96–100`) is `σ_i^2+∑_{j≠i} γ_{ij} u_j`, and the archive already says reversible kicks may refuse additivity. The proved identity is that shape for whichever updates sit in the orthogonal decomposition. The archive index is `j≠i`. That is a labelling difference, not a failed expansion. Locked §2 (the prediction block, lines 26–80, hash at L82) is not edited and not scored. The OPEN sentence matches the archive: the conditional law of trained nets is not identified.
+Archive candidate (`archive/applications/UFR_FORGETTING_2026-11-24.md:96–100`) is `σ_i^2+∑_{j≠i} γ_{ij} u_j`, and the archive already says reversible kicks may refuse additivity. The proved identity is that shape for whichever updates sit in the orthogonal decomposition. The archive index is `j≠i`. That is a labelling difference, not a failed expansion. Locked §2 (the prediction block, lines 26–80, hash at L82) is not edited and not scored. The OPEN sentence matches the archive: the conditional distribution of trained nets is not identified.
 
 **RESTRICTS THE CLASS** matches the hypotheses. “Independence between items” and “exogenous `U`” are correctly declared unnecessary.
 
@@ -215,7 +215,7 @@ Restated: CA5 needs strong monotonicity and no potential. F3 is loss of confinem
 ## C16 — L75–77, the three corrections
 
 1. Embedding a regime makes the finite design problem well-posed (C2) and does not yield PD1–PD7 or certain ruin (C1, C5). Ace’s point 3 asks to close or bound T11. The item bounds the design problem and refutes one ruin extension; it does not pretend the information floors fell out of the embedding. That correction is right.
-2. C9–C11 derive three named menus. They do not derive an update law, an edit price, or a cue schedule from a miss flag or from activation rank. Archive §2 stays locked. Right.
+2. C9–C11 derive three named menus. They do not derive an update rule, an edit price, or a cue schedule from a miss flag or from activation rank. Archive §2 stays locked. Right.
 3. C14 separates an optimum, stability of a map, and the reached state. Further optimization of the ledger does not answer CX2. Right.
 
 ## C17 — L81, numerics

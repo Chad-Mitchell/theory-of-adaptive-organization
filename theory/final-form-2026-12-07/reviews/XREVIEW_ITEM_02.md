@@ -2,7 +2,7 @@
 
 Status: complete
 
-Verdict: **PASS WITH FIXES**
+Result: **PASS WITH FIXES**
 
 The finite design argument, the one-cap vertex rule, the robust LP, the bit and currency bounds, and the worked optimum \(J=31/64\) check out. Most of the general theory is already in the repo and is labelled as such. One boundary sentence is false as stated: cap comparison for a fixed finite horizon with a simulable kernel is decidable, so undecidability does not “already” appear at a finite deadline. The parked-file pinpoint is not in the reviewed tree.
 
@@ -54,13 +54,13 @@ Generality labels on lines 17–25 match the proof:
 
 - Line 17, **FULLY GENERAL as parameters**, is hedged correctly. Nonlinear path tariffs and a first-hit ruin event are legal path accounts. The cap is still on the probability of \(R\), which is what the rows use.
 - Line 19, **RESTRICTS THE CLASS**, is right: a finite latent state does not by itself bound analog prices, code length, or an unbounded horizon.
-- Lines 21–25 correctly exclude missing preferences, autonomous agents, an unspecified task order, private-only parties, pathwise budgets, an adversary who sees the lottery draw, law-nonlinear tariffs, and exact comparison of arbitrary reals. A shared environmental cue is not a designer coin (`STEP_04_causal_network.md:11`).
+- Lines 21–25 correctly exclude missing preferences, autonomous agents, an unspecified task order, private-only parties, pathwise budgets, an adversary who sees the lottery draw, distribution-nonlinear tariffs, and exact comparison of arbitrary reals. A shared environmental cue is not a designer coin (`STEP_04_causal_network.md:11`).
 
 The pointer `context/PARKED_H3_H4.md:3–9` is not in the reviewed copy of main. The robust program is proved in C4 without that file. Item 1’s parked witness (familiar cost \(1/2\), regret \(\min(k,1/4)\)) is what `case_checks.py` replays.
 
 ### C3. Known and distributed task (lines 31–36) — CORRECT BUT KNOWN
 
-Restated: one task uses one row; a known joint law of \((T,\text{world})\) is one policy on the mixture, using \(t\) only after it is observed. Public mixing is LP (1). A minimizing distribution of minimal support is one feasible row, or the unique crossing of one pair that strictly straddles the cap. Rational data give rational weights.
+Restated: one task uses one row; a known joint distribution of \((T,\text{world})\) is one policy on the mixture, using \(t\) only after it is observed. Public mixing is LP (1). A minimizing distribution of minimal support is one feasible row, or the unique crossing of one pair that strictly straddles the cap. Rational data give rational weights.
 
 The two-equation perturbation is correct. On a support of size at least 3 the conditions \(\sum\delta=0\) and \(\sum\delta r=0\) have a nonzero solution, both signs stay nonnegative for a small step, and optimality forces the cost change to vanish, so the step can be continued until a weight hits zero. Two positive weights with slack or identical risk reduce by a mass move until a weight vanishes or the cap binds. A binding pair with distinct risks is the strict straddle \(q=(r_{\mathrm{high}}-\epsilon)/(r_{\mathrm{high}}-r_{\mathrm{low}})\). Filtering rows before mixing is a different, pathwise cap. The “not a weighted average of clairvoyant optima” warning is `theory/open-items-2026-12-05/NOTE.md:58–66`, and the one-or-two-point conclusion for a single cap in the plane is already `NOTE.md:88`.
 
@@ -132,7 +132,7 @@ Restated: \(B(P)=\sum_j I_P(V_j;H_j\mid G_j)\) and \(B(P)\ge g(d)\), with \(g(d)
 
 This is `STEP_04_causal_network.md:3–9`, restated at `CORE.md:49–51`, `README.md:9`, and `theory/universal-floor-2026-12-05/NOTE.md:11–15`. The class restrictions on line 68 match that theorem: finitely many cuts, loss in \([0,1]\), a legal blind replacement, silence and timing included in the transcript. Within that class the bound does not assume a bath, a positive bit price, stationarity, or optimality. **FULLY GENERAL within this class** is fair. **RESTRICTS THE CLASS** on the previous sentence is also fair.
 
-The chain-rule proof is right for a finite alphabet. Replacing each cut by \(P(V_j\mid G_j)\) and keeping the other kernels makes \(\mathrm{KL}_2(P\|Q)=B(P)\). A \(P\)-positive finite path has positive cut factors under that conditional. Appending a Bernoulli(\(\ell\)) coin and applying data processing yields \(B(P)\ge\mathrm{kl}_2(d\|E_Q\ell)\). The partial derivative in the second argument is \((s-d)/[s(1-s)\ln 2]\), which is nonnegative for \(s\ge d\) in \((0,1)\); the endpoints are limits. Blind legality gives \(E_Q\ell\ge D_0\). Enlarging the blind menu can only lower \(D_0\) and weaken \(g\); the item says so. Using the joint law of \((T,H)\) for a task distribution, and not averaging untagged entropies of pure profiles, repeats `STEP_04_causal_network.md:13` and the clairvoyant-blind counterexample at `theory/open-items-2026-12-05/NOTE.md:66`.
+The chain-rule proof is right for a finite alphabet. Replacing each cut by \(P(V_j\mid G_j)\) and keeping the other kernels makes \(\mathrm{KL}_2(P\|Q)=B(P)\). A \(P\)-positive finite path has positive cut factors under that conditional. Appending a Bernoulli(\(\ell\)) coin and applying data processing yields \(B(P)\ge\mathrm{kl}_2(d\|E_Q\ell)\). The partial derivative in the second argument is \((s-d)/[s(1-s)\ln 2]\), which is nonnegative for \(s\ge d\) in \((0,1)\); the endpoints are limits. Blind legality gives \(E_Q\ell\ge D_0\). Enlarging the blind menu can only lower \(D_0\) and weaken \(g\); the item says so. Using the joint distribution of \((T,H)\) for a task distribution, and not averaging untagged entropies of pure profiles, repeats `STEP_04_causal_network.md:13` and the clairvoyant-blind counterexample at `theory/open-items-2026-12-05/NOTE.md:66`.
 
 ### C17. Currency curve (lines 74–79) — CORRECT BUT KNOWN
 

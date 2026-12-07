@@ -23,7 +23,7 @@ Hostile referee pass on `TARGET/ITEM.md` against Ace item 4, the solver artifact
 
 Status: finished
 
-Verdict: **PASS WITH FIXES**. No labelled claim is false, and the FULLY GENERAL / RESTRICTS THE CLASS labels are scoped by the sentence that carries them. Three citation or command repairs are required before the file:line layer is reliable. They do not change the mathematics.
+Result: **PASS WITH FIXES**. No labelled claim is false, and the FULLY GENERAL / RESTRICTS THE CLASS labels are scoped by the sentence that carries them. Three citation or command repairs are required before the file:line layer is reliable. They do not change the mathematics.
 
 Independent checks: `xreview_code/check_claims.py` (exact rationals for the grid, the finite dual, the face identity, the exact penalty, and the ε sets; floating-point only for the square-root completion).
 
@@ -51,7 +51,7 @@ Check: `THEORY.md:25–37` is that display; line 37 holds the outer world at eff
 
 Restated: given a finite (or absolutely integrable, or nonnegative countable) list of postings and weights `t_be ≥ 0` with `∑_b t_be = 1`, the four heading totals sum pathwise to the meter total. The score is the sum of their expectations plus `w E ℓ`, and the ruin cap is a separate constraint.
 
-Check: `∑_b ∑_e t_be a_e = ∑_e a_e` is the column-sum identity. It does not use independence, exogeneity, positivity of heat, or a price per bit. History-dependent debits, including a terminal rebate, are allowed because nothing in the algebra factors the joint law. Countable signed postings need absolute convergence; the text says so. `E ∑ C_b = ∑ E C_b` needs each heading integrable, which the RESTRICTS sentence requires. The cap is not derived; “separately” is the right word. A single unsplit terminal posting is a legal trivial partition and does not name a cause.
+Check: `∑_b ∑_e t_be a_e = ∑_e a_e` is the column-sum identity. It does not use independence, exogeneity, positivity of heat, or a price per bit. History-dependent debits, including a terminal rebate, are allowed because nothing in the algebra factors the joint distribution. Countable signed postings need absolute convergence; the text says so. `E ∑ C_b = ∑ E C_b` needs each heading integrable, which the RESTRICTS sentence requires. The cap is not derived; “separately” is the right word. A single unsplit terminal posting is a legal trivial partition and does not name a cause.
 
 FULLY GENERAL is right for an exhaustive partition of numbers already in one additive unit. RESTRICTS THE CLASS is right for the physical reading (one nonduplicated meter, one horizon, tags, compatible units, integrability, and no summing of separately taken limsups). Nonnegative weights are stronger than the algebra needs; Lean correctly drops the sign hypothesis. That is a choice of statement, not an underclaim of the FULLY GENERAL sentence, which is about partitions.
 

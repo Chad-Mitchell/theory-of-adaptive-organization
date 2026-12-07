@@ -4,7 +4,7 @@ Referee report on `TARGET/ITEM.md` against Ace judgment item 1, repo `e5eb122`, 
 
 Status: finished
 
-Verdict: **PASS WITH FIXES**
+Result: **PASS WITH FIXES**
 
 The design comparison is the repo’s ledger, the nine reductions are the repo’s class theorems (or standard lemmas those notes already use), and the three corrections to Ace’s wording hold. Two sentences are false as printed: unrestricted affine rescaling of loss, and a strict heat ordering of the optimized OU designs. Both have local repairs. The Lean file typechecks with no `sorry` and only the standard axioms; it covers four finite lemmas, not Theorem U.
 
@@ -19,7 +19,7 @@ The design comparison is the repo’s ledger, the nine reductions are the repo�
 | C2 | Menu scope labels, lines 17–22 | CORRECT |
 | C2b | Affine absorption of every rescaling, line 23 | WRONG |
 | C3 | Memory threshold, lines 37–41 | CORRECT BUT KNOWN |
-| C4 | Sensing joint law, purchase test, counterexamples, lines 43–45 | CORRECT BUT KNOWN |
+| C4 | Sensing joint distribution, purchase test, counterexamples, lines 43–45 | CORRECT BUT KNOWN |
 | C5 | Pooling subtraction and CT28 surcharge, line 47 | CORRECT BUT KNOWN |
 | C6 | Time-axis layers, line 51 | CORRECT BUT KNOWN |
 | C7 | Member-hierarchy widths, line 52 | CORRECT BUT KNOWN |
@@ -57,7 +57,7 @@ Check: subtract totals to get the pairwise test (`repo/theory/unified-2026-12-05
 
 ## C2 — menu labels (lines 17–22)
 
-Restatement: information, technology, timing, and composition are parameters of a causal menu (imperfect recall allowed; no free coordinator; no claim that every mechanism exists). A controlled law on marked paths restricts the class to evaluable comparisons. An observational marginal is not that law. The account is one expected charge, one expected loss, \(w\ge 0\), and one cap.
+Restatement: information, technology, timing, and composition are parameters of a causal menu (imperfect recall allowed; no free coordinator; no claim that every mechanism exists). A controlled distribution on marked paths restricts the class to evaluable comparisons. An observational marginal is not that distribution. The account is one expected charge, one expected loss, \(w\ge 0\), and one cap.
 
 Check: these are scope statements about the scored problem, and the later corollaries add the hypotheses they need (perfect recall appears only in the cap recursion and in H4). The “FULLY GENERAL” rows do not assert that every corollary holds for every causal build. Rating: CORRECT.
 
@@ -75,7 +75,7 @@ Check: \(J(u)-J(0)=k_u-wg_u\). For \(k_u\ge 0\), \(w\ge 0\), and \(g_u\le 0\) th
 
 ## C4 — sensing (lines 43–45)
 
-Restatement: sensor subsets, schedules, and contingent stops are modes; the joint path law, with sensor state, in-flight reports, and clock, preserves charge, loss, and ruin, so Theorem U applies to any finite number of slow, noisy, correlated, adaptively read sensors. The closed scalar test needs one exogenous terminal decision, finite actions, no downstream or cap change, and incremental fee \(k\): the value is \(\min_a E[m_a(Y)\mid h]-E[\min_a m_a(Y)\mid h]\ge 0\), and U buys exactly when \(w\) times that gap exceeds \(k\). A report after the only decision saves nothing under those hypotheses. Parity of two fair bits and majority of three BSC copies defeat singleton and orthogonal pricing. The physical stationary program is a different restriction; the fixed-speed XOR premium is not a corollary of subtraction.
+Restatement: sensor subsets, schedules, and contingent stops are modes; the joint path distribution, with sensor state, in-flight reports, and clock, preserves charge, loss, and ruin, so Theorem U applies to any finite number of slow, noisy, correlated, adaptively read sensors. The closed scalar test needs one exogenous terminal decision, finite actions, no downstream or cap change, and incremental fee \(k\): the value is \(\min_a E[m_a(Y)\mid h]-E[\min_a m_a(Y)\mid h]\ge 0\), and U buys exactly when \(w\) times that gap exceeds \(k\). A report after the only decision saves nothing under those hypotheses. Parity of two fair bits and majority of three BSC copies defeat singleton and orthogonal pricing. The physical stationary program is a different restriction; the fixed-speed XOR premium is not a corollary of subtraction.
 
 Check: \(E\min\le\min E\) is pointwise minimization and is `NOTE.md:39–43`. Strict purchase at \(wv>k\) matches that note’s strict inequality. Parity is `NOTE.md:49`. Majority error \(3e^2-2e^3\), and the gap \(e(1-e)(1-2e)>0\) on \((0,1/2)\), matches `NOTE.md:50`; the script checked \(e\in\{1/10,1/3,49/100\}\). Late information cannot enter the action under the one-decision hypothesis, so the gap is zero. The joint-path sentence is the right representation and is fully general for finite sensor menus; it does not evaluate the optimum. The stationary program with the sensor kept in the latent state is `STEP_03_physical_sensor.md:3–5` and `universal-floor NOTE.md:35`. The strict finite-speed XOR inequality is `NOTE.md:37` and `STEP_06`, not the subtraction algebra. Rating: CORRECT BUT KNOWN. Literature already cited in the repo: Blackwell, Ann. Math. Statist. 24 (1953).
 
@@ -121,13 +121,13 @@ Check: this is G1 at `open-items NOTE.md:11–19`. Terminal additivity, linearit
 
 ## C10 — acting (lines 57–61)
 
-Restatement: with finite stages, a common initial law, stage scores plus a common terminal cost, known controlled kernels, and a baseline continuation after off-baseline actions,
+Restatement: with finite stages, a common initial distribution, stage scores plus a common terminal cost, known controlled kernels, and a baseline continuation after off-baseline actions,
 \[
 A_t^u(h,a)=E[j_t+V^u_{t+1}\mid h,a]-V^u_t(h),\qquad J(v)-J(u)=E_v\sum_t A_t^u(H_t,a_t).
 \]
 A negative difference licenses the switch only together with cap feasibility under the candidate. Zero-coupling recovery of the uncontrolled score is before optimization and needs additive drift only.
 
-Check: condition under \(v\), use the common kernel, and telescope. The initial law is common, so \(E_v V_0=J(u)\). The average that appears is under \(v\), which is the point of `open-items NOTE.md:140`. The zero-coupling sentence is `CORE.md:31` and `open-items NOTE.md:149`. Holding the hardware fixed does not freeze the state frequencies once actions enter the kernel. Rating: CORRECT BUT KNOWN. Literature: the performance-difference lemma (Kakade and Langford, ICML 2002).
+Check: condition under \(v\), use the common kernel, and telescope. The initial distribution is common, so \(E_v V_0=J(u)\). The average that appears is under \(v\), which is the point of `open-items NOTE.md:140`. The zero-coupling sentence is `CORE.md:31` and `open-items NOTE.md:149`. Holding the hardware fixed does not freeze the state frequencies once actions enter the kernel. Rating: CORRECT BUT KNOWN. Literature: the performance-difference lemma (Kakade and Langford, ICML 2002).
 
 ## C11 — probing (lines 63–69)
 
