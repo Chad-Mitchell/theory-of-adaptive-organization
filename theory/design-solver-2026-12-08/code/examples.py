@@ -105,6 +105,7 @@ def specialists_spec(n, lottery=True):
 # theory/open-items-2026-12-05/NOTE.md:23-27 (TREE-DESIGN): four fair bits, root task (x1^x2, x3^x4),
 # one unit per installed edge bit. Pairing 12/34 costs 6; crossing 13/24 costs 8. Here the solver must
 # also find the messages: each internal node may send nothing, any one-bit function, or both bits.
+# Menu: the three balanced pairings only (the cited recursion ranges over all 15 rooted binary trees).
 def hierarchy_spec(only=None):
     pairings = {"12|34": ((0, 1), (2, 3)), "13|24": ((0, 2), (1, 3)), "14|23": ((0, 3), (1, 2))}
     if only:
@@ -186,8 +187,8 @@ def _seq(first, then):
 # CORE.md:85 (swarm), CORE.md:87 (STRAT-BR: a best reply to a rival whose full rule is specified is Theorem D
 # on the world containing it). A patch is good with probability 1/2. Each of three foragers sees an
 # independent private cue that matches the patch with probability 3/4 and chooses go/stay. Going costs 1/4
-# to the goer. If the patch is good and at least one forager goes, the group gains 1 (shared equally among
-# goers in the per-member accounts); otherwise the loss is 1 if the patch was good and nobody went. A rival
+# to the goer. The team loss is 1 when a good patch is lost (nobody went, or the rival took it) and 0
+# otherwise. A rival
 # with a SPECIFIED rule takes a good patch first with probability 1/4 if exactly one forager goes, 0 if two or
 # more go (crowding deters it). Team objective: total going charges + loss (stake 1). Per-member accounts
 # (for deviation_check): own going charge, own share of the loss of the patch (1/3 each).

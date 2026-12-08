@@ -152,3 +152,32 @@ def test_bounds_bracket_the_optimum():
     assert (r > spec["cap"]) or (j >= exact)
     assert r == F(3, 4)
     assert ds.relaxation_lower_bound({**spec, "lambdas": [0, 1, 10]}) <= exact
+
+
+def _two_task_family():
+    return ds.tasks([("t1", ds.decide("I", {"a": ds.leaf(0, 0, 0), "b": ds.leaf(4, 0, 1)})),
+                     ("t2", ds.decide("I", {"a": ds.leaf(4, 0, 1), "b": ds.leaf(0, 0, 0)}))])
+
+
+def test_family_infeasibility_lottery_farkas():
+    # review B1: marginal least risks (0, 0) sit under the caps, yet no lottery meets both caps 2/5
+    s = ds.solve({"stake": 1, "cap": {"t1": F(2, 5), "t2": F(2, 5)}, "lottery": True,
+                  "objective": "worst_cost", "tree": _two_task_family()})
+    inf = s["infeasible"]
+    assert s["value"] is None and inf["least_risk_per_task"] == [0, 0]
+    mu = inf["farkas_multiplier"]
+    assert mu == {"t1": F(1, 2), "t2": F(1, 2)} and inf["margin"] == F(1, 10)
+
+
+def test_family_infeasibility_deterministic_cap0():
+    s = ds.solve({"stake": 1, "cap": {"t1": 0, "t2": 0}, "lottery": False,
+                  "objective": "worst_cost", "tree": _two_task_family()})
+    assert s["value"] is None
+    assert sorted(s["infeasible"]["violated_task_per_row"]) == ["t1", "t2"]
+
+
+def test_negative_stake_refused():
+    import pytest
+    with pytest.raises(ValueError):
+        ds.solve({"stake": -1, "cap": 1, "lottery": False,
+                  "tree": ds.decide("x", {"hi": ds.leaf(0, 10, 0), "lo": ds.leaf(0, 0, 0)})})

@@ -192,13 +192,9 @@ def _breakers_all(root, fixed_names):
             k = 0
             while k < min(len(base), len(s)) and base[k] == s[k]:
                 k += 1
-            hit = False
-            for seq in (base, s):
+            for seq in (base, s):          # two different sequences differ at k inside at least one of them
                 if k < len(seq):
                     out.add(seq[k][0])
-                    hit = True
-            if not hit:
-                out.add(I)
     return out
 
 
@@ -344,6 +340,28 @@ def lp_min(c, A, b):
     return sum(ci * xi for ci, xi in zip(c, x)), x
 
 
+# ---------------------------------------------------------------- infeasibility certificate for several caps
+def _farkas_caps(risks, caps):
+    """max over mu in the simplex of min_u sum_t mu_t (r_tu - eps_t). If positive, mu certifies that no
+    lottery q has sum_u q_u r_tu <= eps_t for all t (multiply and sum: a contradiction). By the minimax
+    theorem (LP duality) the value is positive exactly when the cap system is infeasible."""
+    T, N = len(caps), len(risks)
+    # variables: mu_1..mu_T, s+, s-, slack_1..slack_N ; rows: s - sum_t mu_t (r_tu - eps_t) + slack_u = 0
+    A, b = [], []
+    A.append([F(1)] * T + [F(0), F(0)] + [F(0)] * N); b.append(F(1))
+    for u, row in enumerate(risks):
+        line = [-(row[t] - caps[t]) for t in range(T)] + [F(1), F(-1)] + [F(0)] * N
+        line[T + 2 + u] = F(1)
+        A.append(line); b.append(F(0))
+    # bound s- so the LP is bounded: s >= -1 always holds at the optimum (risks, caps in [0, 1])
+    A.append([F(0)] * T + [F(0), F(1)] + [F(0)] * N + [F(1)]); b.append(F(1))
+    for line in A[:-1]:
+        line.append(F(0))
+    c = [F(0)] * T + [F(-1), F(1)] + [F(0)] * (N + 1)
+    val, x = lp_min(c, A, b)
+    return x[:T], -val
+
+
 # ---------------------------------------------------------------- objectives
 def _hull_single_cap(pts, eps):
     """pts: (r, j, idx). Program (1) with one cap: the lower convex hull of (r, j) at r = eps gives the
@@ -381,6 +399,8 @@ def solve(spec):
     w = fr(spec.get("stake", 1))
     lottery = bool(spec.get("lottery", True))
     objective = spec.get("objective", "expected")
+    if w < 0:
+        raise ValueError("the stake must be nonnegative (dominance pruning and Theorem D assume it)")
     names = [n for n, _ in root["tasks"]] if "tasks" in root else ["task"]
     T = len(names)
     caps = spec.get("cap", 1)
@@ -437,7 +457,11 @@ def solve(spec):
         out["value"] = min(feas, key=lambda x: x[0])[0] if feas else None
         out["deterministic"] = min(feas, key=lambda x: x[0]) if feas else None
         if out["value"] is None:
-            out["infeasible"] = {"least_risk": least_risk, "cap": caps}
+            # certificate: every nondominated row violates some cap (dominated rows have larger risks)
+            viol = [next(t for t in range(T) if r_of(v, t) > caps[t]) for v, _ in rows]
+            out["infeasible"] = {"kind": "every deterministic row violates a cap",
+                                 "violated_task_per_row": [names[t] for t in viol],
+                                 "least_risk_per_task": least_risk, "cap": caps}
         return out
     # variables: q_1..q_N, z+, z-, slacks s_t (cost), u_t (risk)
     N = len(rows)
@@ -461,7 +485,12 @@ def solve(spec):
     res = lp_min(c, A, b)
     if res is None:
         out["value"] = None
-        out["infeasible"] = {"least_risk": least_risk, "cap": caps}
+        mu, gap = _farkas_caps([[r_of(v, t) for t in range(T)] for v, _ in rows], caps)
+        assert gap > 0 and all(sum(m * (row[t] - caps[t]) for t, m in enumerate(mu)) >= gap
+                               for row in ([r_of(v, t) for t in range(T)] for v, _ in rows))
+        out["infeasible"] = {"kind": "no public lottery meets every cap",
+                             "farkas_multiplier": dict(zip(names, mu)), "margin": gap,
+                             "least_risk_per_task": least_risk, "cap": caps}
         return out
     val, x = res
     out["value"] = val
@@ -604,7 +633,13 @@ def report(out):
     print(f"information sets={out['n_infosets']}; enumerated (recall-breaking)={len(out['enumerated_infosets'])}; "
           f"nondominated rows={len(out['rows'])}")
     if out.get("value") is None:
-        print(f"INFEASIBLE: least achievable risk {out['least_risk']} exceeds cap {out['caps']}")
+        inf = out.get("infeasible", {})
+        if "kind" in inf:
+            print(f"INFEASIBLE ({inf['kind']}): " + (f"multiplier {inf['farkas_multiplier']}, margin {inf['margin']}"
+                                                     if "farkas_multiplier" in inf else
+                                                     f"violated tasks per row {inf['violated_task_per_row']}"))
+        else:
+            print(f"INFEASIBLE: least achievable risk {inf.get('least_risk')} exceeds cap {inf.get('cap')}")
         return
     if out.get("deterministic"):
         print(f"best deterministic J={out['deterministic'][0]}")
