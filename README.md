@@ -90,6 +90,6 @@ Start with [the two theorems and their cases](theory/final-form-2026-12-07/NOTE.
 
 ## How to check it
 
-[Reproduce the finite design and its certificate](theory/final-form-2026-12-07/ITEM_02_design.md#a-design-from-parts) · [What Lean checks](theory/final-form-2026-12-07/ITEM_02_design.md#what-lean-checked-items-1-and-2) · [Earlier checks and repository guide](theory/unified-2026-12-05/READING_NOTES.md#how-to-check-it) · <a id="waiting-on-chad"></a>[Decision history](process/DECISIONS_HISTORY.md) · [Archive and move map](archive/INDEX.md).
+[Reproduce the finite design and its certificate](theory/final-form-2026-12-07/ITEM_02_design.md#a-design-from-parts) · [Run the general finite design solver](tools/design_solver.py) · [What Lean checks](theory/final-form-2026-12-07/ITEM_02_design.md#what-lean-checked-items-1-and-2) · [Earlier checks and repository guide](theory/unified-2026-12-05/READING_NOTES.md#how-to-check-it) · <a id="waiting-on-chad"></a>[Decision history](process/DECISIONS_HISTORY.md) · [Archive and move map](archive/INDEX.md).
 
 </details>
