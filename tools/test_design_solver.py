@@ -181,3 +181,14 @@ def test_negative_stake_refused():
     with pytest.raises(ValueError):
         ds.solve({"stake": -1, "cap": 1, "lottery": False,
                   "tree": ds.decide("x", {"hi": ds.leaf(0, 10, 0), "lo": ds.leaf(0, 0, 0)})})
+
+
+def test_frontier_can_be_exponential_with_recall():
+    # Perfect recall, zero risk, path denominator n: the expected charge encodes the choice set, so all
+    # 2**n (charge, loss, risk) rows are nondominated (found by the design-large review, astra2).
+    n = 7
+    tree = ds.chance([(F(1, n), ds.decide(str(i), {"A": ds.leaf(2**i, 0), "B": ds.leaf(0, 2**i)}))
+                      for i in range(n)])
+    out = ds.solve(dict(tree=tree, cap=0))
+    assert not out["enumerated_infosets"] and len(out["rows"]) == 2**n
+    assert out["value"] == F(2**n - 1, n)
