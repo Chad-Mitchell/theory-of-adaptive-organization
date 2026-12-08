@@ -135,7 +135,7 @@ Equality of private and team *unilateral* incentives neither enlarges the move g
 
 **CONJECTURE — empirical, not a complexity corollary.** The repo's prediction concerns a preregistered excess-cost band for *reachable* safe designs with independently measured costs, redesign time and a named rival; lack of qualification is not evidence that the optimizer was reached (`README.md:17–19`; `CORE.md:144–152,158–169`). Hardness quantifies what one procedure can guarantee on all inputs. It does not identify which inputs nature presents, which edits are accessible, how fitness depends on cost, or who pays for unsuccessful trials.
 
-Reproduce the four checks from `OUT/code/` with `python3 -B blocks.py`, `python3 -B width.py`, `python3 -B interfaces.py`, and `python3 -B progress.py`. Each has a same-name `.out` transcript. The exhaustive comparisons are confined to the small test instances.
+Reproduce the four checks from `theory/design-solver-2026-12-08/code/scaling/` (run inside that folder) with `python3 -B blocks.py`, `python3 -B width.py`, `python3 -B interfaces.py`, and `python3 -B progress.py`. Each has a same-name `.out` transcript. The exhaustive comparisons are confined to the small test instances.
 
 ## What survives
 
