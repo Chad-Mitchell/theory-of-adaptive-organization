@@ -187,7 +187,12 @@ def test():
         used = lambda x: sum(w*i for w, i in zip(weights, x))
         assert used(x) <= b and v == sum(weights)-used(x)
         assert v == min(sum(weights)-used(y) for y in bits(3) if used(y) <= b)
-    print("unary pure: 16 budgets agree with brute; budget 9/15 costs 7 (public 6)")
+    total = sum(weights)
+    public = min(q * total for q in [F(k, 100) for k in range(101)] if (1 - q) <= F(9, 15))
+    q = 1 - F(9, 15)                      # all-protected (cost 15, risk 0) with weight q, all-unprotected (0, 1)
+    assert q * total == 6 and public == 6
+    v9, _ = pure_unary(menus, 9)
+    print(f"unary pure: 16 budgets agree with brute; budget 9/15 costs {v9} (public {q * total})")
 
 
 if __name__ == "__main__":

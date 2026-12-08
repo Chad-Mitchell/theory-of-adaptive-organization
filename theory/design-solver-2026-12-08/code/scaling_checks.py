@@ -20,7 +20,7 @@ from design_solver import chance, decide, leaf  # noqa: E402
 def sat_tree(clauses):
     """Chance picks a clause uniformly; its literals are queried in order at information sets named by
     the VARIABLE only (the part answering for x_v cannot tell which clause asked). Loss 1 iff the clause
-    is unsatisfied. Size linear in the formula; binary actions; no charges, caps or numbers."""
+    is unsatisfied. Size linear in the formula; binary actions; 0-1 loss, a uniform clause draw, no charge tariff or binding cap."""
     def clause_node(lits):
         if not lits:
             return leaf(0, 1, 1)
