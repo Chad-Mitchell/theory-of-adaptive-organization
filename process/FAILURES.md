@@ -518,6 +518,6 @@ The public source for the chain-rule finding in that row is the first independen
 3. **Update.** Hard timeouts, explicit reading lists, and a credit poll every 5 minutes on every run.
 
 ### 2026-12-07 `FINISH-LINE-1` (medium)
-1. **Locked prediction and risk.** Done is defined first, as widest theorems with a converse at every limit and a falsifiable selection law, not by matching the request or the repo's open lists. Risk: runs go to problems that do not close the theory.
+1. **Locked prediction and risk.** Done is defined first, as widest theorems with a converse at every limit and a falsifiable selection rule, not by matching the request or the repo's open lists. Risk: runs go to problems that do not close the theory.
 2. **Miss and location.** Process (goal setting). At 15:27 ET Ace called the consult's three open problems Chad's list and the round's goal; Chad caught it at 16:05 ET.
 3. **Update.** The closeout audits every theorem's hypotheses for a converse and sorts CORE §9 and OPEN residuals against that definition; CORE §9 is an input, not the finish line.
