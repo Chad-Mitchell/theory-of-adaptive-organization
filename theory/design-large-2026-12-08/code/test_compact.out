@@ -1,0 +1,9 @@
+144 exact tree comparisons (48 infeasible); 288 reduced-width comparisons, with original tree replay
+existing four-item tree: pure 9, public 17/2
+mixed differences, risk-only edge, probe limitation, maximum-weight forest: OK
+binding/empty/slack caps, unsafe optimistic plan, public repair: OK
+input validation: OK
+best stable pure team cost: aligned 0, private 1; opposed: no stable pure profile
+perfect recall, zero risk: 128 nondominated triples for 7 sites
+order heuristic misses width 3; smallest residual need not give smallest regret: OK
+98 public lower-bound prices independently checked against all small builds
