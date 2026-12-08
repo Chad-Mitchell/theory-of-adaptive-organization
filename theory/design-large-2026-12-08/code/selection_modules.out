@@ -1,0 +1,3 @@
+matching: recovered 15/15; at most 5 contests; any-hit bound at rho=1/100: 490099501/10000000000
+hidden context: both inequalities hold in 16 worlds; sharp success at 2 trials = 5/8
+wiring: (theta, alpha) linked (0, 6/5), direct (1/3, 0); per-leaf savings at two upkeep prices: +1, -1

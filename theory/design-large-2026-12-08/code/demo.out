@@ -1,0 +1,9 @@
+service: width 1, cut [(0, 2)], [L,U]=[9/16,5/8], public witness ((Fraction(1, 2), (0, 0, 0)), (Fraction(1, 2), (1, 1, 1)))
+service: width 2, cut [], [L,U]=[5/8,5/8], public witness ((Fraction(1, 2), (0, 0, 0)), (Fraction(1, 2), (1, 1, 1)))
+pair-promised exact probes: 79; recovered modules [(0, 7), (1, 6), (2, 11), (3, 9), (4, 8), (5, 10)]
+80 installations: 1208925819614629174706176 distinct setup charges, 644 local rows
+supplied pair scopes 155; nonzero pair coefficients 80
+pure width 1, cut [(37, 52)], [L,U]=[2,2], gap 0; (weight, installed ones, risk) [('1', 0, '0')]
+pure width 2, cut [], [L,U]=[2,2], gap 0; (weight, installed ones, risk) [('1', 0, '0')]
+public width 1, cut [(37, 52)], [L,U]=[78580178274950896355901439/58028439341502200385896448,79789104094565525530607615/58028439341502200385896448], gap 1/48; (weight, installed ones, risk) [('2/3', 0, '0'), ('1/3', 80, '1')]
+public width 2, cut [], [L,U]=[79789104094565525530607615/58028439341502200385896448,79789104094565525530607615/58028439341502200385896448], gap 0; (weight, installed ones, risk) [('2/3', 0, '0'), ('1/3', 80, '1')]
