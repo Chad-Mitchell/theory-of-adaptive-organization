@@ -1,0 +1,6 @@
+8 builds: brute pure=3/4, brute public=1/2
+exact width=2, price=1, [L,U]=[1/2,1/2]
+public: 1/2 on 101, 1/2 on 010
+cut width=1, public [1/4,1/2], pure [1/4,3/4]
+depth-2 parent path: width=1, 19 caps agree with all eight builds and their pairs
+unary pure: 16 budgets agree with brute; budget 9/15 costs 7 (public 6)

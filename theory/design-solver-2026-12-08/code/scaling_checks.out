@@ -1,0 +1,4 @@
+S1 team design vs satisfiability: 200/200 random formulas agree (163 satisfiable)
+S2 sequence-form LP equals enumerated program (1) on 60 random perfect-recall trees x 3 caps
+S3 knapsack (capacity 7/5): deterministic optimum 9 = total 18 - best kept value 9; with a public lottery 17/2
+S5 coordination: one-at-a-time exact improvement from (x,x) stays at cost M for M = 1, 10, 1000; the team optimum costs 0
