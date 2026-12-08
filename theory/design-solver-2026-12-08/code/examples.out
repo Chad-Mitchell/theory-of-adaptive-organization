@@ -1,0 +1,17 @@
+[1] ITEM_02 instance, full menu: infosets=126143 rows=7 enumerated=0
+    best deterministic J=19/32; lottery J=31/64; lambda=7/4
+    branches: q=1/2 (c,d,r)=('19/32', '0', '0'); q=1/2 (c,d,r)=('1/4', '1/8', '1/8')
+    certificate: every row has c + d + 7/4(r - 1/16) >= 31/64
+[2] hardware A: minimum 1
+[2] hardware B: minimum 2
+[3] keep or rebuild: optimum 7 keeping A; rebuild all 8, keep A 7, keep all 9
+[4] 2 specialists: minimax regret lottery 1/2 (weights ['1/2', '1/2']); deterministic 1
+[4] 3 specialists: minimax regret lottery 2/3 (weights ['1/3', '1/3', '1/3']); deterministic 1
+[4] 4 specialists: minimax regret lottery 3/4 (weights ['1/4', '1/4', '1/4', '1/4']); deterministic 1
+[5] hierarchy: least exact cost 6 with topology 12|34; forced 13|24: 8
+[6] pooling a=3/8 b=1/4 l=1/4: separate copies 2a=3/4, shared b+l=1/2; optimum 1/2 via shared
+[6] pooling a=3/8 b=1/4 l=1/2: separate copies 2a=3/4, shared b+l=3/4; optimum 3/4 via shared
+[6] pooling a=3/8 b=1/4 l=5/8: separate copies 2a=3/4, shared b+l=7/8; optimum 3/4 via private
+[7] swarm with rival: team optimum 21/64; policy {'f1|cue0': 'stay', 'f1|cue1': 'go', 'f2|cue0': 'stay', 'f2|cue1': 'go', 'f3|cue0': 'stay', 'f3|cue1': 'stay'}
+    best unilateral gain on own account: {'f1': '5/64', 'f2': '5/64', 'f3': '0'}
+[8] hierarchy bounds: full-information relaxation lower bound 4 (exact optimum 6); one-set-at-a-time descent from the default start stops at J=19/4, risk=3/4 (cap 0)

@@ -1,0 +1,4 @@
+tolerance=1: moves=3, [L,U]=[-3/4,1/4], brute=0
+tolerance=0: moves=4, [L,U]=[0,0], brute=0
+hidden zero: 4 probes plus one guess succeed on 5/16 targets
+heat bath: alpha=48/1105, ticks=6; all four starts pass TV <= 1/16, Pr(excess > 2) <= 5/16

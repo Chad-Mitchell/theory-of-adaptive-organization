@@ -1,0 +1,3 @@
+perturbed=False: surrogate=9/16, B=0, brute=9/16, feasible=9/16, [L,U]=[9/16,9/16]
+perturbed=True: surrogate=9/16, B=17/32, brute=27/32, feasible=27/32, [L,U]=[1/32,27/32]
+pure cap boundary: marked risk error=1/1000; tightened cost=10, true best=0
