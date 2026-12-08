@@ -353,8 +353,9 @@ def _farkas_caps(risks, caps):
         line = [-(row[t] - caps[t]) for t in range(T)] + [F(1), F(-1)] + [F(0)] * N
         line[T + 2 + u] = F(1)
         A.append(line); b.append(F(0))
-    # bound s- so the LP is bounded: s >= -1 always holds at the optimum (risks, caps in [0, 1])
-    A.append([F(0)] * T + [F(0), F(1)] + [F(0)] * N + [F(1)]); b.append(F(1))
+    # bound s- so the LP is bounded; the optimum s is at least -max|r_tu - eps_t| > -bound, so the cut never binds
+    bound = 1 + max([abs(row[t] - caps[t]) for row in risks for t in range(T)] or [F(0)])
+    A.append([F(0)] * T + [F(0), F(1)] + [F(0)] * N + [F(1)]); b.append(F(bound))
     for line in A[:-1]:
         line.append(F(0))
     c = [F(0)] * T + [F(-1), F(1)] + [F(0)] * (N + 1)

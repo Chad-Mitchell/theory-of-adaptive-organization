@@ -192,3 +192,9 @@ def test_frontier_can_be_exponential_with_recall():
     out = ds.solve(dict(tree=tree, cap=0))
     assert not out["enumerated_infosets"] and len(out["rows"]) == 2**n
     assert out["value"] == F(2**n - 1, n)
+
+
+def test_farkas_caps_negative_margin():
+    # A feasible system (risk 0 under cap 2) has a negative minimax margin below -1; the helper must still return it.
+    mu, margin = ds._farkas_caps([[F(0)]], [F(2)])
+    assert mu == [1] and margin == -2
