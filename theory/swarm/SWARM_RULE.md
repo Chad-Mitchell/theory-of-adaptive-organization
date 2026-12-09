@@ -12,7 +12,7 @@ A swarm here is any whole whose parts can come together, stay, leave and regroup
 
 Write the cost, find its minimum, read off the design, and state which inputs are still measurements.
 
-This is a use of the cost, not a separate principle. A purpose-aligned swarm whose parts are free to join and leave is the design the rule selects when every part pays the share of the cost of judgment that matches its share of the stake.
+This is a use of the cost, not a separate principle. A purpose-aligned swarm whose parts are free to join and leave is the design the rule selects when every part pays the share of the cost of judgment that matches its share of the stake, and the shares cover the full stay-versus-leave cost, collateral and any priced ruin term included (clause 3, §4). Even then the whole's ruin cap decides what happens to a part that leaves: remove it, reprice it, or cut the exposure first, and the rule takes the cheapest option that meets the cap (clause 7; `theory/swarm-2026-11-27/REMOVE_OR_REPRICE.md:34-43`).
 
 ## 2. The cost, with named terms
 
