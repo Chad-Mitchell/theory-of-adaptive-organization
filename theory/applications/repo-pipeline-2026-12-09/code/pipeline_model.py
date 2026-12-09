@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """The repository's own build-and-review pipeline written as a finite design problem for
-tools/design_solver.py (Theorem D, CORE.md:27), solved exactly, compared with the pipeline in use,
-and swept over the stake w, the cap eps and every estimated input.
+tools/design_solver.py (Theorem D, CORE.md:27), solved exactly, compared with the documented practice,
+and swept over the stake w, the cap eps and the estimated inputs.
 
 Run from the repository root:  python3 -B theory/applications/repo-pipeline-2026-12-09/code/pipeline_model.py
-Standard library only; exact fractions. It also writes spec_C_w20_eps1-8.json and spec_C_w20_eps1-10.json (the solver input for a
-content PR at the base inputs, w=20), which `python3 -B tools/design_solver.py <file>` solves directly.
+Standard library only; exact fractions. It also writes spec_C_w20_eps1-8.json and spec_C_w20_eps1-10.json
+(the solver input for a content PR at the base inputs, w=20, legal menu), which
+`python3 -B tools/design_solver.py <file>` solves directly.
 
-One run is one pull request. Units: charge in US dollars of prepaid credit (plus an optional price
-tau per minute of wall time, base 0); loss d = expected number of misses that reach Chad from this PR;
-ruin = a false or overstated claim reaches main. Every input and its source is in INPUTS below and in
-../NOTE.md section 2.
+One run is one pull request. Units: charge in US dollars of prepaid credit (plus an optional price tau per
+minute of wall time, base 0); loss d = expected number of misses from this PR that reach Chad (a defined
+proxy); ruin = a false or overstated claim reaches main. Inputs and sources: INPUTS below and ../NOTE.md section 2.
 """
 from __future__ import annotations
 
@@ -21,6 +21,7 @@ import statistics
 import sys
 from fractions import Fraction as F
 from itertools import product
+from math import comb
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
@@ -36,7 +37,7 @@ def tsv(name):
 
 
 # ------------------------------------------------------------------ measured inputs
-misses = tsv("misses_2026-11-29_to_12-08.tsv")
+misses = {m["id"]: m for m in tsv("misses_2026-11-29_to_12-08.tsv")}
 prs = tsv("prs_351_366.tsv")
 runs = tsv("review_runs.tsv")
 pm = tsv("premerge_runs_2026-12-08.tsv")
@@ -49,67 +50,62 @@ astra_s = sorted(int(r["duration_s"]) for r in runs if r["model"] == "gpt-6.2-as
 pre_s = sorted(int(r["whole_run_s"]) for r in pm if r["log"].startswith("premerge"))
 post_s = sorted(int(r["whole_run_s"]) for r in pm if r["log"].startswith("postmerge"))
 
+# observations named by id, each tied to a PR in #351-#366 by the FAILURES row text
+W_IDS = ["MERGE-STALL-1"]                      # gate-rule failure at the head of #358
+O_IDS = ["CRITICAL-PATH-1", "FRONT-PAGE-2"]    # omission or framing on main from #355 and #356
+for i in W_IDS + O_IDS:
+    assert i in misses
+assert all(misses[i]["defect_class"] == "O" for i in O_IDS) and misses[W_IDS[0]]["caught_by"] == "gate"
+
 
 def minutes(xs):
     return F(round(statistics.median(xs) / 60))
 
 
-# O-class misses (omission or framing on main) from content PRs in #351-#366: CRITICAL-PATH-1 (#355), FRONT-PAGE-2 (#356)
-o_window = [m for m in misses if m["defect_class"] == "O" and m["date"] >= "2026-12-05"]
-# gate-rule failures at a PR head in #351-#366: MERGE-STALL-1 (#358)
-w_window = [m for m in misses if m["defect_class"] == "W" and m["caught_by"] == "gate" and m["date"] >= "2026-12-05"]
-
 INPUTS = {
-    # type frequencies, measured: PRs #351-#366 (data/prs_351_366.tsv)
-    "freq": {t: F(n_type[t], n_pr) for t in "LTC"},
-    # charges in credit dollars
-    "astra_usd": F(5),        # bracketed: $5.04 and $5.44 upper bounds, one run $0 (data/spend_solver_round_2026-12-08.md)
-    "cheap_usd": F(0),        # bracketed: four grok-4.7 brackets with no credit change (same file)
-    "tau": F(0),              # assumed: price per wall minute (Chad has priced credits, not minutes)
-    # wall minutes, measured medians
-    "cheap_min": minutes(cheap_s), "astra_min": minutes(astra_s),
-    "light_min": F(1),        # gate.py median from premerge records, rounded up to one minute with the two fast lints
+    "freq": {t: F(n_type[t], n_pr) for t in "LTC"},                 # measured shares of #351-#366
+    "astra_usd": F(5),       # assumed tariff inside the bracketed range: upper bounds $5.04, $5.44, $2.06; one run $0
+    "cheap_usd": F(0),       # bracketed: three grok-4.7 intervals with no credit change (draws on the weekly allowance)
+    "tau": F(0),             # assumed: price per wall minute (Chad has priced credits, not minutes)
+    "cheap_min": minutes(cheap_s), "astra_min": minutes(astra_s),   # medians of completed runs
+    "light_min": F(1),       # estimated: gate.py median 45 s plus two fast lints
     "full_min": minutes(pre_s), "post_min": minutes(post_s),
-    "fix_min": minutes(pre_s) + 15,   # one re-run of the full gate (measured) plus 15 minutes of redrafting (assumed)
-    # defect rates per PR head
-    "pW": F(len(w_window), n_pr),          # measured: 1 gate-rule failure in 16 PRs
-    "pX": {"L": F(0), "T": F(1, n_pr + 2), "C": F(1, n_pr + 2)},   # no recorded full-gate-only failure in 16 PRs: 1/(n+2)
-    "pE": F(1, n_pr),                      # measured: one environment failure on main (3f34c8b, test_lean, PR #365 body) in 16 merges
-    "pO": {"L": F(0), "T": F(0), "C": F(len(o_window), n_type["C"])},   # measured: 2 of 11 content PRs
-    "pF": {"L": (F(1), F(0), F(0)), "T": (F(1), F(0), F(0)),
-           "C": (F(1, 2), F(1, 4), F(1, 4))},  # estimated: P(0,1,2 false claims); 2 of 3 reviewed 8 Dec content PRs blocked, both with several findings
-    # per-claim detection, Laplace (k+1)/(n+2) on tiny samples
-    "q_cheap": F(1, 2),   # grok-4.7 on a known false claim: 1 catch (#359 infeasibility), 1 miss (NOTE-ROWCOUNT-1)
-    "q_astra": F(2, 3),   # astra on a known false claim: 1 catch (NOTE-ROWCOUNT-1), 0 recorded misses
+    "fix_min": minutes(pre_s) + 15,   # one full re-gate (measured median) plus 15 minutes of redrafting (assumed)
+    "pW": F(len(W_IDS), n_pr),                                       # observed frequency, 1 in 16
+    "pX": {"L": F(0), "T": F(1, n_type["T"] + n_type["C"] + 2), "C": F(1, n_type["T"] + n_type["C"] + 2)},  # 0 observed in 13: 1/(n+2)
+    "pE": F(1, n_pr),                                                # observed frequency, 1 in 16 merges
+    "pO": {"L": F(0), "T": F(0), "C": F(len(O_IDS), n_type["C"])},   # observed frequency, 2 in 12
+    "pF": {"L": (F(1),), "T": (F(1),), "C": (F(1, 2), F(1, 4), F(1, 4))},  # estimated P(0, 1, 2 false claims)
+    "q_cheap": F(1, 2),      # rule of succession on 1 catch, 1 miss
+    "q_astra": F(2, 3),      # rule of succession on 1 catch, 0 recorded misses
 }
 
-CURRENT = {  # what was run in #351-#366 (data/prs_351_366.tsv)
+LEGAL = {"gate": ("full",), "post": ("inturn",)}            # process/PROCESS.md section 4; tools/merge.sh
+EXTENDED = {"gate": ("light", "full"), "post": ("inturn", "skip")}
+
+CURRENT = {  # documented practice (data/prs_351_366.tsv); C is the 8 Dec practice on #359, #360, #363
     "L": {"gate": "full", "post": "inturn", "review": "none"},
     "T": {"gate": "full", "post": "inturn", "review": "none"},
-    "C": {"gate": "full", "post": "inturn", "review": "cheap", "esc_pass": "astra", "esc_block": "astra"},
+    "C": {"gate": "full", "post": "inturn", "review": "cheap", "esc": ("astra", "astra", "astra")},
 }
 
 
 # ------------------------------------------------------------------ the tree
 def binom(k, q):
-    """P(c of k independent defects caught), c = 0..k."""
-    from math import comb
     return [(F(comb(k, c)) * q**c * (1 - q)**(k - c), c) for c in range(k + 1)]
 
 
-def type_tree(t, P):
+def type_tree(t, P, menu=EXTENDED):
     tau = P["tau"]
     cheap_c = P["cheap_usd"] + tau * P["cheap_min"]
     astra_c = P["astra_usd"] + tau * P["astra_min"]
     fix_c = tau * P["fix_min"]
+    K = len(P["pF"][t]) - 1
 
     def end(g, p, W, X, E, k_left, O, charge):
-        loss = F(0)
         ruin = 1 if k_left > 0 else 0
-        loss += k_left                     # each false claim on main is a miss that reaches Chad
-        loss += O                          # omission or framing: no stage in the menu reads for it
-        # both gates catch W (rule checks are deterministic); only the full gate runs the code and check jobs
-        x_left = X if g == "light" else 0
+        loss = F(k_left) + O               # each false claim left on main, and each omission, is one miss reaching Chad
+        x_left = X if g == "light" else 0  # both gates catch W; only the full gate runs the code and check jobs
         on_main = x_left + E
         if p == "inturn":
             charge += fix_c * on_main      # caught on main in the same turn: a fix, no miss reaches Chad
@@ -124,100 +120,138 @@ def type_tree(t, P):
         def after_astra(k0, charge):
             if k0 == 0:
                 return end(g, p, W, X, E, 0, O, charge + astra_c)
-            br = [(pr, end(g, p, W, X, E, k0 - c, O, charge + astra_c + (fix_c if c else 0))) for pr, c in binom(k0, P["q_astra"])]
-            return ds.chance(br)
+            return ds.chance([(pr, end(g, p, W, X, E, k0 - c, O, charge + astra_c + (fix_c if c else 0)))
+                              for pr, c in binom(k0, P["q_astra"])])
 
         def cheap_branch():
             br = []
-            for pr, c in binom(k, P["q_cheap"]):
-                res = "block" if c else "pass"
+            for pr, c in binom(k, P["q_cheap"]):   # the cheap review reports how many findings it blocks on
                 ch = base + cheap_c + (fix_c if c else 0)
-                br.append((pr, ds.decide(f"{pre}:after-cheap-{res}", {
+                br.append((pr, ds.decide(f"{pre}:after-cheap-{c}", {
                     "stop": end(g, p, W, X, E, k - c, O, ch),
                     "astra": after_astra(k - c, ch)})))
             return ds.chance(br)
 
-        return ds.decide(f"{pre}:review", {
-            "none": end(g, p, W, X, E, k, O, base),
-            "astra": after_astra(k, base),
-            "cheap": cheap_branch()})
+        acts = {"none": end(g, p, W, X, E, k, O, base), "astra": after_astra(k, base)}
+        acts["cheap"] = cheap_branch()
+        return ds.decide(f"{pre}:review", acts)
 
     def hidden(g, p):
         base = tau * ((P["light_min"] if g == "light" else P["full_min"]) + (P["post_min"] if p == "inturn" else 0))
         pX, pO = P["pX"][t], P["pO"][t]
-        f0, f1, f2 = P["pF"][t]
         out = []
         for (pw, W), (px, X), (pe, E), (pf, k), (po, O) in product(
                 [(1 - P["pW"], 0), (P["pW"], 1)], [(1 - pX, 0), (pX, 1)], [(1 - P["pE"], 0), (P["pE"], 1)],
-                [(f0, 0), (f1, 1), (f2, 2)], [(1 - pO, 0), (pO, 1)]):
+                [(pf, k) for k, pf in enumerate(P["pF"][t])], [(1 - pO, 0), (pO, 1)]):
             pr = pw * px * pe * pf * po
             if pr:
                 out.append((pr, review_tree(g, p, W, X, E, k, O, base)))
         return ds.chance(out)
 
-    return ds.decide(f"{t}:gate", {g: ds.decide(f"{t}|{g}:post", {p: hidden(g, p) for p in ("inturn", "skip")})
-                                   for g in ("light", "full")})
+    del K
+    return ds.decide(f"{t}:gate", {g: ds.decide(f"{t}|{g}:post", {p: hidden(g, p) for p in menu["post"]})
+                                   for g in menu["gate"]})
 
 
-def spec(t, P, w, eps, lottery=False):
-    return {"stake": w, "cap": eps, "lottery": lottery, "tree": type_tree(t, P)}
+def spec(t, P, w, eps, lottery=False, menu=EXTENDED):
+    return {"stake": w, "cap": eps, "lottery": lottery, "tree": type_tree(t, P, menu)}
 
 
-def mix_spec(P, w, eps, lottery=False):
-    return {"stake": w, "cap": eps, "lottery": lottery,
-            "tree": ds.chance([(P["freq"][t], type_tree(t, P)) for t in "LTC" if P["freq"][t]])}
+def mix_spec(P, w, eps, menu=EXTENDED):
+    return {"stake": w, "cap": eps, "lottery": False,
+            "tree": ds.chance([(P["freq"][t], type_tree(t, P, menu)) for t in "LTC" if P["freq"][t]])}
 
 
-# ------------------------------------------------------------------ reading a policy
-def summarize(t, pol):
-    g = pol.get(f"{t}:gate"); p = pol.get(f"{t}|{g}:post")
-    pre = f"{t}|{g}|{p}"
-    r = pol.get(f"{pre}:review")
-    s = {"gate": g, "post": p, "review": r}
-    if r == "cheap":
-        s["esc_pass"] = pol.get(f"{pre}:after-cheap-pass")
-        s["esc_block"] = pol.get(f"{pre}:after-cheap-block")
-    return s
+# ------------------------------------------------------------------ designs
+def all_designs(t, P, menu=EXTENDED):
+    K = len(P["pF"][t]) - 1
+    for g, p in product(menu["gate"], menu["post"]):
+        yield {"gate": g, "post": p, "review": "none"}
+        yield {"gate": g, "post": p, "review": "astra"}
+        for esc in product(("stop", "astra"), repeat=K + 1):
+            yield {"gate": g, "post": p, "review": "cheap", "esc": esc}
 
 
-def label(s):
-    r = s["review"]
-    if r == "cheap":
-        e = (s["esc_pass"], s["esc_block"])
-        r = {("astra", "astra"): "both", ("stop", "stop"): "cheap only",
-             ("astra", "stop"): "cheap, astra if it passes", ("stop", "astra"): "cheap, astra if it blocks"}[e]
-    return f"review={r}; gate={s['gate']}; post-merge={s['post']}"
-
-
-def policy_of(t, s):
-    pol = {}
-    for g in ("light", "full"):
-        pol[f"{t}:gate"] = s["gate"]
-        for p in ("inturn", "skip"):
-            pol[f"{t}|{g}:post"] = s["post"] if g == s["gate"] else "inturn"
+def policy_of(t, s, P, menu=EXTENDED):
+    K = len(P["pF"][t]) - 1
+    pol = {f"{t}:gate": s["gate"]}
+    for g in menu["gate"]:
+        pol[f"{t}|{g}:post"] = s["post"] if g == s["gate"] else menu["post"][0]
+        for p in menu["post"]:
+            on = (g, p) == (s["gate"], s["post"])
             pre = f"{t}|{g}|{p}"
-            pol[f"{pre}:review"] = s["review"] if (g, p) == (s["gate"], s["post"]) else "none"
-            pol[f"{pre}:after-cheap-pass"] = s.get("esc_pass", "stop") if (g, p) == (s["gate"], s["post"]) else "stop"
-            pol[f"{pre}:after-cheap-block"] = s.get("esc_block", "stop") if (g, p) == (s["gate"], s["post"]) else "stop"
+            pol[f"{pre}:review"] = s["review"] if on else "none"
+            for c in range(K + 1):
+                pol[f"{pre}:after-cheap-{c}"] = (s.get("esc") or ("stop",) * (K + 1))[c] if on else "stop"
     return pol
 
 
-def all_designs(t):
-    for g, p in product(("light", "full"), ("inturn", "skip")):
-        yield {"gate": g, "post": p, "review": "none"}
-        yield {"gate": g, "post": p, "review": "astra"}
-        for a, b in product(("stop", "astra"), repeat=2):
-            yield {"gate": g, "post": p, "review": "cheap", "esc_pass": a, "esc_block": b}
+def summarize(t, pol, P):
+    K = len(P["pF"][t]) - 1
+    g = pol[f"{t}:gate"]; p = pol[f"{t}|{g}:post"]; pre = f"{t}|{g}|{p}"
+    s = {"gate": g, "post": p, "review": pol[f"{pre}:review"]}
+    if s["review"] == "cheap":
+        s["esc"] = tuple(pol.get(f"{pre}:after-cheap-{c}", "stop") for c in range(K + 1))
+    return s
 
 
-def ev(t, P, s):
-    root = ds.normalize(type_tree(t, P))
-    c, d, r = ds.evaluate(root, policy_of(t, s), 1)[:3]
-    return c, d, r
+def rlabel(s):
+    if s["review"] != "cheap":
+        return s["review"] + (" only" if s["review"] == "astra" else "")
+    on = [c for c, a in enumerate(s["esc"]) if a == "astra"]
+    if not on:
+        return "cheap only"
+    if len(on) == len(s["esc"]):
+        return "both"
+    return "cheap, astra after " + "/".join(str(c) for c in on) + " findings"
+
+
+def label(s):
+    return f"review={rlabel(s)}; gate={s['gate']}; post-merge={s['post']}"
+
+
+def ev(t, P, s, menu=EXTENDED):
+    root = ds.normalize(type_tree(t, P, menu))
+    return tuple(ds.evaluate(root, policy_of(t, s, P, menu), 1)[:3])
 
 
 def fmt(x):
     return str(x) if x.denominator < 10**6 else f"{float(x):.6f}"
+
+
+def rows_by_review(t, P, menu):
+    """Every distinct (c, d, r) with the designs that attain it."""
+    out = {}
+    for s in all_designs(t, P, menu):
+        out.setdefault(ev(t, P, s, menu), []).append(s)
+    return out
+
+
+def optimum(rows, w, eps):
+    feas = [(v[0] + w * v[1], v) for v in rows if v[2] <= eps]
+    if not feas:
+        return None, []
+    j = min(x[0] for x in feas)
+    return j, [v for jj, v in feas if jj == j]
+
+
+def astra_entry(t, P, menu, eps=F(1)):
+    """Smallest stake w >= 0 at which a design that ever calls astra attains the optimum (ties count)."""
+    rows = rows_by_review(t, P, menu)
+    uses = {v: any(s["review"] == "astra" or "astra" in (s.get("esc") or ()) for s in ss) for v, ss in rows.items()}
+    feas = [v for v in rows if v[2] <= eps]
+    cands = {F(0)}
+    for a, b in product(feas, feas):
+        if a[1] != b[1]:
+            x = (b[0] - a[0]) / (a[1] - b[1])
+            if x >= 0:
+                cands.add(x)
+    for w in sorted(cands) + [F(10**6)]:
+        j, best = optimum(feas, w, eps)
+        if any(uses[v] for v in best):
+            return w, sorted({rlabel(s) for v in best for s in rows[v]
+                              if s["review"] == "astra" or "astra" in (s.get("esc") or ())})
+    return None, []
 
 
 # ------------------------------------------------------------------ main
@@ -227,133 +261,146 @@ def main():
     print(f"PRs #351-#366: {n_pr}; types L/T/C = {n_type['L']}/{n_type['T']}/{n_type['C']}")
     print(f"wall medians (min): cheap {P['cheap_min']} (n={len(cheap_s)}), astra {P['astra_min']} (n={len(astra_s)}), "
           f"full gate {P['full_min']} (n={len(pre_s)}), post-merge {P['post_min']} (n={len(post_s)}), gate.py median {statistics.median(gate_s)} s (n={len(gate_s)})")
-    print(f"pW={P['pW']} pX(C)={P['pX']['C']} pE={P['pE']} pO(C)={P['pO']['C']} pF(C)={tuple(map(str, P['pF']['C']))} "
+    print(f"pW={P['pW']} pX(T,C)={P['pX']['C']} pE={P['pE']} pO(C)={P['pO']['C']} pF(C)={tuple(map(str, P['pF']['C']))} "
           f"q_cheap={P['q_cheap']} q_astra={P['q_astra']} astra=${P['astra_usd']} cheap=${P['cheap_usd']} tau={P['tau']}")
-    stages = {}
-    for m in misses:
-        stages.setdefault(m["stage"], 0); stages[m["stage"]] += 1
-    print("logged misses 29 Nov-8 Dec by stage:", dict(sorted(stages.items())),
-          "| PR-stage reached main or Chad:", sum(1 for m in misses if m["stage"] == "pr" and m["reached"] != "none"),
-          "| of those false claims (ruin type):", sum(1 for m in misses if m["stage"] == "pr" and m["reached"] != "none" and m["defect_class"] == "F"))
+    st = {}
+    for m in misses.values():
+        st[m["stage"]] = st.get(m["stage"], 0) + 1
+    reached = [m for m in misses.values() if m["stage"] == "pr" and m["reached"] != "none"]
+    print("logged misses 29 Nov-8 Dec by stage:", dict(sorted(st.items())), "| PR-stage reached main, public or Chad:", len(reached),
+          "| F-coded among those:", sum(1 for m in reached if m["defect_class"] == "F"))
 
-    # cross-check the solver against brute force over all 24 deterministic designs per type
-    print("\n== check: solver rows equal brute-force evaluation of every design")
-    for t in "LTC":
-        sp = spec(t, P, 10, 1)
-        out = ds.solve(sp)
-        brute = {}
-        for s in all_designs(t):
-            c, d, r = ev(t, P, s)
-            brute[(c, d, r)] = s
-        bvecs = [v for v, _ in ds.prune([(v, ()) for v in brute])]
-        svecs = sorted(tuple(v) for v, _ in out["rows"])
-        assert sorted(bvecs) == svecs, (t, bvecs, svecs)
-        print(f"{t}: {len(out['rows'])} nondominated rows from {out['n_infosets']} information sets; brute force agrees; "
-              f"recall-breaking sets enumerated: {len(out['enumerated_infosets'])}")
+    print("\n== check: solver rows equal brute-force evaluation of every design (extended and legal menus)")
+    for menu_name, menu in (("extended", EXTENDED), ("legal", LEGAL)):
+        for t in "LTC":
+            out = ds.solve(spec(t, P, 10, 1, menu=menu))
+            brute = list(rows_by_review(t, P, menu))
+            bvecs = sorted(v for v, _ in ds.prune([(v, ()) for v in brute]))
+            assert bvecs == sorted(tuple(v) for v, _ in out["rows"]), (menu_name, t)
+            print(f"{menu_name} {t}: {len(list(all_designs(t, P, menu)))} designs, {len(out['rows'])} nondominated rows, "
+                  f"{out['n_infosets']} information sets, recall-breaking sets enumerated: {len(out['enumerated_infosets'])}; brute force agrees")
 
     for name, eps in (("spec_C_w20_eps1-8.json", F(1, 8)), ("spec_C_w20_eps1-10.json", F(1, 10))):
         with open(os.path.join(HERE, name), "w") as f:
-            json.dump(spec("C", P, 20, eps, True), f, default=str, indent=0)
+            json.dump(spec("C", P, 20, eps, True, LEGAL), f, default=str, indent=0)
 
-    print("\n== every design, base inputs (charge $, loss misses/PR, ruin P/PR)")
-    for t in "LTC":
-        cur = CURRENT[t]
-        c0, d0, r0 = ev(t, P, cur)
-        print(f"{t} current [{label(cur)}]: c={fmt(c0)} d={fmt(d0)} r={fmt(r0)}")
-        if t == "C":
-            seen = set()
-            for s in all_designs(t):
-                if s["gate"] != "full" or s["post"] != "inturn":
-                    continue
-                c, d, r = ev(t, P, s)
-                if (c, d, r) in seen:
-                    continue
-                seen.add((c, d, r))
-                print(f"   [{label(s)}]: c={fmt(c)} d={fmt(d)} r={fmt(r)}")
+    print("\n== content PR (C), legal menu: every distinct review design (c $, d misses/PR, r P/PR)")
+    rowsC = rows_by_review("C", P, LEGAL)
+    nd = {v for v, _ in ds.prune([(v, ()) for v in rowsC])}
+    for v, ss in sorted(rowsC.items(), key=lambda x: (x[0][2], x[0][0])):
+        print(f"   c={fmt(v[0])} d={fmt(v[1])} r={fmt(v[2])} {'nondominated' if v in nd else 'dominated   '} "
+              + " | ".join(sorted({rlabel(s) for s in ss})))
+    cur = ev("C", P, CURRENT["C"], LEGAL)
+    print(f"current (documented 8 Dec practice, both): c={fmt(cur[0])} d={fmt(cur[1])} r={fmt(cur[2])}")
 
-    W = [0, 1, 2, 5, 10, 20, 30, 50, 100, 500]
-    EPS = [F(1), F(1, 4), F(1, 8), F(1, 10), F(1, 20), F(1, 50), F(1, 100)]
-    print("\n== content PR (C): best deterministic design by stake w ($ per miss reaching Chad) and cap eps (P false claim on main per PR)")
-    print("   least achievable risk over the whole menu:", fmt(ds.solve(spec("C", P, 0, 1))["least_risk"][0]))
-    for eps in EPS:
-        line = []
-        for w in W:
-            out = ds.solve(spec("C", P, w, eps))
-            if out.get("deterministic") is None:
-                line.append(f"w={w}: INFEASIBLE")
-                continue
-            j, v, wit = out["deterministic"]
-            s = summarize("C", dict(wit))
-            short = {"none": "none", "astra": "astra"}.get(s["review"]) or \
-                {("astra", "astra"): "both", ("stop", "stop"): "cheap", ("astra", "stop"): "cheap>astra|pass",
-                 ("stop", "astra"): "cheap>astra|block"}[(s["esc_pass"], s["esc_block"])]
-            line.append(f"w={w}: {short} J={fmt(j)}")
-        print(f"eps={eps}: " + "; ".join(line))
+    print("\n== content PR (C), legal menu: optimal review by cap interval and stake (exact break-evens)")
+    ndl = sorted(nd, key=lambda v: v[2])
+    caps = sorted({v[2] for v in ndl}) + [F(1)]
+    for lo, hi in zip(caps, caps[1:]):
+        feas = [v for v in ndl if v[2] <= lo]
+        ws = {F(0)}
+        for a, b in product(feas, feas):
+            if a[1] != b[1]:
+                x = (b[0] - a[0]) / (a[1] - b[1])
+                if x > 0:
+                    ws.add(x)
+        ws = sorted(ws)
+        seq, prev = [], None
+        for i, w in enumerate(ws):
+            probe = (w + ws[i + 1]) / 2 if i + 1 < len(ws) else w + 1
+            j, best = optimum(feas, probe, lo)
+            names = " = ".join(sorted({rlabel(s) for v in best for s in rowsC[v]}))
+            if names != prev:
+                seq.append(f"{names} from w={fmt(w)}")
+                prev = names
+        print(f"eps in [{lo}, {hi}" + ("]" if hi == 1 else ")") + ": " + "; ".join(seq))
+    print(f"eps < {caps[0]}: INFEASIBLE (least achievable risk {caps[0]}, also with a lottery)")
 
-    print("\n== content PR (C) with a free public lottery over designs (one coin per PR), w=20")
-    for eps in [F(1, 4), F(1, 8), F(1, 10), F(1, 20)]:
-        out = ds.solve(spec("C", P, 20, eps, True))
+    print("\n== solver spot checks (legal menu, deterministic): C at (w, eps)")
+    for w, eps in [(10, F(21, 100)), (10, F(1, 4)), (20, F(1, 8)), (30, F(1)), (5, F(1))]:
+        out = ds.solve(spec("C", P, w, eps, menu=LEGAL))
+        d = out.get("deterministic")
+        print(f"w={w} eps={eps}: " + (f"J={fmt(d[0])} [{label(summarize('C', dict(d[2]), P))}]" if d else
+                                       f"INFEASIBLE, least risk {out['least_risk'][0]}"))
+
+    print("\n== content PR (C), legal menu, free public lottery over designs (one coin per PR), w=20")
+    for eps in [F(1, 4), F(1, 8), F(1, 10)]:
+        out = ds.solve(spec("C", P, 20, eps, True, LEGAL))
         if out["value"] is None:
             print(f"eps={eps}: INFEASIBLE, least risk {fmt(out['infeasible']['least_risk'])}")
             continue
-        parts = [f"q={q} {label(summarize('C', dict(wit)))} r={fmt(v[2])}" for q, (v, wit) in out["mix"]]
-        print(f"eps={eps}: V={fmt(out['value'])}, supporting price lambda={fmt(out['lambda'])}; " + " | ".join(parts))
+        det = out["deterministic"][0] if out.get("deterministic") else None
+        parts = [f"q={q} [{rlabel(summarize('C', dict(wit), P))}] r={fmt(v[2])}" for q, (v, wit) in out["mix"]]
+        print(f"eps={eps}: V={fmt(out['value'])} (best deterministic {fmt(det) if det is not None else 'none'}), "
+              f"supporting price lambda={fmt(out['lambda'])}; " + " | ".join(parts))
 
-    print("\n== log-row (L) and tooling (T) PRs: best design by w (no false-claim risk in the model, so eps does not bind)")
+    print("\n== L and T PRs: legal menu optimum, and the extended menu (rule changes) by tau")
     for t in "LT":
+        v = ev(t, P, CURRENT[t], LEGAL)
+        print(f"{t} legal: current [no review] attains (c,d,r)=({fmt(v[0])},{fmt(v[1])},{fmt(v[2])}) at tau=0, the least possible value")
         for tau in [F(0), F(1, 20), F(1, 4)]:
             P2 = dict(P, tau=tau)
+            rows = rows_by_review(t, P2, EXTENDED)
             line = []
             for w in [0, 1, 5, 20, 100]:
-                out = ds.solve(spec(t, P2, w, 1))
-                j, v, wit = out["deterministic"]
-                ties = [s for s in all_designs(t) if (lambda e: e[0] + w * e[1])(ev(t, P2, s)) == j]
-                gates = sorted({(s["gate"], s["post"]) for s in ties if s["review"] == "none"})
-                line.append(f"w={w}: J={fmt(j)} ties(review none)={gates}")
-            print(f"{t} tau={tau}: " + "; ".join(line))
+                j, best = optimum(list(rows), w, F(1))
+                gp = sorted({(s["gate"], s["post"]) for v in best for s in rows[v] if s["review"] == "none"})
+                line.append(f"w={w}: J={fmt(j)} no-review designs at the optimum={gp}")
+            print(f"{t} extended tau={tau}: " + "; ".join(line))
 
-    print("\n== whole mix, one cap on a random PR (L, T, C at their window frequencies), w=20")
-    for eps in [F(1, 4), F(1, 10), F(1, 20), F(1, 50), F(1, 100)]:
-        out = ds.solve(mix_spec(P, 20, eps))
-        if out.get("deterministic") is None:
-            print(f"eps={eps}: INFEASIBLE, least risk {fmt(out['least_risk'][0])}")
-            continue
-        j, v, wit = out["deterministic"]
-        print(f"eps={eps}: J={fmt(j)} r={fmt(v[2])}; C: {label(summarize('C', dict(wit)))}")
+    print("\n== whole mix, one cap on a random PR (types at their shares), legal menu, w=20")
+    for eps in [F(1, 4), F(1, 10), F(1, 20)]:
+        out = ds.solve(mix_spec(P, 20, eps, LEGAL))
+        d = out.get("deterministic")
+        print(f"eps={eps}: " + (f"J={fmt(d[0])} r={fmt(d[1][2])}; C [{rlabel(summarize('C', dict(d[2]), P))}]" if d else
+                                 f"INFEASIBLE, least risk {fmt(out['least_risk'][0])}"))
 
-    print("\n== sensitivity (content PR): least achievable risk, and the stake at which astra first enters (eps slack)")
-    def entry(P2):
-        lr = ds.solve(spec("C", P2, 0, 1))["least_risk"][0]
-        wstar = None
-        for w in range(0, 501):
-            j, v, wit = ds.solve(spec("C", P2, w, 1))["deterministic"]
-            s = summarize("C", dict(wit))
-            if s["review"] == "astra" or s.get("esc_pass") == "astra" or s.get("esc_block") == "astra":
-                wstar = (w, label(s)); break
-        return lr, wstar
+    print("\n== sensitivity, one input at a time (C, legal menu, cap slack): least risk; first stake where astra attains the optimum (ties count)")
     cases = [("base", {})]
-    for q in [F(1, 4), F(3, 4)]:
-        cases.append((f"q_cheap={q}", {"q_cheap": q}))
-    for q in [F(1, 2), F(9, 10)]:
-        cases.append((f"q_astra={q}", {"q_astra": q}))
+    cases += [(f"q_cheap={q}", {"q_cheap": q}) for q in (F(1, 4), F(3, 4))]
+    cases += [(f"q_astra={q}", {"q_astra": q}) for q in (F(1, 2), F(9, 10))]
     cases += [("pF=(3/4,1/8,1/8)", {"pF": dict(P["pF"], C=(F(3, 4), F(1, 8), F(1, 8)))}),
               ("pF=(1/4,3/8,3/8)", {"pF": dict(P["pF"], C=(F(1, 4), F(3, 8), F(3, 8)))}),
-              ("astra=$11/2", {"astra_usd": F(11, 2)}), ("astra=$0", {"astra_usd": F(0)}),
+              ("pF=(1/2,1/4,1/8,1/8) ceiling 3", {"pF": dict(P["pF"], C=(F(1, 2), F(1, 4), F(1, 8), F(1, 8)))}),
+              ("astra=$0", {"astra_usd": F(0)}), ("astra=$2", {"astra_usd": F(2)}), ("astra=$11/2", {"astra_usd": F(11, 2)}),
               ("cheap=$1", {"cheap_usd": F(1)}), ("tau=1/20 $/min", {"tau": F(1, 20)}), ("tau=1/4 $/min", {"tau": F(1, 4)})]
     for name, ch in cases:
-        lr, wstar = entry(dict(P, **ch))
-        print(f"{name}: least risk {fmt(lr)}; astra enters at w={wstar[0] if wstar else '>500'}"
-              + (f" as [{wstar[1]}]" if wstar else ""))
+        P2 = dict(P, **ch)
+        lr = ds.solve(spec("C", P2, 0, 1, menu=LEGAL))["least_risk"][0]
+        w, labs = astra_entry("C", P2, LEGAL)
+        print(f"{name}: least risk {fmt(lr)}; astra at the optimum from w={fmt(w) if w is not None else 'never'} as {labs}")
 
-    print("\n== calibration: the current content-PR design against the 11 content PRs #351-#363")
-    r = ev("C", P, CURRENT["C"])[2]
-    print(f"model P(no false claim reaches main in 11 PRs) = (1 - {r})^11 = {float((1 - r)**11):.3f}; "
-          "logged false claims on main from these PRs so far: 0 (data/misses_2026-11-29_to_12-08.tsv)")
+    P3 = dict(P, pF=dict(P["pF"], C=(F(1, 2), F(1, 4), F(1, 8), F(1, 8))))
+    for w in (20, 100):
+        j, best = optimum(list(rows_by_review("C", P3, LEGAL)), w, F(1))
+        print(f"ceiling 3, w={w}, eps slack: optimum " + " = ".join(sorted({rlabel(s) for v in best for s in rows_by_review('C', P3, LEGAL)[v]})) + f" J={fmt(j)}")
 
-    print("\n== what per-claim detection would meet eps=1/100 on a content PR with both reviews (q_cheap=q_astra=q)")
-    for q in [F(3, 4), F(9, 10), F(19, 20), F(99, 100)]:
-        r = ev("C", dict(P, q_cheap=q, q_astra=q), CURRENT["C"])[2]
-        print(f"q={q}: r={fmt(r)} {'meets' if r <= F(1, 100) else 'misses'} 1/100")
+    print("\n== joint sweep (C, legal menu): pF x q_cheap x q_astra, 27 corners")
+    met = []
+    lrs = []
+    for pf, qc, qa in product([(F(3, 4), F(1, 8), F(1, 8)), (F(1, 2), F(1, 4), F(1, 4)), (F(1, 4), F(3, 8), F(3, 8))],
+                              [F(1, 4), F(1, 2), F(3, 4)], [F(1, 2), F(2, 3), F(9, 10)]):
+        P2 = dict(P, pF=dict(P["pF"], C=pf), q_cheap=qc, q_astra=qa)
+        lr = ds.solve(spec("C", P2, 0, 1, menu=LEGAL))["least_risk"][0]
+        lrs.append(lr)
+        if lr <= F(1, 100):
+            met.append((tuple(map(str, pf)), str(qc), str(qa), fmt(lr)))
+    print(f"least achievable risk ranges from {fmt(min(lrs))} to {fmt(max(lrs))}; corners meeting 1/100: {met}")
+
+    print("\n== per-claim catch rates that meet eps=1/100 with both reviews, base pF")
+    lo, hi = 0.5, 1.0
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        q = F(mid).limit_denominator(10**9)
+        r = ev("C", dict(P, q_cheap=q, q_astra=q), CURRENT["C"], LEGAL)[2]
+        lo, hi = (lo, mid) if r <= F(1, 100) else (mid, hi)
+    print(f"equal rates: threshold about {hi:.4f}")
+    for qc, qa in [(F(1, 2), F(49, 50)), (F(3, 4), F(9, 10)), (F(9, 10), F(9, 10))]:
+        r = ev("C", dict(P, q_cheap=qc, q_astra=qa), CURRENT["C"], LEGAL)[2]
+        print(f"q_cheap={qc} q_astra={qa}: r={fmt(r)} {'meets' if r <= F(1, 100) else 'misses'} 1/100")
+
+    print("\n== record check, not a calibration: F-coded misses on main dated 5-8 Dec in the ledger reading:",
+          sum(1 for m in misses.values() if m["defect_class"] == "F" and m["reached"] != "none" and m["date"] >= "2026-12-05"))
 
 
 if __name__ == "__main__":

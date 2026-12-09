@@ -1,7 +1,7 @@
-information sets=15; enumerated (recall-breaking)=0; nondominated rows=4
-best deterministic J=245/22
-optimal value=94025/8448; supporting price lambda=15/16
-  q=15/16 row=('5', '27/88', '17/144') policy={'C:gate': 'light', 'C|light:post': 'inturn', 'C|light|inturn:review': 'cheap', 'C|light|inturn:after-cheap-pass': 'astra', 'C|light|inturn:after-cheap-block': 'astra'}
-  q=1/16 row=('25/16', '125/264', '11/48') policy={'C:gate': 'light', 'C|light:post': 'inturn', 'C|light|inturn:review': 'cheap', 'C|light|inturn:after-cheap-pass': 'stop', 'C|light|inturn:after-cheap-block': 'astra'}
-information sets=15; enumerated (recall-breaking)=0; nondominated rows=4
+information sets=6; enumerated (recall-breaking)=0; nondominated rows=4
+best deterministic J=505/48
+optimal value=8075/768; supporting price lambda=15/16
+  q=15/16 row=('75/16', '7/24', '17/144') policy={'C:gate': 'full', 'C|full:post': 'inturn', 'C|full|inturn:review': 'cheap', 'C|full|inturn:after-cheap-0': 'astra', 'C|full|inturn:after-cheap-1': 'astra', 'C|full|inturn:after-cheap-2': 'stop'}
+  q=1/16 row=('5/4', '11/24', '11/48') policy={'C:gate': 'full', 'C|full:post': 'inturn', 'C|full|inturn:review': 'cheap', 'C|full|inturn:after-cheap-0': 'stop', 'C|full|inturn:after-cheap-1': 'astra', 'C|full|inturn:after-cheap-2': 'stop'}
+information sets=6; enumerated (recall-breaking)=0; nondominated rows=4
 INFEASIBLE: least achievable risk 17/144 exceeds cap 1/10

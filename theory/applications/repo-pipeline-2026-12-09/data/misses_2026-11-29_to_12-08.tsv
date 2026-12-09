@@ -6,7 +6,7 @@ DELETE-FOLLOWTHROUGH-1	2026-11-29	medium	pr	O	chad	chad	six pages pointed at del
 POST-LINK-1	2026-11-29	medium	pr	W	review	none	independent read of PR #334 found post pointers; a check was then added to premerge
 CREDIT-COP2013-1	2026-11-29	low	pr	F	audit	main	a KNOWN result labelled in-model and new packaging on main
 SETTLE-WORD-1	2026-11-29	medium	pr	F	independent-check	public	wording past proved scope on CORE and in a public post
-PROOF-STEP-1	2026-11-29	low	pr	F	review	main	the 28 Nov reader passed an unwritten proof step; the PR #335 reader found it a day later
+PROOF-STEP-1	2026-11-29	low	pr	F	review	main	a PROVED label resting on an unwritten step (the proposition is true); the 28 Nov reader passed it and the PR #335 reader found it a day later
 STALE-HEAD-1	2026-11-29	low	pr	tool	premerge	none	premerge read a stale head; tooling, fixed in premerge.sh
 BD-KKT-1	2026-11-30	medium	outside	-	-	none	scored research run missed its numerical bar
 BD-SCORER-1	2026-11-30	low	outside	-	-	none	scorer label bug in a research run
@@ -25,10 +25,10 @@ FRONT-PAGE-2	2026-12-07	medium	pr	O	chad	chad	PR #356 dropped proved many-party 
 SPEND-WATCH-1	2026-12-07	medium	outside	-	-	chad	whole-repo consult drew about $51.7 unwatched
 FINISH-LINE-1	2026-12-07	medium	outside	-	-	chad	definition of done taken from Chad's words, not a definition
 RESPEC-1	2026-12-07	low	outside	-	-	none	astra runs stopped by respecs
-ANCHOR-1	2026-12-07	low	pr	W	postmerge	main	a broken in-repo anchor on the front page; the freshness sync on main caught it
+ANCHOR-1	2026-12-07	low	pr	N	freshness-sync	main	a broken in-repo anchor on the front page; no gate checked anchors then; the freshness sync on main caught it
 MERGE-STALL-1	2026-12-08	low	pr	W	gate	none	PR #358 premerge failed on one wording rule; the quick gate would have caught it in about a minute
 REVIEW-DETACH-1	2026-12-08	low	infra	-	-	none	a grok-4.7 review process vanished; 40 minutes lost
-NOTE-ROWCOUNT-1	2026-12-08	low	pr	F	astra	none	astra review caught a false cost claim in open PR #359 that the grok-4.7 reviews had passed
+NOTE-ROWCOUNT-1	2026-12-08	low	pr	F	astra	none	astra review caught a false cost claim and three overstatements in open PR #359 that the grok-4.7 reviews had passed
 MERGE-DETACH-1	2026-12-08	low	infra	-	-	none	post-merge checks run in the background stopped; main unchecked 1.5 h and 20 min
 PIN-REHASH-1	2026-12-08	low	outside	-	-	chad	pinned-post draft rejected
 FAST-DRAFT-1	2026-12-08	low	outside	-	-	chad	unconsidered drafts sent fast

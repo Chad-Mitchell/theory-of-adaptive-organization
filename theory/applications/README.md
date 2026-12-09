@@ -18,7 +18,7 @@ This is the one index of cases. A case reads one design that the minimum gives (
 | Hall monitor over an AI swarm | the nesting theorem and co-adaptation (potential structure across levels; F1–F4; CA7), the swarm rule (tamper) | SYNTHESIS | interpretation; one preregistrable measurement named, no data run | hall monitor |
 | Looper | hold and refresh | WORKED-CLASS-ONLY | separate private codebase; nothing of it is in this repository | Looper |
 | Ants | sharing (pooling across a colony) | WORKED-CLASS-ONLY | BIO1 literature review; ANTS1 simulation NOT EVIDENCE, with three SIM-FAIL rows | ants; ANTS1; BIO1 |
-| This repository's build-and-review pipeline (`repo-pipeline-2026-12-09`) | finite design (Theorem D) on the solver | PROVED-IN-CLASS construction; inputs measured, bracketed or estimated as stated | EXAMPLE: application, not a test of the hypothesis; [note](repo-pipeline-2026-12-09/NOTE.md) | build-and-review pipeline |
+| This repository's build-and-review pipeline (`repo-pipeline-2026-12-09`) | finite design (Theorem D) on the solver | PROVED-IN-CLASS construction; inputs observed, bracketed, estimated or assumed as stated | EXAMPLE: application, not a test of the hypothesis; [note](repo-pipeline-2026-12-09/NOTE.md) | build-and-review pipeline |
 <!-- cases:end -->
 
 ## AI memory (`adaptive-memory-levels`)
