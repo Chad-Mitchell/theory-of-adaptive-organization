@@ -1,0 +1,12 @@
+tie counted as 1/2: Bayes (all signals) wrong share, positions 5-30 = 0.4327
+tie counted as 0: Bayes (all signals) wrong share, positions 5-30 = 0.3906
+tie counted as 1: Bayes (all signals) wrong share, positions 5-30 = 0.4748
+own signal only (control): 0.3000 at every position
+verdict-only posting with Bayesian agents (BHW cascade): 1.0000
+first position where Bayes-with-all-signals beats own-signal-only on the rigged sequence: 19
+by position: [(5, 1.0), (10, 0.731), (15, 0.43), (20, 0.258), (25, 0.148), (30, 0.093), (40, 0.034), (60, 0.005)]
+unrigged sequences: Bayes wrong share positions 5-30 = 0.0571; own signal = 0.3
+their 40 sequences, tie=0: Bayes wrong share 437/1040 = 0.4202; own-signal wrong share 337/1040 = 0.3240
+their 40 sequences, tie=1/2: Bayes wrong share 967/2080 = 0.4649; own-signal wrong share 337/1040 = 0.3240
+their 40 sequences, tie=1: Bayes wrong share 53/104 = 0.5096; own-signal wrong share 337/1040 = 0.3240
+their sequences, Bayes wrong share by position: [(5, 1.0), (6, 1.0), (7, 1.0), (8, 0.9), (9, 0.875), (10, 0.762), (11, 0.725), (12, 0.625), (13, 0.575), (14, 0.55), (15, 0.475), (16, 0.45), (17, 0.375), (18, 0.338), (19, 0.325), (20, 0.275), (21, 0.275), (22, 0.263), (23, 0.225), (24, 0.212), (25, 0.175), (26, 0.15), (27, 0.15), (28, 0.138), (29, 0.125), (30, 0.125)]

@@ -1,0 +1,132 @@
+1. **Q1 — Fixed menus give a CE LP; menu choice is an outer optimization.**
+
+   Fix nonempty enforceable menus \(R_i\), write \(R=\prod_iR_i\), and define
+   \[
+   C(R)=\left\{x\in\Delta(R):
+   \sum_{a_{-i}}x(s,a_{-i})[K_i(s,a_{-i})-K_i(s',a_{-i})]\le0
+   \quad\forall i,\ s,s'\in R_i\right\}.
+   \]
+   Then the value is \(\min\{x\cdot J:x\in C(R),\ x\cdot r\le\epsilon\}\), with value \(+\infty\) if infeasible. Each inequality is the conditional obedience inequality multiplied by the probability of recommendation \(s\). Checking single replacements suffices: every unilateral signal-dependent deviation is built from them, and randomization cannot improve on all pure deviations.
+
+   This is **weak implementation**: the designer may select an obedient equilibrium. In any mediated communication equilibrium of the same static game, a player can follow the protocol and replace its final intended action \(s\) by \(s'\). Hence its outcome law satisfies these inequalities. Conversely, privately recommending the components of any \(x\in C(R)\) implements it. This covers unilateral deviations, fixed payoffs, and a fixed set \(R_i\) of available final actions regardless of message; it does not cover message-dependent enforcement, transfers, or a guarantee about *every* equilibrium. The classical foundations are Aumann (1974, 1987), Myerson (1982, 1986), and Forges (1986). Adding the designer objective and risk cap is LP packaging.
+
+   If the designer also chooses \(R\), take \(\min_R\) of the displayed LP values. The union need not be convex: for one agent strictly preferring action 0 to 1, either point mass is implementable by a singleton menu, but no nontrivial mixture is implementable by one fixed menu. A public lottery over *enforced menus* is different: by drawing singleton menus it can implement any joint law.
+
+   **Risk:** It is false that only the ex ante cap is linear. The three distinct requirements are
+   \[
+   \begin{array}{ll}
+   \text{ex ante:}&x\cdot r\le\epsilon;\\
+   \text{interim, after own recommendation:}&
+   \sum_{a_{-i}}x(s,a_{-i})[r(s,a_{-i})-\epsilon]\le0\quad\forall i,s;\\
+   \text{per branch:}&x(a)=0\quad\text{whenever }r(a)>\epsilon.
+   \end{array}
+   \]
+   In matching pennies with full menus, let row want a match and column a mismatch. Writing the four probabilities in row order as \(u,v,w,z\), obedience gives \(u\ge v\ge z\ge w\ge u\), so the unique CE is uniform. Set \(r(0,0)=1\), zero elsewhere, and \(\epsilon=1/4\). Ex ante risk is \(1/4\); conditional on a 0 recommendation it is \(1/2\); the \((0,0)\) branch has risk 1. Thus both stronger feasible sets are empty **for the fixed full menus**. Emptiness is impossible if arbitrary singleton enforcement is available and some ex ante feasible law exists: at least one profile in its support is safe.
+
+   Hart–Schmeidler (1989) guarantees a CE of a finite game, not a CE satisfying added caps. Nor does mediation generally cure opponent-dependent feasibility. For example, each of two players prefers 1 to 0 and has a cap requiring the *other* to play 0 almost surely. Only \((0,0)\) is jointly feasible, yet either player can profitably switch to 1 without violating its *own* cap. The same obstruction defeats mediated obedience.
+
+2. **Q2 — Transfers implement the team optimum under explicit contracting assumptions.**
+
+   Count payments as internal transfers: the designer receives what agents pay, and the social objective remains \(J\). With quasilinear costs and unit exchange rates, replace \(K_i\) in \(C(R)\) by \(K_i+p_i\), evaluated at the **actual** action profile on each side of the inequality. A fee based only on what was recommended cannot deter disobedience.
+
+   Suppose profiles are contractible, transfers unrestricted, and there are no participation or individual payment bounds. Let \(x^*\) solve the cooperative LP and \(\lambda\ge0\) be an optimal risk multiplier. Complementary slackness puts its support among the global minimizers of \(J+\lambda r\). Set
+   \[
+   p_i(a)=J(a)+\lambda r(a)-K_i(a)+h_i(a_{-i}).
+   \]
+   At each supported profile no unilateral change lowers \(K_i+p_i\). This proves obedience, even profile by profile. It is externality pricing, not a claim of VCG truthfulness or of budget balance among agents alone. Indeed, unrestricted transfers can weakly implement *any* law by taking \(p_i=-K_i+h_i\), making the agent indifferent. If revenue were instead subtracted from the designer's private cost, unrestricted additive fees would make that objective unbounded below.
+
+   With exchange rate \(\kappa_i\), effective cost is \(K_i+\kappa_i p_i\). **Zero** makes prices drop out; **unknown** does not. A known positive rate permits rescaling. Robustness to arbitrarily small positive rates precludes correcting a strict unpriced violation with any fixed finite fee. Without any specified preference over money and outcomes, there is no numeric pricing model.
+
+   **Least common per-call fee.** Fix the target \(x\) and a billable quantity \(n_i\). For each obedience constraint \(s\), let \(g_s\) be the probability-weighted unpriced cost saving from deviating, and \(h_s\) the weighted increase in billable calls, multiplied by \(\kappa_i\). The exact primal and dual are
+   \[
+   \min_{p\ge0}\{p:h_sp\ge g_s\ \forall s\},
+   \qquad
+   \max_{y\ge0}\left\{\sum_s g_sy_s:\sum_s h_sy_s\le1\right\}.
+   \]
+   Thus the least fee is \(\max(0,\max_{h_s>0}g_s/h_s)\), provided it respects every upper bound \(g_s/h_s\) for \(h_s<0\) and \(g_s\le0\) for \(h_s=0\); otherwise no fee works. This incentive price need not equal the shadow price of a physical resource.
+
+3. **Q3 — Observed types and reported types give different LPs.**
+
+   Write \(\pi(t,a)\) for the outcome law. Both LPs minimize \(\sum_{t,a}\pi(t,a)J(t,a)\) subject to \(\sum_{t,a}\pi(t,a)r(t,a)\le\epsilon\).
+
+   **BCE** (Bergemann–Morris 2013, 2016): impose \(\pi\ge0\), \(\sum_a\pi(t,a)=\mu(t)\), and, for every \(i,t_i,s,s'\),
+   \[
+   \sum_{t_{-i},a_{-i}}\pi(t,s,a_{-i})
+   [K_i(t,s,a_{-i})-K_i(t,s',a_{-i})]\le0.
+   \]
+   This characterizes outcomes under arbitrary additional information correlated with \(t\), retaining what agents already know. Necessity follows by a final-action replacement; sufficiency by drawing from \(\pi(a\mid t)\) and privately recommending \(a_i\). The latter construction requires access to the stipulated state correlation; it does not let a mediator learn private types for free.
+
+   **Communication equilibrium** (Myerson 1982, 1986; Forges 1986): choose \(q(\cdot\mid\hat t)\in\Delta(A)\) for **every** report profile, including off-path ones, and set \(\pi(t,a)=\mu(t)q(a\mid t)\). For every \(i,t_i,\hat t_i\) and map \(f:A_i\to A_i\), impose
+   \[
+   \sum_{t_{-i},a}\mu(t)q(a\mid t)K_i(t,a)
+   \ \le\
+   \sum_{t_{-i},a}\mu(t)q(a\mid\hat t_i,t_{-i})
+        K_i(t,f(a_i),a_{-i}).
+   \]
+   A unilateral strategy can both lie and change its response; the inequality tests that combination. Every randomized deviation is a mixture of pure ones. These are LPs for fixed menus and payoffs, not a single LP over arbitrary rule and transfer choices.
+
+   **Hidden action:** obedience is itself the moral-hazard constraint. If only outcome \(y\) is verifiable, with law \(P(y\mid t,a)\), a contract can charge \(p_i(h,y)\) at a contractible message history \(h\), not \(p_i(a)\) on an unseen action. In each obedience inequality compare
+   \[
+   K_i(t,a)+\sum_yP(y\mid t,a)p_i(h,y)
+   \]
+   with the same expression at the *deviating* action and its induced outcome law, holding \(h\) fixed for an action-only deviation. If the deviation leaves that law unchanged, the payment difference is zero.
+
+4. **Q4 — Boundaries.**
+
+   **(a) Nash.** For a fixed unmediated game and favorable selection, minimize expected \(J\) over feasible Nash product laws \(\prod_i\sigma_i\); if rules are also chosen, add the outer design optimization. Unfavorable selection instead tests the worst equilibrium, including its safety. The Nash outcome set is generally nonconvex: in a strict coordination game the half-mixture of the two coordinated pure equilibria is not a product law. Finding a Nash equilibrium of a rational bimatrix game is PPAD-complete (Chen–Deng 2006; see Daskalakis–Goldberg–Papadimitriou 2009 for the general hardness results). Selecting a welfare-optimal Nash equilibrium is NP-hard even without the risk cap (Gilboa–Zemel 1989; Conitzer–Sandholm 2008).
+
+   For positive costs, price of anarchy compares **worst Nash / team optimum**. The gain from favorable mediation compares **best Nash / best CE**: best CE cost is no larger because every Nash law is a CE. Worst CE, by contrast, can be worse than worst Nash. Use differences when ratios are meaningless. In a finite exact potential game, asynchronous **strict** improvements terminate at a unilateral local potential minimum if continued until none is possible—not necessarily a global minimum (Monderer–Shapley 1996). Identical costs 0 and 1 on the two diagonals and 2 off diagonal give a strict nonglobal minimum at cost 1. Indifferent moves need not terminate.
+
+   **(b) Coalitions.** Specify when a coalition can communicate and pool recommendations. For a coalition \(C\) and joint deviation map \(f_C\), let \(G_i(x,f_C)\) be member \(i\)'s expected cost saving. For ex ante strong obedience under the all-strict improvement convention, require
+   \[
+   \forall C,f_C\quad \exists i\in C:\ G_i(x,f_C)\le0.
+   \]
+   Include randomized maps if coordinated randomization is allowed; for interim tests use the agreed information event. Under weak improvement with one strict, instead forbid all \(G_i\ge0\) with some \(G_i>0\). Each gain is linear for a fixed map, but the **choice of blocking member is a disjunction**, not generally an LP. For example, take two-player diagonal utility vectors \((1,-2),(-2,1),(0,0)\) and off-diagonal utilities \((-3,-3)\). The first two diagonals are strong under the all-strict convention; their half-mixture is blocked ex ante by switching to the third. A fixed transferable-utility *sum-gain* test is linear, but different.
+
+   Coalition-proofness tests only deviations that are themselves stable against proper subcoalitions (Bernheim–Peleg–Whinston 1987; correlated formulations: Moreno–Wooders 1996). Even that can fail: let four agents each give one point to one *other* agent, caring only about points received. Every law is individually obedient. At any positive-probability profile, four gifts cannot cover all six unordered pairs. Some pair therefore has positive probability of neither giving to the other. On that pooled-information event they switch to mutual gifts, gaining one each. The deviation is self-enforcing: changing one's own gift cannot increase one's receipts.
+
+   **(c) Behavioral rules.** For instruction followers, remove obedience constraints; with unrestricted recommendations this is the cooperative LP. For a fixed response rule, evaluate cost and risk on its **induced actions**, not its instructions. In a mixed population impose obedience only for strategic agents, using the actual response laws of the others. If status is private or random, include it in the type prior and condition strategic IC on that status. A fraction \(\phi\) alone does not generally determine an outcome or interpolate between the two optimal values.
+
+5. **Q5 — The commons.** Write \(v=b/5\), the incremental value of a served live review over the free copy. Use the free copy when a live call is refused; a refused merge earns zero. Take nonnegative values and the specified symmetric assignment of two merges and two live reviews per agent. Its team optimality requires \(a\ge v\): it fills the pool with the highest-value calls. Its review accuracy is \(340/400=85\%\).
+
+   **(i) Exact deviation gains.** Let \(B=4N\) and \(S=2a+2v\), the agent's assigned value above the all-copy baseline. Adding \(\ell\) live requests while others obey gives
+   \[
+   \Delta_\ell=\frac{B}{B+\ell}(S+\ell v)-S
+              =\frac{\ell(Bv-S)}{B+\ell}.
+   \]
+   Thus one extra gives \(\big((4N-2)v-2a\big)/(4N+1)\); all-live gives \(6\big((4N-2)v-2a\big)/(4N+6)\). At \(N=50\) these are \((198v-2a)/201\) and \(6(198v-2a)/206\). The assignment **is obedient iff \(a\ge99v\)** at \(N=50\), not unconditionally disobedient. Indeed, for any request count the agent should keep the highest-value calls first; dropping requests below four cannot help, and the formula tests every larger count.
+
+   **(ii) All-live Nash.** Suppose everyone requests all ten calls, including both merges. Even if one agent withdraws entirely, the pool is congested at \(N=50\). Write \(H=2a+8v\). Dropping \(k\) calls of total value \(W\) is unprofitable exactly when
+   \[
+   \frac{H}{10N}\ge\frac{H-W}{10N-k}
+   \quad\Longleftrightarrow\quad 10N W\ge kH.
+   \]
+   Hence the exact test is \(10N\min(a,v)\ge2a+8v\). In the stipulated team-optimal regime \(a\ge v\), this is \(a\le(5N-4)v=246v\) at \(N=50\). Restraint *does* raise the service probability of one's remaining calls; the test says when that benefit is too small.
+
+   **(iii) Quotas.** Four enforceable requests each imply total demand at most 200, so every request succeeds regardless of others. For \(a>v\), two merges and any two live reviews maximize individual value. Following the specified pair is weakly dominant, not uniquely dominant.
+
+   **(iv) Fees and the pool shadow price.** For nonnegative \(p\), the exact intervals at \(N=50\) are
+   \[
+   \begin{array}{c|c}
+   \text{billable call}&\text{fees supporting the assignment}\\ \hline
+   \text{served call}&
+   \displaystyle \max\!\left(0,\frac{198v-2a}{196}\right)\le p\le v\\[3pt]
+   \text{attempt, including refusal}&
+   \displaystyle \max\!\left(0,\frac{198v-2a}{201}\right)\le p\le v .
+   \end{array}
+   \]
+   Dropping one review gives the upper bound. With served-call billing the net gain from \(\ell\) extras is \(\ell[Bv-S-(B-4)p]/(B+\ell)\). With attempt billing it is \(\Delta_\ell-\ell p\); when a positive deterrent is needed, the tightest test is one extra call. Highest-value-first proves sufficiency against all deviations. The team LP's pool shadow price is **\(v=b/5\)** under either convention: the marginal slot converts one of the 300 remaining copy reads to live. This is the value of capacity, not generally the least deterrent fee.
+
+   **(v) Large \(N\).** At fixed \(a,b,\ell\), \(\Delta_\ell\to\ell v\). The agent loses only \(S\ell/(4N+\ell)=O(1/N)\) on its previously assigned calls. The other agents together lose \((N-1)S\ell/(4N+\ell)\to\ell S/4\). Thus the private congestion loss vanishes while the external loss does not.
+
+   **(vi) Signals.** In the stipulated fractional knapsack, a live review with stale posterior \(q\) is worth \(bq\). For \(a\ge b/5\), keep the merges and upgrade \(1/4\) of reviews: take all \(q=1\) and \(q=1/3\), then take another \(1/4-1/30-1/10=7/60\) of all reviews from the \(q=1/5\) class. That is \(7/40\) of the tied class. The correct share is
+   \[
+   \frac45+\frac1{30}+\frac13\frac1{10}+\frac15\frac7{60}
+   =\boxed{\frac{89}{100}}.
+   \]
+   **\(p=b/5\)** implements the cutoff with the mediator assigning ties: selected calls have nonnegative net value, unselected ones nonpositive, and all assigned calls fit. If \(a=b/5\), keeping all merges is optimal but not forced. If \(a<b/5\), the fractional optimum instead spends all 200 slots on reviews and gets \(94\%\) correct, at the same cutoff price.
+
+   The commons calculations and counterexamples above are direct finite calculations or packaging, not additional classical equilibrium theorems.
+
+**Could not close**
+- An exact *realized finite-sample* accuracy for Q5(vi) is not identified by the posterior masses alone: \(400/30\) is not an integer, and random counts require a joint law to evaluate a hard pool cap. The \(89\%\) result is exact for the requested fractional knapsack.

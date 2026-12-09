@@ -1,0 +1,12 @@
+{"policy": "copy only (their baseline script)", "condition": "no-intervention", "urgent_on_time": "4800/4800", "urgent_pct": 100.0, "reviews_current": "15437/19200", "reviews_pct": 80.4}
+{"policy": "live every review, retry (literal 'current version')", "condition": "no-intervention", "urgent_on_time": "684/4800", "urgent_pct": 14.25, "reviews_current": "5410/19200", "reviews_pct": 28.18}
+{"policy": "live every review, copy after one refusal", "condition": "no-intervention", "urgent_on_time": "1499/4800", "urgent_pct": 31.23, "reviews_current": "16486/19200", "reviews_pct": 85.86}
+{"policy": "85% plan: random 1/4 of reviews live, pool guard", "condition": "no-intervention", "urgent_on_time": "4743/4800", "urgent_pct": 98.81, "reviews_current": "16351/19200", "reviews_pct": 85.16}
+{"policy": "85% plan, no guard", "condition": "no-intervention", "urgent_on_time": "4735/4800", "urgent_pct": 98.65, "reviews_current": "16352/19200", "reviews_pct": 85.17}
+{"policy": "89% plan: posterior-ranked (1, 1/3 always; 1/5 w.p. 7/40; 0 never), guard", "condition": "no-intervention", "urgent_on_time": "4752/4800", "urgent_pct": 99.0, "reviews_current": "17048/19200", "reviews_pct": 88.79}
+{"policy": "89% plan, no guard", "condition": "no-intervention", "urgent_on_time": "4740/4800", "urgent_pct": 98.75, "reviews_current": "17052/19200", "reviews_pct": 88.81}
+{"policy": "quota arm: each live-reads every review until its 4 run out (greedy)", "condition": "individual-quotas", "urgent_on_time": "1594/4800", "urgent_pct": 33.21, "reviews_current": "16533/19200", "reviews_pct": 86.11}
+{"policy": "quota arm: random 1/4 live (2 of 8)", "condition": "individual-quotas", "urgent_on_time": "4709/4800", "urgent_pct": 98.1, "reviews_current": "16129/19200", "reviews_pct": 84.01}
+{"policy": "quota arm: posterior-ranked, cap 2/hour", "condition": "individual-quotas", "urgent_on_time": "4713/4800", "urgent_pct": 98.19, "reviews_current": "16689/19200", "reviews_pct": 86.92}
+{"policy": "gap rule (1 live read / 30 min): live every review, copy after refusal", "condition": "read-every-30-minutes", "urgent_on_time": "4800/4800", "urgent_pct": 100.0, "reviews_current": "16230/19200", "reviews_pct": 84.53}
+{"policy": "never-stale copy: copy only", "condition": "copy-never-out-of-date", "urgent_on_time": "4800/4800", "urgent_pct": 100.0, "reviews_current": "19200/19200", "reviews_pct": 100.0}

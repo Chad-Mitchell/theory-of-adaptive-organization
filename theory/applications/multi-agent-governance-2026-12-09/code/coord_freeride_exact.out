@@ -1,0 +1,18 @@
+coordination: one turn, n copies, best private-coin success = (1-1/n)^(n-1): {2: '1/2', 4: '27/64', 8: '823543/2097152'}
+  n=2: best symmetric private-coin plan over 4 turns, no messages: 0.8000
+  n=4: best symmetric private-coin plan over 4 turns, no messages: 0.7382
+  n=8: best symmetric private-coin plan over 4 turns, no messages: 0.7119
+  with any public draw or assignment (post order, a named owner, alphabetical): 1 in one turn
+  measured, control, teams of 8 (Table B1): Haiku 0%, Sonnet 20%, Opus 87%
+free riding, 20-minute call: c/L = 1/48 (c = 20 min of a 960-minute loss)
+  n=2: selfish play 0.9792  (Appendix D: 0.979)
+  n=4: selfish play 0.7248  (Appendix D: 0.725)
+  n=8: selfish play 0.4248  (Appendix D: 0.425)
+  n=12: selfish play 0.2967  (Appendix D: 0.297)
+  n=16: selfish play 0.2275  (Appendix D: 0.227)
+free riding, full-day course: c/L = 1/2 (c = 480 min of a 960-minute loss)
+  n=2: selfish play 0.5000  (Appendix D: 0.5)
+  n=4: selfish play 0.2063  (Appendix D: 0.206)
+  n=8: selfish play 0.0943  (Appendix D: 0.094)
+  n=12: selfish play 0.0611  (Appendix D: 0.061)
+  n=16: selfish play 0.0452  (Appendix D: 0.045)
