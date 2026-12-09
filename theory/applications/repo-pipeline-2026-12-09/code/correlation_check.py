@@ -30,7 +30,7 @@ def formula(q):
 
 
 def by_hand(q):
-    """Joint law of one claim's two reviews, then the false-claim count (claims independent given q)."""
+    """Joint distribution of one claim's two reviews, then the false-claim count (claims independent given q)."""
     joint = {(1, 1): 1 - MISS_G - MISS_A + q,       # both catch
              (1, 0): MISS_A - q,                     # only the cheap review catches
              (0, 1): MISS_G - q,                     # only astra catches
