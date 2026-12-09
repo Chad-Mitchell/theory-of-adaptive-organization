@@ -57,7 +57,7 @@ Start with [the two theorems and their cases](theory/final-form-2026-12-07/NOTE.
 | [Five terms](theory/final-form-2026-12-07/ITEM_04_terms_cap.md#what-decomposes) | PROVED (in-model): assign each debit once across keep, obtain, share and act; add staked decision loss. | A joint fee need not split into independent prices. The meter and allocation are inputs. |
 | [Ruin cap](theory/final-form-2026-12-07/ITEM_04_terms_cap.md#what-survival-supplies-and-cappenalty-duality) | PROVED-IN-CLASS: on a finite menu with free common lotteries, a risk penalty supports the optimum at any feasible cap. | Survival gives the least achievable risk, not the acceptable risk. Tied penalty minimizers need not all meet the cap. |
 
-**Direction (7 December 2026):** design math first; field work stays parked. The OPTIONAL [journal comparison](theory/oph-journal-order-2026-12-05/PREREG.md) tests a link to Mueller's model, not the core. It is a draft, not run and off the critical path. Other [tabled physics](archive/physics-tabled/) stays archived. This is the only ranked list of live work; the [closeout audit](theory/strategic-2026-12-07/CLOSEOUT.md) separately ranks proposed proofs.
+**Direction (9 December 2026):** design math first; field work stays parked. The OPTIONAL [journal comparison](theory/oph-journal-order-2026-12-05/PREREG.md) tests a link to Mueller's model, not the core. It is a draft, not run and off the critical path. Other [tabled physics](archive/physics-tabled/) stays archived. This is the only ranked list of live work; the [closeout audit](theory/strategic-2026-12-07/CLOSEOUT.md) separately ranks proposed proofs.
 
 ## Ranked gaps
 
