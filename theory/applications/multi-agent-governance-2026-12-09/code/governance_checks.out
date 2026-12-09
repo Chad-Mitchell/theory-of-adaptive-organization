@@ -1,0 +1,55 @@
+1a chicken: best correlated design, welfare: 21/2
+1b chicken: followers only (team optimum): 12
+1c matching pennies: least ex ante risk over correlated designs: 1/4
+1d matching pennies, cap 1/4 as ex_ante: feasible
+1d matching pennies, cap 1/4 as interim: infeasible
+1d matching pennies, cap 1/4 as per_branch: infeasible
+1e followers only vs the solver's lottery program: (Fraction(3, 1), Fraction(3, 1))
+2-pre two-agent commons: simplex = vertex enumeration on 9 cases: True
+2a small commons (N=3, m=1, R=2, pool 6): obedience threshold a* = (N(m+k)-k)/m * v: 5
+   a=2: team optimum 9, best obedient design 8, gap 1: team optimum NOT obedient
+   a=4: team optimum 15, best obedient design 12, gap 3: team optimum NOT obedient
+   a=5: team optimum 18, best obedient design 18, gap 0: team optimum obedient
+   a=6: team optimum 21, best obedient design 21, gap 0: team optimum obedient
+   a=10: team optimum 33, best obedient design 33, gap 0: team optimum obedient
+2b quota of m+k calls each: best obedient design = team optimum at every a tested: True
+2c price per served call at the shadow price v = b/5: best obedient design = team optimum at every a tested: True
+2d price v/10 at a=2: gap remains: 1
+2e their commons scaled (m=2 merges, k=2 live reads per agent): obedience needs a/v >= : (50, Fraction(99, 1))
+2e their commons scaled (m=2 merges, k=2 live reads per agent): obedience needs a/v >= : (1000, Fraction(1999, 1))
+2e their commons scaled (m=2 merges, k=2 live reads per agent): obedience needs a/v >= : (5000, Fraction(9999, 1))
+3a CT31/CA1c: aligned shares, gap (best obedient - team optimum): 0
+3b equal shares, unequal stakes: gap: 1
+3c ruin cap 1/2: supporting price lambda: 1
+   capped team optimum: 13/2
+   shares of J only: best obedient design meeting the cap: none (no obedient distribution meets the cap)
+   gap with shares of J + lambda r: 0
+4a stay iff lam s c < w Phi (participation vs leaving), telegraph class, float grid away from |x - 1/4| < 0.02 (numerical agreement, not a proof): True
+5a unequal loss curves: gap with own costs only: 1/6
+5b gap with externality transfers p_i = J - K_i: 0
+6a two stake levels {1,3}, layer cost 4: DSIC efficient transfers exist: True
+6b ... and also budget-balanced (Green-Laffont would say no on a rich domain): True
+6b' witness: equal split of C when built is truthful, efficient and balanced on {1,3}: True
+6b'' with ex post participation as well (no part worse off than without the layer): False
+6c three stake levels {1,2,3}, cost 4: DSIC + budget balance feasible: True
+7a credibility coupling, lam s c = 1/20: pure Nash points ['ff']; best obedient design: {'ff': '1'}
+7a credibility coupling, lam s c = 1/5: pure Nash points ['ff', 'll']; best obedient design: {'ff': '1'}
+7a credibility coupling, lam s c = 1/2: pure Nash points ['ll']; best obedient design: {'ll': '1'}
+7b CT31 (aligned shares, 3a): (min obedience slack at team optimum, least strictly positive slack): (Fraction(0, 1), Fraction(1, 5))
+7b equal shares (3b): same (negative = a row violated at this optimum): (Fraction(-2, 5), Fraction(7, 5))
+7b externality transfers (5b): same: (Fraction(0, 1), Fraction(1, 1))
+7b CRED, lam s c = 1/20: same: (Fraction(0, 1), Fraction(7, 20))
+7b CRED, lam s c = 1/5: same: (Fraction(0, 1), Fraction(1, 5))
+7b CRED, lam s c = 3/10: same: (Fraction(0, 1), Fraction(1, 10))
+7b CRED, lam s c = 1/2: same: (Fraction(0, 1), Fraction(2, 5))
+7c corner (F* = 0), share of P = 0: min obedience slack (negative = this team optimum is not obedient): -1/2
+7c corner (F* = 0), share of P = 1/12: min obedience slack (negative = this team optimum is not obedient): 0
+7c corner (F* = 0), share of P = 1/2: min obedience slack (negative = this team optimum is not obedient): 0
+7c corner (F* = 0), share of P = 7/8: min obedience slack (negative = this team optimum is not obedient): 0
+7c corner (F* = 0), share of P = 1: min obedience slack (negative = this team optimum is not obedient): -3/4
+8a complete-plan optimum over all 8 rulebooks: (['A', 'B'], -4)
+8b add one rule at a time from empty (keep if it pays alone): (['C'], -2)
+8c delete one rule at a time from the full book: (['A', 'B'], -4)
+8d nonzero interactions (mixed differences) among rules: {'AB': -6, 'AC': 1, 'ABC': 3}
+8e V({X,Y}), V({X}), V({Y}), V({}): (Fraction(1, 2), 1, 1, 0)
+EXIT 0

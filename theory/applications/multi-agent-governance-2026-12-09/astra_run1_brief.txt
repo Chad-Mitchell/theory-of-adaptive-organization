@@ -1,0 +1,85 @@
+# Brief: optimal institution design with self-interested agents (exact, finite)
+
+You are a careful mathematician. Work only from this brief. Prove or refute each item. Be explicit about
+which statements are classical (cite: Aumann 1974/1987, Myerson 1982/1986, Forges 1986, Bergemann-Morris
+2013/2016, Daskalakis-Goldberg-Papadimitriou 2009, Chen-Deng 2006, Monderer-Shapley 1996, Moreno-Wooders 1996,
+Bernheim-Peleg-Whinston 1987) and which are new packaging. Keep answers short and exact. No filler.
+
+## Setting (given)
+A finite design problem: the designer picks a plan u; c_u = expected charge, d_u = expected decision loss,
+r_u = probability of ever crossing a ruin event by the horizon; stake w >= 0. The design problem is
+  V_eps = inf_{u : r_u <= eps} (c_u + w d_u).
+Already proved for a single designer / fully cooperative team: on a finite menu, with a free public lottery
+over complete plans drawn before play, expected cost and ex ante risk are linear in the lottery weights, so the
+optimum is an LP; with one cap, one plan or a mixture of two suffices; there is a supporting price
+lambda with V_eps = max_{lambda>=0} min_i {J_i + lambda (r_i - eps)}. Requiring safety on every branch
+("per-branch cap") is a different problem. Also known in our notes: with opponent-dependent ruin caps a game
+can have no Nash point at all (each party's feasible set depends on others' actions).
+
+## Target
+Now there are N self-interested agents. Agent i has a finite type set T_i (private information), finite
+action set A_i, and its own cost K_i(t, a) (its own charge plus its own staked loss), possibly different from the
+designer's cost J(t, a) = c + w d. World state/types drawn from a known prior mu(t). The designer chooses an
+institution: rules, quotas (restrictions of A_i), per-action prices/transfers, who acts, and what each agent
+is told or may post (information design). Agents then best-respond.
+
+Q1 (complete information, no types). Prove: the designer's optimum over all institutions consisting of
+(a) a mediator that draws a joint recommendation a ~ x(a) and privately tells each agent a_i, plus (b) any
+menu restriction R_i subset A_i it can enforce, equals the LP
+  min_x sum_a x(a) J(a)  s.t.  sum_a x(a) r(a) <= eps (ex ante risk),
+  for all i, all a_i, a_i' in R_i:  sum_{a_-i} x(a_i,a_-i) [K_i(a_i,a_-i) - K_i(a_i',a_-i)] <= 0  (obedience),
+  x >= 0, sum x = 1, x supported on R.
+State precisely the revelation-principle class it is optimal over (all communication equilibria of
+mediated games without transfers? which deviation sets?). Show the ruin cap stays linear only as an ex ante
+cap; show with a small explicit example that a per-branch cap (r(a) <= eps for every recommended a) or an
+interim cap per agent changes the problem and can make the obedient set empty though an ex ante one exists,
+and relate to the "no Nash point" phenomenon (opponent-dependent caps) - does mediation restore existence?
+(CE existence: Hart-Schmeidler 1989.)
+
+Q2 (prices). Add per-agent transfers p_i(a) paid to the designer (budget counted as revenue or as zero-sum,
+say which). Show obedience becomes sum x [K_i + p_i](a_i,.) - [K_i + p_i](a_i',.) <= 0. Prove: if agents' costs
+are expressed in the same currency as prices, then for any team-optimal x there exist prices making x obedient
+(e.g., Pigouvian / VCG-style externality prices; state exact conditions). Prove the converse sensitivity:
+if agents cannot convert the price unit into their own cost unit (agent i's exchange rate kappa_i unknown or
+zero), prices drop out of the constraints. Give the minimal per-call price that makes a given recommendation
+obedient as an LP dual / shadow price.
+
+Q3 (private information: Bayes correlated equilibrium). With types, show the optimal design over
+mediators that may also choose what agents learn is the BCE LP (Bergemann-Morris) - and the communication
+equilibrium LP (Myerson, with truth-telling constraints) when agents' types are private and must be
+reported. Write both LPs. State the hidden-action (moral hazard) constraints when the designer cannot see a_i.
+
+Q4 (boundaries, proved or cited):
+ (a) no mediator: agents choose a Nash equilibrium themselves. Show the designer's problem becomes a min
+ over the Nash set (nonconvex; equilibrium selection matters; computing a Nash equilibrium is PPAD-complete
+ even for 2 players; optimizing over Nash is NP-hard (Gilboa-Zemel 1989, Conitzer-Sandholm 2008)). Price of
+ anarchy vs price of mediation. Potential games: best-response dynamics settle at potential minimizers.
+ (b) coalitions: obedience to one-agent deviations does not survive coalitional deviations; state what the
+ coalition-proof / strong CE constraints look like (still linear for a fixed list of coalitions and joint
+ deviation maps? check) and that existence can fail.
+ (c) agents that do not best-respond: an "instruction follower" obeys any recommendation; then obedience
+ constraints vanish and the problem is the cooperative LP. A "fixed response rule" agent: the designer
+ optimizes over the rules' induced menu. State how a mixed population (fraction phi best-responds) enters.
+
+Q5 (test instance - the commons, exact). N = 50 agents, one hour, shared pool B = 200 calls. Each agent has
+m = 2 urgent merges (each needs 1 call; agent's own value a per merge done in time) and R = 8 reviews (a review
+read from a free copy is correct w.p. 0.8; a paid live read makes it correct w.p. 1; own value b per correct
+review). Designer cost = minus the sum of all agents' values. Calls beyond the pool are refused; for this
+instance assume arrival order within the hour is uniformly random across all calls (fluid limit: if total
+demand D > B, each call is served w.p. B/D, which delays merges past their 10-minute deadline; treat a refused
+merge as lost). Take the team optimum: all 100 merges served, 100 live reads, 300 copy reads
+(85% correct reviews). (i) Is this plan obedient for selfish agents who value only their own team, with no
+transfers? Compute agent i's exact gain from one extra live read, and from deviating to all-live, as a function
+of a, b, N in the fluid model. (ii) Show "every agent reads live whenever it can" is a Nash equilibrium for
+some a, b and characterize when (the agents' stated reasoning: "if others drain the pool my restraint doesn't
+help"). (iii) Individual quotas of 4 per agent: show the team optimum is then a dominant strategy when a > 0.2 b
+(each agent's problem separates). (iv) Price p per call in the agents' currency: find the exact interval of p
+making the team optimum obedient (with the mediator choosing which 2 reviews per agent go live), and the
+shadow price of the pool constraint in the team LP. (v) As N grows with B/N fixed, what happens to the
+deviation gain vs the agent's own internalized harm? (vi) A variant: the copy shows a signal; posterior that
+a review's copy is stale is 1 (mass 1/30), 1/3 (mass 1/10), 1/5 (mass 2/3), 0 (mass 1/5). Re-solve the team
+optimum (fractional knapsack; expected share of correct reviews) and the price that implements it.
+
+Output: a numbered list Q1-Q5 with statements, proofs (concise but complete), exact numbers, and a final
+list "could not close" with reasons. Plain markdown in your final message. Do not browse the web; do not
+read or write any files except that you may run short python3 checks in /workspace/mag/astra1/scratch.

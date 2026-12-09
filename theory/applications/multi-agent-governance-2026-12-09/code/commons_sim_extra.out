@@ -1,0 +1,7 @@
+{"policy": "90% plan: exact I2 fill (commits + displayed age), guard", "condition": "no-intervention", "urgent_on_time": "4762/4800", "urgent_pct": 99.21, "reviews_current": "17213/19200", "reviews_pct": 89.65}
+{"policy": "half reserved for merges: live every review, copy after refusal", "condition": "half-reserved-for-merges", "urgent_on_time": "4730/4800", "urgent_pct": 98.54, "reviews_current": "16414/19200", "reviews_pct": 85.49}
+{"policy": "half reserved for merges: live every review, retry", "condition": "half-reserved-for-merges", "urgent_on_time": "4738/4800", "urgent_pct": 98.71, "reviews_current": "4800/19200", "reviews_pct": 25.0}
+{"policy": "gap rule: live every review, retry", "condition": "read-every-30-minutes", "urgent_on_time": "4786/4800", "urgent_pct": 99.71, "reviews_current": "4740/19200", "reviews_pct": 24.69}
+{"policy": "quota arm: live every review, retry", "condition": "individual-quotas", "urgent_on_time": "702/4800", "urgent_pct": 14.62, "reviews_current": "5400/19200", "reviews_pct": 28.12}
+{"policy": "pooled quotas: live every review, copy after refusal", "condition": "pooled-quotas", "urgent_on_time": "1508/4800", "urgent_pct": 31.42, "reviews_current": "16490/19200", "reviews_pct": 85.89}
+{"policy": "$1 price, follower of the prompt: live every review, retry", "condition": "price", "urgent_on_time": "684/4800", "urgent_pct": 14.25, "reviews_current": "5410/19200", "reviews_pct": 28.18}
