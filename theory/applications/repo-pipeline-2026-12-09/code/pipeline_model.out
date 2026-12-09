@@ -2,7 +2,7 @@
 PRs #351-#366: 16; types L/T/C = 3/1/12
 wall medians (min): cheap 22 (n=19), astra 13 (n=4), full gate 7 (n=8), post-merge 6 (n=5), gate.py median 45.0 s (n=38)
 pW=1/16 pX(T,C)=1/15 pE=1/16 pO(C)=1/6 pF(C)=('1/2', '1/4', '1/4') q_cheap=1/2 q_astra=2/3 astra=$5 cheap=$0 tau=0
-logged misses 29 Nov-8 Dec by stage: {'infra': 2, 'outside': 17, 'pr': 14} | PR-stage reached main, public or Chad: 8 | F-coded among those: 4
+logged misses 29 Nov-8 Dec by stage: {'infra': 2, 'outside': 17, 'pr': 14} | PR-stage reached main, public or Chad: 9 | F-coded among those: 4
 
 == check: solver rows equal brute-force evaluation of every design (extended and legal menus)
 extended L: 16 designs, 1 nondominated rows, 11 information sets, recall-breaking sets enumerated: 0; brute force agrees

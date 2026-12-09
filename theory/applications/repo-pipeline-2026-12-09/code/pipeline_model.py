@@ -83,7 +83,7 @@ INPUTS = {
 LEGAL = {"gate": ("full",), "post": ("inturn",)}            # process/PROCESS.md section 4; tools/merge.sh
 EXTENDED = {"gate": ("light", "full"), "post": ("inturn", "skip")}
 
-CURRENT = {  # documented practice (data/prs_351_366.tsv); C is the 8 Dec practice on #359, #360, #363
+CURRENT = {  # documented practice (data/prs_351_366.tsv); C is the 8 Dec practice on #359 and #363 (#360 had no astra review)
     "L": {"gate": "full", "post": "inturn", "review": "none"},
     "T": {"gate": "full", "post": "inturn", "review": "none"},
     "C": {"gate": "full", "post": "inturn", "review": "cheap", "esc": ("astra", "astra", "astra")},

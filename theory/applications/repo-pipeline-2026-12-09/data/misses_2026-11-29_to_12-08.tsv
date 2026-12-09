@@ -11,7 +11,7 @@ STALE-HEAD-1	2026-11-29	low	pr	tool	premerge	none	premerge read a stale head; to
 BD-KKT-1	2026-11-30	medium	outside	-	-	none	scored research run missed its numerical bar
 BD-SCORER-1	2026-11-30	low	outside	-	-	none	scorer label bug in a research run
 CC-GATE-1	2026-11-29	medium	outside	-	-	none	prereg gate stop on a research test
-CREDIT-1-APPEND	2026-11-30	low	pr	W	review	none	a correction placed inside an older ledger entry; found by the second read of PR #333
+CREDIT-1-APPEND	2026-11-30	low	pr	W	none	main	a correction placed inside an older ledger entry (commit 8fbb6c6); the second read of PR #333 found the credit omissions, but the append-only violation was unchecked by any tool and stayed on main (FAILURES CREDIT-1-APPEND, item 4 keeps its bytes)
 SPEND-READ-1	2026-12-05	medium	outside	-	-	chad	credit balance under-reported in chat
 PRIOR-SEARCH-1	2026-12-05	medium	outside	-	-	chad	answer from memory in chat
 COMPRESSION-1	2026-12-05	medium	outside	-	-	chad	brief rewritten away from Chad's goal
@@ -21,7 +21,7 @@ PRIOR-SEARCH-3	2026-12-05	medium	outside	-	-	chad	answer to Chad from a narrowly
 STOP-RULE-1	2026-12-05	medium	outside	-	-	chad	stop rule not tied to Chad's goal
 CRITICAL-PATH-1	2026-12-05	low	pr	O	chad	chad	PR #355 presented a side test as the first test on the README
 PRIOR-SEARCH-4	2026-12-07	medium	outside	-	-	chad	astra runs launched without a prior search
-FRONT-PAGE-2	2026-12-07	medium	pr	O	chad	chad	PR #356 dropped proved many-party results from CORE; readers undercounted
+FRONT-PAGE-2	2026-12-07	medium	pr	O	reader and Ace	chad	PR #356 dropped proved many-party results from CORE; readers undercounted
 SPEND-WATCH-1	2026-12-07	medium	outside	-	-	chad	whole-repo consult drew about $51.7 unwatched
 FINISH-LINE-1	2026-12-07	medium	outside	-	-	chad	definition of done taken from Chad's words, not a definition
 RESPEC-1	2026-12-07	low	outside	-	-	none	astra runs stopped by respecs
