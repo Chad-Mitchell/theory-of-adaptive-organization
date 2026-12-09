@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The repository's own build-and-review pipeline written as a finite design problem for
-tools/design_solver.py (Theorem D, CORE.md:27), solved exactly, compared with the documented practice,
+tools/design_solver.py (Theorem D, CORE.md:27), carried out exactly, compared with the documented practice,
 and swept over the stake w, the cap eps and the estimated inputs.
 
 Run from the repository root:  python3 -B theory/applications/repo-pipeline-2026-12-09/code/pipeline_model.py

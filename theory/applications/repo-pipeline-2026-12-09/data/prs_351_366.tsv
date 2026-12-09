@@ -7,7 +7,7 @@ pr	type	files	reviews_recorded	premerge_rounds_passed	source
 356	C	37	grok-4.7 per item (XREVIEW_ITEM_01..08)	1	theory/final-form-2026-12-07/reviews
 357	C	32	grok-4.7 per item, closeout PASS WITH FIXES	3	theory/strategic-2026-12-07/reviews
 358	C	2	none	1	PR body; FAILURES MERGE-STALL-1; diff adds one README line (the ANCHOR-1 repair) and FAILURES rows, so it is typed C
-359	C	19	grok-4.7 revA PASS, revB1/revB2 BLOCK, revC; astra1, astra2 (caught NOTE-ROWCOUNT-1)	3	data/spend_solver_round_2026-12-08.md
+359	C	19	grok-4.7 revA PASS, revB1/revB2 BLOCK, revC; astra1, astra2 (caught NOTE-ROWCOUNT-1)	3	git commit 601c29cc (reviews B1/B2 acted on); process/FAILURES.md NOTE-ROWCOUNT-1; data/spend_solver_round_2026-12-08.md (run timings only)
 360	C	14	grok-4.7 revD PASS (2 MINOR), revE PASS; astra2b was development of selection and modules, not a review of the finished content	2	data/spend_solver_round_2026-12-08.md
 361	L	1	none	1	PR body
 362	C	4	not recorded	3	~/.gtao-premerge
