@@ -418,3 +418,6 @@ litmap/verify/crossref3.out	archive/litmap/verify/crossref3.out
 litmap/verify/dois.txt	archive/litmap/verify/dois.txt
 litmap/verify/dois2.txt	archive/litmap/verify/dois2.txt
 litmap/verify/retry.txt	archive/litmap/verify/retry.txt
+theory/applications/GROK_BOT_MEMORY_2026-11-23.md	archive/applications/GROK_BOT_MEMORY_2026-11-23.md
+theory/applications/MEMORY_MISS_COST_BOUNDS_2026-11-24.md	archive/applications/MEMORY_MISS_COST_BOUNDS_2026-11-24.md
+theory/applications/READINGS.md	archive/applications/READINGS.md

@@ -1,6 +1,6 @@
 # Cancer as defection from the body's judgment
 
-*Monday 23 November 2026. Canonical home for one application of the cost to a cell lineage inside a tissue. Not a test of the hypothesis. No new theorem: the math is CT9 and CT29's alignment clause (`THEORY.md`, Appendix B.2 and B.10). `THEORY.md` is not edited. The hypothesis sentence is unchanged. Independently reviewed before this page was written (READY-WITH-FIXES; every fix applied).*
+*Monday 23 November 2026. Canonical home for one application of the cost to a cell lineage inside a tissue. Not a test of the hypothesis. No new theorem: the math is CT9 and CT29's alignment clause (`THEORY.md`, Appendix B.2 and B.10). `THEORY.md` is not edited. The hypothesis sentence is unchanged. Independently reviewed before this page was written (READY-WITH-FIXES; every fix applied).* **Superseded by [`theory/applications/README.md`](../../theory/applications/README.md) (9 December 2026): the current reading of this case is its section there, in final-form terms (`CORE.md:9-11`); this page is kept unchanged as history.**
 
 The law of adaptive organization (hypothesis): strongly selected systems minimize the cost of judgment.
 

@@ -27,6 +27,9 @@ MUTATIONS = [
     # core rules R6-R8 (THEORY v2.0, 19 Nov 2026)
     # THEORY.md is frozen (27 Nov 2026): any edit to it is caught as such
     ("THEORY.md", "\n| CT99 | An unlisted result | §0 | OPEN | CT99 | none |\n", "frozen"),
+    # check 8: a live page presenting a superseded page as current (STALE-APPS-1)
+    ("README.md", "\n\nSee [the cancer case](archive/applications/CANCER_DEFECTION_2026-11-23.md).\n", "superseded-link"),
+    ("theory/swarm/SWARM_RULE.md", "\n\nFull write-up: `archive/applications/AI_AGENT_OVERSIGHT_2026-11-23.md`.\n", "superseded-link"),
     ("CORE.md", "\n\n| Way | Pays |\n|---|---|\n| **Keep** (frozen) | Nothing |\n| **Hold** (self-regulating) | A flow |\n", "spine-duplicate"),
 ]
 # (file, text): sentences that must NOT be flagged (known false positives, now fixed)
@@ -35,6 +38,7 @@ CLEAN = [
     ("README.md", "\n\nInventory pooling follows the square-root law of Maister (1976), which is prior art.\n"),
     ("README.md", "\n\nThe MATCH1 test logged a miss (signed size -0.12, located in proxy MV2).\n"),
     ("README.md", "\n\nA qualifying design outside the band is a miss for that class.\n"),
+    ("theory/README.md", "\n\nThe superseded note is kept in `archive/applications/HALL_MONITOR_2026-11-28.md`.\n"),
 ]
 # (file, old text, new text, key): replacements that must be caught
 REPLACEMENTS = [

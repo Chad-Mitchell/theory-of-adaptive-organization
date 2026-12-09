@@ -96,7 +96,7 @@ Predictive rhythm rule: K* from the poles and the stakes, without first computin
 
 AI-agent oversight test: progress preserved on shutdown, verifiable vs unverifiable overseer statement, independent logged shutdown checks, and a churn arm with a priced check-in tool; predictions P1–P6
 
-[`archive/applications/AI_AGENT_OVERSIGHT_2026-11-23.md`](../../archive/applications/AI_AGENT_OVERSIGHT_2026-11-23.md) §6
+[`archive/applications/AI_AGENT_OVERSIGHT_2026-11-23.md`](../../archive/applications/AI_AGENT_OVERSIGHT_2026-11-23.md) §6 (archived; current reading: [`theory/applications/README.md`](../applications/README.md#ai-agents-under-oversight))
 
 ### UFR-GAPS
 
