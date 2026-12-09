@@ -44,7 +44,7 @@ What it checks
      README.
   8. Superseded pages: a live page (any .md outside archive/ and records/, and
      not the append-only process/FAILURES.md) may not link to, or cite in
-     backticks, a page whose first five lines say "Superseded by" (review
+     backticks, a page whose first five lines say "Superseded by" or "Archived" (review
      records under a reviews/ folder are history too), unless the
      same line says the target is archived or superseded. Old paths resolve
      through archive/MOVES.tsv. This keeps a replaced reading from being
@@ -518,7 +518,7 @@ def main(argv=None):
     return 0 if not fails else 1
 
 
-SUPERSEDED_MARK = re.compile(r"\bSuperseded by\b")
+SUPERSEDED_MARK = re.compile(r"\b(?:Superseded by|Archived)\b")
 LINK_TARGET = re.compile(r"\]\(([^)\s#]+)(?:#[^)]*)?\)")
 TICK_PATH = re.compile(r"`((?:\.\./)*/?(?:theory|archive|process|measurement|formal|records|applications)/[^`\s:]+?\.md)(?::[^`]*)?`")
 NOTED = re.compile(r"\barchiv|\bsupersed", re.I)

@@ -30,6 +30,9 @@ MUTATIONS = [
     # check 8: a live page presenting a superseded page as current (STALE-APPS-1)
     ("README.md", "\n\nSee [the cancer case](archive/applications/CANCER_DEFECTION_2026-11-23.md).\n", "superseded-link"),
     ("theory/swarm/SWARM_RULE.md", "\n\nFull write-up: `archive/applications/AI_AGENT_OVERSIGHT_2026-11-23.md`.\n", "superseded-link"),
+    ("theory/swarm/SWARM_RULE.md", "\n\nSee [UFR](../../archive/applications/UFR_FORGETTING_2026-11-24.md).\n", "superseded-link"),
+    ("theory/swarm/SWARM_RULE.md", "\n\nSee `../../theory/applications/MEMORY_MISS_COST_BOUNDS_2026-11-24.md`.\n", "superseded-link"),
+    ("theory/swarm/SWARM_RULE.md", "\n\nSee [cancer](/archive/applications/CANCER_DEFECTION_2026-11-23.md).\n", "superseded-link"),
     ("CORE.md", "\n\n| Way | Pays |\n|---|---|\n| **Keep** (frozen) | Nothing |\n| **Hold** (self-regulating) | A flow |\n", "spine-duplicate"),
 ]
 # (file, text): sentences that must NOT be flagged (known false positives, now fixed)
@@ -55,7 +58,7 @@ def copy():
     for root, dirs, files in os.walk(ROOT):
         dirs[:] = [x for x in dirs if x != ".git"]
         for f in files:
-            if f.endswith((".md", ".py")) or f == "LOCKED_BLOBS.txt":
+            if f.endswith((".md", ".py")) or f in ("LOCKED_BLOBS.txt", "MOVES.tsv"):
                 src = os.path.join(root, f); dst = os.path.join(d, os.path.relpath(src, ROOT))
                 os.makedirs(os.path.dirname(dst), exist_ok=True); shutil.copy(src, dst)
     return d
