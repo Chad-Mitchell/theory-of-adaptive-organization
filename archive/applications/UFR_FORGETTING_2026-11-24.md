@@ -1,6 +1,6 @@
 # Unified factored representations and forgetting: a locked prediction and three open gaps
 
-*Tuesday 24 November 2026, evening (America/New_York). One application note, written by one executor for Chad Mitchell. Independent review the same evening: PASS WITH FIXES; all five blockers applied in this revision, including a re-hash of the locked block. A re-check of those fixes is owed. Not a test of the hypothesis. No new derivation. `THEORY.md` and `CORE.md` are not edited. No data have been run.*
+*Tuesday 24 November 2026, evening (America/New_York). One application note, written by one executor for Chad Mitchell. Independent review the same evening: PASS WITH FIXES; all five blockers applied in this revision, including a re-hash of the locked block. A re-check of those fixes is owed. Not a test of the hypothesis. No new derivation. `THEORY.md` and `CORE.md` are not edited. No data have been run.* **Archived. The current reading of this case is its section in [`theory/applications/README.md`](../../theory/applications/README.md) (9 December 2026), where the three gaps point to their final-form reductions; the locked UFR-P1 prediction on this page is unchanged.**
 
 > **The law of adaptive organization (hypothesis): strongly selected systems minimize the cost of judgment.** (`CORE.md:7`)
 

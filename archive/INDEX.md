@@ -73,7 +73,7 @@ One file or folder: `git mv archive/physics-tabled/<name> theory/<name>` (tests:
 ## Other moves
 
 - `archive/litmap/LITMAP.md`, `archive/litmap/THREATS.md`, `archive/litmap/LEFT_ON_THE_TABLE.md` (all dated 14 November 2026, before the heat and OU work, not independently reviewed) to `archive/litmap/`. On 5 December the remaining prior-art page moved to measurement and its dated verification files joined the archive (below).
-- Four interpretation-only application notes to `archive/applications/`, collapsed on one page: `theory/applications/READINGS.md`.
+- Four interpretation-only application notes to `archive/applications/` (2 December 2026). On 9 December 2026 the remaining application pages (`GROK_BOT_MEMORY_2026-11-23.md`, `MEMORY_MISS_COST_BOUNDS_2026-11-24.md`, `READINGS.md`) followed, and every case now has one section, in final-form terms, on the single applications page `theory/applications/README.md`.
 
 ## Moved 4 December 2026 (packaging)
 

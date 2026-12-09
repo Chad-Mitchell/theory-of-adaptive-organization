@@ -148,7 +148,7 @@ so at one end of the window the lag is at least \(\tfrac12[\mathrm{TV}(\pi_s,\pi
 3. **T3 on continuous menus outside the linear–quadratic class.** On a compact set the proof goes through with \(\nu\) the oscillation of \(\partial_t\Psi_t\); on \(\mathbb R^d\) with an unbounded \(\partial_t\Psi_t\) (a moving quadratic) a weighted bound is needed. DS1 and CA7 cover the quadratic case exactly. Next step: replace \(\nu\,\mathrm{TV}\) by \(\sqrt{\mathrm{Var}_\pi(\partial_t\Psi)}\sqrt{\chi^2}\) and close the inequality in \(\chi^2\).
 4. **Finite-time annealing in the hierarchy.** T2 is asymptotic. Next step: Catoni's finite-horizon rates applied to the tree, with \(d^*\) computed level by level.
 5. **Escape from a worse point that is a saddle of the joint dynamics but a Nash point** (degenerate cases outside (E2)), and the sharp discrete prefactor. Next step: the capacity formula of Bovier and coauthors on the menu graph.
-6. **A real swarm.** As in `NESTING.md` §10 item 7 and `theory/applications/HALL_MONITOR_2026-11-28.md`; T1 and T4 add two measurable time scales (dwell time at a worse point against \(e^{\gamma H}\); lag against the total exit rate \(\bar q\le\sum_vu_v\delta_v\)).
+6. **A real swarm.** As in `NESTING.md` §10 item 7 and `theory/applications/README.md` (hall monitor section; the full measurement is in the archived note `archive/applications/HALL_MONITOR_2026-11-28.md`); T1 and T4 add two measurable time scales (dwell time at a worse point against \(e^{\gamma H}\); lag against the total exit rate \(\bar q\le\sum_vu_v\delta_v\)).
 
 ## 6. Prior art (searched 28 November 2026) and odds
 

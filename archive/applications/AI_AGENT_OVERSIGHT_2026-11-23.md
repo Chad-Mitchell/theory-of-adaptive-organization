@@ -1,6 +1,6 @@
 # AI agents under oversight: when an agent follows, leaves, or tampers
 
-*Monday 23 November 2026. Canonical home for one application of the swarm rule (`theory/swarm/SWARM_RULE.md`) to an AI agent working inside a human organization. Not a test of the hypothesis. No new theorem: the math is CT9, Lemma B1 and CT29's alignment clause (`THEORY.md`), with tampering derived in the swarm rule §4. The hypothesis sentence is unchanged. A self-check, not an independent review. Open-work row: T52.*
+*Monday 23 November 2026. Canonical home for one application of the swarm rule (`theory/swarm/SWARM_RULE.md`) to an AI agent working inside a human organization. Not a test of the hypothesis. No new theorem: the math is CT9, Lemma B1 and CT29's alignment clause (`THEORY.md`), with tampering derived in the swarm rule §4. The hypothesis sentence is unchanged. A self-check, not an independent review. Open-work row: T52.* **Superseded by [`theory/applications/README.md`](../../theory/applications/README.md) (9 December 2026): the current reading of this case is its section there, in final-form terms (`CORE.md:9-11`); this page is kept unchanged as history.**
 
 The law of adaptive organization (hypothesis): strongly selected systems minimize the cost of judgment.
 

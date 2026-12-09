@@ -1,6 +1,6 @@
 # Bounds on the cost gap of answering from a summary
 
-*Tuesday 24 November 2026, America/New_York. Draft application note, written against `main` `835ea7c`. Not a test of the hypothesis. No edit to `THEORY.md`. The hypothesis sentence is unchanged. Intended, after independent review, as a sibling of `theory/applications/GROK_BOT_MEMORY_2026-11-23.md`.*
+*Tuesday 24 November 2026, America/New_York. Draft application note, written against `main` `835ea7c`. Not a test of the hypothesis. No edit to `THEORY.md`. The hypothesis sentence is unchanged. Intended, after independent review, as a sibling of `theory/applications/GROK_BOT_MEMORY_2026-11-23.md`.* **Archived 9 December 2026** with the other application notes; its summary is the miss-cost section of [`theory/applications/README.md`](../../theory/applications/README.md). The bounds are kept as written.
 
 The law of adaptive organization (hypothesis): strongly selected systems minimize the cost of judgment.
 

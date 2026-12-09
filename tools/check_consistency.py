@@ -42,6 +42,13 @@ What it checks
      reference lengths; the main text is kept tight on merit, and the
      '## Appendix A.' heading that ends it must exist); R8 the keep / hold / know table appears only in THEORY §1 and
      README.
+  8. Superseded pages: a live page (any .md outside archive/ and records/, and
+     not the append-only process/FAILURES.md) may not link to, or cite in
+     backticks, a page whose first five lines say "Superseded by" or "Archived" (review
+     records under a reviews/ folder are history too), unless the
+     same line says the target is archived or superseded. Old paths resolve
+     through archive/MOVES.tsv. This keeps a replaced reading from being
+     presented as current (STALE-APPS-1, 9 Dec 2026).
 Frozen history (locked tests, preregs, review records, night-1/2 working
 files, older theory notes) is scanned for the same wording and reported as
 INFO only: those files are dated records and are not edited.
@@ -490,6 +497,14 @@ def main(argv=None):
         fails.append("FAIL units: " + x)
     print("  public formulas: %d FAIL(s)" % len(unit_fails))
 
+    # ---------------------------------------------------------------- 8. superseded pages
+    print("\n== 8. Links to superseded pages")
+    sup_fails = superseded_link_fails(ROOT, ALL_MD)
+    for x in sup_fails:
+        print("  FAIL " + x)
+        fails.append("FAIL " + x)
+    print("  superseded links: %d FAIL(s)" % len(sup_fails))
+
     # ---------------------------------------------------------------- summary
     print("\n== Summary")
     print("FAIL: %d   INFO (frozen records): %d" % (len(fails), len(infos)))
@@ -501,6 +516,57 @@ def main(argv=None):
             print("  FAIL " + x)
     print("RESULT:", "PASS" if not fails else "FAIL")
     return 0 if not fails else 1
+
+
+SUPERSEDED_MARK = re.compile(r"\b(?:Superseded by|Archived)\b")
+LINK_TARGET = re.compile(r"\]\(([^)\s#]+)(?:#[^)]*)?\)")
+TICK_PATH = re.compile(r"`((?:\.\./)*/?(?:theory|archive|process|measurement|formal|records|applications)/[^`\s:]+?\.md)(?::[^`]*)?`")
+NOTED = re.compile(r"\barchiv|\bsupersed", re.I)
+
+
+def superseded_link_fails(root, all_md):
+    """Live pages that point at a superseded page as if it were current (check 8)."""
+    moves = {}
+    mp = os.path.join(root, "archive", "MOVES.tsv")
+    if os.path.exists(mp):
+        for ln in open(mp, encoding="utf-8").read().splitlines()[1:]:
+            parts = ln.split("\t")
+            if len(parts) == 2:
+                moves[parts[0]] = parts[1]
+    marked = {}
+
+    def superseded(path):
+        if path not in marked:
+            full = os.path.join(root, path)
+            head = ""
+            if path.endswith(".md") and os.path.isfile(full):
+                with open(full, encoding="utf-8") as fh:
+                    head = "".join(fh.readline() for _ in range(5))
+            marked[path] = bool(SUPERSEDED_MARK.search(head))
+        return marked[path]
+
+    out = []
+    for p in all_md:
+        if p.startswith(("archive/", "records/")) or p == "process/FAILURES.md" or "/reviews/" in p:
+            continue
+        d = os.path.dirname(p)
+        with open(os.path.join(root, p), encoding="utf-8") as fh:
+            body = fh.read().split("\n")
+        for i, line in enumerate(body, 1):
+            targets = [os.path.normpath(m.group(1).lstrip("/") if m.group(1).startswith("/") else os.path.join(d, m.group(1)))
+                       for m in LINK_TARGET.finditer(line) if not m.group(1).startswith(("http:", "https:", "mailto:"))]
+            for m in TICK_PATH.finditer(line):
+                tp = m.group(1)
+                targets.append(os.path.normpath(os.path.join(d, tp) if tp.startswith("../") else tp.lstrip("/")))
+            if not targets:
+                continue
+            plain = TICK_PATH.sub("", LINK_TARGET.sub("", line))
+            for tgt in targets:
+                tgt = moves.get(tgt, tgt)
+                if superseded(tgt) and not NOTED.search(plain):
+                    out.append("superseded-link: %s:%d points to %s, which is superseded; link its replacement, "
+                               "or say on the line that it is archived" % (p, i, tgt))
+    return out
 
 
 if __name__ == "__main__":

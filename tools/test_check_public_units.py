@@ -39,7 +39,6 @@ def test_repo_passes():
 
 
 def test_memory_page_is_marked():
-    p = os.path.join(cpu.repo_root(), "applications", "GROK_BOT_MEMORY_2026-11-23.md")
-    if not os.path.isfile(p):
-        p = os.path.join(cpu.repo_root(), "theory", "applications", "GROK_BOT_MEMORY_2026-11-23.md")
+    # The memory rule's public statement moved to the single applications page on 9 Dec 2026.
+    p = os.path.join(cpu.repo_root(), "theory", "applications", "README.md")
     assert cpu.OPEN.search(open(p, encoding="utf-8").read())

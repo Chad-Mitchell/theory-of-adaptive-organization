@@ -1,6 +1,6 @@
 # Grok Bot memory
 
-*Monday 23 November 2026. Canonical home for one application of the cost to an assistant's working memory. Not a test of the hypothesis. No new derivation. `THEORY.md` is not edited. The hypothesis sentence is unchanged.*
+*Monday 23 November 2026. Canonical home for one application of the cost to an assistant's working memory. Not a test of the hypothesis. No new derivation. `THEORY.md` is not edited. The hypothesis sentence is unchanged.* **Superseded by [`theory/applications/README.md`](../../theory/applications/README.md) (9 December 2026): the current reading of this case is its section there, in final-form terms (`CORE.md:9-11`); this page is kept unchanged as history.**
 
 The law of adaptive organization (hypothesis): strongly selected systems minimize the cost of judgment.
 

@@ -559,7 +559,7 @@ Build artifacts under `.lake/` are gitignored.
 ## MEMORY-RULE: hold rule, re-check interval, band, and CT17 (ii)
 
 Declarations in `GTAO/MemoryRule.lean` (27 November 2026). They check the
-rules in `applications/GROK_BOT_MEMORY_2026-11-23.md` §4–§5 and the
+rules in `archive/applications/GROK_BOT_MEMORY_2026-11-23.md` (archived) §4–§5 and the
 externality half of CT17 (`THEORY.md:384`; `theory/MATH_ATTACK.md:273`).
 `share_cost` and `share_overpay` check the share rule (a bot that counts a share
 `f` of the stake pays `(√f + 1/√f)/2` times the optimal refresh cost), and
