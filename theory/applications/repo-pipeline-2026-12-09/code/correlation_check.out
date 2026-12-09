@@ -1,0 +1,26 @@
+q = P(both reviewers miss the same false claim); content PR, legal menu, both reviews
+q        formula (3q-q^2)/4   by hand   solver risk   solver charge   solver loss
+0        0                    0         0             5               1/6
+1/12     35/576               35/576    35/576        5               11/48
+1/6      17/144               17/144    17/144        5               7/24
+1/8      23/256               23/256    23/256        5               25/96
+177/1000 499671/4000000       499671/4000000 499671/4000000 5               3593/12000
+1/5      7/50                 7/50      7/50          5               19/60
+1/4      11/64                11/64     11/64         5               17/48
+1/3      2/9                  2/9       2/9           5               5/12
+astra only (marginals unchanged by q): risk 2/9  (equals both-reviews risk at q = 1/3: 2/9)
+
+threshold: formula(q) = 1/8 at q = 0.177124344468; (3 - sqrt 7)/2 = 0.177124344468
+cap 1/8 holds for q <= 0.1771 and fails from q = 0.178 (exact signs of 2q^2 - 6q + 1)
+q = 1/6 + 0.2357 rho; the cap holds iff rho <= 0.0444
+possible q for miss rates 1/2 and 1/3: [0, 1/3]
+
+two false claims on one PR, survival events dependent: risk = q/4 + P(at least one survives)/4,
+P(at least one survives) lies in [q, 2q]; so the risk lies in [q/2, 3q/4]
+  q = 1/6: independent 17/144; range [1/12, 1/8]
+  q = 1/3: independent 2/9; range [1/6, 1/4]
+
+third read, saving per PR = w * c * (3/4) * q dollars against a $5 fee (a second astra, c = 2/3):
+  q = 1/6: saving at w = 5, 10, 20, 30: 0.42, 0.83, 1.67, 2.50; break-even stake 60
+  q = 1/3: saving at w = 5, 10, 20, 30: 0.83, 1.67, 3.33, 5.00; break-even stake 30
+a second cheap pass (fee $0 in credits, 22 minutes, c = 1/2) at w = 20 saves 1.250 at q = 1/6, 2.500 at q = 1/3 dollars per PR
