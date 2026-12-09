@@ -132,7 +132,9 @@ def _sync_lean_home():
         tmp = tempfile.mkdtemp(prefix="gtao-lean-clone-", dir=parent)
         try:
             dest = os.path.join(tmp, "repo")
-            r = subprocess.run(["git", "clone", "-q", ROOT, dest], capture_output=True, text=True)
+            # --no-local: copy objects instead of inheriting ROOT's alternates, which point into a premerge run folder
+            # that is deleted after the run and would leave this checkout unable to fetch (seen 8 Dec 2026).
+            r = subprocess.run(["git", "clone", "-q", "--no-local", ROOT, dest], capture_output=True, text=True)
             assert r.returncode == 0, "cannot clone into %s: %s" % (LEAN_HOME, r.stderr.strip())
             os.makedirs(LEAN_HOME, exist_ok=True)
             for name in os.listdir(dest):
