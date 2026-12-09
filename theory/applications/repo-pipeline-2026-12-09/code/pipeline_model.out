@@ -1,0 +1,89 @@
+== inputs (exact)
+PRs #351-#366: 16; types L/T/C = 3/1/12
+wall medians (min): cheap 22 (n=19), astra 13 (n=4), full gate 7 (n=8), post-merge 6 (n=5), gate.py median 45.0 s (n=38)
+pW=1/16 pX(T,C)=1/15 pE=1/16 pO(C)=1/6 pF(C)=('1/2', '1/4', '1/4') q_cheap=1/2 q_astra=2/3 astra=$5 cheap=$0 tau=0
+logged misses 29 Nov-8 Dec by stage: {'infra': 2, 'outside': 17, 'pr': 14} | PR-stage reached main, public or Chad: 9 | F-coded among those: 4
+
+== check: solver rows equal brute-force evaluation of every design (extended and legal menus)
+extended L: 16 designs, 1 nondominated rows, 11 information sets, recall-breaking sets enumerated: 0; brute force agrees
+extended T: 16 designs, 1 nondominated rows, 11 information sets, recall-breaking sets enumerated: 0; brute force agrees
+extended C: 40 designs, 4 nondominated rows, 19 information sets, recall-breaking sets enumerated: 0; brute force agrees
+legal L: 4 designs, 1 nondominated rows, 4 information sets, recall-breaking sets enumerated: 0; brute force agrees
+legal T: 4 designs, 1 nondominated rows, 4 information sets, recall-breaking sets enumerated: 0; brute force agrees
+legal C: 10 designs, 4 nondominated rows, 6 information sets, recall-breaking sets enumerated: 0; brute force agrees
+
+== content PR (C), legal menu: every distinct review design (c $, d misses/PR, r P/PR)
+   c=75/16 d=7/24 r=17/144 nondominated cheap, astra after 0/1 findings
+   c=5 d=7/24 r=17/144 dominated    both
+   c=55/16 d=3/8 r=29/144 nondominated cheap, astra after 0 findings
+   c=15/4 d=3/8 r=29/144 dominated    cheap, astra after 0/2 findings
+   c=5 d=5/12 r=2/9 dominated    astra only
+   c=5/4 d=11/24 r=11/48 nondominated cheap, astra after 1 findings
+   c=25/16 d=11/24 r=11/48 dominated    cheap, astra after 1/2 findings
+   c=0 d=13/24 r=5/16 nondominated cheap only
+   c=5/16 d=13/24 r=5/16 dominated    cheap, astra after 2 findings
+   c=0 d=11/12 r=1/2 dominated    none
+current (documented 8 Dec practice, both): c=5 d=7/24 r=17/144
+
+== content PR (C), legal menu: optimal review by cap interval and stake (exact break-evens)
+eps in [17/144, 29/144): cheap, astra after 0/1 findings from w=0
+eps in [29/144, 11/48): cheap, astra after 0 findings from w=0; cheap, astra after 0/1 findings from w=15
+eps in [11/48, 5/16): cheap, astra after 1 findings from w=0; cheap, astra after 0/1 findings from w=165/8
+eps in [5/16, 1]: cheap only from w=0; cheap, astra after 1 findings from w=15; cheap, astra after 0/1 findings from w=165/8
+eps < 17/144: INFEASIBLE (least achievable risk 17/144, also with a lottery)
+
+== solver spot checks (legal menu, deterministic): C at (w, eps)
+w=10 eps=21/100: J=115/16 [review=cheap, astra after 0 findings; gate=full; post-merge=inturn]
+w=10 eps=1/4: J=35/6 [review=cheap, astra after 1 findings; gate=full; post-merge=inturn]
+w=20 eps=1/8: J=505/48 [review=cheap, astra after 0/1 findings; gate=full; post-merge=inturn]
+w=30 eps=1: J=215/16 [review=cheap, astra after 0/1 findings; gate=full; post-merge=inturn]
+w=5 eps=1: J=65/24 [review=cheap only; gate=full; post-merge=inturn]
+
+== content PR (C), legal menu, free public lottery over designs (one coin per PR), w=20
+eps=1/4: V=125/12 (best deterministic 125/12), supporting price lambda=0; q=1 [cheap, astra after 1 findings] r=11/48
+eps=1/8: V=8075/768 (best deterministic 505/48), supporting price lambda=15/16; q=15/16 [cheap, astra after 0/1 findings] r=17/144 | q=1/16 [cheap, astra after 1 findings] r=11/48
+eps=1/10: INFEASIBLE, least risk 17/144
+
+== L and T PRs: legal menu optimum, and the extended menu (rule changes) by tau
+L legal: current [no review] attains (c,d,r)=(0,0,0) at tau=0, the least possible value
+L extended tau=0: w=0: J=0 no-review designs at the optimum=[('full', 'inturn'), ('full', 'skip'), ('light', 'inturn'), ('light', 'skip')]; w=1: J=0 no-review designs at the optimum=[('full', 'inturn'), ('light', 'inturn')]; w=5: J=0 no-review designs at the optimum=[('full', 'inturn'), ('light', 'inturn')]; w=20: J=0 no-review designs at the optimum=[('full', 'inturn'), ('light', 'inturn')]; w=100: J=0 no-review designs at the optimum=[('full', 'inturn'), ('light', 'inturn')]
+L extended tau=1/20: w=0: J=19/160 no-review designs at the optimum=[('light', 'skip')]; w=1: J=29/160 no-review designs at the optimum=[('light', 'skip')]; w=5: J=69/160 no-review designs at the optimum=[('light', 'skip')]; w=20: J=39/80 no-review designs at the optimum=[('light', 'inturn')]; w=100: J=39/80 no-review designs at the optimum=[('light', 'inturn')]
+L extended tau=1/4: w=0: J=19/32 no-review designs at the optimum=[('light', 'skip')]; w=1: J=21/32 no-review designs at the optimum=[('light', 'skip')]; w=5: J=29/32 no-review designs at the optimum=[('light', 'skip')]; w=20: J=59/32 no-review designs at the optimum=[('light', 'skip')]; w=100: J=39/16 no-review designs at the optimum=[('light', 'inturn')]
+T legal: current [no review] attains (c,d,r)=(0,0,0) at tau=0, the least possible value
+T extended tau=0: w=0: J=0 no-review designs at the optimum=[('full', 'inturn'), ('full', 'skip'), ('light', 'inturn'), ('light', 'skip')]; w=1: J=0 no-review designs at the optimum=[('full', 'inturn'), ('light', 'inturn')]; w=5: J=0 no-review designs at the optimum=[('full', 'inturn'), ('light', 'inturn')]; w=20: J=0 no-review designs at the optimum=[('full', 'inturn'), ('light', 'inturn')]; w=100: J=0 no-review designs at the optimum=[('full', 'inturn'), ('light', 'inturn')]
+T extended tau=1/20: w=0: J=19/160 no-review designs at the optimum=[('light', 'skip')]; w=1: J=119/480 no-review designs at the optimum=[('light', 'skip')]; w=5: J=673/1200 no-review designs at the optimum=[('light', 'inturn')]; w=20: J=673/1200 no-review designs at the optimum=[('light', 'inturn')]; w=100: J=673/1200 no-review designs at the optimum=[('light', 'inturn')]
+T extended tau=1/4: w=0: J=19/32 no-review designs at the optimum=[('light', 'skip')]; w=1: J=347/480 no-review designs at the optimum=[('light', 'skip')]; w=5: J=119/96 no-review designs at the optimum=[('light', 'skip')]; w=20: J=673/240 no-review designs at the optimum=[('light', 'inturn')]; w=100: J=673/240 no-review designs at the optimum=[('light', 'inturn')]
+
+== whole mix, one cap on a random PR (types at their shares), legal menu, w=20
+eps=1/4: J=125/16 r=11/64; C [cheap, astra after 1 findings]
+eps=1/10: J=505/64 r=17/192; C [cheap, astra after 0/1 findings]
+eps=1/20: INFEASIBLE, least risk 17/192
+
+== sensitivity, one input at a time (C, legal menu, cap slack): least risk; first stake where astra attains the optimum (ties count)
+base: least risk 17/144; astra at the optimum from w=15 as ['cheap, astra after 1 findings']
+q_cheap=1/4: least risk 11/64; astra at the optimum from w=25/2 as ['cheap, astra after 1 findings']
+q_cheap=3/4: least risk 35/576; astra at the optimum from w=45/2 as ['cheap, astra after 1 findings']
+q_astra=1/2: least risk 11/64; astra at the optimum from w=20 as ['cheap, astra after 1 findings']
+q_astra=9/10: least risk 59/1600; astra at the optimum from w=100/9 as ['cheap, astra after 1 findings']
+pF=(3/4,1/8,1/8): least risk 17/288; astra at the optimum from w=15 as ['cheap, astra after 1 findings']
+pF=(1/4,3/8,3/8): least risk 17/96; astra at the optimum from w=85/8 as ['cheap, astra after 0 findings']
+pF=(1/2,1/4,1/8,1/8) ceiling 3: least risk 229/1728; astra at the optimum from w=45/4 as ['cheap, astra after 1 findings']
+astra=$0: least risk 17/144; astra at the optimum from w=0 as ['astra only', 'both', 'cheap, astra after 0 findings', 'cheap, astra after 0/1 findings', 'cheap, astra after 0/2 findings', 'cheap, astra after 1 findings', 'cheap, astra after 1/2 findings', 'cheap, astra after 2 findings']
+astra=$2: least risk 17/144; astra at the optimum from w=6 as ['cheap, astra after 1 findings']
+astra=$11/2: least risk 17/144; astra at the optimum from w=33/2 as ['cheap, astra after 1 findings']
+cheap=$1: least risk 17/144; astra at the optimum from w=15 as ['cheap, astra after 1 findings']
+tau=1/20 $/min: least risk 17/144; astra at the optimum from w=361/20 as ['cheap, astra after 1 findings']
+tau=1/4 $/min: least risk 17/144; astra at the optimum from w=913/36 as ['astra only']
+ceiling 3, w=20, eps slack: optimum cheap, astra after 1/2 findings J=175/16
+ceiling 3, w=100, eps slack: optimum cheap, astra after 0/1/2 findings J=2315/64
+
+== joint sweep (C, legal menu): pF x q_cheap x q_astra, 27 corners
+least achievable risk ranges from 119/12800 to 189/512; corners meeting 1/100: [(('3/4', '1/8', '1/8'), '3/4', '9/10', '119/12800')]
+
+== per-claim catch rates that meet eps=1/100 with both reviews, base pF
+equal rates: threshold about 0.8843
+q_cheap=1/2 q_astra=49/50: r=299/40000 meets 1/100
+q_cheap=3/4 q_astra=9/10: r=119/6400 misses 1/100
+q_cheap=9/10 q_astra=9/10: r=299/40000 meets 1/100
+
+== record check, not a calibration: F-coded misses on main dated 5-8 Dec in the ledger reading: 0

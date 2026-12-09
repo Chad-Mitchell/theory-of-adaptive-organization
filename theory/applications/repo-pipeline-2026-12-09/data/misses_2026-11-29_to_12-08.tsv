@@ -1,0 +1,34 @@
+id	date	stake	stage	defect_class	caught_by	reached	reading_of_the_row
+CORE-INSERT-1	2026-11-29	low	pr	F	review	none	independent read of PR #322 found a moved cited line before merge
+CREDIT-1	2026-11-29	high	pr	F	audit	main	missing credits and a PROVED label on a KNOWN result on front pages; found by the 29 Nov audit after merge
+JRSAT-EST-1	2026-11-29	low	outside	-	-	none	runtime estimate in a prereg; a research run, not a PR stage
+DELETE-FOLLOWTHROUGH-1	2026-11-29	medium	pr	O	chad	chad	six pages pointed at deleted posts; Chad found the first
+POST-LINK-1	2026-11-29	medium	pr	W	review	none	independent read of PR #334 found post pointers; a check was then added to premerge
+CREDIT-COP2013-1	2026-11-29	low	pr	F	audit	main	a KNOWN result labelled in-model and new packaging on main
+SETTLE-WORD-1	2026-11-29	medium	pr	F	independent-check	public	wording past proved scope on CORE and in a public post
+PROOF-STEP-1	2026-11-29	low	pr	F	review	main	a PROVED label resting on an unwritten step (the proposition is true); the 28 Nov reader passed it and the PR #335 reader found it a day later
+STALE-HEAD-1	2026-11-29	low	pr	tool	premerge	none	premerge read a stale head; tooling, fixed in premerge.sh
+BD-KKT-1	2026-11-30	medium	outside	-	-	none	scored research run missed its numerical bar
+BD-SCORER-1	2026-11-30	low	outside	-	-	none	scorer label bug in a research run
+CC-GATE-1	2026-11-29	medium	outside	-	-	none	prereg gate stop on a research test
+CREDIT-1-APPEND	2026-11-30	low	pr	W	none	main	a correction placed inside an older ledger entry (commit 8fbb6c6); the second read of PR #333 found the credit omissions, but the append-only violation was unchecked by any tool and stayed on main (FAILURES CREDIT-1-APPEND, item 4 keeps its bytes)
+SPEND-READ-1	2026-12-05	medium	outside	-	-	chad	credit balance under-reported in chat
+PRIOR-SEARCH-1	2026-12-05	medium	outside	-	-	chad	answer from memory in chat
+COMPRESSION-1	2026-12-05	medium	outside	-	-	chad	brief rewritten away from Chad's goal
+LITERAL-1	2026-12-05	low	outside	-	-	chad	analogy taken literally in a brief
+PRIOR-SEARCH-2	2026-12-05	medium	outside	-	-	chad	a brief written from memory and a wrong closure statement to Chad in chat; Chad caught it
+PRIOR-SEARCH-3	2026-12-05	medium	outside	-	-	chad	answer to Chad from a narrowly scoped helper note
+STOP-RULE-1	2026-12-05	medium	outside	-	-	chad	stop rule not tied to Chad's goal
+CRITICAL-PATH-1	2026-12-05	low	pr	O	chad	chad	PR #355 presented a side test as the first test on the README
+PRIOR-SEARCH-4	2026-12-07	medium	outside	-	-	chad	astra runs launched without a prior search
+FRONT-PAGE-2	2026-12-07	medium	pr	O	reader and Ace	chad	PR #356 dropped proved many-party results from CORE; readers undercounted
+SPEND-WATCH-1	2026-12-07	medium	outside	-	-	chad	whole-repo consult drew about $51.7 unwatched
+FINISH-LINE-1	2026-12-07	medium	outside	-	-	chad	definition of done taken from Chad's words, not a definition
+RESPEC-1	2026-12-07	low	outside	-	-	none	astra runs stopped by respecs
+ANCHOR-1	2026-12-07	low	pr	N	freshness-sync	main	a broken in-repo anchor on the front page; no gate checked anchors then; the freshness sync on main caught it
+MERGE-STALL-1	2026-12-08	low	pr	W	gate	none	PR #358 premerge failed on one wording rule; the quick gate would have caught it in about a minute
+REVIEW-DETACH-1	2026-12-08	low	infra	-	-	none	a grok-4.7 review process vanished; 40 minutes lost
+NOTE-ROWCOUNT-1	2026-12-08	low	pr	F	astra	none	astra review caught a false cost claim and three overstatements in open PR #359 that the grok-4.7 reviews had passed
+MERGE-DETACH-1	2026-12-08	low	infra	-	-	none	post-merge checks run in the background stopped; main unchecked 1.5 h and 20 min
+PIN-REHASH-1	2026-12-08	low	outside	-	-	chad	pinned-post draft rejected
+FAST-DRAFT-1	2026-12-08	low	outside	-	-	chad	unconsidered drafts sent fast
