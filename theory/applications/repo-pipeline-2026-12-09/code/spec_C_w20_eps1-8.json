@@ -1,0 +1,20196 @@
+{
+"stake": 20,
+"cap": "1/8",
+"lottery": true,
+"tree": {
+"decide": "C:gate",
+"actions": {
+"light": {
+"decide": "C|light:post",
+"actions": {
+"inturn": {
+"chance": [
+[
+"3825/11264",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"425/5632",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"3825/22528",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"425/11264",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"3825/22528",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"425/11264",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"255/11264",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"85/16896",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"255/22528",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"85/33792",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"255/22528",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"85/33792",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"225/11264",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"25/5632",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"225/22528",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"25/11264",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"225/22528",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"25/11264",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"15/11264",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"5/16896",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"15/22528",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"5/33792",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"15/22528",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"5/33792",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"255/11264",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"85/16896",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"255/22528",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"85/33792",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"255/22528",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"85/33792",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"17/11264",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"17/50688",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"17/22528",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"17/101376",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"17/22528",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"17/101376",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"15/11264",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"5/16896",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"15/22528",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"5/33792",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"15/22528",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"5/33792",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/11264",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/50688",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/22528",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/101376",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/22528",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/101376",
+{
+"decide": "C|light|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|light|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|light|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+]
+]
+},
+"skip": {
+"chance": [
+[
+"3825/11264",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"425/5632",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"3825/22528",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"425/11264",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"3825/22528",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"425/11264",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"255/11264",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"85/16896",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"255/22528",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"85/33792",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"255/22528",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"85/33792",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "4",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "4",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "4",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "4",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"225/11264",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"25/5632",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"225/22528",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"25/11264",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"225/22528",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"25/11264",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "4",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "4",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "4",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "4",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"15/11264",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"5/16896",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"15/22528",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"5/33792",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "4",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "4",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "4",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "4",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"15/22528",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "4",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "4",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "4",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "4",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"5/33792",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "5",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "5",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "4",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "5",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "5",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "4",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "4",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "4",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"255/11264",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"85/16896",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"255/22528",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"85/33792",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"255/22528",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"85/33792",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"17/11264",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"17/50688",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"17/22528",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"17/101376",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"17/22528",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"17/101376",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "4",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "4",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "4",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "4",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"15/11264",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"5/16896",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"15/22528",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"5/33792",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"15/22528",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"5/33792",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "4",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "4",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "4",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "4",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/11264",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/50688",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/22528",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/101376",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "4",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "4",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "4",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "4",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/22528",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "4",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "4",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "4",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "4",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/101376",
+{
+"decide": "C|light|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "5",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "5",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "4",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|light|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "5",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "5",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "4",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "4",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "4",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|light|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+]
+]
+}
+}
+},
+"full": {
+"decide": "C|full:post",
+"actions": {
+"inturn": {
+"chance": [
+[
+"3825/11264",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"425/5632",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"3825/22528",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"425/11264",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"3825/22528",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"425/11264",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"255/11264",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"85/16896",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"255/22528",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"85/33792",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"255/22528",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"85/33792",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"225/11264",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"25/5632",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"225/22528",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"25/11264",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"225/22528",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"25/11264",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"15/11264",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"5/16896",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"15/22528",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"5/33792",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"15/22528",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"5/33792",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"255/11264",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"85/16896",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"255/22528",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"85/33792",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"255/22528",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"85/33792",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"17/11264",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"17/50688",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"17/22528",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"17/101376",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"17/22528",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"17/101376",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"15/11264",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"5/16896",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"15/22528",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"5/33792",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"15/22528",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"5/33792",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/11264",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/50688",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/22528",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/101376",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/22528",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/101376",
+{
+"decide": "C|full|inturn:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|full|inturn:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|full|inturn:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+]
+]
+},
+"skip": {
+"chance": [
+[
+"3825/11264",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"425/5632",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"3825/22528",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"425/11264",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"3825/22528",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"425/11264",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"255/11264",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"85/16896",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"255/22528",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"85/33792",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"255/22528",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"85/33792",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "4",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "4",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "4",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "4",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"225/11264",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"25/5632",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"225/22528",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"25/11264",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"225/22528",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"25/11264",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"15/11264",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"5/16896",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"15/22528",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"5/33792",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"15/22528",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"5/33792",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "4",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "4",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "4",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "4",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"255/11264",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"85/16896",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"255/22528",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"85/33792",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"255/22528",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"85/33792",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"17/11264",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"17/50688",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"17/22528",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"17/101376",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"17/22528",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"17/101376",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "4",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "4",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "4",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "4",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"15/11264",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"5/16896",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"15/22528",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"5/33792",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"15/22528",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "0",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "0",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"5/33792",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/11264",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/50688",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+},
+"cheap": {
+"chance": [
+[
+"1",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/22528",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/101376",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/22528",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "1",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "1",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/101376",
+{
+"decide": "C|full|skip:review",
+"actions": {
+"none": {
+"leaf": {
+"charge": "0",
+"loss": "4",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "4",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+},
+"cheap": {
+"chance": [
+[
+"1/4",
+{
+"decide": "C|full|skip:after-cheap-pass",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "4",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "4",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"4/9",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/2",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "3",
+"ruin": 1
+}
+},
+"astra": {
+"chance": [
+[
+"1/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "3",
+"ruin": 1
+}
+}
+],
+[
+"2/3",
+{
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+]
+]
+}
+}
+}
+],
+[
+"1/4",
+{
+"decide": "C|full|skip:after-cheap-block",
+"actions": {
+"stop": {
+"leaf": {
+"charge": "0",
+"loss": "2",
+"ruin": 0
+}
+},
+"astra": {
+"leaf": {
+"charge": "5",
+"loss": "2",
+"ruin": 0
+}
+}
+}
+}
+]
+]
+}
+}
+}
+]
+]
+}
+}
+}
+}
+}
+}

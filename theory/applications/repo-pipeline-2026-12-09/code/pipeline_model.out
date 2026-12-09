@@ -1,0 +1,75 @@
+== inputs (exact)
+PRs #351-#366: 16; types L/T/C = 4/1/11
+wall medians (min): cheap 22 (n=19), astra 13 (n=4), full gate 7 (n=8), post-merge 6 (n=5), gate.py median 45.0 s (n=38)
+pW=1/16 pX(C)=1/18 pE=1/16 pO(C)=2/11 pF(C)=('1/2', '1/4', '1/4') q_cheap=1/2 q_astra=2/3 astra=$5 cheap=$0 tau=0
+logged misses 29 Nov-8 Dec by stage: {'infra': 2, 'outside': 17, 'pr': 14} | PR-stage reached main or Chad: 8 | of those false claims (ruin type): 4
+
+== check: solver rows equal brute-force evaluation of every design
+L: 1 nondominated rows from 11 information sets; brute force agrees; recall-breaking sets enumerated: 0
+T: 1 nondominated rows from 11 information sets; brute force agrees; recall-breaking sets enumerated: 0
+C: 4 nondominated rows from 15 information sets; brute force agrees; recall-breaking sets enumerated: 0
+
+== every design, base inputs (charge $, loss misses/PR, ruin P/PR)
+L current [review=none; gate=full; post-merge=inturn]: c=0 d=0 r=0
+T current [review=none; gate=full; post-merge=inturn]: c=0 d=0 r=0
+C current [review=both; gate=full; post-merge=inturn]: c=5 d=27/88 r=17/144
+   [review=none; gate=full; post-merge=inturn]: c=0 d=41/44 r=1/2
+   [review=astra; gate=full; post-merge=inturn]: c=5 d=19/44 r=2/9
+   [review=cheap only; gate=full; post-merge=inturn]: c=0 d=49/88 r=5/16
+   [review=cheap, astra if it blocks; gate=full; post-merge=inturn]: c=25/16 d=125/264 r=11/48
+   [review=cheap, astra if it passes; gate=full; post-merge=inturn]: c=55/16 d=103/264 r=29/144
+   [review=both; gate=full; post-merge=inturn]: c=5 d=27/88 r=17/144
+
+== content PR (C): best deterministic design by stake w ($ per miss reaching Chad) and cap eps (P false claim on main per PR)
+   least achievable risk over the whole menu: 17/144
+eps=1: w=0: cheap J=0; w=1: cheap J=49/88; w=2: cheap J=49/44; w=5: cheap J=245/88; w=10: cheap J=245/44; w=20: cheap>astra|block J=5825/528; w=30: both J=625/44; w=50: both J=895/44; w=100: both J=785/22; w=500: both J=3485/22
+eps=1/4: w=0: cheap>astra|block J=25/16; w=1: cheap>astra|block J=1075/528; w=2: cheap>astra|block J=1325/528; w=5: cheap>astra|block J=2075/528; w=10: cheap>astra|block J=3325/528; w=20: cheap>astra|block J=5825/528; w=30: both J=625/44; w=50: both J=895/44; w=100: both J=785/22; w=500: both J=3485/22
+eps=1/8: w=0: both J=5; w=1: both J=467/88; w=2: both J=247/44; w=5: both J=575/88; w=10: both J=355/44; w=20: both J=245/22; w=30: both J=625/44; w=50: both J=895/44; w=100: both J=785/22; w=500: both J=3485/22
+eps=1/10: w=0: INFEASIBLE; w=1: INFEASIBLE; w=2: INFEASIBLE; w=5: INFEASIBLE; w=10: INFEASIBLE; w=20: INFEASIBLE; w=30: INFEASIBLE; w=50: INFEASIBLE; w=100: INFEASIBLE; w=500: INFEASIBLE
+eps=1/20: w=0: INFEASIBLE; w=1: INFEASIBLE; w=2: INFEASIBLE; w=5: INFEASIBLE; w=10: INFEASIBLE; w=20: INFEASIBLE; w=30: INFEASIBLE; w=50: INFEASIBLE; w=100: INFEASIBLE; w=500: INFEASIBLE
+eps=1/50: w=0: INFEASIBLE; w=1: INFEASIBLE; w=2: INFEASIBLE; w=5: INFEASIBLE; w=10: INFEASIBLE; w=20: INFEASIBLE; w=30: INFEASIBLE; w=50: INFEASIBLE; w=100: INFEASIBLE; w=500: INFEASIBLE
+eps=1/100: w=0: INFEASIBLE; w=1: INFEASIBLE; w=2: INFEASIBLE; w=5: INFEASIBLE; w=10: INFEASIBLE; w=20: INFEASIBLE; w=30: INFEASIBLE; w=50: INFEASIBLE; w=100: INFEASIBLE; w=500: INFEASIBLE
+
+== content PR (C) with a free public lottery over designs (one coin per PR), w=20
+eps=1/4: V=5825/528, supporting price lambda=0; q=1 review=cheap, astra if it blocks; gate=light; post-merge=inturn r=11/48
+eps=1/8: V=94025/8448, supporting price lambda=15/16; q=15/16 review=both; gate=light; post-merge=inturn r=17/144 | q=1/16 review=cheap, astra if it blocks; gate=light; post-merge=inturn r=11/48
+eps=1/10: INFEASIBLE, least risk 17/144
+eps=1/20: INFEASIBLE, least risk 17/144
+
+== log-row (L) and tooling (T) PRs: best design by w (no false-claim risk in the model, so eps does not bind)
+L tau=0: w=0: J=0 ties(review none)=[('full', 'inturn'), ('full', 'skip'), ('light', 'inturn'), ('light', 'skip')]; w=1: J=0 ties(review none)=[('full', 'inturn'), ('light', 'inturn')]; w=5: J=0 ties(review none)=[('full', 'inturn'), ('light', 'inturn')]; w=20: J=0 ties(review none)=[('full', 'inturn'), ('light', 'inturn')]; w=100: J=0 ties(review none)=[('full', 'inturn'), ('light', 'inturn')]
+L tau=1/20: w=0: J=19/160 ties(review none)=[('light', 'skip')]; w=1: J=29/160 ties(review none)=[('light', 'skip')]; w=5: J=69/160 ties(review none)=[('light', 'skip')]; w=20: J=39/80 ties(review none)=[('light', 'inturn')]; w=100: J=39/80 ties(review none)=[('light', 'inturn')]
+L tau=1/4: w=0: J=19/32 ties(review none)=[('light', 'skip')]; w=1: J=21/32 ties(review none)=[('light', 'skip')]; w=5: J=29/32 ties(review none)=[('light', 'skip')]; w=20: J=59/32 ties(review none)=[('light', 'skip')]; w=100: J=39/16 ties(review none)=[('light', 'inturn')]
+T tau=0: w=0: J=0 ties(review none)=[('full', 'inturn'), ('full', 'skip'), ('light', 'inturn'), ('light', 'skip')]; w=1: J=0 ties(review none)=[('full', 'inturn'), ('light', 'inturn')]; w=5: J=0 ties(review none)=[('full', 'inturn'), ('light', 'inturn')]; w=20: J=0 ties(review none)=[('full', 'inturn'), ('light', 'inturn')]; w=100: J=0 ties(review none)=[('full', 'inturn'), ('light', 'inturn')]
+T tau=1/20: w=0: J=19/160 ties(review none)=[('light', 'skip')]; w=1: J=341/1440 ties(review none)=[('light', 'skip')]; w=5: J=79/144 ties(review none)=[('light', 'inturn')]; w=20: J=79/144 ties(review none)=[('light', 'inturn')]; w=100: J=79/144 ties(review none)=[('light', 'inturn')]
+T tau=1/4: w=0: J=19/32 ties(review none)=[('light', 'skip')]; w=1: J=205/288 ties(review none)=[('light', 'skip')]; w=5: J=341/288 ties(review none)=[('light', 'skip')]; w=20: J=395/144 ties(review none)=[('light', 'inturn')]; w=100: J=395/144 ties(review none)=[('light', 'inturn')]
+
+== whole mix, one cap on a random PR (L, T, C at their window frequencies), w=20
+eps=1/4: J=5825/768 r=121/768; C: review=cheap, astra if it blocks; gate=light; post-merge=inturn
+eps=1/10: J=245/32 r=187/2304; C: review=both; gate=light; post-merge=inturn
+eps=1/20: INFEASIBLE, least risk 187/2304
+eps=1/50: INFEASIBLE, least risk 187/2304
+eps=1/100: INFEASIBLE, least risk 187/2304
+
+== sensitivity (content PR): least achievable risk, and the stake at which astra first enters (eps slack)
+base: least risk 17/144; astra enters at w=19 as [review=cheap, astra if it blocks; gate=light; post-merge=inturn]
+q_cheap=1/4: least risk 11/64; astra enters at w=14 as [review=both; gate=light; post-merge=inturn]
+q_cheap=3/4: least risk 35/576; astra enters at w=34 as [review=cheap, astra if it blocks; gate=light; post-merge=inturn]
+q_astra=1/2: least risk 11/64; astra enters at w=26 as [review=cheap, astra if it blocks; gate=light; post-merge=inturn]
+q_astra=9/10: least risk 59/1600; astra enters at w=14 as [review=cheap, astra if it blocks; gate=light; post-merge=inturn]
+pF=(3/4,1/8,1/8): least risk 17/288; astra enters at w=19 as [review=cheap, astra if it blocks; gate=light; post-merge=inturn]
+pF=(1/4,3/8,3/8): least risk 17/96; astra enters at w=11 as [review=cheap, astra if it passes; gate=light; post-merge=inturn]
+astra=$11/2: least risk 17/144; astra enters at w=21 as [review=cheap, astra if it blocks; gate=light; post-merge=inturn]
+astra=$0: least risk 17/144; astra enters at w=0 as [review=both; gate=light; post-merge=inturn]
+cheap=$1: least risk 17/144; astra enters at w=19 as [review=cheap, astra if it blocks; gate=light; post-merge=inturn]
+tau=1/20 $/min: least risk 17/144; astra enters at w=23 as [review=cheap, astra if it blocks; gate=light; post-merge=inturn]
+tau=1/4 $/min: least risk 17/144; astra enters at w=26 as [review=astra; gate=light; post-merge=inturn]
+
+== calibration: the current content-PR design against the 11 content PRs #351-#363
+model P(no false claim reaches main in 11 PRs) = (1 - 17/144)^11 = 0.251; logged false claims on main from these PRs so far: 0 (data/misses_2026-11-29_to_12-08.tsv)
+
+== what per-claim detection would meet eps=1/100 on a content PR with both reviews (q_cheap=q_astra=q)
+q=3/4: r=47/1024 misses 1/100
+q=9/10: r=299/40000 meets 1/100
+q=19/20: r=1199/640000 meets 1/100
+q=99/100: r=0.000075 meets 1/100
