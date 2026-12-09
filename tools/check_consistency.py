@@ -520,7 +520,7 @@ def main(argv=None):
 
 SUPERSEDED_MARK = re.compile(r"\bSuperseded by\b")
 LINK_TARGET = re.compile(r"\]\(([^)\s#]+)(?:#[^)]*)?\)")
-TICK_PATH = re.compile(r"`((?:theory|archive|process|measurement|formal|records|applications)/[^`\s:]+?\.md)(?::[^`]*)?`")
+TICK_PATH = re.compile(r"`((?:\.\./)*/?(?:theory|archive|process|measurement|formal|records|applications)/[^`\s:]+?\.md)(?::[^`]*)?`")
 NOTED = re.compile(r"\barchiv|\bsupersed", re.I)
 
 
@@ -553,9 +553,11 @@ def superseded_link_fails(root, all_md):
         with open(os.path.join(root, p), encoding="utf-8") as fh:
             body = fh.read().split("\n")
         for i, line in enumerate(body, 1):
-            targets = [os.path.normpath(os.path.join(d, m.group(1))) for m in LINK_TARGET.finditer(line)
-                       if not m.group(1).startswith(("http:", "https:", "mailto:"))]
-            targets += [m.group(1) for m in TICK_PATH.finditer(line)]
+            targets = [os.path.normpath(m.group(1).lstrip("/") if m.group(1).startswith("/") else os.path.join(d, m.group(1)))
+                       for m in LINK_TARGET.finditer(line) if not m.group(1).startswith(("http:", "https:", "mailto:"))]
+            for m in TICK_PATH.finditer(line):
+                tp = m.group(1)
+                targets.append(os.path.normpath(os.path.join(d, tp) if tp.startswith("../") else tp.lstrip("/")))
             if not targets:
                 continue
             plain = TICK_PATH.sub("", LINK_TARGET.sub("", line))

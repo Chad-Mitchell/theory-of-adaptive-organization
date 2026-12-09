@@ -100,9 +100,9 @@ AI-agent oversight test: progress preserved on shutdown, verifiable vs unverifia
 
 ### UFR-GAPS
 
-Three gaps pointed to by arXiv:2611.11020 (unified factored representations and forgetting): (1) coupled, self-induced drift; (2) redesign cost that depends on the representation held, against the constant lump k; (3) saturating forgetting against the Brownian-drift assumption of T*
+Three gaps pointed to by arXiv:2611.11020 (unified factored representations and forgetting): (1) coupled, self-induced drift; (2) redesign cost that depends on the representation held, against the constant lump k; (3) saturating forgetting against the Brownian-drift assumption of T*. Each now has a PROVED-IN-CLASS reduction in the final form ([`ITEM_03_dynamic.md`](../final-form-2026-12-07/ITEM_03_dynamic.md#learning-redesign-and-forgetting), Gaps 1–3); which applies to a trained network stays OPEN
 
-[`archive/applications/UFR_FORGETTING_2026-11-24.md`](../../archive/applications/UFR_FORGETTING_2026-11-24.md)
+[`archive/applications/UFR_FORGETTING_2026-11-24.md`](../../archive/applications/UFR_FORGETTING_2026-11-24.md) (archived; holds the locked UFR-P1 prediction)
 
 ### CAUSAL-OVER-RESPONSE
 
