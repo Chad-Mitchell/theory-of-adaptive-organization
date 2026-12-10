@@ -49,7 +49,7 @@ The tests also cover the following:
 
 - A missing window or staked-loss unit is reported by path and blocks an answer.
 - Loose caps of 1/50 and 1/20 give *split* either way. The result is "same in scenarios", or "determined" only when the caps are declared exhaustive.
-- A cap of 1/1000, sampled alone, is a scenario, not a verdict.
+- A cap of 1/1000, sampled alone, is a scenario, not a conclusion about other caps.
 - Joint completions try only the combinations listed.
 - Exact numbers compare correctly, and floats are refused.
 
@@ -67,7 +67,7 @@ Both runs used the case table of Anthropic's shared rate-limit experiment, the c
   - **Outside option.** Reader b again called reading the stale copy an outside option. It is an action inside the system.
   - **Time unit.** Hour against simulated minutes. The text uses both scales.
 
-**Verdict for this case: the readers did not recover the same contract,** so this case fails the two-reader part of test 1. The no-default part holds: with either reader's contract, any design answer is undetermined until the cap scope and the cap are supplied, and then it is conditional on them. Three schema rules would remove the substantive splits:
+**Result for this case: the readers did not recover the same contract,** so this case fails the two-reader part of test 1. The no-default part holds: with either reader's contract, any design answer is undetermined until the cap scope and the cap are supplied, and then it is conditional on them. Three schema rules would remove the substantive splits:
 
 - `none` only where the text says there is no limit;
 - an outside option is leaving the system, not an action inside it;
