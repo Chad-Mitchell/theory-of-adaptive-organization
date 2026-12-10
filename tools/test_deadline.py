@@ -70,21 +70,48 @@ def test_regret_envelopes_differ():
 
 def test_clocks_move_finite_strength_masses():
     """SETTLE_MISMATCH.md section 6 landscape J=((0,10),(1,1/10)), c=(1,3), Metropolis rates
-    clock_i * exp(-lam c_i (dJ)+). At lam = 10 log(101/100), clocks (1,1) vs (1,100): TV 0.066888."""
-    import math
-    import numpy as np
-    J = {(0, 0): 0.0, (0, 1): 10.0, (1, 0): 1.0, (1, 1): 0.1}; c = (1, 3); S = list(J)
+    clock_i * exp(-lam c_i (dJ)+). At lam = 10 log(101/100) every rate is (100/101)^n with n an integer,
+    so the stationary distributions are exact rationals: clocks (1,1) vs (1,100) give TV 0.066888 (to six
+    places). Proportional clocks, e.g. (1,1) vs (2,2), give the same stationary distribution."""
+    J10 = {(0, 0): 0, (0, 1): 100, (1, 0): 10, (1, 1): 1}       # 10 * J, integers
+    c = (1, 3); S = list(J10)
 
-    def pi(clk, lam):
-        Q = np.zeros((4, 4))
+    def pi(clk):
+        Q = [[F(0)] * 4 for _ in S]
         for a, x in enumerate(S):
             for i in (0, 1):
                 y = list(x); y[i] = 1 - y[i]; b = S.index(tuple(y))
-                Q[a, b] = clk[i] * math.exp(-lam * c[i] * max(J[tuple(y)] - J[x], 0))
-            Q[a, a] = -Q[a].sum()
-        A = Q.T.copy(); A[3] = 1
-        return np.linalg.solve(A, np.array([0, 0, 0, 1.0]))
-    lam = 10 * math.log(1.01)
-    tv = 0.5 * abs(pi((1, 1), lam) - pi((1, 100), lam)).sum()
-    assert 0.066887 < tv < 0.066888
-    assert 0.5 * abs(pi((1, 1), 10) - pi((1, 100), 10)).sum() < 1e-15
+                Q[a][b] = clk[i] * F(100, 101) ** (c[i] * max(J10[tuple(y)] - J10[x], 0))
+            Q[a][a] = -sum(Q[a])
+        A = [[Q[b][a] for b in range(4)] for a in range(3)] + [[F(1)] * 4]
+        return dl._solve_linear(A, [0, 0, 0, 1])
+    p11, p1100 = pi((1, 1)), pi((1, 100))
+    tv = sum(abs(u - v) for u, v in zip(p11, p1100)) / 2
+    assert F(668875, 10**7) <= tv < F(668885, 10**7)
+    assert pi((2, 2)) == p11
+
+
+def test_exact_inputs_and_boundaries():
+    import pytest
+    # a dense 0/1 integer kernel stays exact
+    T = {0: {0: 0, 1: 1, 2: 0}, 1: {0: 0, 1: 0, 2: 1}, 2: {0: 1, 1: 0, 2: 0}}
+    (c,) = dl.long_run(T, {0: 1})
+    assert all(v == F(1, 3) and isinstance(v, F) for v in c["stationary"].values())
+    # string costs compare as numbers, not as text
+    g = {"players": ["A"], "actions": {"A": ["x", "y"]},
+         "profiles": [{"a": {"A": "x"}, "J": "0", "r": "0", "K": {"A": "2"}},
+                      {"a": {"A": "y"}, "J": "0", "r": "0", "K": {"A": "10"}}]}
+    assert dl.kernel(g, "async_best")[("y",)] == {("x",): 1}
+    with pytest.raises(ValueError):
+        dl.by_deadline(g, dl.kernel(g, "async_best"), {("x",): 1}, 0)
+    with pytest.raises(ValueError):
+        dl.long_run({0: {0: 1}}, {99: 1})
+
+
+def test_survival_is_a_hazard_model():
+    """Per-round ruin 1/2 at the only profile: survival through two rounds is 1/4 under the stated
+    hazard model; the cost total counts both rounds, the before-ruin total 1 + 1/2."""
+    g = {"players": ["A"], "actions": {"A": ["x"]},
+         "profiles": [{"a": {"A": "x"}, "J": 1, "r": F(1, 2), "K": {"A": 0}}]}
+    out = dl.by_deadline(g, dl.kernel(g, "async_best"), {("x",): 1}, 2)
+    assert out["survival"] == F(1, 4) and out["expected_total_J"] == 2 and out["expected_J_before_ruin"] == F(3, 2)

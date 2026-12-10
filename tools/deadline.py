@@ -6,17 +6,25 @@ settle in one step under one update clock and cycle forever under another. So th
 question that can be answered exactly: given the parts' update rule and where they start, what is the
 chance of each outcome at each step up to the deadline, what does the organization pay on the way, and
 what is the chance of ruin by then? Two further answers are exact when their inputs are given:
-  * long run, for a finite update rule: which closed classes the parts can end in, with what probability
-    from the start, and the long-run share of time in each outcome (finite Markov chains: Norris 1997,
-    Thm 1.10.2; for every finite kernel, not only potential games);
-  * no rule given, only a no-regret guarantee: the long-run empirical play lies in the coarse correlated
-    (external regret) or correlated (internal regret) equilibrium set (Hannan 1957; Hart & Mas-Colell
-    2000), so the organization's long-run average cost lies between the min and max of E[J] over that
-    set, two linear programs. These are envelopes, not a forecast of which point is reached.
-There is no universal answer without an update rule: no smooth deterministic uncoupled dynamic reaches
-Nash equilibrium in every game (Hart & Mas-Colell 2003), and with unbounded memory even "does play ever
-stop changing" is undecidable. The table input is tools/strategic_design.compile_game's: profiles with
-designer cost J, per-round ruin probability r and private costs K.
+  * long run, for a finite, time-homogeneous update rule: which closed classes the parts can end in, with
+    what probability from the start, and, inside each class, the long-run share of rounds spent in each
+    outcome (finite Markov chains: Norris 1997, Thm 1.10.2; for every finite kernel, not only potential
+    games). These are time shares: in a periodic class the round-by-round distribution has no limit (the
+    synchronous agreement game alternates forever between 01 and 10 with shares 1/2, 1/2);
+  * no rule given, only a no-regret guarantee: every limit point of the empirical distribution of play lies
+    in the coarse correlated (external regret) or correlated (internal regret) equilibrium set (Hannan
+    1957; Hart & Mas-Colell 2000), so every limit point of the organization's average cost lies between
+    the min and max of E[J] over that set, two linear programs. These are envelopes, not a forecast of
+    which point is reached, and the average need not converge.
+There is no universal answer without an update rule: in Hart & Mas-Colell's (2003) deterministic
+continuous-time model, no uncoupled dynamic meets their Nash-convergence requirements in every game of
+their domain (stated with its scope at theory/strategic-2026-12-07/ITEM_01_transfer.md:99); that is not
+a theorem about all stochastic or history-dependent rules. The table input is obedient_lp.game's format
+(also produced by tools/strategic_design.compile_game): profiles with designer cost J, per-round ruin
+probability r and private costs K; numbers are read exactly (strings, ints and Fractions).
+Ruin model in by_deadline: in each round, ruin happens with probability r(current profile), independently
+of earlier rounds given the profile played (a hazard). A ruin event shared across rounds is a different
+model and is not covered.
 """
 from __future__ import annotations
 
@@ -26,6 +34,13 @@ from fractions import Fraction as F
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from design_solver import fr, lp_min  # noqa: E402
+
+
+def _norm(game):
+    """A copy with exact numbers: J, r and every K_i as Fractions."""
+    prof = [{"a": q["a"], "J": fr(q["J"]), "r": fr(q.get("r", 0)), "K": {i: fr(v) for i, v in q["K"].items()}}
+            for q in game["profiles"]]
+    return dict(game, profiles=prof)
 
 
 def _index(game):
@@ -54,7 +69,7 @@ def improvement_edges(game):
 def has_improvement_cycle(game):
     """True iff some sequence of strict unilateral improvements cycles (no finite improvement property,
     Monderer & Shapley 1996). If False, every improvement path ends at a pure Nash point."""
-    E = improvement_edges(game)
+    E = improvement_edges(_norm(game))
     color = {}
 
     def dfs(u):
@@ -74,6 +89,7 @@ def kernel(game, rule):
       'sync_best'   : every party simultaneously moves to its best reply to the current profile (stays if
                       already best; ties to the first listed action).
       'async_better': one party chosen uniformly moves to a uniformly chosen strictly better reply, if any."""
+    game = _norm(game)
     P, idx, _ = _index(game)
     n = len(P)
     T = {}
@@ -104,17 +120,23 @@ def kernel(game, rule):
 
 
 def by_deadline(game, T, start, H):
-    """Exact path statistics up to H rounds of play (play in rounds 0..H-1, update between rounds).
-    start: {profile: prob}. Returns per-round distributions, expected total designer cost E[sum J],
-    probability of no ruin through round H-1 (per-round ruin r independent given play), and the
-    distribution of the profile in the last round."""
+    """Exact path statistics up to H >= 1 rounds of play (play in rounds 0..H-1, update between rounds).
+    start: {profile: prob}, a distribution over profiles of the table. Returns per-round distributions,
+    expected total designer cost E[sum J] counting every round (ruined or not), the same total counting
+    only rounds that start unruined, the probability of no ruin through round H-1 (hazard model above),
+    and the distribution of the profile in the last round."""
+    game = _norm(game)
     _, idx, _ = _index(game)
+    T = _check_chain(T, start)
+    if H < 1:
+        raise ValueError("H must be at least 1")
     alive = {a: fr(p) for a, p in start.items()}       # mass alive (no ruin yet) at profile a, round t
     plain = {a: fr(p) for a, p in start.items()}       # mass regardless of ruin
-    cost = F(0); dists = []
+    cost = F(0); cost_alive = F(0); dists = []
     for t in range(H):
         dists.append(dict(plain))
         cost += sum(p * idx[a]["J"] for a, p in plain.items())
+        cost_alive += sum(p * idx[a]["J"] for a, p in alive.items())
         alive = {a: p * (1 - idx[a]["r"]) for a, p in alive.items()}
         if t == H - 1:
             break
@@ -126,12 +148,24 @@ def by_deadline(game, T, start, H):
             for b, x in T[a].items():
                 nxt_p[b] = nxt_p.get(b, F(0)) + p * x
         alive, plain = nxt_a, nxt_p
-    return {"rounds": dists, "expected_total_J": cost, "survival": sum(alive.values()), "last": dists[-1]}
+    return {"rounds": dists, "expected_total_J": cost, "expected_J_before_ruin": cost_alive,
+            "survival": sum(alive.values()), "last": dists[-1]}
+
+
+def _check_chain(T, start):
+    T = {a: {b: fr(x) for b, x in row.items()} for a, row in T.items()}
+    for a, row in T.items():
+        if any(x < 0 for x in row.values()) or sum(row.values()) != 1 or any(b not in T for b in row):
+            raise ValueError(f"row {a!r} of the kernel is not a distribution over its states")
+    if any(a not in T for a in start) or any(fr(p) < 0 for p in start.values()) or \
+            sum(fr(p) for p in start.values()) != 1:
+        raise ValueError("start must be a distribution over the kernel's states")
+    return T
 
 
 def _solve_linear(A, b):
     n = len(A)
-    M = [list(r) + [b[i]] for i, r in enumerate(A)]
+    M = [[fr(x) for x in r] + [fr(b[i])] for i, r in enumerate(A)]
     for c in range(n):
         p = next(r for r in range(c, n) if M[r][c] != 0)
         M[c], M[p] = M[p], M[c]
@@ -144,7 +178,9 @@ def _solve_linear(A, b):
 
 def long_run(T, start):
     """Closed classes of the finite chain, each with its exact stationary distribution and the
-    probability of ending in it from `start`."""
+    probability of ending in it from `start`. "stationary" is the long-run share of rounds spent in each
+    state once in the class (it is a limit of the round distribution only if the class is aperiodic)."""
+    T = _check_chain(T, start)
     states = list(T)
     reach = {s: {s} for s in states}
     changed = True
@@ -183,6 +219,7 @@ def long_run(T, start):
 def regret_envelope(game, kind="CE", cap=None):
     """(min, max) of E[J] over the coarse correlated ('CCE') or correlated ('CE') equilibrium set of the
     whole table, optionally with E[r] <= cap. None if the set is empty under the cap."""
+    game = _norm(game)
     P, idx, key = _index(game)
     prof = game["profiles"]; n = len(prof)
     rows = []

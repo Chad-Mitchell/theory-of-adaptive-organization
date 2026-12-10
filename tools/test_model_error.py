@@ -119,3 +119,42 @@ def test_cannot_tell_two_worlds():
     # identical safe optimum in both worlds: no data needed
     same = world([(F(1, 2), cap), (0, cap), (1, 1), (1, 1)])
     assert me.cant_tell([("a", left, cap), ("b", same, cap)])["least_excess"] == 0
+
+
+def test_witness_is_complete_where_the_model_puts_no_mass():
+    """The model gives a branch probability 0; the true world gives it 1/16 and it holds its own decision.
+    The returned witness must name an action there; replayed in the true world it keeps the true cap."""
+    def tree(z):
+        return chance([[1 - z, decide("a", {"x": leaf(0, 0, 0), "y": leaf(1, 0, 0)})],
+                       [z, decide("z", {"x": leaf(0, 0, 1), "y": leaf(5, 0, 0)})]])
+    model, true = {"stake": 1, "cap": F(1, 2), "tree": tree(F(0))}, ds.normalize(tree(F(1, 16)))
+    dJ, dr = F(5, 16), F(1, 16)                        # covers every plan: |cost change| <= 5/16, ruin <= 1/16
+    out = me.cap_shift(model, dJ, dr)
+    (q, pol), = out["witness"]
+    assert "z" in pol
+    c, d, r = ds.evaluate(true, pol)
+    assert r <= F(1, 2) and c + d <= out["upper"]
+
+
+def test_inputs_outside_the_contract_are_refused():
+    import pytest
+    two = {"stake": 1, "cap": 1, "objective": "worst_cost",
+           "tree": {"tasks": [["a", leaf(2, 0, 0)], ["b", leaf(9, 0, 0)]]}}
+    for f in (me.cap_shift, me.clipped):
+        with pytest.raises(ValueError):
+            f(two, 0, 0)
+    one = {"stake": 1, "cap": 1, "tree": leaf(0, 0, 0)}
+    with pytest.raises(ValueError):
+        me.clipped(one, -1, 0)
+    with pytest.raises(ValueError):
+        me.tv_radii(one, 2)
+    with pytest.raises(ValueError):
+        me.cant_tell([("w", leaf(0, 0, 1), 0), ("w", leaf(1, 0, 0), 1)])
+    # cap 1: every plan is truly safe, even a surely ruined one
+    out = me.cap_shift({"stake": 1, "cap": 1, "tree": leaf(0, 0, 1)}, 0, F(1, 10))
+    assert out["status"] == "bracket" and out["upper"] == 0
+
+
+def test_cant_tell_reports_a_world_with_no_safe_plan():
+    out = me.cant_tell([("u", leaf(0, 0, 1), 0), ("s", leaf(1, 0, 0), 1)])
+    assert out["status"] == "a world has no safe plan" and out["worlds"] == ["u"]

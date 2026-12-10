@@ -20,8 +20,13 @@ theorem two_part_floor (p q s : ℝ) (hp : 0 ≤ p) (hq : 0 ≤ q) (hs : 0 ≤ s
     nlinarith [sq_nonneg (p - q)]
   linarith
 
-theorem two_part_attained (s : ℝ) (hs : 0 ≤ s) :
-    Real.sqrt s * Real.sqrt s = s ∧ Real.sqrt s + Real.sqrt s = 2 * Real.sqrt s := by
-  exact ⟨Real.mul_self_sqrt hs, by ring⟩
+/-- Attainment: for a safety level `s` in `[0, 1]`, `p = q = sqrt s` are probabilities, meet the
+safety constraint with equality, and cost exactly `2 * sqrt s`. -/
+theorem two_part_attained (s : ℝ) (hs : 0 ≤ s) (hs1 : s ≤ 1) :
+    0 ≤ Real.sqrt s ∧ Real.sqrt s ≤ 1 ∧ Real.sqrt s * Real.sqrt s = s ∧
+      Real.sqrt s + Real.sqrt s = 2 * Real.sqrt s := by
+  refine ⟨Real.sqrt_nonneg s, ?_, Real.mul_self_sqrt hs, by ring⟩
+  calc Real.sqrt s ≤ Real.sqrt 1 := Real.sqrt_le_sqrt hs1
+    _ = 1 := Real.sqrt_one
 
 end GTAO.FinalForm

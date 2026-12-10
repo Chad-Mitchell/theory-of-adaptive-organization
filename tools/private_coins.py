@@ -20,25 +20,38 @@ What is PROVED here (and checked in tools/test_private_coins.py):
   * If a label repeats on a path (a shared rule used twice, or forgetting), fresh coins can beat every
     public lottery over deterministic plans: one rule used twice, charge 1 when the two actions agree:
     every deterministic rule and public lottery costs 1, the fresh coin 1/2. The ordering above then fails.
-  * A team with perfect recall: private = public (Kuhn 1953), computed exactly by the sequence-form LP
-    (tools/design_solver.py sequence_form_value; Koller, Megiddo & von Stengel 1996).
+  * When the team, treated as ONE designer, has perfect recall (every information set remembers all
+    earlier sets and actions on its path, whoever made them; the condition sequence_form_value checks),
+    private = public (Kuhn 1953), computed exactly by the sequence-form LP (tools/design_solver.py
+    sequence_form_value; Koller, Megiddo & von Stengel 1996). Each part having perfect recall on its own
+    is not enough: in the two-part example each part acts once, yet private sqrt(2) > public 1.
 Complexity (KNOWN, credited; for explicit trees): the decision "private value <= t" is in the existential
 theory of the reals and decidable exactly (Tarski 1951); with repeated labels even one designer with no
-cap is ER-complete (Gimbert, Paul & Srivathsan 2020, Thm 2.3); two independent one-shot parties with a
-variable number of tasks are ER-complete (Hansen 2019, Thm 1); with no repeated label and no binding cap
-the problem is the deterministic one, NP-complete for explicit trees (theory/design-solver-2026-12-08/
-SCALING.md). A fixed number of coin coordinates is polynomial (Basu, Pollack & Roy, ch. 14).
+cap is ER-complete when repeated visits are allowed (Gimbert, Paul & Srivathsan 2020, Thm 2.3; their
+reduction may use more than two visits); two independent parties facing an adversarially chosen task
+(min over independent strategies of the max over tasks of the expected cost) are ER-complete (Hansen
+2019, Thm 1), which is the worst-case task objective, not tasks averaged under a known prior; with no
+repeated label and no binding cap the problem is the deterministic one, NP-complete for explicit trees
+(theory/design-solver-2026-12-08/SCALING.md). For a fixed number of coin coordinates the decision
+problem is polynomial (Basu, Pollack & Roy, ch. 14); that is a decision-method result, not a runtime
+guarantee for this branch and bound.
 
 Method (exact rational branch and bound). Split each label's simplex into sub-simplices. On a box (one
-sub-simplex per label) every coin profile is a product-weighted average of vertex choices made separately
-for each visit (copy) of a label, so (J, r) lies in the convex hull of the vertex rows: the single-cap
-lottery over those rows is a valid LOWER bound (at the whole simplex it is the public-lottery value). Any
+sub-simplex per label) every coin profile is a product-weighted average of corner choices made separately
+for each visit (copy) of a label, so (J, r) lies in the convex hull of those rows: the single-cap lottery
+over them is a valid LOWER bound. It relaxes the shared rule (two visits may take different corners), so
+at the whole simplex it equals the public-lottery value only when no label repeats on a path; with a
+repeated label it can be lower (0 in the agreement example, against private 1/2 and public 1). Any
 real coin profile meeting the cap, evaluated exactly, is an UPPER bound. Branch on the widest label.
-The floor converges to the true value as boxes shrink; the ceiling converges whenever the optimum is a
-limit of strictly feasible profiles (otherwise the bracket may stay open, which is reported, e.g. a cap
-met by one irrational point only). One task, one cap; task families are not handled here.
+Boxes are chosen alternately by least floor and oldest first, so every box is eventually split and the
+sampled points (corners and centres) become dense. The floor converges to the true value as boxes
+shrink; the ceiling converges whenever the optimum is a limit of strictly feasible profiles (otherwise
+the bracket may stay open, which is reported, e.g. a cap met by one irrational point only). "converged"
+means the final certified gap is within tol; "infeasible" means no box can meet the cap. One task, one
+cap; task families are not handled here.
 """
 import heapq, sys, os
+from collections import deque
 from fractions import Fraction as F
 from itertools import product
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -148,27 +161,41 @@ def solve_private(spec, tol=F(1, 1000), max_nodes=20000):
 
     lb0 = bound(box0)
     if lb0 is None:
-        return {"infeasible": True}
-    heap = [(lb0, 0, box0)]; cnt = 1; nodes = 0; done = False
-    while heap and nodes < max_nodes:
-        lb, _, box = heapq.heappop(heap)
-        if best_ub[0] is not None and best_ub[0] - lb <= tol:
-            heapq.heappush(heap, (lb, -1, box)); done = True; break
-        nodes += 1
-        # split the label with the widest sub-simplex
-        ds = [diam(s) for s in box]
-        i = max(range(len(box)), key=lambda k: ds[k][0])
-        if ds[i][0] == 0:
+        return {"infeasible": True, "lower": None, "upper": None, "witness": None, "nodes": 0, "converged": True}
+    # Live boxes, chosen alternately by least floor (best bound) and oldest first (fair subdivision):
+    # the fair half makes the sampled points dense, so the ceiling converges whenever the optimum is a
+    # limit of strictly feasible profiles; best bound alone can keep splitting one box (review of #377).
+    live = {0: (lb0, box0)}; heap = [(lb0, 0)]; fifo = deque([0]); cnt = 1; nodes = 0
+    while live and nodes < max_nodes:
+        lower = min(v[0] for v in live.values()) if nodes % 64 == 0 else None
+        if lower is not None and best_ub[0] is not None and best_ub[0] - lower <= tol:
+            break
+        q = heap if nodes % 2 == 0 else fifo
+        while True:
+            k = heapq.heappop(q)[1] if q is heap else q.popleft()
+            if k in live:
+                break
+        lb, box = live.pop(k)
+        if best_ub[0] is not None and lb >= best_ub[0]:
             continue
-        a, b = ds[i][1]
+        nodes += 1
+        widths = [diam(sm) for sm in box]
+        i = max(range(len(box)), key=lambda j: widths[j][0])
+        if widths[i][0] == 0:
+            continue                       # a single point: evaluated exactly by bound()
+        a, b = widths[i][1]
         m = tuple((x + y) / 2 for x, y in zip(box[i][a], box[i][b]))
         for repl in (a, b):
-            s = list(box[i]); s[repl] = m
-            child = list(box); child[i] = tuple(s); child = tuple(child)
+            sm = list(box[i]); sm[repl] = m
+            child = list(box); child[i] = tuple(sm); child = tuple(child)
             clb = bound(child)
             if clb is not None and (best_ub[0] is None or clb < best_ub[0]):
-                heapq.heappush(heap, (clb, cnt, child)); cnt += 1
-    lower = min([h[0] for h in heap], default=best_ub[0])
+                live[cnt] = (clb, child); heapq.heappush(heap, (clb, cnt)); fifo.append(cnt); cnt += 1
+    if not live and best_ub[0] is None:
+        return {"infeasible": True, "lower": None, "upper": None, "witness": None, "nodes": nodes, "converged": True}
+    lower = min([v[0] for v in live.values()], default=best_ub[0])
     if best_ub[0] is not None and lower > best_ub[0]:
         lower = best_ub[0]
-    return {"lower": lower, "upper": best_ub[0], "witness": best_ub[1], "nodes": nodes, "converged": done or not heap}
+    conv = best_ub[0] is not None and best_ub[0] - lower <= tol
+    return {"lower": lower, "upper": best_ub[0], "witness": best_ub[1], "nodes": nodes, "converged": conv,
+            "infeasible": False}

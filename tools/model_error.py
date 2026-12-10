@@ -5,33 +5,43 @@ Plain version: give the solver an honest error bar on every plan's cost and risk
 numbers, a guaranteed floor and a guaranteed ceiling on the true best cost, plus a plan that achieves the
 ceiling. If the two worlds you cannot tell apart need different plans, it says so instead of guessing.
 Two different things are separated: noise (errors that more of the same trials would shrink) and
-questions the available trials can never settle (no common safe plan across the candidate worlds).
+questions that trials which cannot tell the candidate worlds apart will never settle (no plan that is safe
+and near-best in every candidate world). Whether more trials could separate the worlds is a premise the
+caller supplies, not something this module checks.
+
+Scope: one expected-value task (no task families or worst-case objectives in cap_shift, clipped or
+tv_radii), a scalar cap, nonnegative stake and error radii.
 
 1. cap_shift(spec, dJ, dr): if EVERY legal plan's true cost is within dJ of the model and its true
    ruin probability within dr, then
         Vhat(eps + dr) - dJ  <=  V(eps)  <=  Vhat(eps - dr) + dJ ,
-   and any model witness at eps - dr is truly safe at eps and truly costs at most its modeled cost + dJ.
+   and any model witness at eps - dr is truly safe at eps and truly costs at most the ceiling (it may
+   cost less). With eps >= 1 every plan is truly safe, so the ceiling uses the unconstrained problem.
    Proof: {rhat <= eps - dr} is inside {r <= eps}, which is inside {rhat <= eps + dr}; costs move by at
    most dJ (Lean: formal/lean/GTAO/FinalForm/ModelError.lean, model_error_lower/upper; lotteries keep
    the same error, model_error_mixture). If the outer problem is infeasible, true infeasibility is
    certified; if only the inner one is, whether a truly safe plan exists is UNKNOWN (not "no").
    The errors must hold for every plan that could be better, not only for the plan that was run: a
    calibrated deployed plan says nothing about an untried cheaper one (test_model_error.py).
-2. clipped(spec, dJ, dr): the sharper box on deterministic rows: clip each row's risk interval to
-   [0,1] before optimizing (Astra run of 9 Dec 2026). Its two ends are attained by some table inside the
-   stated intervals (rectangular uncertainty); with a shared kernel they need not be.
+2. clipped(spec, dJ, dr): a sharper bracket under row-wise (rectangular) errors: clip each pure row's
+   risk interval to [0,1] BEFORE mixing rows, then optimize (Astra run of 9 Dec 2026). Its ends are
+   attained by some table of rows inside the stated intervals; when the errors come from one shared
+   perturbed kernel they need not be. No witness is returned.
 3. tv_radii(spec, eta, bC, bl): from errors in the world itself. If at every chance node the true
    next-outcome distribution is within total variation eta of the model (and leaf charges within bC,
    losses within bl, the ruin event unchanged), then for every complete plan the path distributions are
    within rho = 1 - (1 - eta)^k (k = most chance nodes on a path; coupling), so
    dJ = bC + w*bl + B*rho with B the span of the modeled leaf scores c + w l, and dr = rho.
-   (Lean: tv_expectation gives the step from path distance to expectation.)
-4. cant_tell(specs, eta): several candidate worlds on the same plan menu, which no allowed observation
-   separates. A single plan (or public lottery) that is safe in every world and within eta of each world's
-   own best exists iff the returned least excess is <= eta. Least excess = the worst-regret program with
-   one task per world (design_solver task families, CORE.md:31). If it is positive, that excess is the
-   price of not knowing which world you are in; more trials of the same kind cannot remove it. If no
-   common safe plan exists at all, the answer is "no safe decision without new information".
+   (Lean: tv_expectation proves the step from path distance to expectation; the k-step coupling bound
+   is the standard product coupling and is checked in test_model_error.py, not in Lean.) eta in [0, 1].
+4. cant_tell(specs, eta): several candidate worlds on the same plan menu. A single plan (or public
+   lottery) that is safe in every world and within eta of each world's own best exists iff the returned
+   least excess is <= eta. Least excess = the worst-regret program with one task per world (design_solver
+   task families, CORE.md:31). Zero means a common safe optimum exists (the worlds may still differ in
+   cost); it does not mean the worlds are told apart. A positive excess is the price of not knowing which
+   world you are in; IF no available trial separates the worlds (the caller's premise), more such trials
+   cannot remove it. If no common safe plan exists, the answer is "no safe decision without new
+   information"; if some world alone has no safe plan, that is reported separately.
 """
 from __future__ import annotations
 
@@ -52,6 +62,15 @@ def _complete(root, wit):
     return pol
 
 
+def _check(spec):
+    root = ds.normalize(spec["tree"])
+    if "tasks" in root or spec.get("objective", "expected") != "expected" or isinstance(spec.get("cap"), dict):
+        raise ValueError("model_error brackets cover one expected-value task with a scalar cap")
+    if ds.fr(spec.get("stake", 1)) < 0:
+        raise ValueError("stake must be nonnegative")
+    return root
+
+
 def _solve(spec, cap):
     if cap < 0:
         return None
@@ -61,11 +80,12 @@ def _solve(spec, cap):
 
 def cap_shift(spec, dJ, dr):
     """{'lower', 'upper', 'witness', 'status'}; witness = [(weight, complete policy)]."""
-    root = ds.normalize(spec["tree"])
+    root = _check(spec)
     eps, dJ, dr = ds.fr(spec.get("cap", 1)), ds.fr(dJ), ds.fr(dr)
     if dJ < 0 or dr < 0:
         raise ValueError("error radii are nonnegative")
-    outer, inner = _solve(spec, eps + dr), _solve(spec, eps - dr)
+    outer = _solve(spec, eps + dr)
+    inner = _solve(spec, F(1) if eps >= 1 else eps - dr)
     res = {"lower": None if outer is None else outer["value"] - dJ,
            "upper": None if inner is None else inner["value"] + dJ, "witness": []}
     if inner is not None:
@@ -97,7 +117,10 @@ def _best(rows, eps, lottery):
 
 def clipped(spec, dJ, dr):
     """Sharper bracket on deterministic rows with risk intervals clipped to [0, 1]."""
+    _check(spec)
     eps, dJ, dr = ds.fr(spec.get("cap", 1)), ds.fr(dJ), ds.fr(dr)
+    if dJ < 0 or dr < 0:
+        raise ValueError("error radii are nonnegative")
     lottery = bool(spec.get("lottery", True))
     rows = _pure_rows(spec)
     lo = _best([(j - dJ, max(F(0), r - dr)) for j, r in rows], eps, lottery)
@@ -107,8 +130,10 @@ def clipped(spec, dJ, dr):
 
 def tv_radii(spec, eta, bC=0, bl=0):
     """(dJ, dr) from a per-chance-node total-variation error eta and leaf errors bC, bl."""
-    root = ds.normalize(spec["tree"])
+    root = _check(spec)
     w, eta = ds.fr(spec.get("stake", 1)), ds.fr(eta)
+    if not (0 <= eta <= 1) or ds.fr(bC) < 0 or ds.fr(bl) < 0:
+        raise ValueError("eta must lie in [0, 1]; leaf error radii are nonnegative")
     scores, depth = [], [0]
 
     def walk(n, k):
@@ -127,12 +152,17 @@ def tv_radii(spec, eta, bC=0, bl=0):
 
 def cant_tell(specs, eta=0, lottery=True, stake=1):
     """specs: list of (name, tree, cap) worlds with the same information sets and actions."""
+    names = [n for n, _, _ in specs]
+    if len(set(names)) != len(names):
+        raise ValueError("world names must be unique")
+    if ds.fr(stake) < 0:
+        raise ValueError("stake must be nonnegative")
+    alone = [n for n, t, c in specs if ds.solve({"stake": stake, "cap": c, "tree": t}).get("value") is None]
+    if alone:
+        return {"status": "a world has no safe plan", "worlds": alone, "least_excess": None}
     fam = {"stake": stake, "lottery": lottery, "objective": "worst_regret",
            "cap": {n: c for n, _, c in specs}, "tree": {"tasks": [[n, t] for n, t, _ in specs]}}
-    try:
-        out = ds.solve(fam)
-    except ValueError as e:         # some world has no safe plan at all
-        return {"status": "a world has no safe plan", "detail": str(e)}
+    out = ds.solve(fam)
     if out.get("value") is None:
         return {"status": "no plan is safe in every world: no safe decision without new information",
                 "least_excess": None}

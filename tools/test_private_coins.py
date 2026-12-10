@@ -1,6 +1,5 @@
 """Tests for tools/private_coins.py: brackets contain the exact (possibly irrational) values; no cap means
 deterministic; perfect recall means the sequence-form value; a repeated rule breaks the ordering."""
-import math
 import os
 import sys
 from fractions import Fraction as F
@@ -18,14 +17,16 @@ def _both(eps):
     return {"stake": 1, "cap": eps, "tree": t}
 
 
-def _inside(out, x, tol):
-    return float(out["lower"]) - 1e-12 <= x <= float(out["upper"]) + 1e-12 and out["upper"] - out["lower"] <= tol
+def _inside_sqrt(out, shift, square, tol):
+    """lower <= sqrt(square) - shift <= upper, checked exactly by squaring; gap within tol."""
+    lo, up = out["lower"] + shift, out["upper"] + shift
+    return lo >= 0 and lo * lo <= square <= up * up and out["upper"] - out["lower"] <= tol
 
 
 def test_both_must_act_irrational():
     s = _both(F(1, 2)); tol = F(1, 10**4)
     out = solve_private(s, tol=tol)
-    assert out["converged"] and _inside(out, 2 * math.sqrt(0.5), tol)
+    assert out["converged"] and _inside_sqrt(out, 0, 2, tol)          # 2 sqrt(1/2) = sqrt 2
     lot = ds.solve(dict(s, lottery=True))
     assert lot["value"] == 1 and lot["deterministic"][0] == 2       # public 1 < private 1.414 < pure 2
 
@@ -35,7 +36,7 @@ def test_two_switches():
                         "on": decide("right", {"off": leaf(1, 0, 1), "on": leaf(0, 0, 1)})})
     s = {"stake": 1, "cap": F(1, 2), "tree": t}; tol = F(1, 10**4)
     out = solve_private(s, tol=tol)
-    assert _inside(out, math.sqrt(2) - 0.5, tol)
+    assert _inside_sqrt(out, F(1, 2), 2, tol)
     w = out["witness"]
     J = F(0); R = F(0)
     for a, pa in w["left"].items():          # replay the ceiling witness exactly
@@ -44,9 +45,11 @@ def test_two_switches():
     assert R <= F(1, 2) and J == out["upper"]
 
 
-def test_no_cap_is_deterministic_and_recall_is_sequence_form():
-    out = solve_private(_both(F(0)))
+def test_cap_zero_or_slack_is_deterministic_and_recall_is_sequence_form():
+    out = solve_private(_both(F(0)))                 # cap zero: both must act, as without coins
     assert out["lower"] == out["upper"] == 2
+    out = solve_private(_both(F(1)))                 # no binding cap: nobody acts, as without coins
+    assert out["lower"] == out["upper"] == 0
     t = chance([[F(1, 2), decide("x0", {"a": leaf(1, 0, 0), "b": leaf(0, 1, 1)})],
                 [F(1, 2), decide("x1", {"a": leaf(2, 0, 0), "b": leaf(0, 0, 1)})]])
     s = {"stake": 1, "cap": F(1, 3), "tree": t}
@@ -71,4 +74,29 @@ def test_anonymous_volunteers():
         return decide("seat", {"go": rec(k + 1, acted + 1), "wait": rec(k + 1, acted)})
     tol = F(1, 10**4)
     out = solve_private({"stake": 1, "cap": 1, "tree": rec(0, 0)}, tol=tol)
-    assert _inside(out, 5 / 9, tol)
+    assert out["lower"] <= F(5, 9) <= out["upper"] and out["upper"] - out["lower"] <= tol
+
+
+def _risk(c, rho):
+    rho = F(rho)
+    return chance([[rho, leaf(c, 0, 1)], [1 - rho, leaf(c, 0, 0)]]) if 0 < rho < 1 else leaf(c, 0, int(rho))
+
+
+def test_ceiling_converges_on_a_thin_feasible_wedge():
+    """Review of #377: p flipped twice (ruin 1/3, 0, 2/3 for 0, 1, 2 heads) or q flipped twice (charge =
+    heads, ruin 1, 1, 255/256), each with chance 1/2, cap 11/18: cost q, feasible iff |p - 1/3| <= q/16.
+    The optimum 0 is approached by strictly feasible points; pure best-bound search never found one."""
+    def two(lbl, f):
+        return decide(lbl, {h1: decide(lbl, {h2: f(h1 + h2) for h2 in (0, 1)}) for h1 in (0, 1)})
+    t = chance([[F(1, 2), two("p", lambda h: _risk(0, [F(1, 3), 0, F(2, 3)][h]))],
+                [F(1, 2), two("q", lambda h: _risk(h, [1, 1, F(255, 256)][h]))]])
+    out = solve_private({"stake": 1, "cap": F(11, 18), "tree": t}, tol=F(1, 100), max_nodes=4000)
+    assert out["converged"] and out["lower"] == 0 and out["upper"] is not None and out["upper"] <= F(1, 100)
+
+
+def test_infeasible_and_convergence_flags():
+    t = decide("g", {h1: decide("g", {h2: leaf(0, 0, int(h1 == h2)) for h2 in "01"}) for h1 in "01"})
+    out = solve_private({"stake": 1, "cap": F(1, 4), "tree": t})   # risk p^2 + (1-p)^2 >= 1/2
+    assert out["infeasible"] and out["upper"] is None
+    out = solve_private(_both(F(1, 2)), tol=F(1, 4), max_nodes=1)
+    assert out["converged"] == (out["upper"] - out["lower"] <= F(1, 4))
