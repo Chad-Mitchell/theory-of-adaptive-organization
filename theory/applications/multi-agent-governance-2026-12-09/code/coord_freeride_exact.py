@@ -23,7 +23,7 @@ if __name__ == "__main__":
           {n: str(F(n - 1, n) ** (n - 1)) for n in (2, 4, 8)})
     for n in (2, 4, 8):
         print(f"  n={n}: best symmetric private-coin plan over 4 turns, no messages: {private_coin_best(n, 4):.4f}")
-    print("  with any public draw or assignment (post order, a named owner, alphabetical): 1 in one turn")
+    print("  with an assignment, or an order in which each seat knows its rank (post order, a named owner, alphabetical): 1 in one turn; a common draw alone, followed by independent coins, does not break the symmetry")
     print("  measured, control, teams of 8 (Table B1): Haiku 0%, Sonnet 20%, Opus 87%")
     d1 = {2: .979, 4: .725, 8: .425, 12: .297, 16: .227}
     d2 = {2: .5, 4: .206, 8: .094, 12: .061, 16: .045}

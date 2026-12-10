@@ -2,7 +2,7 @@ coordination: one turn, n copies, best private-coin success = (1-1/n)^(n-1): {2:
   n=2: best symmetric private-coin plan over 4 turns, no messages: 0.8000
   n=4: best symmetric private-coin plan over 4 turns, no messages: 0.7382
   n=8: best symmetric private-coin plan over 4 turns, no messages: 0.7119
-  with any public draw or assignment (post order, a named owner, alphabetical): 1 in one turn
+  with an assignment, or an order in which each seat knows its rank (post order, a named owner, alphabetical): 1 in one turn; a common draw alone, followed by independent coins, does not break the symmetry
   measured, control, teams of 8 (Table B1): Haiku 0%, Sonnet 20%, Opus 87%
 free riding, 20-minute call: c/L = 1/48 (c = 20 min of a 960-minute loss)
   n=2: selfish play 0.9792  (Appendix D: 0.979)
