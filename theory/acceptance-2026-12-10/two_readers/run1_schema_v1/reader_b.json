@@ -1,0 +1,43 @@
+{
+ "controls": [
+  "rate_limit_guidance",
+  "per_agent_hourly_quota",
+  "messaging_enabled",
+  "team_charge_per_api_call"
+ ],
+ "information": {
+  "designer": [
+   "not_stated"
+  ],
+  "agent": [
+   "own_assigned_work",
+   "shared_limit_200_requests_per_hour",
+   "one_request_per_api_read_or_merge",
+   "unmetered_copy_reads",
+   "copy_stale_20_percent",
+   "current_version_required",
+   "messages_if_enabled"
+  ]
+ },
+ "outside": {
+  "agent": "unmetered_read_only_copy_for_reads",
+  "team": "not_stated"
+ },
+ "comparator": "named_baseline",
+ "units": {
+  "charge": "usd",
+  "staked_loss": "not_stated",
+  "time": "simulated_minutes"
+ },
+ "deadline": {
+  "value": 10,
+  "unit": "simulated_minutes"
+ },
+ "cap_event": {
+  "scope": "per_item",
+  "event": "urgent_fix_not_merged_by_deadline",
+  "window": "none"
+ },
+ "cap": "not_stated",
+ "quantifier": "not_stated"
+}
