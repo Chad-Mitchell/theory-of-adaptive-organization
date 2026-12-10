@@ -56,7 +56,7 @@ All from [`code/examples.py`](code/examples.py), each written in the general tre
 
 **Findings: what could not be expressed.**
 1. A rival that **adapts** to our design is not a fixed part of the world. A best reply to a fully specified rival is D on the world containing it (`CORE.md:87`), and that is what the swarm case uses; finding where two adapting sides settle is the many-party question (`CORE.md:75-91`), which needs an equilibrium or dynamics computation that this tool does not have.
-2. **Self-interested members** can be checked (`deviation_check`), not optimized: the tool has no search for the cheapest plan that is also stable on individual accounts.
+2. **Self-interested members** can be checked (`deviation_check`), not optimized: the tool has no search for the cheapest plan that is also stable on individual accounts. (Since 9 Dec 2026, `tools/strategic_design.py` computes it on the full plan table: `theory/strategic-design-2026-12-09/NOTE.md`.)
 3. **Size.** Every case above is small because the tree lists every joint history. A real organization with dozens of parts cannot be written this way; it needs a compact description (local tables, a circuit, a factored model). That is the representation question of §4, not a defect of the exact construction.
 
 ## 4. Arbitrarily large systems

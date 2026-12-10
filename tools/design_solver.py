@@ -11,7 +11,7 @@ A specification is a finite tree (JSON or the Python builders below):
                                            the installed build if it knows that)
   {"leaf": {"charge": c, "loss": l, "ruin": 0|1, "accounts": {agent: [c_i, l_i]}}}
                                            path charge C(h), task loss l(h), ever-ruin flag 1_R(h); the optional
-                                           per-party accounts are used only by deviation_check
+                                           per-party accounts are used by deviation_check and tools/strategic_design.py
   {"tasks": [[name, child], ...]}          root only: a finite worst-case task family (ITEM_02:38-43)
 
 Top level: {"stake": w, "cap": eps (or {task: eps}), "lottery": true|false,
@@ -553,31 +553,107 @@ def sequence_form_value(spec):
 
 
 # ---------------------------------------------------------------- self-interest check
-def deviation_check(spec, policy, agent_of):
+def deviation_check(spec, policy, agent_of, stakes=None):
     """For each party, its best unilateral deviation from `policy` on its own account (leaf accounts),
-    others' information sets held fixed; no cap. agent_of: infoset -> party. Returns {party: gain}."""
-    root = normalize(spec["tree"])
-    gains = {}
-    for party in sorted(set(agent_of.values()), key=str):
-        fixed = {I: a for I, a in policy.items() if agent_of.get(I) != party}
+    every other party's rule held fixed; no cap. agent_of: infoset -> party, for EVERY information set.
+    stakes: optional {party: w_i >= 0} for the party's own cost c_i + w_i l_i (default: the spec stake;
+    use the same stakes as tools/strategic_design.py). Returns {party: gain}.
 
-        def acct(n):
-            if "leaf" in n:
-                c, l = n["leaf"].get("accounts", {}).get(party, (F(0), F(0)))
-                return {"leaf": {"charge": c, "loss": l, "ruin": 0}}
-            if "chance" in n:
-                return {"chance": [[p, acct(c)] for p, c in n["chance"]]}
-            if "decide" in n:
-                if n["decide"] in fixed:
-                    return acct(n["actions"][fixed[n["decide"]]])
-                return {"decide": n["decide"], "actions": {a: acct(c) for a, c in n["actions"].items()}}
-            raise ValueError("deviation_check supports single-task trees")
-        sub = acct(root)
-        w_i = fr(spec.get("stake", 1))
-        cur = evaluate(sub, {I: a for I, a in policy.items() if agent_of.get(I) == party})
-        best = min(v[0] + w_i * v[1] for v, _ in all_rows(sub)[0])
-        gains[party] = (cur[0] + w_i * cur[1]) - best
-    return gains
+    A unilateral deviation is scored against the rivals' complete rules, including their responses at
+    information sets the policy never reaches: an unreached rival entry decides what a deviation meets.
+    A solver witness can omit such entries (they do not change the team's row), so a partial policy is
+    refused: complete it, or use deviation_range() to see how the answer depends on the omitted entries.
+    (Before 9 Dec 2026 an omitted rival entry was silently left free for the deviator to choose, so a
+    stay/enter witness read gain 1, 0 or 1 depending on the completion; tools/test_strategic_design.py.)"""
+    root = normalize(spec["tree"])
+    sets = infosets(root)
+    unassigned = sorted((I for I in sets if I not in agent_of), key=str)
+    if unassigned:
+        raise ValueError(f"agent_of must name the party of every information set; missing {unassigned}")
+    missing = sorted((I for I in sets if I not in policy), key=str)
+    if missing:
+        raise ValueError(f"the policy is incomplete: no action at {missing}; complete it or call deviation_range()")
+    parties = _check_deviation_inputs(root, sets, policy, agent_of, stakes)
+    return {party: (_deviation_gain(root, spec, policy, agent_of, party, stakes) if party in
+                    set(agent_of[I] for I in sets) else F(0)) for party in parties}
+
+
+def _account_holders(n, out=None):
+    out = set() if out is None else out
+    if "leaf" in n:
+        out.update(n["leaf"].get("accounts", {}).keys())
+    elif "chance" in n:
+        for _, c in n["chance"]:
+            _account_holders(c, out)
+    elif "decide" in n:
+        for c in n["actions"].values():
+            _account_holders(c, out)
+    return out
+
+
+def _check_deviation_inputs(root, sets, policy, agent_of, stakes):
+    """Refuse entries for unknown information sets or actions that are not on the menu, and stakes for
+    unknown parties; return every party (movers and passive account holders), sorted."""
+    for I, a in policy.items():
+        if I not in sets:
+            raise ValueError(f"the policy names an unknown information set {I!r}")
+        if a not in sets[I][0]["actions"]:
+            raise ValueError(f"the policy action {a!r} at {I!r} is not on its menu {sorted(sets[I][0]['actions'], key=repr)}")
+    parties = sorted(set(agent_of[I] for I in sets) | _account_holders(root), key=str)
+    bad = [q for q in (stakes or {}) if q not in parties]
+    if bad:
+        raise ValueError(f"stakes name unknown parties {bad}")
+    return parties
+
+
+def _deviation_gain(root, spec, policy, agent_of, party, stakes=None):
+    fixed = {I: a for I, a in policy.items() if agent_of.get(I) != party}
+
+    def acct(n):
+        if "leaf" in n:
+            c, l = n["leaf"].get("accounts", {}).get(party, (F(0), F(0)))
+            return {"leaf": {"charge": c, "loss": l, "ruin": 0}}
+        if "chance" in n:
+            return {"chance": [[p, acct(c)] for p, c in n["chance"]]}
+        if "decide" in n:
+            if n["decide"] in fixed:
+                return acct(n["actions"][fixed[n["decide"]]])
+            return {"decide": n["decide"], "actions": {a: acct(c) for a, c in n["actions"].items()}}
+        raise ValueError("deviation_check supports single-task trees")
+    sub = acct(root)
+    w_i = fr((stakes or {}).get(party, spec.get("stake", 1)))
+    if w_i < 0:
+        raise ValueError("own stakes must be nonnegative (the row pruning assumes it)")
+    own = {I: a for I, a in policy.items() if agent_of.get(I) == party}
+    cur = evaluate(sub, own)
+    best = min(v[0] + w_i * v[1] for v, _ in all_rows(sub)[0])
+    return (cur[0] + w_i * cur[1]) - best
+
+
+def deviation_range(spec, policy, agent_of, stakes=None):
+    """{party: (least gain, greatest gain)} over every completion of the entries `policy` omits (the
+    party's own and its rivals'). Equal ends mean the omitted entries do not matter for that party;
+    otherwise the incentive question is not determined by the witness alone."""
+    root = normalize(spec["tree"])
+    sets = infosets(root)
+    unassigned = sorted((I for I in sets if I not in agent_of), key=str)
+    if unassigned:
+        raise ValueError(f"agent_of must name the party of every information set; missing {unassigned}")
+    parties = _check_deviation_inputs(root, sets, policy, agent_of, stakes)
+    movers = set(agent_of[I] for I in sets)
+    open_sets = sorted((I for I in sets if I not in policy), key=str)
+    out = {}
+    combos = list(product(*[sorted(sets[I][0]["actions"], key=repr) for I in open_sets]))
+    for party in parties:
+        if party not in movers:
+            out[party] = (F(0), F(0))
+            continue
+        vals = []
+        for combo in combos:
+            full = dict(policy); full.update(zip(open_sets, combo))
+            vals.append(_deviation_gain(root, spec, full, agent_of, party, stakes))
+        out[party] = (min(vals), max(vals))
+    return out
 
 
 # ---------------------------------------------------------------- certified bounds for large trees
