@@ -175,19 +175,19 @@ Sources are file:line on main at `a4b434b6` with this page's corrections applied
 
 | id | claim (short) | class | mapping or reason | sources | fix |
 |---|---|---|---|---|---|
-| P01 | Cancer: the body's design problem (`:32`) | A | \(u\), \(c_u\), \(d_u\), \(r_u\), \(\epsilon\), \(w\) named explicitly; reading onto a body is INTERPRETATION, as labelled. | `:30-32` | none |
-| P02 | Cancer item 1: stay condition (`:38`) | A | Per-part (S02). | `SWARM_RULE.md:43-45` | applied in phase 2 |
-| P03 | Cancer item 2: alignment and tampering (`:40`) | B-eq | Now states S07's corrected form ("if ...; the converse holds only at an interior optimum") [was C-inc]. The collateral and channel-worth sentences are the §4 identities (S06). | `theory/applications/README.md:40`; `SWARM_RULE.md:47,73-84` | none |
-| P04 | Cancer item 3: Theorem D once inputs are measured (`:40`) | A | K06. | — | none |
-| P05 | Cancer item 4: remove or reprice (`:41`) | B-eq | S14. | `REMOVE_OR_REPRICE.md:24-41` | none |
-| P06 | Cancer item 5: the cap is chosen (`:42`) | A | K54. | — | none |
-| P07 | Cancer item 6: surveillance information floor (`:43`) | B-ing | K13. | — | none |
-| P08 | Cancer item 7: maintain or terminate; hysteresis (`:44`) | D / A / C-ext | The memoryless property is a class property (D, as S12); each part's reply in the two-equilibrium band is K36's stay comparison (A), mediated all-follow is B-obd, and which equilibrium holds, with its history dependence, is C-ext. Revised after review (item 7). | `COUPLINGS.md:47`; `SWARM_RULE.md:48` | none |
-| P09 | Cancer: tumor and tissue as co-adapting parties (`:48`) | C-ext | K33. | `COADAPTATION.md:53,249-252` | none |
-| P10 | Cancer: tumor as a rival; security (`:49`) | A / B-eq | K38, K39. | — | none |
-| P10b | Cancer: games need not have a Nash point under opponent-dependent caps (`:49`) | C-ref | STRAT-CAP-NASH, marked false. Added after review (item 13). | `ITEM_01_transfer.md:55-60` | none |
+| P01 | Applications page, first example: the design problem (`:32`) | A | \(u\), \(c_u\), \(d_u\), \(r_u\), \(\epsilon\), \(w\) named explicitly; reading onto a body is INTERPRETATION, as labelled. | `:30-32` | none |
+| P02 | Applications page, first example, item 1: stay condition (`:38`) | A | Per-part (S02). | `SWARM_RULE.md:43-45` | applied in phase 2 |
+| P03 | Applications page, first example, item 2: alignment and tampering (`:40`) | B-eq | Now states S07's corrected form ("if ...; the converse holds only at an interior optimum") [was C-inc]. The collateral and channel-worth sentences are the §4 identities (S06). | `theory/applications/README.md:40`; `SWARM_RULE.md:47,73-84` | none |
+| P04 | Applications page, first example, item 3: Theorem D once inputs are measured (`:40`) | A | K06. | — | none |
+| P05 | Applications page, first example, item 4: remove or reprice (`:41`) | B-eq | S14. | `REMOVE_OR_REPRICE.md:24-41` | none |
+| P06 | Applications page, first example, item 5: the cap is chosen (`:42`) | A | K54. | — | none |
+| P07 | Applications page, first example, item 6: surveillance information floor (`:43`) | B-ing | K13. | — | none |
+| P08 | Applications page, first example, item 7: maintain or terminate; hysteresis (`:44`) | D / A / C-ext | The memoryless property is a class property (D, as S12); each part's reply in the two-equilibrium band is K36's stay comparison (A), mediated all-follow is B-obd, and which equilibrium holds, with its history dependence, is C-ext. Revised after review (item 7). | `COUPLINGS.md:47`; `SWARM_RULE.md:48` | none |
+| P09 | Applications page, first example: two co-adapting parties (`:48`) | C-ext | K33. | `COADAPTATION.md:53,249-252` | none |
+| P10 | Applications page, first example: a rival lineage; security (`:49`) | A / B-eq | K38, K39. | — | none |
+| P10b | Applications page, first example: games need not have a Nash point under opponent-dependent caps (`:49`) | C-ref | STRAT-CAP-NASH, marked false. Added after review (item 13). | `ITEM_01_transfer.md:55-60` | none |
 | P11 | Share at a deadline is not persistence (`:50`) | C-ref | Ledger STRAT-NICHE-OCC, false. | `theory/strategic-2026-12-07/ITEM_03_population.md:130` | none |
-| P12 | Cancer predictions (`:56`) | D | CONJECTURE, not preregistered. | — | none |
+| P12 | Applications page, first example: predictions (`:56`) | D | CONJECTURE, not preregistered. | — | none |
 | P13 | AI oversight: the deployer's design problem (`:60`) | A | Named as \(V_\epsilon\) over oversight plans; INTERPRETATION as labelled. | `:60` | none |
 | P14 | AI oversight: stay (`:64`) | A | Per-part (S02). | — | applied in phase 2 |
 | P15 | AI oversight: tampering; \(N\) independent checks (`:65`) | A | The agent's enforcement-tamper choice and the deterrence inequality (relative to complying) are per-part comparisons (S06); the sentence cites the enforcement case, which the corrected test keeps. | `SWARM_RULE.md:73-85` | none |
