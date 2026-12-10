@@ -33,15 +33,15 @@ reduction may use more than two visits); two independent parties facing an adver
 2019, Thm 1), which is the worst-case task objective, not tasks averaged under a known prior; with no
 repeated label and no binding cap the problem is the deterministic one, NP-complete for explicit trees
 (theory/design-solver-2026-12-08/SCALING.md). For a fixed number of coin coordinates the decision
-problem is polynomial (Basu, Pollack & Roy, ch. 14); that is a decision-method result, not a runtime
+problem is polynomial (Basu, Pollack & Roy, ch. 13, Thm 13.15); that is a decision-method result, not a runtime
 guarantee for this branch and bound.
 
 Method (exact rational branch and bound). Split each label's simplex into sub-simplices. On a box (one
 sub-simplex per label) every coin profile is a product-weighted average of corner choices made separately
 for each visit (copy) of a label, so (J, r) lies in the convex hull of those rows: the single-cap lottery
 over them is a valid LOWER bound. It relaxes the shared rule (two visits may take different corners), so
-at the whole simplex it equals the public-lottery value only when no label repeats on a path; with a
-repeated label it can be lower (0 in the agreement example, against private 1/2 and public 1). Any
+at the whole simplex it equals the public-lottery value when no label repeats on a path (it can also
+equal it with a repeat, for instance equal charges); with a repeated label it can be lower (0 in the agreement example, against private 1/2 and public 1). Any
 real coin profile meeting the cap, evaluated exactly, is an UPPER bound. Branch on the widest label.
 Boxes are chosen alternately by least floor and oldest first, so every box is eventually split and the
 sampled points (corners and centres) become dense. The floor converges to the true value as boxes

@@ -102,6 +102,11 @@ def test_exact_inputs_and_boundaries():
          "profiles": [{"a": {"A": "x"}, "J": "0", "r": "0", "K": {"A": "2"}},
                       {"a": {"A": "y"}, "J": "0", "r": "0", "K": {"A": "10"}}]}
     assert dl.kernel(g, "async_best")[("y",)] == {("x",): 1}
+    # improvement edges compare numbers too ("9" < "10" as numbers, not as text)
+    g2 = {"players": ["A"], "actions": {"A": ["x", "y"]},
+          "profiles": [{"a": {"A": "x"}, "J": "0", "r": "0", "K": {"A": "9"}},
+                       {"a": {"A": "y"}, "J": "0", "r": "0", "K": {"A": "10"}}]}
+    assert dl.improvement_edges(g2) == {("x",): [], ("y",): [("x",)]}
     with pytest.raises(ValueError):
         dl.by_deadline(g, dl.kernel(g, "async_best"), {("x",): 1}, 0)
     with pytest.raises(ValueError):

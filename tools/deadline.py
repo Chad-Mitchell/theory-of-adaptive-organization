@@ -8,7 +8,7 @@ chance of each outcome at each step up to the deadline, what does the organizati
 what is the chance of ruin by then? Two further answers are exact when their inputs are given:
   * long run, for a finite, time-homogeneous update rule: which closed classes the parts can end in, with
     what probability from the start, and, inside each class, the long-run share of rounds spent in each
-    outcome (finite Markov chains: Norris 1997, Thm 1.10.2; for every finite kernel, not only potential
+    outcome (finite Markov chains: Norris 1997, Thm 1.10.2 for the time share inside a closed class, ch. 1 for the class structure and absorption; for every finite kernel, not only potential
     games). These are time shares: in a periodic class the round-by-round distribution has no limit (the
     synchronous agreement game alternates forever between 01 and 10 with shares 1/2, 1/2);
   * no rule given, only a no-regret guarantee: every limit point of the empirical distribution of play lies
@@ -59,6 +59,7 @@ def _replies(game, idx, a, i):
 
 def improvement_edges(game):
     """Strict unilateral improvements: {profile: [profiles one party strictly prefers to move to]}."""
+    game = _norm(game)
     P, idx, _ = _index(game)
     E = {}
     for a, q in idx.items():
@@ -69,7 +70,7 @@ def improvement_edges(game):
 def has_improvement_cycle(game):
     """True iff some sequence of strict unilateral improvements cycles (no finite improvement property,
     Monderer & Shapley 1996). If False, every improvement path ends at a pure Nash point."""
-    E = improvement_edges(_norm(game))
+    E = improvement_edges(game)
     color = {}
 
     def dfs(u):

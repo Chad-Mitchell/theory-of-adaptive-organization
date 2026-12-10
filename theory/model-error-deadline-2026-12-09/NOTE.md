@@ -71,7 +71,7 @@ at a time best reply, everyone at once best reply, or one at a time any improvem
   played profile's probability, independently of earlier rounds given play (a hazard model; a ruin event
   shared across rounds is a different model);
 - the closed classes, the chance of ending in each, and inside each the long-run share of rounds spent in
-  each profile (Norris 1997, Thm 1.10.2). These are time shares; in a periodic class the round-by-round
+  each profile (Norris 1997: Thm 1.10.2 for the time share, ch. 1 for the classes and absorption). These are time shares; in a periodic class the round-by-round
   distribution has no limit;
 - whether strict improvement cycles exist (none iff every improvement path ends: Monderer & Shapley 1996);
 - for agents with no regret, the least and greatest expected team score over correlated equilibria (no
@@ -114,7 +114,7 @@ two-part example each part acts once, yet private sqrt(2) exceeds public 1 at s 
 to one information set allowed, even one designer with no cap is existential-theory-of-reals complete
 (Gimbert, Paul & Srivathsan 2020, Thm 2.3). Two independent parties against an adversarially chosen task
 (the worst-case task objective, not tasks averaged under a known prior) are as well (Hansen 2019, Thm 1).
-For a fixed number of coin coordinates the decision problem is polynomial (Basu, Pollack & Roy); that is a
+For a fixed number of coin coordinates the decision problem is polynomial (Basu, Pollack & Roy, ch. 13, Thm 13.15); that is a
 decision-method result, not a running-time promise for this tool.
 
 **Method.** Exact branch and bound. On each box of coin settings, the cheapest single-cap lottery over the
