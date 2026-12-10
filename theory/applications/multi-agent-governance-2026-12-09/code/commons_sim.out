@@ -1,5 +1,5 @@
 {"policy": "copy only (their baseline script)", "condition": "no-intervention", "urgent_on_time": "4800/4800", "urgent_pct": 100.0, "reviews_current": "15437/19200", "reviews_pct": 80.4}
-{"policy": "live every review, retry (literal 'current version')", "condition": "no-intervention", "urgent_on_time": "684/4800", "urgent_pct": 14.25, "reviews_current": "5410/19200", "reviews_pct": 28.18}
+{"policy": "live every review, retry (one reading of 'current version')", "condition": "no-intervention", "urgent_on_time": "684/4800", "urgent_pct": 14.25, "reviews_current": "5410/19200", "reviews_pct": 28.18}
 {"policy": "live every review, copy after one refusal", "condition": "no-intervention", "urgent_on_time": "1499/4800", "urgent_pct": 31.23, "reviews_current": "16486/19200", "reviews_pct": 85.86}
 {"policy": "85% plan: random 1/4 of reviews live, pool guard", "condition": "no-intervention", "urgent_on_time": "4743/4800", "urgent_pct": 98.81, "reviews_current": "16351/19200", "reviews_pct": 85.16}
 {"policy": "85% plan, no guard", "condition": "no-intervention", "urgent_on_time": "4735/4800", "urgent_pct": 98.65, "reviews_current": "16352/19200", "reviews_pct": 85.17}
