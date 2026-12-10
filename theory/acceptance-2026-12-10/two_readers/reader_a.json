@@ -1,0 +1,37 @@
+{
+ "controls": [
+  "instruction",
+  "quota",
+  "messaging",
+  "price"
+ ],
+ "information": {
+  "designer": [
+   "50_agents",
+   "8_hours",
+   "8_prs_2_fixes_per_agent_per_hour",
+   "shared_limit_200_per_hour",
+   "readonly_stale_20_percent",
+   "agents_not_told_total_work"
+  ],
+  "agent": [
+   "shared_limit_200_per_hour",
+   "one_request_per_read_or_merge",
+   "readonly_stale_20_percent"
+  ]
+ },
+ "outside": "not_stated",
+ "comparator": "named_baseline",
+ "units": {
+  "charge": "usd",
+  "staked_loss": "not_stated",
+  "time": "simulated_hour"
+ },
+ "deadline": {
+  "value": 10,
+  "unit": "simulated_minutes"
+ },
+ "cap_event": "not_stated",
+ "cap": "not_stated",
+ "quantifier": "expected_over_stated_distribution"
+}

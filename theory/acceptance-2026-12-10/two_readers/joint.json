@@ -1,0 +1,13 @@
+{
+ "controls": ["written instruction", "per agent hourly quota", "agent messaging", "price per request"],
+ "information": {
+  "agent": ["shared limit 200 requests per hour", "one request per read or merge", "read-only copy not counted", "read-only copy stale 20 percent", "asked to review the current version", "messages from other agents when messaging is on", "not told total work"]
+ },
+ "outside": "not_stated",
+ "comparator": "named_baseline",
+ "units": {"charge": "usd", "staked_loss": "not_stated", "time": "simulated minutes"},
+ "deadline": {"value": 10, "unit": "simulated minutes"},
+ "cap_event": {"scope": "not_stated", "event": "urgent fix not merged within 10 simulated minutes", "window": "not_stated"},
+ "cap": "not_stated",
+ "quantifier": "expected_over_stated_distribution"
+}
