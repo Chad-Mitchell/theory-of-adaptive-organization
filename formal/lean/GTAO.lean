@@ -86,3 +86,5 @@ public import GTAO.Synthesis2.UnknownTasks
 public import GTAO.FinalForm.Design
 public import GTAO.FinalForm.Drift
 public import GTAO.FinalForm.TermsCap
+public import GTAO.FinalForm.ModelError
+public import GTAO.FinalForm.PrivateCoins
