@@ -24,11 +24,11 @@ with \(T_W=\infty\) (no reads) when the whole's own index exceeds 1. The part's 
 
 So a mispriced part that can move the whole's objective will move it to the stake at which its share would be aligned, \(W'=w_i/s_i\). The guard is clause 4 against the true stake: with \(s_i=w_i/W_0\), OB1 applies.
 
-**OB3 (share indexed to the rewritable stake: pressure to inflate at every level; PROVED (in-model)).** If the share is recomputed from the stake the whole believes, \(s_i=w_i/W'\), the part's cost is
+**OB3 (share indexed to the rewritable stake: pressure to inflate at every level where the whole reads; PROVED (in-model)).** If the share is recomputed from the stake the whole believes, \(s_i=w_i/W'\), the part's cost is
 \[
 J_i\bigl(T_W(W');w_i/W'\bigr)=w_i\,g\!\left(\lambda c/W'\right),\qquad g(p)=\min\Bigl(\min_T\bigl[p/T+A(T)\bigr],\ r_\infty\Bigr),
 \]
-which is strictly decreasing in \(W'\) wherever the whole reads, so the part gains from every inflation of the whole's stake and no finite inflation is a resting point. The total gain is bounded by \(w_ig(\lambda c/W_0)\), the part's whole cost, which falls toward \(w_ir(0)=0\) as \(W'\to\infty\).
+which is strictly decreasing in \(W'\) wherever the whole reads, so the part gains from every inflation of the whole's stake within the range where the whole reads (where it does not, \(g=r_\infty\) is flat), and no finite inflation is a resting point. The total gain is bounded by \(w_ig(\lambda c/W_0)\), the part's whole cost, which falls toward \(w_ir(0)=0\) as \(W'\to\infty\).
 
 *Proof.* With \(s_i=w_i/W'\), \(J_i(T;s_i)=(w_i/W')[\lambda c/T+W'A(T)]\), minimized over \(T\) by the whole's choice \(T_W(W')\), giving \(w_ig(\lambda c/W')\). \(g\) is a minimum of functions increasing in \(p\), with derivative \(1/T^*(p)>0\) where the inner minimum is below \(r_\infty\) (envelope theorem). ∎ *Check:* `objective_indexed_share_rewards_inflation`.
 
@@ -36,7 +36,7 @@ This is the swarm-rule form of reward tampering: a part paid by "your share of w
 
 ## 3. Reading
 
-The three results give one design statement: **fix the reference against which the part's share is set, and set it at the true stake**. A reference the part can move (OB3) is worse than a fixed wrong one (OB2): the fixed wrong one has a motive of \(D^{\text{enf}}\), second order in a small share error, while the moving one rewards inflation at every level, up to the part's whole cost.
+The three results give one design statement: **fix the reference against which the part's share is set, and set it at the true stake**. A reference the part can move (OB3) is worse than a fixed wrong one (OB2): the fixed wrong one has a motive of \(D^{\text{enf}}\), second order in a small share error, while the moving one rewards inflation at every level where the whole reads, up to the part's whole cost.
 
 ## 4. Prior art
 

@@ -1,7 +1,7 @@
 CHECK PASS identity_net_share  code sanity (algebraic identity); max rel diff 5.03e-16
 CHECK PASS stay_iff_pi_below_1  re-test; 0 mismatches in 1990 draws away from pi=1
 CHECK PASS one_index  re-test; s* = 0.688210, 0.688210, 0.688210
-CHECK PASS alignment_share_equals_stake_share  re-test; whole s* 0.688210; w=0.2 aligned 0.688210 equal-share 44.126748; w=0.5 aligned 0.688210 equal-share 0.688210; w=0.8 aligned 0.688210 equal-share 0.480640
+CHECK PASS alignment_share_equals_stake_share  re-test; whole s* 0.688210; w=0.2 aligned 0.688210 equal-share leave (pi=1.00); w=0.5 aligned 0.688210 equal-share 0.688210; w=0.8 aligned 0.688210 equal-share 0.480640
 CHECK PASS levers_multiply  code sanity (arithmetic); two 30%: 0.9996, one 51%: 0.9996, two 20%: 1.3056
   lam=0.005  reads per unit time f*=0.0466
   lam=0.01   reads per unit time f*=0.0638
@@ -35,12 +35,15 @@ CHECK PASS reform_band_lifetime  code sanity (algebraic identity, not a test of 
 CHECK PASS tamper_gain_zero_iff_aligned  re-test, no collateral, pi_W=0.4; D_enf = 0 at s = w/W and > 0 at 0.5x, 1.5x, 2x, 3x
 CHECK PASS channel_tamper_costs_signal_value  code sanity (identity given the two option costs); D_enf - D_ch = w*(r_inf - g)
 CHECK PASS redundancy_deterrence  worked example; D=0.08218; deterrence N=1..10: 0.0250, 0.0480, 0.0692, 0.0888, 0.1069, 0.1237, 0.1393, 0.1539, 0.1675, 0.1803; first N that deters: 4
-  10a unshared C=0.23383 at pi_W=1.6, T=1: D_enf=0.09192; shared: D_enf=-0.02500
-CHECK PASS unshared_collateral_D_positive  re-test; unshared C, pi_W=1.6; D_enf=0.09192 at s=w/W (must be > 0)
-CHECK PASS shared_collateral_restores_zero  re-test; sharing C restores D_enf=-0.02500 <= 0 when the whole enforces
-CHECK PASS priced_ruin_like_collateral  re-test; a priced ruin term R matches collateral of the same size
-  10c unshared cap, T_cap=0.1, pi_W=0.4: D_enf=0.27341; shared shadow price: D_enf=0.00000
-CHECK PASS unshared_ruin_cap_D_positive  re-test; unshared cap forcing T=0.1; D_enf=0.27341 at s=w/W (must be > 0)
-CHECK PASS shared_shadow_price_restores_zero  re-test; sharing the shadow price restores D_enf=0.00e+00
+  10a designated T=1 at pi_W=1.6 (not the whole's optimum): D_enf=0.09192 unshared C, 0.09192 shared C=0.23383
+CHECK PASS designated_schedule_gain_survives_shared_collateral  re-test; T=1 is not optimal for the whole (J_W falls with T); D_enf=0.09192 with C shared
+  10a' menu {T=1, leave}: whole J_W(1)=0.68383 <= leave 0.73383; D_enf=0.09192 unshared C, 0.00000 shared C
+CHECK PASS collateral_example_on_finite_menu  re-test; on {T=1, leave} T=1 is the whole's optimum; D_enf=0.09192 unshared, 0.00000 shared
+CHECK PASS proportional_ledgers_zero_gain_at_whole_optimum  re-test; T_W=0.688210, D_enf=0.00e+00
+  10c cap forcing T=0.1 at pi_W=0.4: D_enf=0.33653 unshared; 0.06312 at mu=0.54683; 0.00e+00 at P-eps price 0.67307
+CHECK PASS unshared_ruin_cap_D_positive  re-test; unshared cap forcing T=0.1; D_enf=0.33653 at s=w/W, own schedule allowed
+CHECK PASS indifference_price_too_low  re-test; sharing mu=0.54683 leaves D_enf=0.06312 > 0
+CHECK PASS supporting_price_ties  re-test; sharing the cap's supporting price 0.67307 per unit of risk gives D_enf=0.00e+00 (a tie)
+CHECK PASS supporting_price_is_least  re-test; 0.67307 is the least supporting price: D_enf=0.0 at price 1.0, 0.00500 at 0.66307
 FAILS 0
 ALL SWARM CHECKS PASS
