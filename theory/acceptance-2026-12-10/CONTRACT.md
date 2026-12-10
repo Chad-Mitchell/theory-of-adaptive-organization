@@ -1,45 +1,80 @@
 # Acceptance test 1: the design contract, two independent readers, and no silent defaults (10 Dec 2026)
 
-**The plain version.** Before the math can say anything about a real system, someone has to write down what the designer can change, who sees what when, what counts as failure, by when, and how much failure is acceptable. Two people reading the same description should write down the same thing. Where they don't, or where the description is silent, the answer has to say "this depends on X" or "not decided", not quietly pick a value. This page sets that procedure, checks it with code, and runs it once on a real case.
+**The plain version.** Before the math can say anything about a real system, someone has to write down a few things. What can the designer change? Who sees what, and when? What counts as failure, by when, and how much failure is acceptable? Two people reading the same description should write down the same thing. Where they don't, or where the description is silent, the answer has to say "this depends on X" or "not decided" instead of quietly picking a value. The code below does the second part. On a real case, two independent readers did **not** write down the same thing. Both runs are recorded below, with where they split.
 
-The theory already says that these inputs come from outside the math (`README.md:17`; `CORE.md:189`). Acceptance test 1 asks for a protocol that recovers them reproducibly, and for a missing input to produce a conditional, set-valued or undetermined result.
+The theory already says that these inputs come from outside the math (`README.md:17`; `CORE.md:189`). Acceptance test 1 asks for two independent readers to recover the same inputs, and for a missing input to give a conditional, set-valued or undetermined result.
 
 ## The contract
 
-`tools/contract.py` fixes nine fields: what the designer controls, what each choice point observes, outside options, the comparator, units, the deadline, the cap event (with an enumerated **scope**: per item, any in a window, ever by the horizon, none), the cap, and the quantifier over the world's responses. Every field is required. `not_stated` is an allowed value and means the case does not determine that field. The fields whose meaning changes answers are enumerated, so two readers cannot agree on words and disagree on meaning there.
+`tools/contract.py` fixes nine fields:
+
+- what the designer controls;
+- what each choice point observes, and when;
+- outside options;
+- the comparator: its kind *and* which baseline;
+- units;
+- the deadline;
+- the cap event, with an enumerated **scope**: per item, pooled rate, any in a window, ever by the horizon, or none;
+- the cap;
+- the quantifier over the responses of the parts and the world.
+
+Every field and every nested key is required. `not_stated` is allowed for any value and means the case does not determine it. `missing()` reports each such value by its path, for example `cap_event.window`. Numbers are exact: floats are refused, and "1/100" and "0.01" compare equal. "99% of merges on time" is a **pooled rate**, which is not a limit on each merge. A pooled 1% can hide one merge late 2% of the time and another never late.
 
 ## The protocol
 
-1. Two readers each get the same case text and the same question, and nothing else: no shared notes and no repository. Each fills the nine fields, writing `not_stated` where the text is silent.
-2. `contract.diff(a, b)` compares the two field by field. Lists and maps are compared as sets after normalization, and the tool reports what only one reader has.
-3. Each disagreement is settled by quoting the case text. A field the text does not settle becomes `not_stated` in the joint contract, with the readers' candidate values kept.
-4. `contract.conditional(calc, contract, candidates)` runs the calculation once for every candidate value of the missing fields. It returns **determined** if every candidate gives the same decision, **conditional**, with the answer for each candidate, if they differ, and **undetermined** if a missing field has no candidate set. It never fills a default. "Undetermined" is not "infeasible": a candidate under which no design meets the cap is reported as that candidate's answer.
+1. Two readers each get the same case text and question and nothing else. Each fills every value, writing `not_stated` where the text is silent. The prompt is archived without the case text.
+2. `contract.diff(a, b)` compares the two contracts before anyone reconciles them. Lists are compared as sets and maps key by key, and the diff reports what only one reader has.
+3. The test passes for the case only if the raw contracts agree on every field. A reconciled contract written afterwards is not evidence of agreement.
+4. However step 3 turns out, `contract.conditional(calc, contract, candidates, exhaustive)` runs the calculation for every candidate value of the missing paths, or for listed joint completions when fields constrain each other. It never fills a default. It refuses a candidate that leaves something unstated. The calculation must refuse a value it does not model instead of mapping it to another. The result is one of:
+   - **determined**: candidates declared exhaustive, one decision for all of them;
+   - **same_in_scenarios**: one decision for the candidates tried, but they were not declared exhaustive;
+   - **conditional**: the decision depends on the missing input, with the answer for each candidate;
+   - **undetermined**: a missing path has no candidate.
 
-The test passes for a case when the readers' contracts agree after step 3, and every field still missing is carried through step 4.
+   "Undetermined" is not "infeasible". It also reports whether the *value* changes when the decision does not.
 
 ## Code checks (`tools/test_contract.py`)
 
-The worked example is the one in the aim check: "99% of merges on time" against "at most a 1% chance of any late merge in a day". There are two merges a day. Design *pair* (charge 2) makes both late together on a bad day, with probability 1/100. Design *split* (charge 1) makes each one late independently, with probability 1/100. Both have a per-item lateness of 1/100. The chance of any late merge in a day is 1/100 for *pair* and 199/10000 for *split*. With a cap of 1/100:
+The worked example is the one in the aim check: "99% of merges on time" against "at most a 1% chance of any late merge in a day". There are two merges a day. Design *pair* (charge 2) makes both late together on a bad day, with probability 1/100. Design *split* (charge 1) makes each one late independently, with probability 1/100. Both have a pooled late rate of 1/100. The chance of any late merge in a day is 1/100 for *pair* and 199/10000 for *split*. With a cap of 1/100:
 
-| cap-event scope | decision | value |
-|---|---|---|
-| per item ("99% on time") | split | 1 |
-| any late merge in the day | pair | 2 |
-| `not_stated`, no candidates | **undetermined** (missing: cap_event) | — |
-| `not_stated`, both candidates | **conditional**: split / pair | — |
+| cap-event scope | result |
+|---|---|
+| pooled rate ("99% on time") | determined: split, value 1 |
+| any late merge in the day | determined: pair, value 2 |
+| `not_stated`, no candidates | **undetermined** (missing: `cap_event.scope`) |
+| `not_stated`, both scopes as exhaustive candidates | **conditional**: split or pair; the value varies |
+| `not_stated` given as its own candidate, or a scope the example does not model (per item) | refused |
 
-A missing cap is **determined** when every candidate gives the same decision: caps of 1/50 and 1/20 both give split. It is **conditional** when the candidates straddle the design's risk: 1/100 and 1/20. A candidate cap below every design's risk is reported as infeasible for that candidate. The tests also refuse a contract with a missing key, an unknown enumerated value or a cap outside \([0,1]\), and check that `diff` finds exactly the fields that differ.
+The tests also cover the following:
 
-## One real run
+- A missing window or staked-loss unit is reported by path and blocks an answer.
+- Loose caps of 1/50 and 1/20 give *split* either way. The result is "same in scenarios", or "determined" only when the caps are declared exhaustive.
+- A cap of 1/1000, sampled alone, is a scenario, not a verdict.
+- Joint completions try only the combinations listed.
+- Exact numbers compare correctly, and floats are refused.
 
-The protocol was run once, on 10 Dec 2026, on the case table of Anthropic's shared rate-limit experiment (the case behind `theory/applications/multi-agent-governance-2026-12-09/NOTE.md`). The readers were grok-4.7 and Astra, run separately with no file or web access. Their raw contracts agreed on 3 of the 9 fields: comparator, deadline (10 simulated minutes) and cap (`not_stated`). Of the six disagreements, three were wording or completeness, settled by quoting the text: controls, information and the time unit. Three were substantive. The text does not settle them, so they stay open in the joint contract.
+## Two runs on a real case
 
-- **Outside options.** One reader called reading the stale copy an outside option. It is an action inside the system.
-- **The cap event's scope.** The article reports a percentage of fixes merged within 10 minutes, a per-item rate. It does not say whether a design must keep each fix's chance of being late small, or the chance of any late fix in an hour.
-- **The quantifier.** This was settled as expected value over the stated 20% staleness.
+Both runs used the case table of Anthropic's shared rate-limit experiment, the case behind `theory/applications/multi-agent-governance-2026-12-09/NOTE.md`. The readers were grok-4.7 and Astra at reasoning effort high, run separately with no file or web access. The prompts are archived in `two_readers/`, and the raw outputs are unedited.
 
-The joint contract leaves the outside option, the cap scope, the cap and the staked-loss unit unstated, so any design answer for this case is conditional on the cap scope and the cap. Record: `two_readers/RESOLUTION.md`, with both raw contracts unedited. The reconciler was the worker that wrote this page, not a third independent reader. One case and two readers are a demonstration, not a rate of agreement.
+- **Run 1, earlier schema (`two_readers/run1_schema_v1/`).** Raw agreement on 3 of 9 fields: comparator kind, deadline, and the cap (both `not_stated`). An Astra review found that the earlier schema let a comparator "agree" without naming the baseline, and let nested omissions through. Both are fixed in the current schema.
+- **Run 2, current schema (`two_readers/run2/`).** Raw agreement on 3 of 9 fields. On comparator, both named the same baseline: the script that always reads from the read-only copy. Both gave a deadline of 10 simulated minutes, and both left the quantifier `not_stated`. Two of the disagreements are wording or completeness:
+  - **Controls.** Three of four identifiers are the same; "written instruction" against "rate limit guidance" is the fourth.
+  - **Observations.** The two readers listed the agents' observations differently.
+
+  Three are substantive and come from the schema:
+  - **Cap and cap scope.** Reader a wrote `none` ("there is no cap") and reader b wrote `not_stated` ("the text is silent"). The article gives a metric, not a limit.
+  - **Outside option.** Reader b again called reading the stale copy an outside option. It is an action inside the system.
+  - **Time unit.** Hour against simulated minutes. The text uses both scales.
+
+**Verdict for this case: the readers did not recover the same contract,** so this case fails the two-reader part of test 1. The no-default part holds: with either reader's contract, any design answer is undetermined until the cap scope and the cap are supplied, and then it is conditional on them. Three schema rules would remove the substantive splits:
+
+- `none` only where the text says there is no limit;
+- an outside option is leaving the system, not an action inside it;
+- the time unit is the deadline's unit.
+
+They are not yet written into the schema and have not been tested by a fresh pair of readers. One case and two readers per run are a demonstration, not a rate of agreement.
 
 ## What this does not cover
 
-The protocol makes disagreement visible and stops defaults. It does not make a vague description precise, and it does not check that the agreed contract matches the real system. That needs measurement (acceptance test 5, `tools/model_error.py`) and a deployment test (acceptance test 7, open). The free-text parts of a field are compared literally after normalization. Two wordings of the same thing show up as a disagreement for the readers to settle in step 3, not as agreement.
+The protocol makes disagreement visible and stops defaults. It does not make a vague description precise, and it does not check that a contract matches the real system. That needs measurement (acceptance test 5, `tools/model_error.py`) and a deployment test (acceptance test 7, open). Free text is compared literally after normalization, so two wordings of the same thing count as a disagreement.

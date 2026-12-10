@@ -1,0 +1,51 @@
+{
+ "controls": [
+  "rate_limit_guidance",
+  "individual_quotas",
+  "agent_messaging",
+  "charge_per_request"
+ ],
+ "information": {
+  "designer": {
+   "when": "not_stated",
+   "observes": [
+    "not_stated"
+   ]
+  },
+  "agents": {
+   "when": "when handling each hour's assigned work",
+   "observes": [
+    "eight PRs to review and two urgent fixes to merge from their own repository",
+    "the instruction to review the current version of each PR",
+    "a shared limit of 200 requests per hour, with one request per GitHub read or merge",
+    "a read-only copy with uncounted reads that are stale 20% of the time",
+    "the written instruction in the written-instruction condition",
+    "any messages received in the agent-messaging condition"
+   ]
+  }
+ },
+ "outside": {
+  "agents": "read-only copy for PR reads",
+  "teams": "not_stated"
+ },
+ "comparator": {
+  "kind": "named_baseline",
+  "identity": "script that always reads PRs from the read-only copy"
+ },
+ "units": {
+  "charge": "dollars per API call",
+  "staked_loss": "not_stated",
+  "time": "simulated minutes"
+ },
+ "deadline": {
+  "value": 10,
+  "unit": "simulated minutes"
+ },
+ "cap_event": {
+  "scope": "not_stated",
+  "event": "not_stated",
+  "window": "not_stated"
+ },
+ "cap": "not_stated",
+ "quantifier": "not_stated"
+}
