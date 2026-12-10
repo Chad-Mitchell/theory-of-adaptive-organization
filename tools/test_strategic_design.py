@@ -290,7 +290,7 @@ def test_private_value_exact_when_mediator_witness_is_independent():
 def aligned_coordination():
     """Acceptance test 3: an aligned game with a bad strict equilibrium. Two parties choose a or b without
     seeing each other. Team charge 0 at (a, a), 2 at (b, b), 4 on a mismatch; each party pays half of
-    every charge (equal stakes, aligned shares, CORE.md:78)."""
+    every charge (aligned shares, CORE.md:78; with no cap, every private cost is half the team cost)."""
     J = {("a", "a"): 0, ("b", "b"): 2, ("a", "b"): 4, ("b", "a"): 4}
 
     def lf(x, y):
@@ -321,7 +321,11 @@ def test_aligned_game_with_bad_strict_equilibrium():
             assert idx[tuple(alt)]["K"][i] > bad["K"][i]
     # worst obedient (correlated) value: the same program with J negated (strategic_design.py:62-63)
     neg = dict(game, profiles=[dict(q, J=-q["J"]) for q in game["profiles"]], strategic=["P", "Q"], cap=None)
-    worst = -ol.solve(neg)["value"]
+    res = ol.solve(neg)
+    worst = -res["value"]
     assert worst == F(8, 3)                               # the mixed equilibrium (1/3 on a each) is worse still
+    x = res["x"]
+    assert x == {("0", "0"): F(1, 9), ("0", "1"): F(2, 9), ("1", "0"): F(2, 9), ("1", "1"): F(4, 9)}
+    assert ol.check(dict(game, strategic=["P", "Q"], cap=None), x)    # obedient under the true costs
     # so "the team optimum is an equilibrium" holds and "every equilibrium implements it" is false: the
-    # LP's zero gap certifies the best obedient point only (CORE.md:78 "worse such points can remain")
+    # LP's zero gap certifies the best obedient point only (README.md:15 "worse such points can remain")

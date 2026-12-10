@@ -12,8 +12,15 @@ restricts to one profile per part (each information set belongs to exactly one p
 enumerates EVERY complete plan profile of the full problem (exact fractions, nothing pruned) and compares:
 
   information  every information set of the full problem is in exactly one part, with the same action
-               labels and the same owner, and the parts have no other information sets. (A part's party
-               must not see less or more than it legally sees in the full problem.)
+               labels and the same owner, and the parts have no other information sets (a diagnostic:
+               names alone do not fix who observes what).
+  kernel       with accounts removed, the full tree is IDENTICAL to the parts played one after another,
+               nobody seeing another part's history (compose(), in the given order or any reordering):
+               the same chance laws, menus, timing, charges, losses and ruin flags on every path. This is
+               what fixes legal information and the joint kernel (CORE.md:191); equal expected scores
+               alone do not (a fair charge of 0 or 2 has the same mean as a constant 1). Problems whose
+               parts interleave in time must be written in this sequential form to be checked.
+  path accounts each leaf's private accounts equal the sum of the matching part leaves' accounts.
   cost         J = c + w d of the full profile equals the sum of the parts' J.
   risk         the full ruin probability equals the composition rule the split claims: "or_independent"
                (1 - prod(1 - r_k): ruin if any part fails, parts independent) or "sum" (disjoint failure
@@ -22,19 +29,25 @@ enumerates EVERY complete plan profile of the full problem (exact fractions, not
   deviations   each party's best unilateral gain (switching all of its information sets at once, every
                other rule held fixed) in the full problem equals the sum of its best gains in the parts.
 
-If information and accounts hold, deviations hold (a party's plan is a product of its part plans and its
-cost adds, so the minimum of the sum is the sum of the minima); the deviation comparison is still computed
-directly, so a wrong argument cannot hide a failure. A passing check is exact for the profiles enumerated
-(all of them); a failing check returns the first witness profile and party. It is exponential in the number
-of information sets: exact, not fast. It checks unilateral deviations only (no coalitions), plan-level
-obedience (as tools/strategic_design.py), and one expected-value task.
+If kernel and accounts hold, deviations hold for pure plan profiles: a party's alternatives are the
+Cartesian product of its part plans, its cost adds across parts at EVERY profile (alternatives included),
+so each unilateral gain adds and the best gain is the sum of the best part gains. The deviation comparison
+is still computed directly, so a wrong argument cannot hide a failure. This does NOT carry over to mediated
+(correlated) recommendations: a party that obeys in each part separately may gain when its recommendation
+in one part tells it something about another part; obedience there must condition on the party's whole
+recommendation (run tools/strategic_design.py on the full problem). Cap allocation across parts is not
+checked: a joint cap on the whole needs its own split of the risk budget.
+
+Failures carry "kind" and "detail"; "profile" is set for cost, risk, accounts and deviations, "party" for
+accounts and deviations; information and kernel failures carry neither. Exponential in the number of
+information sets: exact, not fast. Unilateral deviations only (no coalitions); one expected-value task.
 """
 from __future__ import annotations
 
 import os
 import sys
 from fractions import Fraction as F
-from itertools import product
+from itertools import permutations, product
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from design_solver import evaluate, fr, infosets, normalize  # noqa: E402
@@ -66,6 +79,37 @@ def _shift(node, base):
     if "chance" in node:
         return {"chance": [[p, _shift(c, base)] for p, c in node["chance"]]}
     return {"decide": node["decide"], "actions": {a: _shift(c, base) for a, c in node["actions"].items()}}
+
+
+def _strip(n):
+    """The tree without private accounts, with exact numbers (for structural comparison)."""
+    if "leaf" in n:
+        lf = n["leaf"]
+        return ("leaf", fr(lf["charge"]), fr(lf["loss"]), int(lf["ruin"]))
+    if "chance" in n:
+        return ("chance", tuple((fr(p), _strip(c)) for p, c in n["chance"]))
+    return ("decide", n["decide"], tuple(sorted((a, _strip(c)) for a, c in n["actions"].items())))
+
+
+def _accts(lf):
+    return {k: (fr(a), fr(b)) for k, (a, b) in lf.get("accounts", {}).items() if (fr(a), fr(b)) != (0, 0)}
+
+
+def _account_paths_differ(a, b, path=()):
+    """First path on which two structurally identical trees carry different leaf accounts (None if none)."""
+    if "leaf" in a:
+        return None if _accts(a["leaf"]) == _accts(b["leaf"]) else path
+    if "chance" in a:
+        for k, ((_, ca), (_, cb)) in enumerate(zip(a["chance"], b["chance"])):
+            r = _account_paths_differ(ca, cb, path + (k,))
+            if r is not None:
+                return r
+        return None
+    for act in a["actions"]:
+        r = _account_paths_differ(a["actions"][act], b["actions"][act], path + ((a["decide"], act),))
+        if r is not None:
+            return r
+    return None
 
 
 def compose(trees):
@@ -109,6 +153,7 @@ def split_check(full_spec, agent_of, parts, risk="or_independent", stakes=None, 
     """Returns {"ok": bool, "failures": [{"kind", "detail", "profile", "party"}], "profiles": n}."""
     if risk not in RISK_RULES:
         raise ValueError(f"risk must be one of {RISK_RULES}")
+    parts = list(parts)
     root = normalize(full_spec["tree"])
     if "tasks" in root:
         raise ValueError("split_check covers one task")
@@ -122,9 +167,10 @@ def split_check(full_spec, agent_of, parts, risk="or_independent", stakes=None, 
         r_k = normalize(spec_k["tree"])
         if "tasks" in r_k:
             raise ValueError("split_check covers one task")
-        proots.append(r_k); psets.append(infosets(r_k)); pw.append(fr(spec_k.get("stake", w)))
+        proots.append(r_k); psets.append(infosets(r_k)); pw.append(fr(spec_k.get("stake", 1)))
         if pw[-1] != w:
-            raise ValueError("every part must use the full problem's stake (J must be in one currency)")
+            raise ValueError("unsupported: every part must state the full problem's stake (one currency for J); "
+                             f"part {len(pw) - 1} has {pw[-1]}, the full problem {w}")
         for I in psets[-1]:
             if I not in ag_k:
                 raise ValueError(f"part agent_of must name the party of {I!r}")
@@ -153,7 +199,33 @@ def split_check(full_spec, agent_of, parts, risk="or_independent", stakes=None, 
     if fails:
         return {"ok": False, "failures": fails, "profiles": 0}
 
-    parties = _parties(root, agent_of, sets)
+    # kernel: the full tree without accounts must be the sequential product of the parts
+    bare = _strip(root)
+    orders = list(permutations(range(len(proots)))) if len(proots) <= 4 else [tuple(range(len(proots)))]
+    match = None
+    for order in orders:
+        comp = compose([proots[k] for k in order])
+        if _strip(comp) == bare:
+            match = comp
+            break
+    if match is None:
+        fail("kernel", "with accounts removed, the full tree is not the parts played one after another "
+             "(chance laws, menus, timing, charges, losses or ruin differ on some path, or a part's choice "
+             "can see another part's history)")
+        if stop_at_first:
+            return {"ok": False, "failures": fails, "profiles": 0}
+    bad_path = _account_paths_differ(root, match) if match is not None else None
+    if bad_path is not None:
+        fail("accounts", f"leaf accounts differ from the sum of the parts' accounts on path {bad_path}")
+        if stop_at_first:
+            return {"ok": False, "failures": fails, "profiles": 0}
+
+    from strategic_design import account_holders
+    parties = sorted(set(_parties(root, agent_of, sets)) | set().union(*[account_holders(rk) for rk in proots]),
+                     key=str)
+    unknown = sorted(set(stakes or {}) - set(parties), key=str)
+    if unknown:
+        raise ValueError(f"stakes name unknown parties {unknown}")
     st = {p: fr((stakes or {}).get(p, w)) for p in parties}
     names = sorted(sets, key=str)
     count = 0
