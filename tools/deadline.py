@@ -9,7 +9,7 @@ what is the chance of ruin by then? Two further answers are exact when their inp
   * long run, for a finite, time-homogeneous update rule: which closed classes the parts can end in, with
     what probability from the start, and, inside each class, the long-run share of rounds spent in each
     outcome (finite Markov chains: Norris 1997, Thm 1.10.2 for the time share inside a closed class, ch. 1 for the class structure and absorption; for every finite kernel, not only potential
-    games). These are time shares: in a periodic class the round-by-round distribution has no limit (the
+    games). These are time shares: in a periodic class the round-by-round distribution need not converge (it does from the class's own stationary start; the
     synchronous agreement game alternates forever between 01 and 10 with shares 1/2, 1/2);
   * no rule given, only a no-regret guarantee: every limit point of the empirical distribution of play lies
     in the coarse correlated (external regret) or correlated (internal regret) equilibrium set (Hannan
@@ -20,10 +20,11 @@ There is no universal answer without an update rule: in Hart & Mas-Colell's (200
 continuous-time model, no uncoupled dynamic meets their Nash-convergence requirements in every game of
 their domain (stated with its scope at theory/strategic-2026-12-07/ITEM_01_transfer.md:99); that is not
 a theorem about all stochastic or history-dependent rules. The table input is obedient_lp.game's format
-(also produced by tools/strategic_design.compile_game): profiles with designer cost J, per-round ruin
+(the format of obedient_lp.game): profiles with designer cost J, per-round ruin
 probability r and private costs K; numbers are read exactly (strings, ints and Fractions).
 Ruin model in by_deadline: in each round, ruin happens with probability r(current profile), independently
-of earlier rounds given the profile played (a hazard). A ruin event shared across rounds is a different
+of earlier rounds AND of the next move given the profile played (a hazard; survivors move by the same kernel
+row as everyone). A ruin event shared across rounds, or one that also selects the next state, is a different
 model and is not covered.
 """
 from __future__ import annotations
@@ -40,6 +41,8 @@ def _norm(game):
     """A copy with exact numbers: J, r and every K_i as Fractions."""
     prof = [{"a": q["a"], "J": fr(q["J"]), "r": fr(q.get("r", 0)), "K": {i: fr(v) for i, v in q["K"].items()}}
             for q in game["profiles"]]
+    if any(not (0 <= q["r"] <= 1) for q in prof):
+        raise ValueError("ruin probabilities must lie in [0, 1]")
     return dict(game, profiles=prof)
 
 
@@ -72,15 +75,24 @@ def has_improvement_cycle(game):
     Monderer & Shapley 1996). If False, every improvement path ends at a pure Nash point."""
     E = improvement_edges(game)
     color = {}
-
-    def dfs(u):
-        color[u] = 1
-        for v in E[u]:
-            if color.get(v) == 1 or (v not in color and dfs(v)):
-                return True
-        color[u] = 2
-        return False
-    return any(u not in color and dfs(u) for u in E)
+    for root in E:                                   # iterative DFS: long acyclic chains must not overflow the stack
+        if root in color:
+            continue
+        color[root] = 1
+        stack = [(root, iter(E[root]))]
+        while stack:
+            u, it = stack[-1]
+            for v in it:
+                if color.get(v) == 1:
+                    return True
+                if v not in color:
+                    color[v] = 1
+                    stack.append((v, iter(E[v])))
+                    break
+            else:
+                color[u] = 2
+                stack.pop()
+    return False
 
 
 def kernel(game, rule):
@@ -180,7 +192,7 @@ def _solve_linear(A, b):
 def long_run(T, start):
     """Closed classes of the finite chain, each with its exact stationary distribution and the
     probability of ending in it from `start`. "stationary" is the long-run share of rounds spent in each
-    state once in the class (it is a limit of the round distribution only if the class is aperiodic)."""
+    state once in the class (it is the limit of the round distribution from every start in the class iff the class is aperiodic)."""
     T = _check_chain(T, start)
     states = list(T)
     reach = {s: {s} for s in states}

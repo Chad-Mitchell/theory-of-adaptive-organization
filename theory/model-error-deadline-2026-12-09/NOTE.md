@@ -1,7 +1,11 @@
 # Wrong numbers, no coordinator, private coins: what the design calculation can still promise
 
-**The plain takeaway.** Three things the design calculation (CORE.md:11, CORE.md:27-31) did not cover now
-have honest answers.
+**The plain takeaway.** Three things the design calculation (CORE.md:11, CORE.md:27-31) left to separate tools now
+have honest, implemented answers. They refine and implement earlier results rather than start from nothing: the shifted-cap
+bracket under slack is INTERFACE-SLACK (`theory/unified-2026-12-05/NOTE.md:71-75`), exact deadline
+evaluation of a stated update rule is stated at `theory/strategic-2026-12-07/ITEM_01_transfer.md:102`, and the
+two-world non-identification example is `theory/strategic-2026-12-07/code/l_witness.py`; what is new here is the
+tools, the clipped and TV forms, the witness, the long-run and equilibrium envelopes, and the private-coin bracket.
 
 1. *If the costs and risks you fed in are off by a known amount*, the best achievable result is pinned
    between two computed numbers, and a plan is returned that keeps the promise in every world consistent
@@ -37,7 +41,7 @@ a bracket that is never looser and is strictly sharper on the tested example ([1
 [1/4, 3/4]); both ends are attained by some table of rows within the intervals. When the errors come from
 one shared perturbed world they need not be attained. No witness is returned.
 
-**PROVED (`tv_radii`; Lean `tv_expectation` for the last step).** If at every chance node the true
+**PROVED (`tv_radii`; Lean `tv_expectation` for the last step).** If the true and modeled trees share the outcome space and every leaf's ruin flag is unchanged (a flag that changes is a separate error, bounded separately), and at every chance node the true
 next-step distribution is within total variation eta of the model, and at most k chance nodes lie on a
 path, the standard product coupling puts every plan's path distributions within rho = 1 - (1 - eta)^k, so
 dr = rho and dJ = b_C + w b_l + B rho for charge and loss errors b_C, b_l and score span B. Lean proves the
@@ -68,11 +72,13 @@ history-dependent rule. So "do uncoordinated agents settle well?" has no answer 
 at a time best reply, everyone at once best reply, or one at a time any improvement), from a stated start:
 - the exact distribution of play in every round up to a deadline H, the expected total team score (all
   rounds, and rounds before ruin), and the chance of no ruin by H, where ruin strikes each round with the
-  played profile's probability, independently of earlier rounds given play (a hazard model; a ruin event
-  shared across rounds is a different model);
+  played profile's probability, independently of earlier rounds and of the next move given the profile
+  played (a hazard model with ruin and the update rule conditionally independent given the profile; a ruin
+  event shared across rounds, or one that also selects the next state, is a different model);
 - the closed classes, the chance of ending in each, and inside each the long-run share of rounds spent in
   each profile (Norris 1997: Thm 1.10.2 for the time share, ch. 1 for the classes and absorption). These are time shares; in a periodic class the round-by-round
-  distribution has no limit;
+  distribution need not converge (from a start that is already the class's stationary distribution it
+  does; aperiodicity gives convergence from every start in the class);
 - whether strict improvement cycles exist (none iff every improvement path ends: Monderer & Shapley 1996);
 - for agents with no regret, the least and greatest expected team score over correlated equilibria (no
   internal regret) and over coarse correlated equilibria (no external regret), each one LP. Every limit
@@ -88,12 +94,17 @@ uniform time shares; a 3x2 game where the no-regret range is [0, 1/2] under corr
 **Correction (SETTLE_MISMATCH.md section 6 and its summary lines).** That note said the finite-strength
 masses on its two-basin landscape "do not depend" on the clocks. They do: at Metropolis strength
 10 log(101/100) every rate is a power of 100/101, and the exact stationary distributions for clocks (1,1)
-and (1,100) differ by total variation 0.066888 (Astra run; recomputed in exact rationals in
-tools/test_deadline.py). At the strengths it checked (5 to 40) the difference is below 1e-15. Which basin
+and (1,100) differ by total variation 0.066888 (rounded; each rate is the clock times a power of 100/101) (Astra run; recomputed in exact rationals in
+tools/test_deadline.py). At the strengths it checked (5 to 40) the difference is below 1e-15 at the reported precision (not exactly zero: at strength 5 the tree enumeration gives about 3e-22). Which basin
 wins in the strong-selection limit does not depend on the clocks; that is unchanged.
 
 **OPEN, labeled.** CORE.md:79-81 ("where they settle, they settle near a Nash point") needs a named
-adjusting rule and the object it settles to. This PR does not edit CORE.md (held).
+adjusting rule and the object it settles to. This PR does not edit CORE.md; pointers follow once the strategic-design, derivation-map and governance PRs have merged.
+
+**Open at an equal-stakes merge (M3).** With two unit stakes, public reads and no coupling fee, the exit has
+several equilibria (equal sharing costs each 3/4, 1.5 in total, against sqrt 2 merged), so whether a member
+leaves depends on which is played; this equilibrium-selection question is OPEN
+(`theory/swarm-2026-11-27/MERGE.md:31-35`; `MERGE-TIE-1` in `process/FAILURES.md`).
 
 ## 3. Private coins (CORE.md:29)
 

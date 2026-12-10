@@ -120,3 +120,16 @@ def test_survival_is_a_hazard_model():
          "profiles": [{"a": {"A": "x"}, "J": 1, "r": F(1, 2), "K": {"A": 0}}]}
     out = dl.by_deadline(g, dl.kernel(g, "async_best"), {("x",): 1}, 2)
     assert out["survival"] == F(1, 4) and out["expected_total_J"] == 2 and out["expected_J_before_ruin"] == F(3, 2)
+
+
+def test_long_acyclic_chain_and_bad_hazard():
+    """A strictly improving chain of 1010 profiles is acyclic and must not overflow the stack; a ruin
+    probability outside [0, 1] is refused."""
+    import pytest
+    n = 1010
+    game = {"players": ["A"], "actions": {"A": [str(i) for i in range(n)]},
+            "profiles": [{"a": {"A": str(i)}, "J": 0, "r": 0, "K": {"A": n - i}} for i in range(n)]}
+    assert dl.has_improvement_cycle(game) is False
+    bad = {"players": ["A"], "actions": {"A": ["0"]}, "profiles": [{"a": {"A": "0"}, "J": 0, "r": 2, "K": {"A": 0}}]}
+    with pytest.raises(ValueError):
+        dl.by_deadline(bad, {("0",): F(1)}, {("0",): F(1)}, 2)

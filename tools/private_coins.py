@@ -11,7 +11,7 @@ actions, used afresh and independently at every visit; no common draw. A path's 
 product times the sigma_I(a) of the actions on it, so c, d and r are polynomials in sigma.
 
 What is PROVED here (and checked in tools/test_private_coins.py):
-  * If no label repeats on a path, the scores are affine in each sigma_I, a coin profile is an average of
+  * If no label repeats on a path (the ordering below needs that condition), the scores are affine in each sigma_I, a coin profile is an average of
     deterministic plans, and V_public <= V_private <= V_deterministic. With no binding cap (or cap zero)
     the private value equals the deterministic one.
   * With one cap the private optimum can be irrational and strictly between: two switches that must both
@@ -107,6 +107,8 @@ def lottery_min(pts, eps):
 
 
 def solve_private(spec, tol=F(1, 1000), max_nodes=20000):
+    if spec.get("objective", "expected") != "expected":
+        raise ValueError("solve_private covers the expected-value objective only")
     root = normalize(spec["tree"]); w = fr(spec.get("stake", 1)); eps = fr(spec.get("cap", 1))
     sets = infosets(root); mult = copies(root)
     labels = sorted(mult, key=str)
@@ -192,10 +194,16 @@ def solve_private(spec, tol=F(1, 1000), max_nodes=20000):
             if clb is not None and (best_ub[0] is None or clb < best_ub[0]):
                 live[cnt] = (clb, child); heapq.heappush(heap, (clb, cnt)); fifo.append(cnt); cnt += 1
     if not live and best_ub[0] is None:
-        return {"infeasible": True, "lower": None, "upper": None, "witness": None, "nodes": nodes, "converged": True}
+        return {"infeasible": True, "status": "infeasible", "lower": None, "upper": None, "witness": None,
+                "nodes": nodes, "converged": True}
     lower = min([v[0] for v in live.values()], default=best_ub[0])
     if best_ub[0] is not None and lower > best_ub[0]:
         lower = best_ub[0]
     conv = best_ub[0] is not None and best_ub[0] - lower <= tol
+    # status: "infeasible" is certified (above); "witnessed" means a feasible setting was found (upper and
+    # witness are valid); "unknown" means the search found none and did not exclude feasibility: a cap met
+    # only on an isolated point (one coin flipped twice, ruin 1/3, 0, 2/3 for 0, 1, 2 heads, cap 2/9: only
+    # p = 1/3) can escape a search that samples dyadic settings, so no ceiling is not infeasibility.
+    status = "witnessed" if best_ub[0] is not None else "unknown"
     return {"lower": lower, "upper": best_ub[0], "witness": best_ub[1], "nodes": nodes, "converged": conv,
-            "infeasible": False}
+            "infeasible": False, "status": status}

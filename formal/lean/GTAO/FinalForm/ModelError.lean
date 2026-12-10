@@ -1,6 +1,6 @@
 /-
 Copyright (c) 2026 Chad Mitchell. Public domain (CC0).
-Model error: the true capped optimum lies between the model solved at a loosened cap
+Model error: the true capped optimum lies between the model optimum at a loosened cap
 (minus the cost error) and a model witness safe at a tightened cap (plus the cost error).
 The errors must hold for every legal plan, not only the plan that was run.
 -/
