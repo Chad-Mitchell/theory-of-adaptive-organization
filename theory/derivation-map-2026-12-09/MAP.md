@@ -250,9 +250,9 @@ Per-part rows hold the whole's signal, schedule and enforcement fixed. That is `
 
 ## Simulations and selection results: what each adds to the core
 
-The core says what the best design is (\(V_\epsilon\), `CORE.md:9-13`). It says nothing about whether a copying, learning or settling process finds it. The rows below are the simulation and process results that `CORE.md:164-167` and `theory/unified-2026-12-05/COMPANION.md:123` name, with the design cases among them separated from the process tests. This is not a full inventory of the repository's simulations (others, such as POOLSIM, SENSING and the locked `ONSET_ACROSS_ALPHA` in-model pass, are in the ledger). Each process result adds assumptions; BIO1 is a literature comparison rather than a process. Each row carries its recorded verdict.
+The core says what the best design is (\(V_\epsilon\), `CORE.md:9-13`). It says nothing about whether a copying, learning or settling process finds it. The rows below are the simulation and process results that `CORE.md:164-167` and `theory/unified-2026-12-05/COMPANION.md:123` name, with the design cases among them separated from the process tests. This is not a full inventory of the repository's simulations (others, such as POOLSIM, SENSING and the locked `ONSET_ACROSS_ALPHA` in-model pass, are in the ledger). Each process result adds assumptions; BIO1 is a literature comparison rather than a process. Each row carries its recorded outcome.
 
-| result | where | design case, or what it adds to the core | recorded verdict |
+| result | where | design case, or what it adds to the core | recorded outcome |
 |---|---|---|---|
 | SIM-1 P1-P3 | `theory/sim1_2026-11-21/RESULTS.md:3-5,76-80` | **a case of the core**: exact discrete minimization at a fixed layer count under a slack ruin cap; no population copies anything (the results file calls them implementation checks of theorems, not stochastic evidence) | PASS 3/3, in-model |
 | SIM-1 P4 | same | a weak-mutation Moran search at high selection strength must find the optimum: a copying process, so it adds the process | PASS 3/3, in-model, numerical |
