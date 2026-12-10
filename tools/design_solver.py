@@ -93,15 +93,19 @@ def normalize(node, top=True):
         return {"decide": node["decide"], "actions": {a: normalize(c, False) for a, c in node["actions"].items()}}
     if "leaf" in node:
         lf = node["leaf"]
-        out = {"charge": fr(lf.get("charge", 0)), "loss": fr(lf.get("loss", 0)), "ruin": int(lf.get("ruin", 0))}
-        if out["ruin"] not in (0, 1):
+        raw = lf.get("ruin", 0)
+        if isinstance(raw, str) or raw not in (0, 1):     # checked before conversion: 0.9 is refused, not read as 0
             raise ValueError("ruin is a 0/1 flag")
+        out = {"charge": fr(lf.get("charge", 0)), "loss": fr(lf.get("loss", 0)), "ruin": int(raw)}
         if "accounts" in lf:
             out["accounts"] = {k: (fr(a), fr(b)) for k, (a, b) in lf["accounts"].items()}
         return {"leaf": out}
     if "tasks" in node:
         if not top:
             raise ValueError("a task family node must be the root")
+        names = [n for n, _ in node["tasks"]]
+        if len(set(names)) != len(names):
+            raise ValueError("task names must be distinct (caps and certificates are keyed by name)")
         return {"tasks": [[n, normalize(c, False)] for n, c in node["tasks"]]}
     raise ValueError(f"unknown node {list(node)}")
 
@@ -402,6 +406,11 @@ def solve(spec):
     objective = spec.get("objective", "expected")
     if w < 0:
         raise ValueError("the stake must be nonnegative (dominance pruning and Theorem D assume it)")
+    if objective not in ("expected", "worst_cost", "worst_regret"):
+        raise ValueError(f"unknown objective {objective!r}")
+    if objective != "expected" and "tasks" not in root:
+        raise ValueError(f"objective {objective!r} needs a task-family root ({{'tasks': [...]}}); "
+                         "for one known task use 'expected'")
     names = [n for n, _ in root["tasks"]] if "tasks" in root else ["task"]
     T = len(names)
     caps = spec.get("cap", 1)
