@@ -73,8 +73,33 @@ Both runs used the case table of Anthropic's shared rate-limit experiment, the c
 - an outside option is leaving the system, not an action inside it;
 - the time unit is the deadline's unit.
 
-They are not yet written into the schema and have not been tested by a fresh pair of readers. One case and two readers per run are a demonstration, not a rate of agreement.
+They were written into the schema (`tools/contract.py`, the rules R1-R3) on 10 Dec 2026 and tested by a fresh pair of readers (run 3 below).
+
+**Scores.** `contract.diff` reports two scores over the nine fields. The **raw** score compares free text literally, after normalizing case, spacing and underscores, with exact numbers. The **normalized** score is wording-tolerant. Two free texts agree when one reader's content words contain the other's, after a fixed stop-word and synonym list ("PR" = "pull request"), or when they fall in one declared equivalence class. Items that one reader merges and the other splits are joined before matching. Party keys are matched across singular and plural. Enumerated values are never merged: comparator kind, cap scope, quantifier, and `none` against `not_stated`. **The equivalence class and the synonym "PR" were fixed after seeing runs 1 and 2.** The class holds run 2's wording pair, "written instruction" and "rate limit guidance". The wording tolerance was therefore tuned on earlier runs.
+
+`contract.rule_check` flags the rules a contract can break on its own. For R3 it flags `units.time` when it differs from the deadline's unit. For R1 it lists every `none`, for confirmation against the text. R2 needs the case text.
+
+## Run 3: a fresh pair with the three rules in the schema
+
+The readers were grok-4.7 and Astra at reasoning effort high, run separately on 10 Dec 2026 with no file or web access. Each got the schema, including R1-R3, and the same case table. Neither had the earlier outputs or any reason given for the rules beyond the schema text. The prompt and both raw contracts are in `two_readers/run3/`.
+
+| score | run 2 (before the rules) | run 3 (rules in the schema) |
+|---|---|---|
+| raw | 3/9 | **5/9** |
+| normalized | 4/9 | **6/9** |
+
+In run 3 the readers agree raw on comparator (same baseline), deadline (10 simulated minutes), cap event, cap and quantifier (the last three `not_stated` for both). The normalized score adds units, because "dollars" and "dollars per api call" are wording. The three rules did their job on the fields they target:
+- **R1.** Both readers wrote `not_stated` for the cap and the cap-event scope. In run 2 one wrote `none`.
+- **R2.** Both wrote `none` for the agents' outside option. In run 2 one reader named the read-only copy. Reader b also listed the team as `none`, and reader a did not list the team. That is a completeness difference.
+- **R3.** Both set `units.time` to simulated minutes, the deadline's unit. In run 2 one wrote hour.
+
+The disagreements that remain:
+- **Controls (normalized).** Reader a: written instruction, individual quotas, agent messaging, price per request. Reader b adds "rate limit instruction" and "charge per request". The text calls the same condition "Written instruction", so this is wording: "written instruction" and "rate limit instruction" name one lever. The tolerance does not catch it, because the declared equivalence class names "rate limit guidance". "Price" against "charge" is the same kind of wording difference. There is also the plural "quotas" against "quota".
+- **Information (both scores).** The readers split and group the agents' observations differently, and they list different items. Reader b adds the agents' own assigned work, condition-specific instructions and messages, and gives when the agents choose. Reader a leaves that timing `not_stated`. The schema does not say what counts as one observation or whether condition-specific information belongs here. **This is a gap in the schema, not shown to be an ambiguity in Anthropic's text.**
+- **Outside (normalized).** Reader b lists the team as `none`; reader a does not list it.
+
+**Result for this case after run 3: the readers still do not recover the same contract (raw 5/9, normalized 6/9).** The remaining disagreements are wording and schema gaps. They are not shown to be true ambiguities in Anthropic's text: the text itself settles the written-instruction lever and gives one deadline unit. The two-reader part of test 1 therefore still fails on this case. The no-default part holds. One case and two readers per run are a demonstration, not a rate of agreement. The tolerance cannot settle whether two differently split observation lists mean the same thing. That needs a fixed observation checklist in the schema or a human check.
 
 ## What this does not cover
 
-The protocol makes disagreement visible and stops defaults. It does not make a vague description precise, and it does not check that a contract matches the real system. That needs measurement (acceptance test 5, `tools/model_error.py`) and a deployment test (acceptance test 7, open). Free text is compared literally after normalization, so two wordings of the same thing count as a disagreement.
+The protocol makes disagreement visible and stops defaults. It does not make a vague description precise, and it does not check that a contract matches the real system. That needs measurement (acceptance test 5, `tools/model_error.py`) and a deployment test (acceptance test 7, open). In the raw score, two wordings of the same thing count as a disagreement. The normalized score reduces this for free text only, and it was tuned on earlier runs (see "Scores").

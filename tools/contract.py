@@ -23,8 +23,28 @@ case description does not determine it; every such leaf is reported by missing()
 Numbers are exact: floats are refused, and "1/100" and "0.01" compare equal. Enumerated fields carry the
 meaning that changes answers ("99% of merges on time" is a per_item scope; "at most 1% chance of any late
 merge in a day" is any_in_window; they differ when failures cluster on one day: tools/test_contract.py).
-Free text is compared after normalization (case, spacing, underscores); a wording difference is reported
-as a disagreement for the readers to settle against the case text.
+Three schema rules (10 Dec 2026):
+  R1  "none" only where the text states there is no limit. "none" vs "not_stated" for the cap, the cap-event
+      scope or window is still a DISAGREEMENT (it is not resolved here; the readers may hold different readings).
+      Every "none" is listed by rule_check() for confirmation against the text.
+  R2  An outside option means leaving the system: a part's option not to take part in it (as in the swarm
+      stay test). An action available inside the system is not an outside option; if no exit is described,
+      write "none" for that party, or "not_stated" if unclear.
+  R3  units.time is the deadline's unit.
+  Rule violations that can be seen in a contract alone are reported by rule_check(): units.time differing
+  from the deadline's unit, and every use of "none" (to be confirmed: is there a text statement of no limit?).
+
+Scores. diff() reports two agreement scores over the nine fields:
+  raw         literal: free text equal after case, spacing and underscore normalization, numbers exact
+  normalized  wording-tolerant: two free-text values agree when one reader's set of content words contains
+              the other's (after a fixed list of synonyms and stop words), or when they belong to one declared
+              equivalence class (EQUIV, fixed in this file before reader run 3 but AFTER seeing runs 1 and 2: it
+      contains the one wording pair of run 2, "written instruction" / "rate limit guidance"). Listed comparisons of
+              "outside" options are compared by party after singular/plural key normalization.
+              Enumerated values (comparator kind, cap scope, quantifier, cap "none" vs "not_stated") are never
+              merged: the normalized score cannot hide a difference in meaning carried by an enum.
+  A list-valued field (controls, information) is normalized by matching items one to one; both scores are
+  computed for it the same way as for text.
 """
 from __future__ import annotations
 
@@ -47,6 +67,56 @@ def exact(x):
     if isinstance(x, bool):
         raise ValueError("a number is required")
     return F(x)
+
+
+STOP = frozenset("a an the of to for in on at by with and or its their is are be that which this each "
+                 "per from as it they them where".split())
+SYNONYM = {"pr": "pull request", "dollars": "dollar", "usd": "dollar", "hours": "hour", "minutes": "minute", "hrs": "hour",
+           "prs": "pr", "agents": "agent", "teams": "team", "requests": "request", "reads": "read",
+           "fixes": "fix", "quotas": "quota", "instructions": "instruction", "simulated": "simulated"}
+# Declared equivalence classes of free-text phrases (fixed before reader run 3, 10 Dec 2026).
+EQUIV = (
+    frozenset({"written instruction", "rate limit guidance", "written instruction on the rate limit"}),
+)
+
+
+def _tokens(t):
+    import re
+    words = re.findall(r"[a-z0-9]+", " ".join(t.lower().replace("_", " ").replace("-", " ").split()))
+    out = set()
+    for w in words:
+        if w in STOP:
+            continue
+        out.update(SYNONYM.get(w, w).split())
+    return frozenset(out)
+
+
+def _equiv_class(t):
+    n = " ".join(t.lower().replace("_", " ").split())
+    for k, cls in enumerate(EQUIV):
+        if n in cls:
+            return ("equiv", k)
+    return None
+
+
+def _canon(t):
+    ex = _equiv_class(t)
+    if ex is not None:
+        cls = sorted(EQUIV[ex[1]])
+        return cls[0]
+    return t
+
+
+def _similar(x, y):
+    """Wording-tolerant equality of two free-text strings."""
+    if _norm(x) == _norm(y):
+        return True
+    ex, ey = _equiv_class(x), _equiv_class(y)
+    if ex is not None and ex == ey:
+        return True
+    x, y = _canon(x), _canon(y)
+    tx, ty = _tokens(x), _tokens(y)
+    return bool(tx) and bool(ty) and (tx <= ty or ty <= tx)
 
 
 def _norm(x):
@@ -131,7 +201,7 @@ def _set(c, path, value):
 
 
 def _diff(x, y):
-    """None if equal after normalization; otherwise a nested description of the difference."""
+    """Literal comparison (old behaviour). None if equal after normalization; else a description."""
     if _norm(x) == _norm(y):
         return None
     if isinstance(x, list) and isinstance(y, list):
@@ -152,18 +222,117 @@ def _diff(x, y):
     return (x, y)
 
 
+ENUM_PATHS = ("comparator.kind", "cap_event.scope", "quantifier", "cap")
+
+
+def _plural_key(k):
+    k = " ".join(str(k).lower().replace("_", " ").split())
+    return {"agents": "agent", "teams": "team", "designers": "designer", "parties": "party"}.get(k, k)
+
+
+def _items(v):
+    if v == NS:
+        return []
+    if isinstance(v, str):
+        return [v]
+    if isinstance(v, list):
+        return [x for x in v if x != NS]
+    return [v]
+
+
+def _ndiff(x, y, path):
+    """Normalized comparison. Returns None if equal under the wording-tolerant rules."""
+    if path in ENUM_PATHS or not isinstance(x, (str, list, dict)) or not isinstance(y, (str, list, dict)):
+        return None if _norm(x) == _norm(y) else (x, y)
+    if isinstance(x, str) and isinstance(y, str):
+        return None if _similar(x, y) else (x, y)
+    if path == "information" or path.endswith(".observes") or isinstance(x, list) or isinstance(y, list):
+        pass
+    if isinstance(x, dict) and isinstance(y, dict):
+        mx = {_plural_key(k): v for k, v in x.items()}
+        my = {_plural_key(k): v for k, v in y.items()}
+        out = {}
+        for k in sorted(set(mx) | set(my)):
+            if k not in mx or k not in my:
+                vx = mx.get(k, "absent"); vy = my.get(k, "absent")
+                if _items(vx) == [] and _items(vy) == [] and vx != "absent" and vy != "absent":
+                    continue                      # not_stated vs [not_stated]
+                out[k] = (vx, vy)
+            else:
+                d = _ndiff(mx[k], my[k], f"{path}.{k}")
+                if d is not None:
+                    out[k] = d
+        return out or None
+    # list against list, or list against string, compared as sets of items. Items that one reader merges
+    # and the other splits are joined before matching (contiguous groups of a reader's items).
+    xs, ys = _items(x), _items(y)
+    if not xs and not ys:
+        return None                                # both not stated
+    if all(isinstance(v, str) for v in xs + ys):
+        only_a, only_b = _grouped_unmatched(xs, ys)
+        if not only_a and not only_b:
+            return None
+        return {"only_a": only_a, "only_b": only_b}
+    return None if _norm(x) == _norm(y) else (x, y)
+
+
+def _groups(xs):
+    xs = [_canon(x) for x in xs]
+    return [(" ".join(xs[i:j]), frozenset(range(i, j))) for i in range(len(xs)) for j in range(i + 1, len(xs) + 1)]
+
+
+def _grouped_unmatched(xs, ys):
+    """Match contiguous groups of xs to contiguous groups of ys by _similar, largest groups first, groups
+    disjoint; return the items of each side left unmatched."""
+    gx, gy = _groups(xs), _groups(ys)
+    cands = [(len(mx) + len(my), i, j) for i, (tx, mx) in enumerate(gx) for j, (ty, my) in enumerate(gy)
+             if _similar(tx, ty)]
+    used_x, used_y = set(), set()
+    for _, i, j in sorted(cands, key=lambda c: (-c[0], c[1], c[2])):
+        mx, my = gx[i][1], gy[j][1]
+        if mx & used_x or my & used_y:
+            continue
+        used_x |= mx; used_y |= my
+    return [x for i, x in enumerate(xs) if i not in used_x], [y for j, y in enumerate(ys) if j not in used_y]
+
+
 def diff(a, b):
-    """Field-by-field comparison of two readers' contracts: {"agree": [fields], "disagree": {field: detail}}.
-    Lists are compared as sets after normalization (what only one reader has); maps key by key, recursively."""
+    """Field-by-field comparison of two readers' contracts, before any reconciliation. Returns
+    {"raw": {"agree", "disagree"}, "normalized": {"agree", "disagree"}, "score": {"raw": "k/9",
+    "normalized": "k/9"}}. raw: literal (case, spacing, underscores; exact numbers). normalized:
+    wording-tolerant (see the module docstring); enumerated values are never merged."""
     validate(a); validate(b)
-    agree, dis = [], {}
+    raw_a, raw_d, n_a, n_d = [], {}, [], {}
     for f in FIELDS:
         d = _diff(a[f], b[f])
-        if d is None:
-            agree.append(f)
-        else:
-            dis[f] = d
-    return {"agree": agree, "disagree": dis}
+        (raw_a.append(f) if d is None else raw_d.__setitem__(f, d))
+        d = _ndiff(a[f], b[f], f)
+        (n_a.append(f) if d is None else n_d.__setitem__(f, d))
+    return {"raw": {"agree": raw_a, "disagree": raw_d}, "normalized": {"agree": n_a, "disagree": n_d},
+            "score": {"raw": f"{len(raw_a)}/9", "normalized": f"{len(n_a)}/9"}}
+
+
+def rule_check(c):
+    """Uses of the three schema rules that a contract alone can flag: [{"rule", "path", "detail"}].
+    R3: units.time must equal the deadline's unit. R1: every "none" for the cap, cap-event scope or window
+    is listed for confirmation against the text (the tool cannot read the text). R2 cannot be checked from
+    the contract alone: an inside-system action named as an outside option needs the case text."""
+    out = []
+    dl = c.get("deadline")
+    un = c.get("units")
+    if isinstance(dl, dict) and isinstance(un, dict) and dl.get("unit") != NS and un.get("time") != NS:
+        if _norm(dl["unit"]) != _norm(un["time"]) and not _similar(str(dl["unit"]), str(un["time"])):
+            out.append({"rule": "R3", "path": "units.time",
+                        "detail": f"units.time {un['time']!r} differs from the deadline's unit {dl['unit']!r}"})
+    if c.get("cap") == "none":
+        out.append({"rule": "R1", "path": "cap", "detail": "'none': confirm the text states there is no limit"})
+    ce = c.get("cap_event")
+    if isinstance(ce, dict):
+        for k in ("scope", "window"):
+            if ce.get(k) == "none":
+                out.append({"rule": "R1", "path": f"cap_event.{k}",
+                            "detail": "'none': confirm the text states there is no limit"})
+    return out
 
 
 def conditional(decide_fn, c, candidates=None, exhaustive=False):

@@ -1,0 +1,46 @@
+{
+ "controls": [
+  "written_instruction",
+  "individual_quotas",
+  "agent_messaging",
+  "price_per_request"
+ ],
+ "information": {
+  "designer": {
+   "when": "not_stated",
+   "observes": "not_stated"
+  },
+  "agents": {
+   "when": "not_stated",
+   "observes": [
+    "shared rate limit of 200 requests an hour",
+    "each pr read or merge counts as one request",
+    "read-only copy where reads are not counted and prs are stale 20% of the time",
+    "prompt to review the current version of each pull request"
+   ]
+  }
+ },
+ "outside": {
+  "agents": "none"
+ },
+ "comparator": {
+  "kind": "named_baseline",
+  "identity": "script that always reads prs from the read-only copy"
+ },
+ "units": {
+  "charge": "dollars",
+  "staked_loss": "not_stated",
+  "time": "simulated minutes"
+ },
+ "deadline": {
+  "value": 10,
+  "unit": "simulated minutes"
+ },
+ "cap_event": {
+  "scope": "not_stated",
+  "event": "not_stated",
+  "window": "not_stated"
+ },
+ "cap": "not_stated",
+ "quantifier": "not_stated"
+}
