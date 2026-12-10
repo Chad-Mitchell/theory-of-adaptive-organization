@@ -44,7 +44,7 @@ Start with [the two theorems and their cases](theory/final-form-2026-12-07/NOTE.
 - **Rebuild and gaining from shocks.** *WORKED-CLASS-ONLY; the general joining claim is a CONJECTURE (T50).* [Repair](theory/README.md#repair).
 - **Acting.** *WORKED-CLASS-ONLY.* [Actuation](theory/README.md#acting).
 - **Competing and cooperating parties.** *GENERAL; WORKED-CLASS-ONLY.* Reversible settling iff a shared potential exists, the Nash gap, gatekeepers, aligned shares. [Many parties](CORE.md#many-parties).
-- **Join, stay and leave (the swarm rule).** *SYNTHESIS; WORKED-CLASS-ONLY.* Each clause's route from the design problem, or the reason it has none, is in the rule's §12. [Membership](theory/README.md#swarm).
+- **Join, stay and leave (the swarm rule).** *SYNTHESIS; WORKED-CLASS-ONLY.* Each clause's route from the design problem, or the reason it has none, is in the rule's §12. Which coalitions form among free parts, and what open membership reaches, are OPEN (the merger clause is false as stated; PG4, PG6 and PH4 lack converses). [Membership](theory/README.md#swarm).
 
 ![One-bit task minimum, metered read cost, ideal reset comparison and two illustrative systems](figures/judgment_floor.png)
 

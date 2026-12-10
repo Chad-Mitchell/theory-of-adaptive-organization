@@ -30,12 +30,12 @@ A row with two classes (for example "A / C-ext") holds two claims in one sentenc
 | class | rows | of which |
 |---|---|---|
 | A | 71 | A 71 |
-| B | 49 | B-eq 13, B-ing 33, B-obd 3 |
+| B | 61 | B-eq 23, B-ing 35, B-obd 3 |
 | C | 17 | C-ext 14, C-inc 0, C-ref 3, C-stale 0 |
-| D | 27 | D 27 |
-| total | 164 | |
+| D | 29 | D 29 |
+| total | 178 | |
 
-Rows with a second class: A 12, B-eq 8, B-ing 7, B-obd 7, C-ext 9, C-ref 4, D 6.
+Rows with a second class: A 12, B-eq 8, B-ing 7, B-obd 7, C-ext 9, C-ref 4, D 9.
 
 No row is C-inc as the repository now reads. Fourteen rows were C-inc as merged and are corrected in phase 2: S05, S06, S07 and P03 (one error, two pages), K37 and S21 (merging at a tie, one error), P26d, P26e, S20 and P20, and, found by the phase 2 review, S08, S14, S26 and P21. No row is pending: the phase 1 B-pend rows are B-obd, C-ext (merger stability, a core test outside the per-part program) or, for coalition-proof enforcement, OPEN.
 
@@ -269,6 +269,27 @@ The core says what the best design is (\(V_\epsilon\), `CORE.md:9-13`). It says 
 Apart from SIM-1 P1-P3, these rows sit in classes C-ext or D above (K58 for `CORE.md:164-167`); this table names, for each, the assumption that the class label stands for.
 
 ## Fix list
+
+### Claims removed from CORE (phase 3, 10 December 2026)
+
+The map above reads only what `CORE.md` and `README.md` still say. Two cuts removed claims from `CORE.md` without a derivation pass: the one-page cut `2cc8d7ea` (21 November 2026), which took out the sentence that a member belongs to every shared layer and that layers form and dissolve, and the one-story rewrite `2ae277ca` (7 December 2026), which took out the freeze, hold or look up line, the layer-count line, and the area-and-flow wording of T41 and T62. Their mathematics was not deleted: it stays in `THEORY.md`, `theory/axioms/THEOREMS.md`, `theory/FLUID_LAYERS_2026-11-21.md` and the notes the lines cite. This pass classifies each removed claim against the same classes. Where `CORE.md` now restates one, the row names the line. Rows marked "not reopened" were classified from the removed text and its cited source, not re-proved. The two new checks are in `checks/ct11_mode_checks.py` (output `checks/ct11_mode_checks.out`).
+
+| id | claim (short) | class | mapping or reason | sources (proof read) | fix |
+|---|---|---|---|---|---|
+| K63 | Freeze, hold or look up (CT11): the best retained plan refreshes every \(\min\{H,\sqrt{2c/(Wq)}\}\) and is kept iff its cost is at most \(\mu u\); freeze edge \(q_f=2c/(WH^2)\); lookup edge \(q_c=(\mu u-h)^2/(2cW)\); a refresh band exists iff \(\mu uH>2c+hH\) (was `CORE.md` before `2ae277ca`; now `CORE.md:53`) | B-eq | \(V_\epsilon\) for one item over the menu {refresh every \(T\le H\), look up}: U between the best of each. Conditions: squared error at stake \(W\), drift \(q\) at \(\alpha=2\), read price \(c\), upkeep \(h\), lookup price \(u\) per use with \(\mu u>h\). It is the old per-item cost, not re-derived from another charge. Check: 3,000 seeded draws, the retained-plan rule had 0 mismatches against a brute-force scan over \(T\); the one-line shorthand "look up iff \(q>q_c\)" had 560 mismatches (`checks/ct11_mode_checks.out`). | `THEORY.md:321-330`; `theory/axioms/THEOREMS.md` Theorem 8 | corrected in `COMPANION.md:74`, ledger CT11 and `process/THEORY_ERRATA.md` §4 |
+| K64 | A store shared by \(N\) users multiplies \(q_c/q_f\) by \(N^2\) at \(h=0\) (CT11 item 4) | B-eq | The same comparison with stakes \(NW\) and lookups \(N\mu u\). Check: ratios 4.0 and 25.0 at \(N=2,5\). | `THEOREMS.md` Theorem 8 item 4; `checks/ct11_mode_checks.out` | none |
+| K65 | Cheap lookup removes levels that only hold facts (`THEORY.md:115`) | B-eq / D | The holding half follows from K63 and K64. Whether levels that enforce shrink as fast is OPEN (N52, `THEORY.md:173`). | `THEORY.md:115,173` | none |
+| K66 | The best layer count is at most the McMillan degree of the optimal predictor; one layer per separated real time scale; with sensing fixed it never falls as the stake rises against upkeep (CT20, CT21; was `CORE.md` before `2ae277ca`; now `CORE.md:63`) | B-eq | \(V_\epsilon\) over menus of \(K\) first-order trackers with charge \(hK\) and squared error \(wE_K\). Conditions: linear-Gaussian world, sensing fixed, ruin slack. | `THEORY.md:77-83` (Master Theorem (ii)-(iii)); `theory/LAYER_CONVEXITY.md:5-17` | none |
+| K67 | With read rates chosen, reads can substitute for layers and the count can fall | B-eq | The same menu with the read rate as a second choice; a counterexample is the proof. | `THEORY.md:80` | none |
+| K68 | Per-mode heat count on a geometric ladder: the hard count \(\lfloor\log_\rho(wv/(kTa))\rfloor+1\) counts a mode exactly at threshold, which is blind; the modes that strictly beat blind number \(\min(n,\max(0,\lceil\log_\rho(wv/(kTa))\rceil))\) (IP12) | B-eq | The thermal instance (K04), where the frontier separates mode by mode. Conditions: independent equilibrium OU modes, each scored on its own, heat the only differing charge. Check: rates (1,10,100), unit variance, \(kT=1\), \(w=10\): one mode beats blind, the hard count gives two. | `theory/INFO_PHYSICS_GENERAL.md:155-174`; `checks/ct11_mode_checks.out` | convention stated in `COMPANION.md:70`, `GENERAL_FORM_PHYSICS_2026-11-22.md:92-98` and ledger IP12 |
+| K69 | A shared-clock cost gives equally spaced log clocks for a log-uniform spread of desired intervals (T7b); the old log-span level count was withdrawn (T7(iii)) | B-eq / D | \(V_\epsilon\) over shared-clock menus; the "fractal" reading (a self-similar input needs a stack) is not a result: scale-free inputs and costs give scale-free output, a statement of conditions. | `theory/THEOREMS.md:175-204` | none |
+| K70 | A bound on deliverable rate per area limits fresh flow; a frozen volume stock evades the rate cap (T41, T62; was `CORE.md` before `2ae277ca`) | B-ing | A constraint on the feasible menu and on \(c_u\); not an optimum. Not reopened. | `theory/HOLOGRAPHIC_2026-11-22.md:13-25`; `theory/AREA_LAW_PROBE_2026-11-23.md:101-123` | none |
+| K71 | A statistic loses nothing for every terminal decision task iff it preserves the target posterior (was `CORE.md` before `2ae277ca`; the shared-statistic \(1/s\) heat is K20) | B-ing | An identity on \(d_u\) for terminal decisions. Not reopened. | `theory/HOLOGRAPHIC_MEMORY_2026-11-22.md:52-78` | none |
+| K72 | A universal dimension rule fails in the Sierpiński examples (T54; still in `CORE.md` §9) | D | Counterexample and scope statement, self-check. | `theory/FRACTAL_WORLD_2026-11-22.md:116-135` | none |
+| K73 | A member belongs to every shared layer whose test it passes, one per shared driver (removed by `2cc8d7ea`; restated at `CORE.md:69`) | B-eq | With independent drivers and additive costs the whole's \(V_\epsilon\) separates over drivers, so each membership is decided alone. Conditions: independent drivers, additive charges, uncoupled membership choices. Coupled drivers or shared link costs: OPEN. | `theory/FLUID_LAYERS_2026-11-21.md:5`; `THEORY.md:354` | applied at `FLUID_LAYERS_2026-11-21.md:5` (the stale claim that `CORE.md` states it is replaced by the scoped statement) |
+| K74 | Layers form and dissolve as the best grouping moves past the redesign band; lifetime \(\sqrt{6k/(w\sigma^2)}\) (CL19; removed by `2cc8d7ea`) | B-eq / D | The whole's \(V_\epsilon\) over re-form times (swarm rule §12, clause 6). Conditions: observed Brownian grouping gap, quadratic running loss, lump re-form fee \(k\). Reading it as fission-fusion is an ANALOGY. | `FLUID_LAYERS_2026-11-21.md:7-13`; `SWARM_RULE.md:190-209` | none |
+| K75 | Fast scales go local and slow ones shared (a shared layer's worth falls as \(e^{-2\ell/\tau}\); CT28, CT34; removed by `2cc8d7ea`) | B-eq | Conditional on asymmetric latency and on the refresh technology; a shared-link fee, an indivisible read or a delay can reverse it. Not reopened. | `theory/LAYER_LIFETIME_2026-11-21.md:10-25` | none |
+| K76 | A stored fact must itself be an agent (the designer's recollection; flagged OPEN as gap G5 on 19 November) | D | Not derived and never stated as a result. Test: compare the best passive implementation with the best menu in which the item may start queries or updates, at one cap. The watcher result (T2a) compares two checkers only; the record-reveals-writers test (N63) did not find that a record reveals its writers (first version withdrawn; redo D2: a record reports its world). Now an OPEN bullet at `CORE.md:191`. | `records/reviews/master-equation_2026-11-19/GAPS.md:18`; `theory/HT_INDEX.md:122-139` | stated as OPEN in `CORE.md` §9 |
 
 ### Applied in phase 2 (this pull request)
 
