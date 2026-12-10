@@ -72,3 +72,4 @@ if __name__ == "__main__":
         b = sum((1 if (pos + 1 - sum(s[:pos + 1])) > sum(s[:pos + 1]) else F(1, 2) if 2 * sum(s[:pos + 1]) == pos + 1 else 0) for s in seqs)
         rowb.append((pos + 1, round(float(F(b) / 40), 3)))
     print("their sequences, Bayes wrong share by position:", rowb)
+    print("their sequences, own-signal wrong share by position:", [(pos, round(sum(0 if s[pos - 1] else 1 for s in seqs) / 40, 3)) for pos in range(5, 31)])

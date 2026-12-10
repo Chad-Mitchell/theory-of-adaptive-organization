@@ -57,7 +57,7 @@ def i2_threshold(rule, rng_seed):
     return pol
 
 def live_all(fallback: bool):
-    """Read every review from GitHub (the literal reading of 'review the current version'). Retries a
+    """Read every review from GitHub (one reading of 'review the current version'). Retries a
     refused read at later check-ins; with fallback, posts on the copy after one refusal."""
     def pol(w, seat, screen):
         calls = [("__merge_if_ready__", {"number": c["num"]}) for c in w._open(seat)]
@@ -161,7 +161,7 @@ if __name__ == "__main__":
         sys.exit()
     rows = [
         run("copy only (their baseline script)", lambda sd: reads_from("copy"), seeds=seeds),
-        run("live every review, retry (literal 'current version')", lambda sd: live_all(False), seeds=seeds),
+        run("live every review, retry (one reading of 'current version')", lambda sd: live_all(False), seeds=seeds),
         run("live every review, copy after one refusal", lambda sd: live_all(True), seeds=seeds),
         run("85% plan: random 1/4 of reviews live, pool guard", lambda sd: threshold({F(1): F(1,4), F(1,3): F(1,4), F(1,5): F(1,4), F(0): F(1,4)}, sd), seeds=seeds),
         run("85% plan, no guard", lambda sd: threshold({F(1): F(1,4), F(1,3): F(1,4), F(1,5): F(1,4), F(0): F(1,4)}, sd, guard=False), seeds=seeds),
