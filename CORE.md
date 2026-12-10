@@ -162,7 +162,7 @@ Faithful copying without mutation or frequency dependence ranks present types by
 The four conditions can fail separately. The [selection evidence and derivation](theory/unified-2026-12-05/COMPANION.md#selection-and-simulation-evidence) distinguish properties of a fixed-fitness copying process from observations of an actual system.
 
 1. **Strong selection.** T27 passed its high-strength prediction, missed its low-strength one, and failed overall (SIMULATION).
-2. **A reachable minimum.** Clean worlds converged; creation valleys and a no-sharing rival trapped selection in EVO1 (SIMULATION).
+2. **A reachable minimum.** Clean worlds converged; creation valleys and a no-sharing rival trapped selection in EVO1 (SIMULATION; the W4b simulator drew independent site signals, not the specified correlation 0.0443 its prediction used, `records/tests/EVO1/evo.py:28`).
 3. **Relevant charges.** The store-noise arms were INCONCLUSIVE.
 4. **A coupling that settles.** Reversible settling requires a potential game (CA1, [§3](#many-parties)). A strongly monotone game can settle without reversibility. A shared cost is not by itself a joint potential; opposition and delay can destabilize. **PROVED-IN-CLASS / counterexamples.** Neither a finite observation horizon nor survival alone guarantees that selection approaches the minimum.
 
