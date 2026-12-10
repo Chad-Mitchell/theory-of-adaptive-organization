@@ -133,7 +133,7 @@ def test_volunteer_mediator_closed_form():
     """n seats, own cost rho to volunteer, own loss 1 if nobody does; the designer pays 1 per volunteer and
     nothing for a lapse. Best obedient mediator: nobody with prob q* = (n-1)rho/(n-rho), else one seat
     uniformly (derivation: a seat told to wait obeys iff P(nobody | wait) <= rho)."""
-    for n in (2, 3):
+    for n in (2, 3, 4):
         for rho in (F(1, 10), F(1, 4), F(1, 2), F(3, 4)):
             P = [f"s{i}" for i in range(n)]
             g = ol.game(P, {p: ["go", "wait"] for p in P},
@@ -157,3 +157,92 @@ def test_private_bounds():
     assert 1 < 2 * (0.5 ** 0.5) < 2
     b0 = sd.design(dict(spec, cap=1), {"A": "A", "B": "B"}, "private")
     assert b0["exact"] and b0["value"] == 0
+
+
+def _vol_tree(rhos):
+    """Two seats decide at once (seat 1 does not see seat 0); a volunteer pays rho_i; both lose 1 if nobody
+    goes; the designer pays 1 per volunteer."""
+    def lf(a0, a1):
+        go = [a0 == "go", a1 == "go"]
+        nobody = not any(go)
+        acc = {f"s{i}": (rhos[i] if go[i] else 0, 1 if nobody else 0) for i in range(2)}
+        return leaf(sum(go), 0, 0, acc)
+    t = decide("s0", {a0: decide("s1", {a1: lf(a0, a1) for a1 in ("go", "wait")}) for a0 in ("go", "wait")})
+    return {"stake": 1, "cap": 1, "tree": t}
+
+
+def test_devices_separate_end_to_end():
+    """Mediator strictly below public (volunteers, rho = 1/2: 2/3 vs 1); public strictly below
+    deterministic (a coordination game with a cap: 1 vs 2)."""
+    spec = _vol_tree([F(1, 2), F(1, 2)]); ag = {"s0": "s0", "s1": "s1"}; S = ["s0", "s1"]
+    assert sd.design(spec, ag, "mediator", S)["value"] == F(2, 3)
+    assert sd.design(spec, ag, "public", S)["value"] == 1
+    assert sd.design(spec, ag, "deterministic", S)["value"] == 1
+
+    def lf(a, b):
+        K = 0 if a == b else 1
+        J, r = {("x", "x"): (0, 1), ("y", "y"): (2, 0)}.get((a, b), (5, 1))
+        return leaf(J, 0, r, {"A": (K, 0), "B": (K, 0)})
+    t = decide("A", {a: decide("B", {b: lf(a, b) for b in "xy"}) for a in "xy"})
+    spec = {"stake": 1, "cap": F(1, 2), "tree": t}
+    assert sd.design(spec, AG, "deterministic", ["A", "B"])["value"] == 2
+    assert sd.design(spec, AG, "public", ["A", "B"])["value"] == 1
+    assert sd.design(spec, AG, "mediator", ["A", "B"])["value"] <= 1
+
+
+def test_heterogeneous_volunteers_beat_uniform_formula():
+    """Ratios 1/4 and 3/4: the uniform formula at rho = 1/4 gives 6/7; the exact optimum is 10/13
+    (nobody, only seat 0, only seat 1 with 3/13, 1/13, 9/13)."""
+    spec = _vol_tree([F(1, 4), F(3, 4)])
+    out = sd.design(spec, {"s0": "s0", "s1": "s1"}, "mediator", ["s0", "s1"])
+    assert out["value"] == F(10, 13)
+    assert 1 - F(1, 4) / (2 - F(1, 4)) == F(6, 7)
+
+
+def test_public_interim_cap_is_per_profile():
+    """Ruin iff the two bits agree; cap 1/2 interim. A public draw shows the whole profile, so a drawn
+    agreeing profile has certain ruin: public 1. A mediator tells each only its own bit: 1/2."""
+    t = decide("A", {a: decide("B", {b: leaf(0 if a == b else 1, 0, 1 if a == b else 0) for b in "01"})
+                     for a in "01"})
+    spec = {"stake": 1, "cap": F(1, 2), "tree": t}
+    assert sd.design(spec, AG, "public", [], cap_kind="interim")["value"] == 1
+    assert sd.design(spec, AG, "mediator", [], cap_kind="interim")["value"] == F(1, 2)
+    assert sd.design(spec, AG, "public", [], cap_kind="ex_ante")["value"] == F(1, 2)
+
+
+def test_contract_edges():
+    # a party with no decision but an account and an outside option is checked
+    t = decide("A", {"only": leaf(0, 0, 0, {"A": (0, 0), "B": (2, 0)})})
+    spec = {"stake": 1, "cap": 1, "tree": t}
+    for dev in ("deterministic", "public", "mediator"):
+        assert sd.design(spec, {"A": "A"}, dev, [], outside={"B": 1}).get("infeasible")
+    with pytest.raises(ValueError):
+        sd.design(spec, {"A": "A"}, "mediator", [], outside={"Bee": 1})
+    # interim cap with no choice at all: certain ruin, cap 0 is infeasible
+    spec0 = {"stake": 1, "cap": 0, "tree": chance([[F(1), leaf(0, 0, 1)]])}
+    for dev in ("deterministic", "public", "mediator"):
+        assert sd.design(spec0, {}, dev, [], cap_kind="interim").get("infeasible")
+    # one chooser: the mediator value is exact (an iterator is accepted); an outside option makes a
+    # coin strictly better than any pure plan
+    t = decide("A", {"a": leaf(0, 0, 0, {"A": (2, 0)}), "b": leaf(2, 0, 0, {"A": (0, 0)})})
+    spec = {"stake": 1, "cap": 1, "tree": t}
+    b = sd.private_bounds(spec, {"A": "A"}, iter(["A"]))
+    assert b["exact"] and b["value"] == 2
+    b = sd.private_bounds(spec, {"A": "A"}, [], outside={"A": 1})
+    assert b["exact"] and b["value"] == 1
+    assert sd.design(spec, {"A": "A"}, "deterministic", [], outside={"A": 1})["value"] == 2
+    # mixed action labels; per-party stakes agree between solver and checker; negative stakes refused
+    t = decide("A", {0: leaf(1, 0, 0, {"A": (0, 1)}), "stop": leaf(0, 0, 0, {"A": (1, 0)})})
+    spec = {"stake": 0, "cap": 1, "tree": t}
+    out = sd.design(spec, {"A": "A"}, "deterministic", ["A"], stakes={"A": 2})
+    plan = dict(out["plans"]["A"][int(next(iter(out["x"]))[0])])
+    assert plan == {"A": "stop"}
+    assert ds.deviation_check(spec, plan, {"A": "A"}, stakes={"A": 2}) == {"A": 0}
+    with pytest.raises(ValueError):
+        ds.deviation_check(spec, plan, {"A": "A"}, stakes={"A": -1})
+    # an own reached entry left out is refused; the range covers its completions
+    t = decide("A", {"x": leaf(0, 0, 0, {"A": (0, 0)}), "y": leaf(0, 0, 0, {"A": (1, 0)})})
+    spec = {"stake": 1, "cap": 1, "tree": t}
+    with pytest.raises(ValueError):
+        ds.deviation_check(spec, {}, {"A": "A"})
+    assert ds.deviation_range(spec, {}, {"A": "A"})["A"] == (0, 1)

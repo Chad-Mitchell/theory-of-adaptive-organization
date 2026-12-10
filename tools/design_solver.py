@@ -553,10 +553,11 @@ def sequence_form_value(spec):
 
 
 # ---------------------------------------------------------------- self-interest check
-def deviation_check(spec, policy, agent_of):
+def deviation_check(spec, policy, agent_of, stakes=None):
     """For each party, its best unilateral deviation from `policy` on its own account (leaf accounts),
     every other party's rule held fixed; no cap. agent_of: infoset -> party, for EVERY information set.
-    Returns {party: gain}.
+    stakes: optional {party: w_i >= 0} for the party's own cost c_i + w_i l_i (default: the spec stake;
+    use the same stakes as tools/strategic_design.py). Returns {party: gain}.
 
     A unilateral deviation is scored against the rivals' complete rules, including their responses at
     information sets the policy never reaches: an unreached rival entry decides what a deviation meets.
@@ -569,17 +570,14 @@ def deviation_check(spec, policy, agent_of):
     unassigned = sorted((I for I in sets if I not in agent_of), key=str)
     if unassigned:
         raise ValueError(f"agent_of must name the party of every information set; missing {unassigned}")
-    gains = {}
-    for party in sorted(set(agent_of[I] for I in sets), key=str):
-        missing = sorted((I for I in sets if agent_of[I] != party and I not in policy), key=str)
-        if missing:
-            raise ValueError(f"rival rules are incomplete for party {party!r}: no action at {missing}; "
-                             "complete the policy or call deviation_range()")
-        gains[party] = _deviation_gain(root, spec, policy, agent_of, party)
-    return gains
+    missing = sorted((I for I in sets if I not in policy), key=str)
+    if missing:
+        raise ValueError(f"the policy is incomplete: no action at {missing}; complete it or call deviation_range()")
+    return {party: _deviation_gain(root, spec, policy, agent_of, party, stakes)
+            for party in sorted(set(agent_of[I] for I in sets), key=str)}
 
 
-def _deviation_gain(root, spec, policy, agent_of, party):
+def _deviation_gain(root, spec, policy, agent_of, party, stakes=None):
     fixed = {I: a for I, a in policy.items() if agent_of.get(I) != party}
 
     def acct(n):
@@ -594,29 +592,29 @@ def _deviation_gain(root, spec, policy, agent_of, party):
             return {"decide": n["decide"], "actions": {a: acct(c) for a, c in n["actions"].items()}}
         raise ValueError("deviation_check supports single-task trees")
     sub = acct(root)
-    w_i = fr(spec.get("stake", 1))
+    w_i = fr((stakes or {}).get(party, spec.get("stake", 1)))
+    if w_i < 0:
+        raise ValueError("own stakes must be nonnegative (the row pruning assumes it)")
     own = {I: a for I, a in policy.items() if agent_of.get(I) == party}
-    for I, nodes in infosets(sub).items():      # own sets the policy leaves open: any entry (unreached)
-        own.setdefault(I, next(iter(nodes[0]["actions"])))
     cur = evaluate(sub, own)
     best = min(v[0] + w_i * v[1] for v, _ in all_rows(sub)[0])
     return (cur[0] + w_i * cur[1]) - best
 
 
-def deviation_range(spec, policy, agent_of):
-    """{party: (least gain, greatest gain)} over every completion of the rival entries `policy` omits.
-    Equal ends mean the omitted entries do not matter for that party; otherwise the incentive question
-    is not determined by the witness alone."""
+def deviation_range(spec, policy, agent_of, stakes=None):
+    """{party: (least gain, greatest gain)} over every completion of the entries `policy` omits (the
+    party's own and its rivals'). Equal ends mean the omitted entries do not matter for that party;
+    otherwise the incentive question is not determined by the witness alone."""
     root = normalize(spec["tree"])
     sets = infosets(root)
     open_sets = sorted((I for I in sets if I not in policy), key=str)
     out = {}
+    combos = list(product(*[sorted(sets[I][0]["actions"], key=repr) for I in open_sets]))
     for party in sorted(set(agent_of[I] for I in sets), key=str):
-        rivals_open = [I for I in open_sets if agent_of[I] != party]
         vals = []
-        for combo in product(*[sorted(sets[I][0]["actions"]) for I in rivals_open]):
-            full = dict(policy); full.update(zip(rivals_open, combo))
-            vals.append(_deviation_gain(root, spec, full, agent_of, party))
+        for combo in combos:
+            full = dict(policy); full.update(zip(open_sets, combo))
+            vals.append(_deviation_gain(root, spec, full, agent_of, party, stakes))
         out[party] = (min(vals), max(vals))
     return out
 

@@ -23,29 +23,43 @@ design(spec, agent_of, device, strategic, outside, cap_kind) then solves
 
   device "deterministic": x is one profile. With S nonempty: the best pure Nash point (for S) meeting the cap.
   device "public":        a common draw over profiles that every party sees. With S nonempty each drawn
-                          profile must itself be a pure Nash point for S (everyone knows what was drawn).
+                          profile must itself be a pure Nash point for S (everyone knows what was drawn);
+                          an interim cap then holds profile by profile (everyone sees the whole draw).
   device "mediator":      a draw over profiles; each party is told only its own plan (Aumann 1974/1987;
-                          Myerson 1986; obedience is linear, tools/obedient_lp.py). With S empty this is the
-                          public lottery of design_solver (same value), with S = all parties and no cap it is
-                          the best (normal-form) correlated equilibrium.
-  device "private":       each party draws its own plan with its own coin, independently. For S empty and
-                          no cap this equals "deterministic" (an average of plans is never below the best
-                          plan). Otherwise this module returns only bounds; see the docstring of
-                          private_bounds().
+                          Myerson 1986; obedience is linear, tools/obedient_lp.py). With S empty, no outside
+                          options and an ex ante (or no) cap this is the public lottery of design_solver
+                          (same value); with S = all parties, no cap and no outside options it is the best
+                          (normal-form) correlated equilibrium.
+  device "private":       each party draws one complete plan with its own coin, independently, before play
+                          (a mixed plan; no common draw). For S empty, no cap and no outside options this
+                          equals "deterministic" (an average of plans is never below the best plan); an outside
+                          option can make a coin strictly better. Otherwise this module returns a bracket;
+                          see private_bounds(). Coins flipped afresh at each visit differ from this when a
+                          party can visit one information set twice on a path (tools/private_coins.py).
 
 Ordering (PROVED, set inclusions): for any S, V(mediator,S) <= V(public,S) <= V(deterministic,S) and
 V(mediator,S) <= V(private,S) <= V(deterministic,S); V(device,S) <= V(device,S') when S is a subset of S'.
-V(mediator,S) - V(mediator,{}) is the exact price of the incentive constraints for this table: zero iff
-SOME team-optimal lottery is obedient (the LP searches the whole optimal face, not one witness).
+With the same cap kind and outside options on both sides, V(mediator,S) - V(mediator,{}) is the exact
+price of the incentive constraints for this table when V(mediator,{}) is finite: zero iff SOME
+team-optimal lottery is obedient (the LP searches the whole optimal face, not one witness).
+
+Contract details. The cap limits the recommended design, not what a deviator may switch to: a party may
+deviate to a plan that breaks the cap (personal caps on deviations are not modelled). Participation is
+a weak inequality E_x[K_i] <= O_i, fixed in advance; the swarm rule's stay test (strictly better than
+leaving, over renewal schedules) is a different question. A party with no account on a leaf has own cost
+0 there. Parties are the owners of information sets plus every party named in a leaf account; any other
+name in strategic, outside or stakes is an error. One expected-value task; scalar cap only.
 
 What this does NOT cover (each needs its own contract):
   * credibility off the path: obedience is checked ex ante on whole plans; a threat that is never tested
     (reached with probability zero) is not required to be one the threatener would carry out. Subgame-
-    perfect or sequential versions are not computed here (test_strategic_design.py::test_noncredible_threat).
-  * richer mediation: recommendations revealed move by move (extensive-form correlated equilibrium) or
-    reports of private types (communication equilibrium) can do better; the plan-level value here is an
-    upper bound for them, not their value (von Stengel & Forges 2008: every normal-form correlated
-    equilibrium outcome is an extensive-form one).
+    perfect or sequential versions are not computed here (test_strategic_design.py::test_noncredible_threat_is_allowed).
+  * richer mediation: recommendations revealed move by move (extensive-form correlated equilibrium) can
+    do better; when every party has perfect recall the plan-level value here is an upper bound for it,
+    not its value (von Stengel & Forges 2008, who assume perfect recall: every normal-form correlated
+    equilibrium outcome is an extensive-form one). Type reports are not modelled.
+  * expressible but not automatic: an exit is an ordinary tree branch (then checked like any deviation),
+    and the worst obedient value is the same program with J negated.
   * coalitions, equilibrium selection (which obedient point is reached), learning, and the cost of
     building the institution. "Every equilibrium does this" is a different (max) question.
   * size: the table has prod_i |plans_i| rows; it is exact, not fast.
@@ -75,11 +89,14 @@ def compile_game(spec, agent_of, stakes=None):
     if missing:
         raise ValueError(f"agent_of must name the party of every information set; missing {missing}")
     w = fr(spec.get("stake", 1))
-    parties = sorted(set(agent_of[I] for I in sets), key=str)
+    if isinstance(spec.get("cap"), dict):
+        raise ValueError("compile_game takes a scalar cap")
+    parties = sorted(set(agent_of[I] for I in sets) | account_holders(root), key=str)
     plans = {}
     for p in parties:
         mine = sorted((I for I in sets if agent_of[I] == p), key=str)
-        plans[p] = [tuple(zip(mine, c)) for c in product(*[sorted(sets[I][0]["actions"]) for I in mine])]
+        plans[p] = [tuple(zip(mine, c)) for c in product(*[sorted(sets[I][0]["actions"], key=repr)
+                                                            for I in mine])]
     st = {p: fr((stakes or {}).get(p, w)) for p in parties}
 
     def acct(n, p):
@@ -104,6 +121,20 @@ def compile_game(spec, agent_of, stakes=None):
     game = {"players": parties, "actions": {p: [str(k) for k in range(len(plans[p]))] for p in parties},
             "profiles": profiles}
     return game, plans
+
+
+def account_holders(n, out=None):
+    """Every party named in a leaf account."""
+    out = set() if out is None else out
+    if "leaf" in n:
+        out.update(n["leaf"].get("accounts", {}).keys())
+    elif "chance" in n:
+        for _, c in n["chance"]:
+            account_holders(c, out)
+    else:
+        for c in n["actions"].values():
+            account_holders(c, out)
+    return out
 
 
 def _key(game, q):
@@ -131,10 +162,12 @@ def design(spec, agent_of, device="mediator", strategic=(), outside=None, cap_ki
         raise ValueError(f"device must be one of {DEVICES}")
     game, plans = compile_game(spec, agent_of, stakes)
     S = list(strategic)
-    bad = [i for i in S if i not in game["players"]]
+    bad = [i for i in list(S) + list(outside or {}) + list(stakes or {}) if i not in game["players"]]
     if bad:
         raise ValueError(f"unknown parties {bad}")
     eps = fr(spec["cap"]) if spec.get("cap") is not None else None
+    if cap_kind == "interim" and not any(len(game["actions"][i]) > 1 for i in game["players"]):
+        cap_kind = "ex_ante"                  # nothing to condition on: interim = ex ante
     base = dict(game, cap=eps, cap_kind=cap_kind)
     if outside:
         base["outside"] = {i: fr(v) for i, v in outside.items()}
@@ -143,7 +176,12 @@ def design(spec, agent_of, device="mediator", strategic=(), outside=None, cap_ki
         res = obedient_lp.solve(dict(base, strategic=S))
     elif device == "public":
         keep = [q for q in game["profiles"] if pure_nash(game, q, S)]
-        res = obedient_lp.solve(dict(base, profiles=keep, strategic=[])) if keep else {"infeasible": True}
+        if eps is not None and cap_kind in ("interim", "per_branch"):
+            keep = [q for q in keep if q["r"] <= eps]   # everyone sees the drawn profile
+        pub = dict(base, profiles=keep, strategic=[])
+        if cap_kind in ("interim", "per_branch"):
+            pub["cap_kind"] = "ex_ante"
+        res = obedient_lp.solve(pub) if keep else {"infeasible": True}
     elif device == "deterministic":
         feas = [q for q in game["profiles"] if (eps is None or q["r"] <= eps) and pure_nash(game, q, S)
                 and all(q["K"][i] <= v for i, v in base.get("outside", {}).items())]
@@ -159,15 +197,24 @@ def design(spec, agent_of, device="mediator", strategic=(), outside=None, cap_ki
 
 
 def private_bounds(spec, agent_of, strategic=(), outside=None, cap_kind="ex_ante", stakes=None):
-    """Independent private coins (each party draws its own plan; no common draw). Exact here only for
-    followers with no binding cap, where the value equals the deterministic one. Otherwise it returns a
-    certified bracket: lower = mediator value (every product distribution is a distribution; and an
-    independent Nash point is a correlated equilibrium), upper = deterministic value (a pure plan is a
-    product distribution), either side None when that program is infeasible. Closing the bracket is a
-    polynomial program (CORE.md:29)."""
-    lo = design(spec, agent_of, "mediator", strategic, outside, cap_kind, stakes)
-    up = design(spec, agent_of, "deterministic", strategic, outside, cap_kind, stakes)
+    """Independent mixed plans (each party draws one complete plan with its own coin; no common draw).
+    Certified bracket: lower = mediator value (a product of mixed plans is a distribution over profiles,
+    and an independent equilibrium is a correlated one), upper = deterministic value (a pure plan is a
+    product). Certificates: equal ends give the exact value; an infeasible mediator program means the
+    private one is infeasible too; when at most one party has a choice, every distribution is a product,
+    so the mediator value is exact. Otherwise the value is a polynomial program (CORE.md:29), not computed
+    by this helper (for followers see tools/private_coins.py)."""
+    S = list(strategic)
+    lo = design(spec, agent_of, "mediator", S, outside, cap_kind, stakes)
+    up = design(spec, agent_of, "deterministic", S, outside, cap_kind, stakes)
     lower = lo.get("value"); upper = up.get("value")
+    if lo.get("infeasible"):
+        return {"lower": None, "upper": None, "exact": True, "infeasible": True, "value": None}
+    choosers = [i for i in lo["game"]["players"] if len(lo["game"]["actions"][i]) > 1]
+    if len(choosers) <= 1:
+        return {"lower": lower, "upper": lower, "exact": True, "value": lower}
+    if upper is not None and lower > upper:
+        raise AssertionError("bracket crossed: mediator above deterministic")
     exact = (lower is not None and lower == upper)
     return {"lower": lower, "upper": upper, "exact": exact, "value": upper if exact else None}
 
