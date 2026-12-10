@@ -312,6 +312,15 @@ Ledger, continued (27 Nov 2026: the process rows of `records/notes/MISSES-LEDGER
 | 2026-12-09 | `ONE-PROGRAM-1` | The governance note (NOTE.md:7, :23, :177; #374) says all its results derive from one program and that 'rules beat incentives' follows from the program. | Several results rest on added assumptions (a model of agent response, equilibrium concepts, a fluid limit), and 'rules beat incentives' is a reading for instruction-following agents; for self-interested agents an unenforced rule can fail where a price works (the note's own section 3.4 threshold). An Astra synthesis run disputed both; the aim run of 9 Dec 2026 confirmed. | A unifying framing and a ranking were stated more generally than the results support. Cost: an overstatement in a merged note. | R7: a scope condition (follower agents; added assumptions) was dropped in a summary sentence. | process | medium | Corrected in the note: each result is a case of the design problem or names what it adds; the rules-versus-prices reading is labelled MODEL. | none |
 | 2026-12-10 | `CONTRACT-READERS-1` | Two independent readers given the same case description and the contract schema recover the same design contract on all nine fields (acceptance test 1). | On Anthropic's rate-limit case table, the blind pair grok-4.7 and Astra agreed on 3 of 9 fields in run 1 (earlier schema) and 3 of 9 in run 2 (current schema) (theory/acceptance-2026-12-10/CONTRACT.md, two_readers/run1_schema_v1, run2). | Input extraction from a case text is not reproducible as the schema stood: substantive splits on the cap (none vs not_stated), the outside option and the time unit, besides wording. Finding about input extraction, not a miss of a locked prediction. Cost: test 1 stays partial; one extra reader run. | R2: the schema left 'none' vs 'not_stated', the meaning of an outside option and the time unit to each reader, with no rule and no check. | process | low | Schema rules R1-R3 added to tools/contract.py; run 3 with the rules: raw 5/9, normalized 6/9 (information: observations and timing; outside: the team listed by one reader; units: dollars vs dollars per API call). | none |
 | 2026-12-10 | `REVIEW384-1` | A merged PR's reworded sentences and errata carry no wording or scope slip the checks and review could catch. | After #384 merged, the alignment pass of 10 Dec 2026 found CORE.md:79 calling a cost ratio 'at most (N+1)/(2sqrt N) times the team cost', and errata section 4 correcting CT11 item 2 but not item 1, which drops the same lookup condition. | Two small wording and scope slips on main; fixed in the follow-up PR. | R3: the item-2 fix was judged from the shorthand under review rather than from all five CT11 items in the source | process | low | Fixed in the follow-up PR; a CT11-style correction checks every item of the source row. | none |
+| 2026-12-10 | `HISTORY-PARTIAL-1` | The chat-history pass covers Chad's GTAO messages. | It read about 141 of roughly 1,960 Chad messages; keyword search stops after the newest 200 messages and helpers cannot read the main chat. | Alignment and README judgments rested on a thin sample of Chad's views for weeks. | R1: a summary/sample was treated as the record; coverage was never counted. | process | high | Full date-paged export kept in /workspace/chat-archive, refreshed daily; coverage counted before relying on history. | none |
+| 2026-12-10 | `PARA6-FALSE-ALARM` | Paragraph 6 of the doodlestein draft is wrong. | NOTE.md:131 supports it ($6.67 vs $5 fee flips the decision). | A false criticism was relayed before checking the source. | R3: claim made before reading the source. | process | medium | Check against the source before criticizing. | none |
+| 2026-12-10 | `FLEET-CONTEXT` | The delegated Jeffrey Emanuel reply fits his thread. | It used Mariano's word fleet; Chad dropped it. | Context from one thread carried into another. | R1: delegated framing text checked for claims only, not fit. | process | medium | Ace writes public framing text itself. | none |
+| 2026-12-10 | `XPOST-FILEREF` | create_posts posts the drafted text. | A $file: reference went out as the bare path; Chad deleted it. | A broken public post. | R2: tool argument substitution assumed, not checked. | process | medium | Pass X text inline. | none |
+| 2026-12-10 | `BIO-OVERCLAIM-1` | Advice on Chad's X bio matches what has been tested. | Ace relayed an audit's call that the bio overclaims; Chad noted the repo, ant model and Looper tests. | An audit's call was passed on without checking it against the record. | R3: a reviewer's summary was treated as the source. | process | medium | Check a relayed critique against the repo before passing it on; no new rule. | none |
+| 2026-12-10 | `POST-RUSH-1` | The v3c post draft is thought through before it is sent. | Chad said the updated post was too quick to have been thought through. | A rushed draft cost Chad a review round. | R6: speed taken as service without a judgment that speed mattered. | process | medium | None beyond FAST-DRAFT-1; repeat noted. | none |
+| 2026-12-10 | `PUSHBACK-SUMMARY-1` | Ace's pushback on the post rests on a fresh read of README.md and CORE.md. | The single-hard-result pushback came from memory of the last draft. | Pushback made from a summary. | R3: judgment from memory instead of the source. | process | medium | None beyond PRIOR-SEARCH-2 and DERIVED-VIEW-1. | none |
+| 2026-12-10 | `PREMERGE-386-1` | PR #386 passes premerge on the first run. | It failed: parked direction rows lacked 'Restart:' and 'decider:', and one anchor moved. | A known ledger rule was not checked before premerge. | R2: check_claims not run locally before premerge. | process | low | Run tools/check_claims.py before premerge. | none |
+| 2026-12-10 | `PREMERGE-FLAKE-1` | premerge fails only on real defects. | test_premerge's two-runs-at-once test failed once on PR #383 and passed on rerun at the same sha. | A flaky test cost a premerge rerun. | R5: a timing-dependent test in the gate. | process | low | Rerun once; fix the test if it repeats. | none |
 
 
 
@@ -598,3 +607,38 @@ The public source for the chain-rule finding in that row is the first independen
 1. **Locked prediction and risk.** A framing sentence claims no more than its weakest result.
 2. **Miss and location.** Process (application note), R7: NOTE.md:7 and :177.
 3. **Update.** None beyond the existing scope rules.
+
+### 2026-12-10 `HISTORY-PARTIAL-1` (high)
+1. **Locked prediction and risk.** The chat-history pass covers Chad's GTAO messages.
+2. **Miss and location.** Process (history), R3: about 141 of roughly 1,960 messages were read; search stops at the newest 200.
+3. **Update.** Full date-paged export kept on the box; coverage counted before relying on history.
+
+### 2026-12-10 `PARA6-FALSE-ALARM` (medium)
+1. **Locked prediction and risk.** Paragraph 6 of the doodlestein draft is wrong.
+2. **Miss and location.** Process (review), R3: NOTE.md:131 supports it; the criticism was relayed unchecked.
+3. **Update.** Check against the source before criticizing; no new rule.
+
+### 2026-12-10 `FLEET-CONTEXT` (medium)
+1. **Locked prediction and risk.** The delegated Jeffrey Emanuel reply fits his thread.
+2. **Miss and location.** Process (public text), R3: Mariano's word fleet carried into another thread; Chad dropped it.
+3. **Update.** Ace writes public framing text itself.
+
+### 2026-12-10 `XPOST-FILEREF` (medium)
+1. **Locked prediction and risk.** create_posts posts the drafted text.
+2. **Miss and location.** Process (posting), R2: a $file: reference went out as the bare path; Chad deleted it.
+3. **Update.** Pass X text inline.
+
+### 2026-12-10 `BIO-OVERCLAIM-1` (medium)
+1. **Locked prediction and risk.** Advice on Chad's bio matches the tested record.
+2. **Miss and location.** Process (advice), R3: 10 Dec 16:06; README.md:19 concerns one claim, not all testing.
+3. **Update.** None beyond PARA6-FALSE-ALARM.
+
+### 2026-12-10 `POST-RUSH-1` (medium)
+1. **Locked prediction and risk.** A public-post draft is checked against the source before it goes to Chad.
+2. **Miss and location.** Process (drafting), R6: 10 Dec 14:43, v3c sent minutes after the prior draft.
+3. **Update.** None beyond FAST-DRAFT-1.
+
+### 2026-12-10 `PUSHBACK-SUMMARY-1` (medium)
+1. **Locked prediction and risk.** Pushback cites the source it rests on.
+2. **Miss and location.** Process (review), R3: 10 Dec 13:59.
+3. **Update.** None beyond DERIVED-VIEW-1.

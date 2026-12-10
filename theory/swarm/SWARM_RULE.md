@@ -93,22 +93,7 @@ and, when only channel tampering is on offer, iff \(t_N+q_NP<\min\bigl(D_i^{\tex
 
 ## 5. Where each clause comes from (file:line in this commit)
 
-| Clause | Repo result reused | Where |
-|---|---|---|
-| Join | CT14 pooling onset; CT16 telling price | `THEORY.md:354`, `THEORY.md:366` |
-| Join (merge) | CX2 compete, collaborate, organize; CX3 federation inequality | `THEORY.md:179`, `THEORY.md:580` |
-| Centralize or not | "When to centralize: the equation decides" | `THEORY.md:113`–`THEORY.md:119` |
-| Under-watching part | CT17 (ii): a part bearing \(\Lambda_i\) reads at \((\Lambda_i/\Lambda_{\text{whole}})^{1/\alpha}\) of the right rate | `THEORY.md:384` |
-| Stay | CT9 hold or fade | `THEORY.md:311` |
-| Leave | Lemma B1 rise then fall; CT19 reach | `THEORY.md:332`, `THEORY.md:412` |
-| Align | CT29 free-riding toy; CT31 potential games and cost sharing | `THEORY.md:486`, `THEORY.md:491` |
-| No general convergence | CT32 | `THEORY.md:493` |
-| Decentralized limit | CT30 ant-trail rule (reinforce by use, evaporate at \(\sqrt{q/r}\)) | `THEORY.md:489` |
-| Re-form | CL19 band; group lifetime and the swarm limit | `theory/DYNAMICS.md:43`, `theory/LAYER_LIFETIME_2026-11-21.md:30`, `theory/FLUID_LAYERS_2026-11-21.md:7`–`15` |
-| Several memberships | a member joins every shared layer whose test it passes | `theory/FLUID_LAYERS_2026-11-21.md:5` |
-| Freeze, hold or look up | CT11 | `THEORY.md:321` |
-| Tampering | CT29 alignment identity; CT13 robustness; CL18 common mode; the closed loop | `THEORY.md:486`, `THEORY.md:344`, `theory/ROBUSTNESS.md:83`, `theory/ACTING_LOOP_2026-11-22.md` |
-| Heat floor with feedback (T61 in named classes; applied to a part in class FP, §11) | T61 | `theory/FEEDBACK_FLOOR_2026-11-23.md`; `theory/THEOREMS.md:171`; `theory/swarm-2026-11-27/FEEDBACK_PART.md` |
+The frozen source of each clause (`THEORY.md` and the dated notes) is now the last column of the table in [§12](#12-each-clause-its-route-from-the-design-problem-or-what-it-adds-9-december-2026), merged there on 10 Dec 2026 so each clause has one row.
 
 ## 6. Checks
 
@@ -191,19 +176,24 @@ Each result below is proved in the named class only, has its own row in `measure
 
 The clauses above cite the frozen `THEORY.md`. Where a route exists, the same results follow from the design problem \(V_\epsilon\) (`CORE.md:9-13`), read for one part with the whole's rule held fixed (`CORE.md:77`), or for the whole, or for the obedient program that adds the parts' incentive rows (`CORE.md:79`; `tools/obedient_lp.py`). Where none exists, the row names what the clause adds (a selection or settling process, an equilibrium concept, a coalition test). The [derivation map](../derivation-map-2026-12-09/MAP.md) gives each route with its source lines and checks. In short:
 
-| Clause | Route from \(V_\epsilon\) | Conditions, or why there is none |
-|---|---|---|
-| 1, join (onset) | the whole's \(V_\epsilon\): pool when the pooled plan's total is lower | CT14's class |
-| 1, merge | coalition values are each a \(V_\epsilon\); stability is a separate core test over them, \(\sum_ix_i=c(N)\) and \(\sum_{i\in S}x_i\le c(S)\) for every coalition \(S\), not the per-part obedient program (M4: the pair \(\{1,2\}\) with the third party alone costs 1.5242, less than the grand merger's 1.5642) | transferable cost and excludable reads (M1, M2, M5); M3 needs every share below one half; enforcement with public reads is open |
-| 2, stay | the part's own \(V_\epsilon\), stay against leave: whether some schedule strictly beats exit | CT9's class: periodic or state-independent renewal reads, free exit, a part that does not move the signal |
-| 3, leave and tamper | the part's own \(V_\epsilon\) over comply, open deviation and the two tampers (§4, "The minimum") | the whole's rule fixed; zero gain at full proportional ledgers needs the enforced schedule to be the whole's optimum |
-| 3, reach | the part's stay comparison with a late reading | telegraph class for the closed form |
-| 4, align | two \(V_\epsilon\) problems with proportional totals have the same minimizers; in the obedient program aligned shares make obedience free | sufficiency in general; the converse at a smooth interior optimum with a common loss curve; proportional costs make obedience free, not participation |
-| 4, Lindahl | the obedient program's externality transfer; its first-order form | one smooth public quantity, interior optimum |
-| 4, private stakes | feasible point (Clarke) or infeasibility (no balanced rule) of the program with reports and transfers | ST's conditions; the infeasibility needs an open domain of stakes |
-| 5, reintegrate | an identity on clause 2; lever choice is the whole's \(V_\epsilon\) over lever costs | cheapest-first holds for costs linear in log change, not only then |
-| 6, re-form | the whole's \(V_\epsilon\) over re-form times (a band rule) | Brownian drift of the grouping gap, gap observed between re-forms |
-| 7, remove or reprice | the whole's \(V_\epsilon\) over a finite menu under its cap | the cap is per transition (class RR) |
-| SWARM-CRED hysteresis, CA1-type settling | none: which Nash point a population reaches without a mediator | a selection result; a whole that recommends can implement all-follow in the band, but all-leave stays an equilibrium |
-| SWARM-TELL | none: unmediated cheap talk | equilibrium existence and selection are outside one designer's problem; buying the channel for a given partition is the whole's \(V_\epsilon\) |
-| heat floor (§11, class FP) | none: a thermodynamic bound on the cost's charge term | T60, T61 |
+| Clause | Route from \(V_\epsilon\) | Conditions, or why there is none | Frozen source |
+|---|---|---|---|
+| 1, join (onset) | the whole's \(V_\epsilon\): pool when the pooled plan's total is lower | CT14's class | CT14 pooling onset; CT16 telling price: `THEORY.md:354`, `THEORY.md:366` |
+| 1, merge | coalition values are each a \(V_\epsilon\); stability is a separate core test over them, \(\sum_ix_i=c(N)\) and \(\sum_{i\in S}x_i\le c(S)\) for every coalition \(S\), not the per-part obedient program (M4: the pair \(\{1,2\}\) with the third party alone costs 1.5242, less than the grand merger's 1.5642) | transferable cost and excludable reads (M1, M2, M5); M3 needs every share below one half; enforcement with public reads is open; with excludable reads exactly the cheapest groupings pass the core test (`theory/swarm-2026-11-27/MERGE.md` M6, 10 Dec 2026) | CX2 compete, collaborate, organize; CX3 federation inequality: `THEORY.md:179`, `THEORY.md:580` |
+| 2, stay | the part's own \(V_\epsilon\), stay against leave: whether some schedule strictly beats exit | CT9's class: periodic or state-independent renewal reads, free exit, a part that does not move the signal | CT9 hold or fade: `THEORY.md:311` |
+| 3, leave and tamper | the part's own \(V_\epsilon\) over comply, open deviation and the two tampers (§4, "The minimum") | the whole's rule fixed; zero gain at full proportional ledgers needs the enforced schedule to be the whole's optimum | Lemma B1 rise then fall; CT19 reach: `THEORY.md:332`, `THEORY.md:412`; CT29 alignment identity; CT13 robustness; CL18 common mode; the closed loop: `THEORY.md:486`, `THEORY.md:344`, `theory/ROBUSTNESS.md:83`, `theory/ACTING_LOOP_2026-11-22.md` |
+| 3, reach | the part's stay comparison with a late reading | telegraph class for the closed form | CT19 reach: `THEORY.md:412` |
+| 4, align | two \(V_\epsilon\) problems with proportional totals have the same minimizers; in the obedient program aligned shares make obedience free | sufficiency in general; the converse at a smooth interior optimum with a common loss curve; proportional costs make obedience free, not participation | CT29 free-riding toy; CT31 potential games and cost sharing: `THEORY.md:486`, `THEORY.md:491` |
+| 4, Lindahl | the obedient program's externality transfer; its first-order form | one smooth public quantity, interior optimum | — |
+| 4, private stakes | feasible point (Clarke) or infeasibility (no balanced rule) of the program with reports and transfers | ST's conditions; the infeasibility needs an open domain of stakes | — |
+| 5, reintegrate | an identity on clause 2; lever choice is the whole's \(V_\epsilon\) over lever costs | cheapest-first holds for costs linear in log change, not only then | — |
+| 6, re-form | the whole's \(V_\epsilon\) over re-form times (a band rule) | Brownian drift of the grouping gap, gap observed between re-forms | CL19 band; group lifetime and the swarm limit: `theory/DYNAMICS.md:43`, `theory/LAYER_LIFETIME_2026-11-21.md:30`, `theory/FLUID_LAYERS_2026-11-21.md:7`–`15` |
+| 7, remove or reprice | the whole's \(V_\epsilon\) over a finite menu under its cap | the cap is per transition (class RR) | — |
+| SWARM-CRED hysteresis, CA1-type settling | none: which Nash point a population reaches without a mediator | a selection result; a whole that recommends can implement all-follow in the band, but all-leave stays an equilibrium | CT32: `THEORY.md:493` |
+| SWARM-TELL | none: unmediated cheap talk | equilibrium existence and selection are outside one designer's problem; buying the channel for a given partition is the whole's \(V_\epsilon\) | — |
+| heat floor (§11, class FP) | none: a thermodynamic bound on the cost's charge term | T60, T61 | T61: `theory/FEEDBACK_FLOOR_2026-11-23.md`; `theory/THEOREMS.md:171`; `theory/swarm-2026-11-27/FEEDBACK_PART.md` |
+| Centralize or not | not restated in this table; see the [derivation map](../derivation-map-2026-12-09/MAP.md) | — | "When to centralize: the equation decides": `THEORY.md:113`–`THEORY.md:119` |
+| Under-watching part | not restated in this table; see the [derivation map](../derivation-map-2026-12-09/MAP.md) | — | CT17 (ii): a part bearing \(\Lambda_i\) reads at \((\Lambda_i/\Lambda_{\text{whole}})^{1/\alpha}\) of the right rate: `THEORY.md:384` |
+| Decentralized limit | not restated in this table; see the [derivation map](../derivation-map-2026-12-09/MAP.md) | — | CT30 ant-trail rule (reinforce by use, evaporate at \(\sqrt{q/r}\)): `THEORY.md:489` |
+| Several memberships | not restated in this table; see the [derivation map](../derivation-map-2026-12-09/MAP.md) | — | a member joins every shared layer whose test it passes: `theory/FLUID_LAYERS_2026-11-21.md:5` |
+| Freeze, hold or look up | not restated in this table; see the [derivation map](../derivation-map-2026-12-09/MAP.md) | — | CT11: `THEORY.md:321` |
