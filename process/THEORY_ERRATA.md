@@ -8,7 +8,7 @@
 
 ## 2. A clause the ledger marks false
 
-`THEORY.md:179` (CX2) says parts merge iff the price-of-anarchy gap exceeds \(J_{\mathrm{coupling}}\). It is labeled a conjecture there. Ledger row **SWARM-MERGE** has status `false` for the unqualified clause (false as stated in class MG: with public reads and every member holding strictly less than half the stake; at exactly half the post-exit equilibrium matters no merger is stable against a member leaving; with excludable reads a gap above the coupling can leave the core empty), an open miss with excludability and sub-coalitions deciding. Read the clause as: **false as stated; see SWARM-MERGE.** The "proved half" and the class results (a)–(c) in the same bullet keep their own ledger rows.
+`THEORY.md:179` (CX2) says parts merge iff the price-of-anarchy gap exceeds \(J_{\mathrm{coupling}}\). It is labeled a conjecture there. Ledger row **SWARM-MERGE** has status `false` for the unqualified clause (false as stated in class MG: with public reads and every member holding strictly less than half the stake, no merger is stable against a member leaving [at exactly half, the post-exit equilibrium decides]; with excludable reads a gap above the coupling can leave the core empty), an open miss with excludability and sub-coalitions deciding. Read the clause as: **false as stated; see SWARM-MERGE.** The "proved half" and the class results (a)–(c) in the same bullet keep their own ledger rows.
 
 ## 3. Pointers that moved (the 27 November layout move)
 
