@@ -22,7 +22,7 @@ The law of adaptive organization (hypothesis): strongly selected systems minimiz
 | SWARM-CRED | credibility coupling: extremal equilibria, convergence from the extremes, hysteresis | CR | PROVED (in-model) | `COUPLINGS.md:43`, `:47` |
 | SWARM-REPRICE | remove or reprice under the ruin cap (T53) | RR | PROVED (in-model), elementary (was CONJECTURE) | `REMOVE_OR_REPRICE.md:24`, `:34` |
 | SWARM-MERGE-EXCL | excludable reads: merge iff gap ≥ coupling (grand coalition); stake shares in the core iff a per-member bound | MG | PROVED (in-model) | `MERGE.md:25`, `:39` |
-| SWARM-MERGE-PUBLIC | public reads, no member holding more than half the stake: no merger is stable against a member leaving | MG | PROVED (in-model) | `MERGE.md:31` |
+| SWARM-MERGE-PUBLIC | public reads, every member holding less than half the stake: no merger is stable against a member leaving (corrected 9 Dec 2026) | MG | PROVED (in-model) | `MERGE.md:31` |
 | SWARM-MERGE-CORE | gap above coupling with an empty core | MG | PROVED (in-model), counterexample | `MERGE.md:37` |
 | SWARM-MERGE | unqualified "merge iff gap exceeds coupling" | MG | false as stated (OPEN MISS, with diagnosis) | `MERGE.md:52`, `:54` |
 | SWARM-HEAT-PART | T61 applied to a part: exogenous floor untampered; no own-heat floor under tamper (shown at full tamper, and by T61 in general); at full tamper with equal couplings (\(J_S=J_M\)) zero heat with zero knowledge of the world, with unequal couplings heat with zero knowledge; the pair floor at every tamper level | FP | PROVED (in-model) | `FEEDBACK_PART.md:15`, `:29`, `:31`, `:33` |
@@ -34,11 +34,11 @@ The law of adaptive organization (hypothesis): strongly selected systems minimiz
 | SWARM-STAKES-BAYES | a balanced Bayesian rule every part prefers to staying alone | AGV balances but need not meet the stay constraint; Mailath & Postlewaite point the other way for many parties; not worked in class ST | `STAKES.md:57` |
 | SWARM-BENCHMARK | which objective to align to when the whole's preferences truly change | the cost has no term that prices the whole's preferences | `OBJECTIVE.md:48` |
 | SWARM-MERGE-ENFORCE | what enforcement makes a public-read merger self-enforcing | needs a punishment or exclusion model (repeated play, an enforcer) not in class MG | `MERGE.md:54` |
-| SWARM-HEAT-PARTIAL | a floor on a tampering part's own heat in terms of its error about the world, under partial tamper | P6 bounds the pair's heat; T61 rules out a bound in terms of the error about the signal; neither settles this | `FEEDBACK_PART.md:48` |
+| SWARM-HEAT-PARTIAL | a floor on a tampering part's own heat in terms of its error about the world, under partial tamper | P6 bounds the pair's heat; T61 rules out a bound in terms of the error about the signal; a positive floor is ruled out (derivation map check C13); a floor below zero is open | `FEEDBACK_PART.md:48` |
 | SWARM-LOSS-CURVE | a part that rewrites the whole's loss curve (moves \(r\), not \(W\)) | not treated in class OB | `OBJECTIVE.md:49` |
 | SWARM-STAKES-DYNAMIC | stakes that change over time, with repeated reports | class ST is one-shot | `STAKES.md:58` |
 | SWARM-MERGE-LINK | per-link coupling costs; external stability | class MG uses a per-member coupling cost and internal stability only | `MERGE.md:63` |
-| (in SWARM-MERGE-PUBLIC's scope) | a public-read merger with a member holding more than half the stake | M3 needs every share at most one half; a dominant member can make the merger stable (counterexample in `MERGE.md` §5) | `MERGE.md:64` |
+| (in SWARM-MERGE-PUBLIC's scope) | a public-read merger with a member holding more than half the stake | M3 needs every share below one half (at exactly one half the outcome depends on the example; derivation map check C8); a dominant member can make the merger stable (counterexample in `MERGE.md` §5) | `MERGE.md:64` |
 | SWARM-HAZARD-RESPONSE | a ruin hazard that depends on the response | RR takes each option's hazard as given | `REMOVE_OR_REPRICE.md:51` |
 | SWARM-REPRICE-STOP | responses chosen over time | a stopping problem, not a menu | `REMOVE_OR_REPRICE.md:52` |
 | SWARM-CRED-SELECT | selection between CR's extremal equilibria under noise | stochastic stability is not worked in class CR | `COUPLINGS.md:60` |

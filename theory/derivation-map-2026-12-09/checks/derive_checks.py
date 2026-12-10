@@ -1,7 +1,7 @@
 """Numerical checks for the derivation map (theory/derivation-map-2026-12-09/MAP.md).
 
 python3 theory/derivation-map-2026-12-09/checks/derive_checks.py > theory/derivation-map-2026-12-09/checks/derive_checks.out
-Checks C1-C7 back the map's rows; C3 and C8-C12 back the corrections of 9 Dec 2026.
+Checks C1-C7 back the map's rows; C3 and C8-C14 back the corrections of 9 Dec 2026.
 """
 import os, sys, math, random, itertools
 from fractions import Fraction as F
@@ -224,11 +224,28 @@ for q in (Fr(1, 6), Fr(1, 3)):
 for q in (Fr(1, 6), Fr(1, 3)):
     say(f"C9 unconditional q={q} w=30: saves ${float(30*Fr(2,3)*Fr(3,4)*q):.2f}")
 
+# first escalation on the legal menu: after one cheap finding, astra (catch 1 - 2q) at w = 20
+vals = {}
+for q in (Fr(1, 6), Fr(1, 3)):
+    save = 20*Fr(1, 2)*(1 - 2*q)
+    vals[q] = save
+    say(f"C9 first astra after one cheap finding, w=20, q={q}: saves ${float(save):.2f} vs $5 -> buys={save > 5}")
+branch = Fr(1, 4)*Fr(1, 2) + Fr(1, 4)*2*Fr(1, 2)*Fr(1, 2)   # P(exactly one cheap finding)
+no_info = max(Fr(0), (vals[Fr(1, 6)] + vals[Fr(1, 3)])/2 - 5)
+info = (max(Fr(0), vals[Fr(1, 6)] - 5) + max(Fr(0), vals[Fr(1, 3)] - 5))/2
+say(f"C9 value of knowing q (equal weight on 1/6 and 1/3, w=20): {branch*(info - no_info)} per content PR")
+
 # ---- Check 10: pipeline NOTE section 5, the catch fraction a further read needs at q = 1/3
 q = 1/3; base = (3*q - q*q)/4
 c_ind = 1 - ((3 - math.sqrt(7))/2)/q          # independent per-claim catches: q(1-c) <= q*
 c_all = 1 - (1/8)/base                         # all-or-none reader: (1-c) base <= 1/8
 say(f"C10 base risk at q=1/3 = {base:.6f}; independent catches need c >= {c_ind:.4f}; an all-or-none reader needs c >= {c_all:.4f} (7/16 = {7/16})")
+
+# per-PR clearing is not a per-claim rate: clear every double-survivor PR and 2/7 of singles
+qq = Fr(1, 3)
+single = Fr(1, 4)*qq + Fr(1, 4)*2*qq*(1 - qq); double = Fr(1, 4)*qq*qq
+caught = 2*double + Fr(2, 7)*single; claims = single + 2*double
+say(f"C10 singles {single}, doubles {double}; clearing all doubles and 2/7 of singles catches {caught/claims} of claims (> 7/16: {caught/claims > Fr(7, 16)}), risk left {single*Fr(5, 7)} (> 1/8: {single*Fr(5, 7) > Fr(1, 8)})")
 
 # ---- Check 11: FEEDBACK_PART.md P5, sign of the memory's heat at full tamper (swarm27_checks.py H3 model)
 import numpy as np
@@ -256,3 +273,35 @@ eps, p_post = 0.05, 0.02
 r_cap = (eps - p_post)/(1 - p_post)
 say(f"C12 eps={eps}, post-transition p={p_post}: lifetime risk at r_o={r_cap:.6f} is {p_post + (1-p_post)*r_cap:.6f}; the transition cap becomes {r_cap:.6f}, not {eps}")
 
+# ---- Check 13: FEEDBACK_PART.md open item, own heat under partial tamper (same model as C11)
+def world_error_and_heat(tau, JS, JM, r, gS, gM):
+    st = list(itertools.product((0, 1), repeat=3)); ix = {z: i for i, z in enumerate(st)}
+    sg = lambda a, b: 1.0 if a == b else -1.0
+    ES = lambda s_, x, m: -JS*((1 - tau)*sg(s_, x) + tau*sg(s_, m)); EM = lambda m, s_: -JM*sg(m, s_)
+    Q = np.zeros((8, 8))
+    for (x, s_, m) in st:
+        i = ix[(x, s_, m)]
+        Q[i, ix[(1 - x, s_, m)]] += r
+        Q[i, ix[(x, 1 - s_, m)]] += gS*math.exp(-(ES(1 - s_, x, m) - ES(s_, x, m))/2)
+        Q[i, ix[(x, s_, 1 - m)]] += gM*math.exp(-(EM(1 - m, s_) - EM(m, s_))/2)
+    np.fill_diagonal(Q, -Q.sum(axis=1))
+    A_ = np.vstack([Q.T, np.ones(8)]); b_ = np.zeros(9); b_[-1] = 1
+    p_ = np.linalg.lstsq(A_, b_, rcond=None)[0]
+    err = sum(p_[ix[z]] for z in st if z[0] != z[2])
+    heat = sum(p_[ix[z]]*Q[ix[z], ix[(z[0], z[1], 1 - z[2])]]*(EM(z[2], z[1]) - EM(1 - z[2], z[1])) for z in st)
+    return err, heat
+e13, h13 = world_error_and_heat(0.75, 2*math.log(2), math.log(2), 0.3, 1.0, 1.0)
+say(f"C13 tau=3/4 J_S=2ln2 J_M=ln2 r=0.3 unit rates: world error {e13:.5f} (< 1/2), memory heat {h13:+.5f} (no positive floor)")
+
+# ---- Check 14: MEM-RULE fixed clock with the archive's capped loss (w=p=s=g=1, k=1/8, c=1/2)
+from scipy.integrate import quad
+from scipy.stats import norm
+def capped(t):
+    if t == 0:
+        return 0.0
+    sd = math.sqrt(t)
+    return quad(lambda x: x*x*norm.pdf(x, scale=sd), -1, 1)[0] + 2*norm.sf(1, scale=sd)
+Tq = 0.5
+quad_cost = 0.5 + 0.125/Tq + Tq/2
+cap_cost = 0.5 + 0.125/Tq + quad(capped, 0, Tq)[0]/Tq
+say(f"C14 clock T=1/2: quadratic-loss holding cost {quad_cost:.5f} (ties dropping at 1); capped-loss holding cost {cap_cost:.5f} (< 1: holding strictly pays)")

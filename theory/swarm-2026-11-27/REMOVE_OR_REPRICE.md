@@ -8,7 +8,7 @@ Labels as in `FOLD_INS.md`.
 
 ## 1. The class (named RR)
 
-A part has left (its index is above 1). The whole has a finite menu of responses \(o\), each with a transition time \(\tau_o\) (fixed or random) and a cost \(C_o\) to the whole (what it pays to carry out \(o\) and what it loses afterwards, for example the loss of an entangled part on removal). During the transition the whole is exposed to ruin at hazard \(h_o(t)\): ruin is the first event of a point process with that intensity, independent of the transition time given the option. After the transition, ruin exposure is zero for every option, or the cap below is the per-transition cap: with a common post-transition ruin probability \(p\), a lifetime cap \(\varepsilon\) becomes the transition cap \((\varepsilon-p)/(1-p)\), and folding later exposure into \(C_o\) prices it without capping it (corrected 9 Dec 2026; derivation map row N20). The menu used for clause 7 is
+A part has left (its index is above 1). The whole has a finite menu of responses \(o\), each with a transition time \(\tau_o\) (fixed or random) and a cost \(C_o\) to the whole (what it pays to carry out \(o\) and what it loses afterwards, for example the loss of an entangled part on removal). During the transition the whole is exposed to ruin at hazard \(h_o(t)\): ruin is the first event of a point process with that intensity, independent of the transition time given the option. After the transition, ruin exposure is zero for every option, or the cap below is the per-transition cap: with a common post-transition ruin probability \(p\), a lifetime cap \(\varepsilon\) becomes the transition cap \((\varepsilon-p)/(1-p)\), and folding later exposure into \(C_o\) prices it without capping it (corrected 9 Dec 2026; derivation map row S14). The menu used for clause 7 is
 
 | option | transition | hazard during it | cost |
 |---|---|---|---|
@@ -33,7 +33,7 @@ So clause 7's written threshold "\(H\tau_{\text{rep}}>\varepsilon\)" is the firs
 
 **RR2 (the remove-or-reprice rule; PROVED (in-model), ELEMENTARY).** The whole's cost-minimizing response under its cap is
 \[
-o^*=\arg\min\{C_o:\ \textstyle\int_0^{\tau_o}h_o\,dt\le\ln\frac1{1-\varepsilon}\},
+o^*=\arg\min\{C_o:\ 1-\mathbb E\bigl[e^{-\int_0^{\tau_o}h_o\,dt}\bigr]\le\varepsilon\},\quad\text{for a fixed }\tau_o\text{: }\textstyle\int_0^{\tau_o}h_o\,dt\le\ln\frac1{1-\varepsilon},
 \]
 and if no option is feasible the menu cannot meet the cap. In the menu above this reads as clause 7:
 1. If both remove and reprice meet the cap, remove when \(L_R<C_P\) (a part the whole can lose cheaply) and reprice when \(C_P<L_R\) (an entangled part). A cut option cannot be cheaper than a feasible uncut option with the same transition, since \(K_X\ge0\).

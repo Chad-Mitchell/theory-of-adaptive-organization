@@ -78,7 +78,7 @@ Start with [Designing an adaptive organization](final-form-2026-12-07/NOTE.md) f
 
 <a id="swarm"></a>
 
-**Join, stay and leave (the swarm rule).** *SYNTHESIS; WORKED-CLASS-ONLY.* Staying assumes the part does not move the signal. For alignment, shares must match stakes. A subtree game can have a potential; the world may be modeled as one more party. [Stay, align and re-form](swarm/SWARM_RULE.md).
+**Join, stay and leave (the swarm rule).** *SYNTHESIS; WORKED-CLASS-ONLY.* Staying assumes the part does not move the signal. Shares that match stakes align a part; they are needed only at a smooth interior optimum with a common loss curve. A subtree game can have a potential; the world may be modeled as one more party. [Stay, align and re-form](swarm/SWARM_RULE.md).
 
 ## Selection, tests and other routes
 

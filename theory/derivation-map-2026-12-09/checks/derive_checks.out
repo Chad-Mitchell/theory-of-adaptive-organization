@@ -50,7 +50,11 @@ C9 q=1/3 w=20: one-finding branch P(2 claims)=1/2, survivors=1/3, repeat saves $
 C9 q=1/3 w=30: one-finding branch P(2 claims)=1/2, survivors=1/3, repeat saves $6.67 vs $5 -> buys=True
 C9 unconditional q=1/6 w=30: saves $2.50
 C9 unconditional q=1/3 w=30: saves $5.00
+C9 first astra after one cheap finding, w=20, q=1/6: saves $6.67 vs $5 -> buys=True
+C9 first astra after one cheap finding, w=20, q=1/3: saves $3.33 vs $5 -> buys=False
+C9 value of knowing q (equal weight on 1/6 and 1/3, w=20): 5/24 per content PR
 C10 base risk at q=1/3 = 0.222222; independent catches need c >= 0.4686; an all-or-none reader needs c >= 0.4375 (7/16 = 0.4375)
+C10 singles 7/36, doubles 1/36; clearing all doubles and 2/7 of singles catches 4/9 of claims (> 7/16: True), risk left 5/36 (> 1/8: True)
 C11 tau=1 J_S=1.0 J_M=2.0 rates=(3.0, 3.0): memory heat +2.6582; sign of J_M-J_S +1
 C11 tau=1 J_S=1.0 J_M=2.0 rates=(1.0, 1.0): memory heat +0.8861; sign of J_M-J_S +1
 C11 tau=1 J_S=2.0 J_M=1.0 rates=(3.0, 3.0): memory heat -1.3291; sign of J_M-J_S -1
@@ -58,3 +62,5 @@ C11 tau=1 J_S=2.0 J_M=1.0 rates=(1.0, 1.0): memory heat -0.4430; sign of J_M-J_S
 C11 tau=1 J_S=2.0 J_M=2.0 rates=(3.0, 3.0): memory heat +0.0000; sign of J_M-J_S +0
 C11 tau=1 J_S=2.0 J_M=2.0 rates=(1.0, 1.0): memory heat +0.0000; sign of J_M-J_S +0
 C12 eps=0.05, post-transition p=0.02: lifetime risk at r_o=0.030612 is 0.050000; the transition cap becomes 0.030612, not 0.05
+C13 tau=3/4 J_S=2ln2 J_M=ln2 r=0.3 unit rates: world error 0.45348 (< 1/2), memory heat -0.15822 (no positive floor)
+C14 clock T=1/2: quadratic-loss holding cost 1.00000 (ties dropping at 1); capped-loss holding cost 0.96394 (< 1: holding strictly pays)

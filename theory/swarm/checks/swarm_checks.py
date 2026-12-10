@@ -50,7 +50,15 @@ def part_cost(log_s, lam, share, c, w):
 
 
 def best(lam, share, c, w):
-    """Best periodic schedule, or stopping (s = inf) if that is cheaper."""
+    """Best periodic schedule, or stopping (s = inf) if that is cheaper.
+
+    J(s) - w*R_INF = (lam*share*c - w*(1 - exp(-2s))/4)/s, so no finite
+    interval beats stopping when pi = 4*lam*share*c/w >= 1 (at pi = 1 every
+    finite interval is strictly worse and stopping is the infimum). Decide
+    that boundary analytically, not by the bounded search.
+    """
+    if 4.0 * lam * share * c >= w:
+        return math.inf, w * R_INF
     res = minimize_scalar(part_cost, bounds=(-14, 14), method="bounded",
                           args=(lam, share, c, w))
     s, j = math.exp(res.x), res.fun
@@ -94,7 +102,9 @@ def main():
           "re-test; s* = %s" % ", ".join("%.6f" % x for x in ss))
 
     # 4. Alignment: the part's schedule equals the whole's (full c, stake W)
-    #    iff share = w/W; equal shares fail (CT29 alignment clause, one party).
+    #    at share = w/W; equal shares need not (CT29 alignment clause, one party).
+    #    At w=0.2 equal shares give pi = 1 exactly: every finite interval is
+    #    strictly worse than stopping, so the part leaves.
     lam, c, W = 0.1, 1.0, 1.0
     s_whole = best(lam, 1.0, c, W)[0]
     ok = True
@@ -102,7 +112,8 @@ def main():
     for w in (0.2, 0.5, 0.8):
         s_al = best(lam, w / W, c, w)[0]
         s_eq = best(lam, 0.5, c, w)[0]
-        rows.append("w=%.1f aligned %.6f equal-share %.6f" % (w, s_al, s_eq))
+        eq_txt = "leave (pi=%.2f)" % (4 * lam * 0.5 * c / w) if math.isinf(s_eq) else "%.6f" % s_eq
+        rows.append("w=%.1f aligned %.6f equal-share %s" % (w, s_al, eq_txt))
         ok &= abs(s_al - s_whole) < 1e-5
         if abs(w - 0.5) > 1e-9:
             ok &= abs(s_eq - s_whole) > 1e-3
@@ -218,7 +229,8 @@ def main():
     # 10a. pi_W = 1.6 > 1, designated T = 1. J_W falls with T toward W*r_inf
     #      and has no finite minimum, so T = 1 is not the whole's optimum.
     #      Collateral C is charged on leaving only. Long intervals avoid it,
-    #      so sharing C does not remove the gain at T = 1.
+    #      so sharing C does not remove the gain at T = 1. The gain 0.09192
+    #      is a supremum (approached as T grows), not attained.
     lam_hi, T_enf = 0.4, 1.0
     JW_a = J_W(T_enf, lam_hi, c, W)
     C_a = JW_a - W * R_INF + 0.05
@@ -231,6 +243,18 @@ def main():
     check("designated_schedule_gain_survives_shared_collateral",
           decreasing and D_unshared_C > 0.05 and D_shared_C > 0.05 and abs(D_shared_C - D_unshared_C) < 1e-6,
           "re-test; T=1 is not optimal for the whole (J_W falls with T); D_enf=%.5f with C shared" % D_shared_C)
+
+    # 10a'. Same parameters on the menu {T=1, leave} for whole and part. Then
+    #       T = 1 is the whole's attained optimum (J_W(1) <= W*r_inf + C), the
+    #       unshared gain is attained, and sharing C at w/W removes it.
+    D_menu_unshared = Ji_a - min(Ji_a, w * R_INF)
+    D_menu_shared = Ji_a - min(Ji_a, w * R_INF + share * C_a)
+    print("  10a' menu {T=1, leave}: whole J_W(1)=%.5f <= leave %.5f; D_enf=%.5f unshared C, %.5f shared C"
+          % (JW_a, W * R_INF + C_a, D_menu_unshared, D_menu_shared))
+    check("collateral_example_on_finite_menu",
+          JW_a <= W * R_INF + C_a and abs(D_menu_unshared - 0.09192) < 1e-4 and D_menu_shared == 0.0,
+          "re-test; on {T=1, leave} T=1 is the whole's optimum; D_enf=%.5f unshared, %.5f shared"
+          % (D_menu_unshared, D_menu_shared))
 
     # 10b. Full proportional ledgers at the whole's optimum: pi_W = 0.4 with
     #      collateral C on leaving, shared at w/W. The part's best schedule is
@@ -258,8 +282,14 @@ def main():
     D_unshared_cap = Ji_c - g_own
     lam_star = JW_c - best(lam_lo, 1.0, c, W)[1]
     mu_old = JW_c - W * R_INF
-    D_old = Ji_c - min(g_own + share * mu_old, w * R_INF + share * mu_old)
-    D_star = Ji_c - min(g_own + share * lam_star, w * R_INF + share * lam_star)
+    # Gains are against the part's best option, complying included, so a
+    # gain is never negative.
+    def gain(price):
+        return Ji_c - min(Ji_c, g_own + share * price, w * R_INF + share * price)
+    D_old = gain(mu_old)
+    D_star = gain(lam_star)
+    D_above = gain(1.0)
+    D_below = gain(lam_star - 0.01)
     print("  10c cap forcing T=0.1 at pi_W=0.4: D_enf=%.5f unshared; %.5f at mu=%.5f; %.2e at P-eps price %.5f"
           % (D_unshared_cap, D_old, mu_old, D_star, lam_star))
     check("unshared_ruin_cap_D_positive", D_unshared_cap > 0.3,
@@ -268,6 +298,10 @@ def main():
           "re-test; sharing mu=%.5f leaves D_enf=%.5f > 0" % (mu_old, D_old))
     check("supporting_price_ties", abs(D_star) < 1e-9,
           "re-test; sharing the cap's supporting price %.5f per unit of risk gives D_enf=%.2e (a tie)" % (lam_star, D_star))
+    check("supporting_price_is_least",
+          D_above == 0.0 and D_below > 0.0,
+          "re-test; 0.67307 is the least supporting price: D_enf=%.1f at price 1.0, %.5f at %.5f"
+          % (D_above, D_below, lam_star - 0.01))
 
     if checks_failed:
         print("FAILS %d: %s" % (len(checks_failed), ", ".join(checks_failed)))
