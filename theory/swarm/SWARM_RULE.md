@@ -187,9 +187,9 @@ Each result below is proved in the named class only, has its own row in `measure
 
 **Prior art for §11** (DOIs checked on Crossref, `theory/swarm-2026-11-27/checks/crossref.out`): Crawford & Sobel 1982; Vickrey 1961; Clarke 1971; Groves 1973; Green & Laffont 1977; Holmström 1979b (Groves' scheme on restricted domains, doi 10.2307/1911954; not the 1979a of §8); Laffont & Maskin 1980; Walker 1980; d'Aspremont & Gérard-Varet 1979; Mailath & Postlewaite 1990; Everitt et al. 2021; Carroll et al. 2024 (arXiv 2405.17713); Samuelson 1954; Monderer & Shapley 1996; Voorneveld 2000; Dubey, Haimanko & Zapechelnyuk 2006; Jensen 2010; Bergstrom, Blume & Varian 1986; Topkis 1979; Milgrom & Roberts 1990; Vives 1990; Tarski 1955; Granovetter 1978; d'Aspremont et al. 1983; Carraro & Siniscalco 1993; Barrett 1994; Shapley 1971; Rosen 1965; Olson & Zeckhauser 1966; Tseng 2001; Horowitz & Esposito 2014. Full citations are in the notes.
 
-## 12. How each clause derives from the design problem (9 December 2026)
+## 12. Each clause: its route from the design problem, or what it adds (9 December 2026)
 
-The clauses above cite the frozen `THEORY.md`. The same results follow from the design problem \(V_\epsilon\) (`CORE.md:9-13`), read for one part with the whole's rule held fixed (`CORE.md:77`), or for the whole, or for the obedient program that adds the parts' incentive rows (`CORE.md:79`; `tools/obedient_lp.py`). The [derivation map](../derivation-map-2026-12-09/MAP.md) gives each route with its source lines and checks. In short:
+The clauses above cite the frozen `THEORY.md`. Where a route exists, the same results follow from the design problem \(V_\epsilon\) (`CORE.md:9-13`), read for one part with the whole's rule held fixed (`CORE.md:77`), or for the whole, or for the obedient program that adds the parts' incentive rows (`CORE.md:79`; `tools/obedient_lp.py`). Where none exists, the row names what the clause adds (a selection or settling process, an equilibrium concept, a coalition test). The [derivation map](../derivation-map-2026-12-09/MAP.md) gives each route with its source lines and checks. In short:
 
 | Clause | Route from \(V_\epsilon\) | Conditions, or why there is none |
 |---|---|---|

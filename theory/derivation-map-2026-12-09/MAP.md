@@ -1,6 +1,6 @@
 # Derivation map: does each result follow from the core design problem?
 
-*Wednesday 9 December 2026 (America/New_York). Making the repository one theory: for every status-carrying claim in CORE.md and README.md, every case on the applications page, every swarm-rule clause and §11 row, the scaling and compact-design results CORE cites, and the repository-pipeline note's sections 4-5, whether it follows from the design problem and how. Phase 1 was read against main at `e85e532c` and reviewed three times (two grok-4.7 runs and one gpt-6.2-astra run, "Review record" below). Phase 2 rebases onto `a4b434b6`, which merged PR #374's obedient-design program (`tools/obedient_lp.py`), and corrects at their sources the seven claims the audit found wrong as stated; their rows say "corrected". A row's class is the class of the claim as the repository now states it; "was C-inc" records the merged form.*
+*Wednesday 9 December 2026 (America/New_York). The aim is that every result either is a case of the core or names the assumptions it adds; no result is claimed to follow from one program. For every status-carrying claim in CORE.md and README.md, every case on the applications page, every swarm-rule clause and §11 row, the scaling and compact-design results CORE cites, and the repository-pipeline note's sections 4-5, whether it follows from the design problem and how. Phase 1 was read against main at `e85e532c` and reviewed three times (two grok-4.7 runs and one gpt-6.2-astra run, "Review record" below). Phase 2 rebases onto `a4b434b6`, which merged PR #374's obedient-design program (`tools/obedient_lp.py`), and corrects at their sources the seven claims the audit found wrong as stated; their rows say "corrected". A row's class is the class of the claim as the repository now states it; "was C-inc" records the merged form.*
 
 ## The core every row is read against
 
@@ -246,7 +246,24 @@ Per-part rows hold the whole's signal, schedule and enforcement fixed. That is `
 | S27 | CT17 under-watching as mispricing (SWARM-EXTERN), one enforced clock (SWARM-ONECLOCK), latency reach (SWARM-REACH), churn cliff (Lemma B1) | A (per-part) | As S15, S17, S04: the part's own \(V_\epsilon\) with the whole's clock fixed. | `SWARM_RULE.md:46,167-169` | none |
 | S28 | What is not derived (§4) and still open (§11): the whole's changing objective, the telling price outside TP, balanced Bayesian stakes, public-read enforcement, a floor below zero on heat under partial tamper (a positive floor is ruled out, C13), general coupling | D | OPEN items, labelled as such. | `SWARM_RULE.md:88-91,186` | none |
 | S29 | "What is proved and what is not" and the synthesis label (`SWARM_RULE.md:52`) | D | Scope statement. | `:52` | none |
-| S30 | §12: how each clause derives from the design problem (added 9 Dec 2026) | D | A map of routes, each cited to its row here. | `SWARM_RULE.md` §12 | none |
+| S30 | §12: each clause's route from the design problem, or what it adds (added 9 Dec 2026) | D | A map of routes, each cited to its row here. | `SWARM_RULE.md` §12 | none |
+
+## Simulations and selection results: what each adds to the core
+
+The core says what the best design is (\(V_\epsilon\), `CORE.md:9-13`). It says nothing about whether a copying, learning or settling process finds it. Each result below is about such a process, so each adds assumptions; none is a case of \(V_\epsilon\) alone, and each is labelled SIMULATION, KNOWN or a locked test result where it is stated.
+
+| result | where | what it adds to the core | status as stated |
+|---|---|---|---|
+| T27, selection bridge, strong and weak selection | `CORE.md:164`; `theory/unified-2026-12-05/COMPANION.md:123` | a haploid Moran copying process with fitness \(=\text{const}-\alpha J\), a mutation graph, finite \(N\) and \(\beta=\alpha(N-1)\) (`theory/SELECTION_AXIOMS.md`) | SIMULATION; high-strength prediction passed, low-strength missed, failed overall |
+| SIM-1 (T28 P1-P4) | `COMPANION.md:123` | the same copying process in the authors' own worlds | SIMULATION, passed in-model |
+| EVO1, worlds W1-W4b | `CORE.md:165`; ledger EVO1 (`measurement/CLAIM_MAP_v2.md`); `records/tests/EVO1/` | a selection process with mutation in specific worlds; reachability of the minimum is a property of the world (valleys, a no-sharing rival), not of \(V_\epsilon\) | SIMULATION; clean worlds converged, W3 invalid, W4 and W4b stalled, store-noise arms INCONCLUSIVE |
+| LEARNSIM | `COMPANION.md:123`; ledger G25-G26 | a learning rule and its regimes | SIMULATION; overall INCONCLUSIVE |
+| ANTS1 | `records/tests/ANTS1/PREREG.md`; ledger G13-G17 | ant agents with a trail field, an evaporation rate and a mean-field model; MEAN and MODE readouts | locked test: several checks circular by construction, three in-model fails (pooling with a mode readout, P5(c), the interior forgetting optimum) |
+| BIO1 | `records/tests/BIO1/PREDICTIONS.md` | published biological measurements read as instances; a literature test, not blind | measurement, not a derivation |
+| clocks and finite-strength masses | `theory/nesting-2026-11-28/SETTLE_MISMATCH.md` section 6 | Metropolis, logit or Moran update rules, clocks and a strength \(\lambda\) | KNOWN limit (Young 1993) and exact chains; the clock-independence sentence there is corrected in PR #377 |
+| settling without a coordinator | `CORE.md:79-81`, `:191` | an update rule, a clock and a start | no universal answer (Hart & Mas-Colell 2003); PR #377 adds the exact by-a-deadline and long-run answer for a stated finite rule |
+
+These rows sit in classes C-ext or D above (K58 for `CORE.md:164-167`); this table names, for each, the assumption that the class label stands for.
 
 ## Fix list
 
@@ -297,8 +314,9 @@ Per-part rows hold the whole's signal, schedule and enforcement fixed. That is `
 ### Hard items left for a premium model
 
 1. **Unmediated selection.** Which C-ext results the obedient program bounds (for example the price of anarchy as the ratio of worst Nash to its value), and a proof that unmediated selection is not recovered by any single-designer program.
-2. **Swarm rule as one program.** With the obedient program, restate clauses 1, 4 and 7 as one design problem for the whole subject to its parts' rows, so that SYNTHESIS can become a per-clause status.
-3. **Private coins.** The solver does not handle independent private randomization (K07, K10); the program is polynomial, not linear.
+2. **Swarm rule clauses as cases of the strategic design problem.** With the obedient program (and, since PR #376, `tools/strategic_design.py` on the full plan table), restate clauses 1, 4 and 7 as one design problem for the whole subject to its parts' rows, so that SYNTHESIS can become a per-clause status.
+3. **Private coins.** The solver does not handle independent private randomization (K07, K10); the program is polynomial, not linear. PR #377 adds certified brackets (`tools/private_coins.py`) and the known complexity boundaries; exact values for general trees stay OPEN.
+4. **Merging at exactly one half (M3, open).** At equal stakes the exit has several equilibria and the result depends on which is played (two unit stakes, \(k=1\): merged share \(\sqrt2/2\) each against \(3/4\) in the symmetric exit equilibrium, so neither leaves; check C8). `MERGE.md` M3 now assumes every share below one half; which exit equilibrium to assume at the tie, and what then holds, is an open item, not a fix to CORE.
 
 ## Review record
 
