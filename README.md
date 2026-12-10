@@ -65,14 +65,14 @@ Start with [the two theorems and their cases](theory/final-form-2026-12-07/NOTE.
 
 | ID | rank | tag | gap | work order |
 |---|---|---|---|---|
-| BICAUSAL | parked | math | No general two-way heat/response/capacity result. | [Details](theory/unified-2026-12-05/READING_NOTES.md#bicausal) |
-| DATA-ONE | parked | data | One qualified field test. | [Details](theory/unified-2026-12-05/READING_NOTES.md#data-one) |
-| RS-SCREEN | parked | data | No candidate passed the screen. | [Details](theory/unified-2026-12-05/READING_NOTES.md#rs-screen) |
+| BICAUSAL | parked | math | No general two-way heat/response/capacity result. | [Details](theory/unified-2026-12-05/READING_NOTES.md#bicausal) Restart: Chad's word; decider: Chad. |
+| DATA-ONE | parked | data | One qualified field test. | [Details](theory/unified-2026-12-05/READING_NOTES.md#data-one) Restart: Chad's sign-off; decider: Chad (standing hold, no action pending). |
+| RS-SCREEN | parked | data | No candidate passed the screen. | [Details](theory/unified-2026-12-05/READING_NOTES.md#rs-screen) Restart: Chad's sign-off; decider: Chad (standing hold, no action pending). |
 | CL11 | 4 | math | PROVED-IN-CLASS: changing mobility can pay in the two-bath model. OPEN: which intensity settings are available and what they cost beyond it. | [Steering and its meter](theory/final-form-2026-12-07/ITEM_03_dynamic.md#steering-and-settling) |
 | CX2-SETTLE | 5 | math | PROVED-IN-CLASS: one-at-a-time co-adaptation settles reversibly iff the game has a potential (CA1); strongly monotone games settle (CA5); gatekeepers pick among basins (COAD-F6). Settling from aligned costs alone FAILS under simultaneous replies. OPEN: arms races in general (some arms-race models have an exact potential, others cycle), predator–prey and pursuit (not shown to be potential games) and frequency dependence within a population. | [Many parties](CORE.md#many-parties) · [Two-agent cycle](theory/final-form-2026-12-07/ITEM_03_dynamic.md#steering-and-settling) |
-| SENSOR-BOUND | parked | math | Finite-speed XOR pays a strict premium (PROVED in the model, worked class only). How large it is, and which other sensors pay one, is OPEN. | [Details](theory/unified-2026-12-05/READING_NOTES.md#sensor-bound) |
-| SENSOR-NU | parked | math | Least heat at finite noise refresh. | [Details](theory/unified-2026-12-05/READING_NOTES.md#sensor-nu) |
-| SENSOR-TIMING | parked | math | Large memory limit for a count sensor. | [Details](theory/unified-2026-12-05/READING_NOTES.md#sensor-timing) |
+| SENSOR-BOUND | parked | math | Finite-speed XOR pays a strict premium (PROVED in the model, worked class only). How large it is, and which other sensors pay one, is OPEN. | [Details](theory/unified-2026-12-05/READING_NOTES.md#sensor-bound) Restart: Chad's word; decider: Chad. |
+| SENSOR-NU | parked | math | Least heat at finite noise refresh. | [Details](theory/unified-2026-12-05/READING_NOTES.md#sensor-nu) Restart: Chad's word; decider: Chad. |
+| SENSOR-TIMING | parked | math | Large memory limit for a count sensor. | [Details](theory/unified-2026-12-05/READING_NOTES.md#sensor-timing) Restart: Chad's word; decider: Chad. |
 
 ## Open, not ranked
 
