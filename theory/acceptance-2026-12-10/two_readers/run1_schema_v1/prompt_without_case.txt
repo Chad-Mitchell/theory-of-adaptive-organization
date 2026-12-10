@@ -1,0 +1,29 @@
+You are one of two independent readers. Read ONLY the case description below (do not open any files or the web). Your job is to write the design contract for this question: "A designer chooses how the fifty agents use the shared GitHub rate limit. What inputs does the design calculation need, as stated by this case?"
+
+Fill every field of the schema below from the case text alone. Where the text does not determine a field, write "not_stated" for it rather than guessing. Use short lowercase identifiers. Output ONLY one JSON object with exactly these keys: controls, information, outside, comparator, units, deadline, cap_event, cap, quantifier. Then stop.
+
+Schema:
+the case description does not determine it):
+
+  controls      list of the variables the designer can set (short identifiers)
+  information   {choice point: [what it observes when it chooses]}
+  outside       {party: its outside option, or "none"}
+  comparator    one of COMPARATORS: what a design is scored against
+  units         {quantity: unit}: the currency of charges and of the staked loss, and the time unit
+  deadline      {"value": number, "unit": text} or "not_stated"
+  cap_event     {"scope": one of SCOPES, "event": text, "window": text or "none"}
+  cap           a number in [0, 1], "none" (no ruin cap), or "not_stated"
+  quantifier    one of QUANTIFIERS: how the design is scored over the world's responses
+
+Enumerated fields carry the meaning that changes answers (for example "99% of merges on time" is a
+per_item scope; "at most 1% chance of any late merge in a day" is any_in_window; the two differ when
+failures cluster on one day: tools/test_contract.py). Free-text parts are compared after normalization
+(case, spacing); a disagreement there is reported for the readers to resolve against the case text.
+"""
+from __future__ import annotations
+  COMPARATORS = best_feasible_design | named_baseline | status_quo | not_stated
+  SCOPES (cap_event.scope) = per_item | any_in_window | ever_by_horizon | none | not_stated
+  QUANTIFIERS = expected_over_stated_distribution | worst_case_over_stated_set | not_stated
+
+Case description:
+[the Setting, Information, Conditions and Metric rows of the case table in Anthropic's article on agents and shared resources; not copied here]
