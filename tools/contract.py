@@ -3,7 +3,7 @@
 
 Before any calculation, a case description has to be turned into the inputs the theory needs (README.md:17;
 CORE.md:189). This module fixes what those inputs are, compares two readers' contracts field by field, and
-turns a missing consequential input into a conditional or unresolved answer instead of a silent default.
+turns a missing consequential input into a conditional or undetermined answer instead of a silent default.
 
 A contract is a dict with these fields (every one is required; "not_stated" is an allowed value and means
 the case description does not determine it):
@@ -117,7 +117,7 @@ def conditional(decide_fn, c, candidates=None):
       {"status": "determined", "decision", "by_value"}        some field missing, every candidate gives the
                                                               same decision (the missing input does not matter)
       {"status": "conditional", "by_value": {...}}            the decision depends on the missing input
-      {"status": "unresolved", "missing": [...]}              a missing field has no candidate set: no answer,
+      {"status": "undetermined", "missing": [...]}              a missing field has no candidate set: no answer,
                                                               and NOT an answer of "infeasible" or "no"."""
     miss = validate(c)
     if not miss:
@@ -126,7 +126,7 @@ def conditional(decide_fn, c, candidates=None):
     candidates = candidates or {}
     open_ = [f for f in miss if f not in candidates or not candidates[f]]
     if open_:
-        return {"status": "unresolved", "missing": open_}
+        return {"status": "undetermined", "missing": open_}
     by = {}
     for combo in product(*[candidates[f] for f in miss]):
         filled = dict(c)

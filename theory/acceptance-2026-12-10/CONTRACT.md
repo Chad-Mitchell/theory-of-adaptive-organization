@@ -2,7 +2,7 @@
 
 **The plain version.** Before the math can say anything about a real system, someone has to write down what the designer can change, who sees what when, what counts as failure, by when, and how much failure is acceptable. Two people reading the same description should write down the same thing. Where they don't, or where the description is silent, the answer has to say "this depends on X" or "not decided", not quietly pick a value. This page sets that procedure, checks it with code, and runs it once on a real case.
 
-The theory already says that these inputs come from outside the math (`README.md:17`; `CORE.md:189`). Acceptance test 1 asks for a protocol that recovers them reproducibly, and for a missing input to produce a conditional, set-valued or unresolved result.
+The theory already says that these inputs come from outside the math (`README.md:17`; `CORE.md:189`). Acceptance test 1 asks for a protocol that recovers them reproducibly, and for a missing input to produce a conditional, set-valued or undetermined result.
 
 ## The contract
 
@@ -13,7 +13,7 @@ The theory already says that these inputs come from outside the math (`README.md
 1. Two readers each get the same case text and the same question, and nothing else: no shared notes and no repository. Each fills the nine fields, writing `not_stated` where the text is silent.
 2. `contract.diff(a, b)` compares the two field by field. Lists and maps are compared as sets after normalization, and the tool reports what only one reader has.
 3. Each disagreement is settled by quoting the case text. A field the text does not settle becomes `not_stated` in the joint contract, with the readers' candidate values kept.
-4. `contract.conditional(calc, contract, candidates)` runs the calculation once for every candidate value of the missing fields. It returns **determined** if every candidate gives the same decision, **conditional**, with the answer for each candidate, if they differ, and **unresolved** if a missing field has no candidate set. It never fills a default. "Unresolved" is not "infeasible": a candidate under which no design meets the cap is reported as that candidate's answer.
+4. `contract.conditional(calc, contract, candidates)` runs the calculation once for every candidate value of the missing fields. It returns **determined** if every candidate gives the same decision, **conditional**, with the answer for each candidate, if they differ, and **undetermined** if a missing field has no candidate set. It never fills a default. "Undetermined" is not "infeasible": a candidate under which no design meets the cap is reported as that candidate's answer.
 
 The test passes for a case when the readers' contracts agree after step 3, and every field still missing is carried through step 4.
 
@@ -25,7 +25,7 @@ The worked example is the one in the aim check: "99% of merges on time" against 
 |---|---|---|
 | per item ("99% on time") | split | 1 |
 | any late merge in the day | pair | 2 |
-| `not_stated`, no candidates | **unresolved** (missing: cap_event) | — |
+| `not_stated`, no candidates | **undetermined** (missing: cap_event) | — |
 | `not_stated`, both candidates | **conditional**: split / pair | — |
 
 A missing cap is **determined** when every candidate gives the same decision: caps of 1/50 and 1/20 both give split. It is **conditional** when the candidates straddle the design's risk: 1/100 and 1/20. A candidate cap below every design's risk is reported as infeasible for that candidate. The tests also refuse a contract with a missing key, an unknown enumerated value or a cap outside \([0,1]\), and check that `diff` finds exactly the fields that differ.

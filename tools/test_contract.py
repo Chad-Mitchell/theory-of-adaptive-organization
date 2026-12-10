@@ -1,5 +1,5 @@
 """Acceptance test 1 (contract): two readers' contracts are compared field by field, and a missing
-consequential input gives a conditional or unresolved answer, never a silent default (tools/contract.py)."""
+consequential input gives a conditional or undetermined answer, never a silent default (tools/contract.py)."""
 import os
 import sys
 from fractions import Fraction as F
@@ -64,7 +64,7 @@ def test_missing_scope_gives_a_conditional_answer_not_a_default():
     c = merge_contract()
     c["cap_event"] = dict(c["cap_event"], scope="not_stated")
     assert ct.missing(c) == ["cap_event"]
-    assert ct.conditional(decide_merge, c) == {"status": "unresolved", "missing": ["cap_event"]}
+    assert ct.conditional(decide_merge, c) == {"status": "undetermined", "missing": ["cap_event"]}
     cands = {"cap_event": [dict(c["cap_event"], scope=s) for s in ("per_item", "any_in_window")]}
     out = ct.conditional(decide_merge, c, cands)
     assert out["status"] == "conditional"
@@ -112,5 +112,5 @@ def test_recorded_two_reader_run():
     assert out["agree"] == ["comparator", "deadline", "cap"]
     assert set(out["disagree"]) == {"controls", "information", "outside", "units", "cap_event", "quantifier"}
     assert ct.validate(j) == ["outside", "cap_event", "cap"]
-    # with the cap scope missing, any calculation on this contract must be conditional or unresolved
-    assert ct.conditional(lambda c: ("x", 0), j)["status"] == "unresolved"
+    # with the cap scope missing, any calculation on this contract must be conditional or undetermined
+    assert ct.conditional(lambda c: ("x", 0), j)["status"] == "undetermined"
