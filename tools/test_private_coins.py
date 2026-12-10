@@ -105,13 +105,13 @@ def test_infeasible_and_convergence_flags():
 def test_isolated_feasible_point_is_unknown_not_infeasible():
     """One coin flipped twice (a repeated label), ruin 1/3, 0, 2/3 for 0, 1, 2 heads, cap 2/9: feasible only
     at p = 1/3, which a dyadic search does not hit. The result must say 'unknown', not 'infeasible'."""
-    h2 = decide("c", {"h": leaf(0, 0, F(2, 3)), "t": leaf(0, 0, 0)})
-    h1 = decide("c", {"h": leaf(0, 0, 0), "t": leaf(0, 0, F(1, 3))})
-    t = decide("c", {"h": h2, "t": h1})
-    out = solve_private({"stake": 1, "cap": F(2, 9), "tree": t}, tol=F(1, 100), max_nodes=500)
-    assert not out["infeasible"] and out["status"] in ("unknown", "witnessed")
-    if out["status"] == "unknown":
-        assert out["upper"] is None and out["witness"] is None
+    def two_flips(rho):
+        return {"h": {"h": _risk(0, rho[2]), "t": _risk(0, rho[1])}, "t": {"h": _risk(0, rho[1]), "t": _risk(0, rho[0])}}
+    r = two_flips((F(1, 3), F(0), F(2, 3)))
+    t = decide("c", {a: decide("c", {b: r[a][b] for b in ("h", "t")}) for a in ("h", "t")})
+    out = solve_private({"stake": 1, "cap": F(2, 9), "tree": t}, tol=F(1, 100), max_nodes=800)
+    assert not out["infeasible"] and out["status"] == "unknown"
+    assert out["upper"] is None and out["witness"] is None
 
 
 def test_objective_other_than_expected_is_refused():

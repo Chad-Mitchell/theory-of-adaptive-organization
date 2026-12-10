@@ -3,8 +3,9 @@
 
 Plain version: give the solver an honest error bar on every plan's cost and risk, and it returns a guaranteed
 floor on the true best cost and, when the tightened problem is feasible, a guaranteed ceiling with a plan that
-keeps the true cap and costs at most the ceiling (when it is not, the answer is 'lower bound only', never
-'infeasible'; with modeled risk 0, cap 0 and a risk error above 0 there is no ceiling). If the two worlds you cannot tell apart need different plans, it says so instead of guessing.
+keeps the true cap and costs at most the ceiling (when the loosened problem is feasible but the tightened one is not, the answer is 'lower bound only';
+when even the loosened problem is empty, true infeasibility is certified; with modeled risk 0, cap 0 and a
+risk error above 0 there is no ceiling). If the two worlds you cannot tell apart need different plans, it says so instead of guessing.
 Two different things are separated: noise (errors that more of the same trials would shrink) and
 questions that trials which cannot tell the candidate worlds apart will never settle (no plan that is safe
 and near-best in every candidate world). Whether more trials could separate the worlds is a premise the

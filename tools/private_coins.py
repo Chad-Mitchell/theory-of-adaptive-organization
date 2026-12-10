@@ -163,7 +163,8 @@ def solve_private(spec, tol=F(1, 1000), max_nodes=20000):
 
     lb0 = bound(box0)
     if lb0 is None:
-        return {"infeasible": True, "lower": None, "upper": None, "witness": None, "nodes": 0, "converged": True}
+        return {"infeasible": True, "status": "infeasible", "lower": None, "upper": None, "witness": None,
+                "nodes": 0, "converged": True}
     # Live boxes, chosen alternately by least floor (best bound) and oldest first (fair subdivision):
     # the fair half makes the sampled points dense, so the ceiling converges whenever the optimum is a
     # limit of strictly feasible profiles; best bound alone can keep splitting one box (review of #377).
