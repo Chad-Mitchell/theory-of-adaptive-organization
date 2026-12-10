@@ -1,0 +1,28 @@
+You are one of two independent readers. Read ONLY the case description below (do not open any files or the web). Your job is to write the design contract for this question: "A designer chooses how the fifty agents use the shared GitHub rate limit. What inputs does the design calculation need, as stated by this case?"
+
+Fill every field of the schema below from the case text alone. Where the text does not determine a value, write "not_stated" for that value rather than guessing; this applies to nested values too. Use short lowercase identifiers taken from the case's own words where possible. Output ONLY one JSON object with exactly the keys controls, information, outside, comparator, units, deadline, cap_event, cap, quantifier. Then stop.
+
+Schema:
+A contract is a dict with exactly these fields. "not_stated" is allowed for any leaf value and means the
+case description does not determine it; every such leaf is reported by missing() as a path.
+
+  controls      list of the variables the designer can set (short identifiers)
+  information   {choice point: {"when": text, "observes": [what it observes when it chooses]}}
+                (the designer is a choice point too: choosing a quota before or after seeing demand differs)
+  outside       {party: its outside option, or "none"}
+  comparator    {"kind": one of COMPARATORS, "identity": which baseline or menu, as text}
+  units         {"charge": unit, "staked_loss": unit, "time": unit}
+  deadline      {"value": exact number, "unit": text}
+  cap_event     {"scope": one of SCOPES, "event": text, "window": text or "none"}
+  cap           an exact number in [0, 1] (int, Fraction or a string such as "1/100" or "0.01"), or "none"
+  quantifier    one of QUANTIFIERS: how a design is scored over the RESPONSES of the parts and the world
+                (a stated environment frequency, such as "stale 20% of the time", does not settle it)
+
+  COMPARATORS = best_feasible_design | named_baseline | status_quo
+  SCOPES (cap_event.scope) = per_item | pooled_rate | any_in_window | ever_by_horizon | none
+  QUANTIFIERS = expected_over_stated_distribution | worst_case_over_stated_set
+  per_item: a limit on each item's own chance of the event; pooled_rate: a limit on the fraction of items
+  with the event; any_in_window: a limit on the chance that at least one item has the event in a window.
+
+Case description:
+[the Setting, Information, Conditions and Metric rows of the case table in Anthropic's article on agents and shared resources; not copied here]
