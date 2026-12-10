@@ -246,3 +246,42 @@ def test_contract_edges():
     with pytest.raises(ValueError):
         ds.deviation_check(spec, {}, {"A": "A"})
     assert ds.deviation_range(spec, {}, {"A": "A"})["A"] == (0, 1)
+
+
+def test_deviation_check_validates_actions_and_stakes():
+    """Review of 9 Dec 2026: an entry whose action is not on the menu, an unknown information set or a
+    misspelled stake key is refused, and a party that only holds an account has gain 0."""
+    spec = stay_enter()
+    with pytest.raises(ValueError):
+        ds.deviation_check(spec, {"A": "stay", "B": "bogus"}, AG)
+    with pytest.raises(ValueError):
+        ds.deviation_check(spec, {"A": "stay", "B": "block", "Z": "x"}, AG)
+    with pytest.raises(ValueError):
+        ds.deviation_range(spec, {"A": "stay", "B": "bogus"}, AG)
+    with pytest.raises(ValueError):
+        ds.deviation_check(spec, {"A": "stay", "B": "block"}, AG, stakes={"AA": 1})
+    t = decide("A", {"x": leaf(0, 0, 0, {"A": (1, 0), "P": (5, 0)}), "y": leaf(1, 0, 0, {"A": (0, 0), "P": (0, 0)})})
+    g = ds.deviation_check({"stake": 1, "cap": 1, "tree": t}, {"A": "x"}, {"A": "A"})
+    assert g == {"A": 1, "P": 0}                      # P has an account but no move
+    r = ds.deviation_range({"stake": 1, "cap": 1, "tree": t}, {}, {"A": "A"})
+    assert r["P"] == (0, 0)
+
+
+def test_design_validates_settings_and_stakes():
+    spec = stay_enter()
+    with pytest.raises(ValueError):
+        sd.design(spec, AG, "deterministic", (), cap_kind="typo")
+    with pytest.raises(ValueError):
+        sd.design(dict(spec, objective="worst_regret"), AG, "mediator", ())
+    with pytest.raises(ValueError):
+        sd.design(spec, AG, "mediator", (), stakes={"A": -1})
+
+
+def test_private_value_exact_when_mediator_witness_is_independent():
+    """Matching pennies with constant designer cost 1: the optimal mediator distribution is two independent
+    fair coins, so the private value is exact (1), not just a bracket."""
+    t = decide("A", {a: decide("B", {b: leaf(1, 0, 0, {"A": (0 if a == b else 1, 0), "B": (1 if a == b else 0, 0)})
+                                     for b in ("h", "t")}) for a in ("h", "t")})
+    spec = {"stake": 1, "cap": 1, "tree": t}
+    out = sd.design(spec, AG, "private", ("A", "B"))
+    assert out["exact"] and out["value"] == 1

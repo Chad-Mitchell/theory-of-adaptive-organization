@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""One calculation for followers, self-interested parts and parts that may leave (V_eps, CORE.md:9-11).
+"""A calculation for followers, self-interested parts and parts that may leave (V_eps, CORE.md:9-11).
 
 Plain version: write the situation down once, as the solver's tree with a party named for every
-information set and each party's own charge and loss on every leaf. Then the same program answers
+information set and each party's own charge and loss on every leaf. Then the same table and objective, with different rows switched on, answer
 "what is the best a team of instruction followers could do?", "what is the best that no self-interested
 party wants to break?" and "what if a party can walk away?" - the only things that change are which
-parties are checked for incentives and what kind of shared randomness the designer may use.
+parties are checked for incentives (obedience), which parties have an outside option (participation) and
+what kind of shared randomness the designer may use.
 
 compile_game(spec, agent_of) turns the tree into the full table of plan profiles. A party's plan is a
 complete rule: an action at EVERY one of its information sets, reached or not. Nothing is pruned: a
@@ -35,7 +36,7 @@ design(spec, agent_of, device, strategic, outside, cap_kind) then solves
                           equals "deterministic" (an average of plans is never below the best plan); an outside
                           option can make a coin strictly better. Otherwise this module returns a bracket;
                           see private_bounds(). Coins flipped afresh at each visit differ from this when a
-                          party can visit one information set twice on a path (tools/private_coins.py).
+                          party can visit one information set twice on a path (ITEM_02_design.md:45).
 
 Ordering (PROVED, set inclusions): for any S, V(mediator,S) <= V(public,S) <= V(deterministic,S) and
 V(mediator,S) <= V(private,S) <= V(deterministic,S); V(device,S) <= V(device,S') when S is a subset of S'.
@@ -98,6 +99,8 @@ def compile_game(spec, agent_of, stakes=None):
         plans[p] = [tuple(zip(mine, c)) for c in product(*[sorted(sets[I][0]["actions"], key=repr)
                                                             for I in mine])]
     st = {p: fr((stakes or {}).get(p, w)) for p in parties}
+    if any(v < 0 for v in st.values()):
+        raise ValueError("own stakes must be nonnegative (the row pruning assumes it)")
 
     def acct(n, p):
         if "leaf" in n:
@@ -160,6 +163,10 @@ def design(spec, agent_of, device="mediator", strategic=(), outside=None, cap_ki
     {"infeasible": True}; "private" returns {"lower", "upper"} (see private_bounds)."""
     if device not in DEVICES:
         raise ValueError(f"device must be one of {DEVICES}")
+    if cap_kind not in ("ex_ante", "interim", "per_branch"):
+        raise ValueError(f"unknown cap_kind {cap_kind!r}")
+    if spec.get("objective", "expected") != "expected":
+        raise ValueError("strategic design covers the expected-value objective only")
     game, plans = compile_game(spec, agent_of, stakes)
     S = list(strategic)
     bad = [i for i in list(S) + list(outside or {}) + list(stakes or {}) if i not in game["players"]]
@@ -203,7 +210,7 @@ def private_bounds(spec, agent_of, strategic=(), outside=None, cap_kind="ex_ante
     product). Certificates: equal ends give the exact value; an infeasible mediator program means the
     private one is infeasible too; when at most one party has a choice, every distribution is a product,
     so the mediator value is exact. Otherwise the value is a polynomial program (CORE.md:29), not computed
-    by this helper (for followers see tools/private_coins.py)."""
+    by this helper (theory/final-form-2026-12-07/ITEM_02_design.md:45)."""
     S = list(strategic)
     lo = design(spec, agent_of, "mediator", S, outside, cap_kind, stakes)
     up = design(spec, agent_of, "deterministic", S, outside, cap_kind, stakes)
@@ -216,7 +223,30 @@ def private_bounds(spec, agent_of, strategic=(), outside=None, cap_kind="ex_ante
     if upper is not None and lower > upper:
         raise AssertionError("bracket crossed: mediator above deterministic")
     exact = (lower is not None and lower == upper)
+    if not exact and lower is not None and (spec.get("cap") is None or cap_kind == "ex_ante") and _is_product(lo):
+        # the mediator's witness is already independent coins: it is a mixed Nash point for S, with the same
+        # expected cost and risk, so the lower bound is attained by private coins
+        return {"lower": lower, "upper": lower, "exact": True, "value": lower}
     return {"lower": lower, "upper": upper, "exact": exact, "value": upper if exact else None}
+
+
+def _is_product(res):
+    """True when the optimal mediator distribution x over plan-profile keys is the product of its marginals."""
+    x = {k: v for k, v in res.get("x", {}).items() if v}
+    if not x:
+        return False
+    n = len(next(iter(x)))
+    marg = [dict() for _ in range(n)]
+    for k, v in x.items():
+        for i in range(n):
+            marg[i][k[i]] = marg[i].get(k[i], F(0)) + v
+    for k in product(*[list(m) for m in marg]):
+        pr = F(1)
+        for i in range(n):
+            pr *= marg[i][k[i]]
+        if x.get(k, F(0)) != pr:
+            return False
+    return True
 
 
 def ladder(spec, agent_of, cap_kind="ex_ante", outside=None):

@@ -573,8 +573,37 @@ def deviation_check(spec, policy, agent_of, stakes=None):
     missing = sorted((I for I in sets if I not in policy), key=str)
     if missing:
         raise ValueError(f"the policy is incomplete: no action at {missing}; complete it or call deviation_range()")
-    return {party: _deviation_gain(root, spec, policy, agent_of, party, stakes)
-            for party in sorted(set(agent_of[I] for I in sets), key=str)}
+    parties = _check_deviation_inputs(root, sets, policy, agent_of, stakes)
+    return {party: (_deviation_gain(root, spec, policy, agent_of, party, stakes) if party in
+                    set(agent_of[I] for I in sets) else F(0)) for party in parties}
+
+
+def _account_holders(n, out=None):
+    out = set() if out is None else out
+    if "leaf" in n:
+        out.update(n["leaf"].get("accounts", {}).keys())
+    elif "chance" in n:
+        for _, c in n["chance"]:
+            _account_holders(c, out)
+    elif "decide" in n:
+        for c in n["actions"].values():
+            _account_holders(c, out)
+    return out
+
+
+def _check_deviation_inputs(root, sets, policy, agent_of, stakes):
+    """Refuse entries for unknown information sets or actions that are not on the menu, and stakes for
+    unknown parties; return every party (movers and passive account holders), sorted."""
+    for I, a in policy.items():
+        if I not in sets:
+            raise ValueError(f"the policy names an unknown information set {I!r}")
+        if a not in sets[I][0]["actions"]:
+            raise ValueError(f"the policy action {a!r} at {I!r} is not on its menu {sorted(sets[I][0]['actions'], key=repr)}")
+    parties = sorted(set(agent_of[I] for I in sets) | _account_holders(root), key=str)
+    bad = [q for q in (stakes or {}) if q not in parties]
+    if bad:
+        raise ValueError(f"stakes name unknown parties {bad}")
+    return parties
 
 
 def _deviation_gain(root, spec, policy, agent_of, party, stakes=None):
@@ -607,10 +636,18 @@ def deviation_range(spec, policy, agent_of, stakes=None):
     otherwise the incentive question is not determined by the witness alone."""
     root = normalize(spec["tree"])
     sets = infosets(root)
+    unassigned = sorted((I for I in sets if I not in agent_of), key=str)
+    if unassigned:
+        raise ValueError(f"agent_of must name the party of every information set; missing {unassigned}")
+    parties = _check_deviation_inputs(root, sets, policy, agent_of, stakes)
+    movers = set(agent_of[I] for I in sets)
     open_sets = sorted((I for I in sets if I not in policy), key=str)
     out = {}
     combos = list(product(*[sorted(sets[I][0]["actions"], key=repr) for I in open_sets]))
-    for party in sorted(set(agent_of[I] for I in sets), key=str):
+    for party in parties:
+        if party not in movers:
+            out[party] = (F(0), F(0))
+            continue
         vals = []
         for combo in combos:
             full = dict(policy); full.update(zip(open_sets, combo))
