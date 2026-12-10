@@ -16,9 +16,9 @@ The law of adaptive organization (hypothesis): strongly selected systems minimiz
 | SWARM-TELL | the private-information telling price: full revelation iff aligned; informative iff \(\kappa\) in a window; tell iff price below the revealed value | TP | PROVED (in-model) | `TELLING_PRICE.md:24`, `:32`, `:42`, `:54` |
 | SWARM-STAKES | stake shares on reports reward under-reporting; Clarke is truthful, individually rational, and needs a subsidy below half the joint cost | ST | PROVED (in-model) | `STAKES.md:21`, `:23`, `:31`, `:41` |
 | SWARM-NOBALANCE | no truthful, efficient, budget-balanced rule | ST | PROVED (in-model), an instance of Green & Laffont 1977 | `STAKES.md:43` |
-| SWARM-OBJECTIVE | rewriting the whole's stake: no gain under a fixed true reference; gain \(D^{\text{enf}}\) under a fixed wrong one; gain from every inflation under an indexed one | OB | PROVED (in-model) | `OBJECTIVE.md:19`, `:21`, `:27` |
-| SWARM-HETERO | heterogeneous error curves: not a weighted potential game; best-reply potential; best response converges | HC | PROVED (in-model) | `COUPLINGS.md:13`, `:17`, `:25` |
-| SWARM-LINDAHL | the aligning share is the Lindahl share, not the stake share | HC | PROVED (in-model) | `COUPLINGS.md:29` |
+| SWARM-OBJECTIVE | rewriting the whole's stake: no gain under a fixed true reference; gain \(D^{\text{enf}}\) under a fixed wrong one; gain from inflation under an indexed one (flat when the part makes no reads) | OB | PROVED (in-model) | `OBJECTIVE.md:19`, `:21`, `:27` |
+| SWARM-HETERO | heterogeneous error curves: not a weighted potential game when the curvature ratios vary (HC1); best-reply potential; best response converges | HC | PROVED (in-model) | `COUPLINGS.md:13`, `:17`, `:25` |
+| SWARM-LINDAHL | the aligning share is the Lindahl share, which differs from the stake share in general (they can coincide) | HC | PROVED (in-model) | `COUPLINGS.md:29` |
 | SWARM-CRED | credibility coupling: extremal equilibria, convergence from the extremes, hysteresis | CR | PROVED (in-model) | `COUPLINGS.md:43`, `:47` |
 | SWARM-REPRICE | remove or reprice under the ruin cap (T53) | RR | PROVED (in-model), elementary (was CONJECTURE) | `REMOVE_OR_REPRICE.md:24`, `:34` |
 | SWARM-MERGE-EXCL | excludable reads: merge iff gap ≥ coupling (grand coalition); stake shares in the core iff a per-member bound | MG | PROVED (in-model) | `MERGE.md:25`, `:39` |

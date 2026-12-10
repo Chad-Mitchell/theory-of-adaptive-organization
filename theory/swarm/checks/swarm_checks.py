@@ -157,8 +157,10 @@ def main():
     #    J_i(T_W)), deviate openly (penalty e), or tamper at cost t + q*P:
     #    - enforcement tamper (signal intact): then its own best, w*g(c'), with
     #      g(c') = min(min_T lam*c'/T + A(T), r_inf);
-    #    - channel tamper (signal moved, so worthless to the part): w*r_inf.
-    #    Tamper gain D = J_i(T_W) - post-tamper cost. Tamper iff D > t+qP < e.
+    #    - channel tamper (signal moved): the part loses the signal's worth, so the
+    #      channel test is the corrected one (SWARM_RULE section 4, 9 Dec 2026).
+    #    Enforcement tampering pays iff fee < min(D_enf, e); channel-only tampering
+    #    iff fee < min(D_ch, e - w(r_inf - g)).
     def sched_cost(T, lam, share, c, w):
         return lam * share * c / T + w * A(T)
 

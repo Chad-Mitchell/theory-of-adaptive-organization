@@ -28,7 +28,7 @@ Start with [Designing an adaptive organization](final-form-2026-12-07/NOTE.md) f
 
 <a id="stakes"></a>
 
-**Higher stakes buy more judgment.** *GENERAL.* Spend is nondecreasing on a fixed menu with slack ruin. [Comparative statics](unified-2026-12-05/COMPANION.md#representation-and-general-comparisons).
+**Higher stakes buy more judgment.** *GENERAL.* Spend is nondecreasing on a fixed menu whose cap-feasible set does not depend on the stake (binding or not). [Comparative statics](unified-2026-12-05/COMPANION.md#representation-and-general-comparisons).
 
 <a id="screen"></a>
 
