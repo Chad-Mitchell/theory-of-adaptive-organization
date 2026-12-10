@@ -121,9 +121,9 @@ def test_missing_input_that_does_not_matter_and_scenarios():
 def test_exact_numbers():
     a, b = merge_contract(), merge_contract()
     b["cap"] = "0.01"
-    assert ct.diff(a, b)["disagree"] == {}               # 1/100 and 0.01 are the same number
+    assert ct.diff(a, b)["raw"]["disagree"] == {}       # 1/100 and 0.01 are the same number
     b["cap"] = "1/1000000000000"
-    assert ct.diff(dict(a, cap="0"), b)["disagree"] != {}  # 0 and 1e-12 differ
+    assert ct.diff(dict(a, cap="0"), b)["raw"]["disagree"] != {}  # 0 and 1e-12 differ
     with pytest.raises(ValueError):
         ct.validate(dict(a, cap=0.01))
 
@@ -133,9 +133,9 @@ def test_two_readers_diff():
     b = merge_contract("any_in_window")
     b["controls"] = ["Reviewer  Assignment", "merge order"]
     out = ct.diff(a, b)
-    assert set(out["disagree"]) == {"cap_event", "controls"}
-    assert out["disagree"]["controls"] == {"only_a": [], "only_b": ["merge order"]}
-    assert ct.diff(a, dict(a))["disagree"] == {}
+    assert set(out["raw"]["disagree"]) == {"cap_event", "controls"}
+    assert out["raw"]["disagree"]["controls"] == {"only_a": [], "only_b": ["merge order"]}
+    assert ct.diff(a, dict(a))["raw"]["disagree"] == {}
 
 
 def test_malformed_contracts_are_refused():
@@ -156,10 +156,73 @@ def test_recorded_two_reader_runs():
     d = os.path.join(os.path.dirname(HERE), "theory", "acceptance-2026-12-10", "two_readers", "run2")
     a, b = (json.load(open(os.path.join(d, f))) for f in ("reader_a.json", "reader_b.json"))
     out = ct.diff(a, b)
-    assert out["agree"] == ["comparator", "deadline", "quantifier"]
-    assert set(out["disagree"]) == {"controls", "information", "outside", "units", "cap_event", "cap"}
-    assert out["disagree"]["cap"] == ("none", "not_stated")          # "no cap" against "the text is silent"
-    assert out["disagree"]["cap_event"]["scope"] == ("none", "not_stated")
+    assert out["raw"]["agree"] == ["comparator", "deadline", "quantifier"]
+    assert set(out["raw"]["disagree"]) == {"controls", "information", "outside", "units", "cap_event", "cap"}
+    assert out["raw"]["disagree"]["cap"] == ("none", "not_stated")          # "no cap" against "the text is silent"
+    assert out["raw"]["disagree"]["cap_event"]["scope"] == ("none", "not_stated")
     # with reader b's contract, an answer is undetermined until the cap scope and the cap are supplied
     assert "cap_event.scope" in ct.validate(b) and "cap" in ct.validate(b)
     assert ct.conditional(decide_merge, b)["status"] == "undetermined"
+
+
+def test_raw_and_normalized_scores_on_recorded_runs():
+    import json
+    base = os.path.join(os.path.dirname(HERE), "theory", "acceptance-2026-12-10", "two_readers")
+    a, b = (json.load(open(os.path.join(base, "run2", f))) for f in ("reader_a.json", "reader_b.json"))
+    out = ct.diff(a, b)
+    assert out["score"] == {"raw": "3/9", "normalized": "4/9"}
+    assert out["normalized"]["agree"] == ["controls", "comparator", "deadline", "quantifier"]
+    # enumerated values are never merged: none vs not_stated stays a disagreement
+    assert out["normalized"]["disagree"]["cap"] == ("none", "not_stated")
+
+
+def test_rule_check():
+    import json
+    base = os.path.join(os.path.dirname(HERE), "theory", "acceptance-2026-12-10", "two_readers", "run2")
+    a = json.load(open(os.path.join(base, "reader_a.json")))
+    b = json.load(open(os.path.join(base, "reader_b.json")))
+    ra = ct.rule_check(a)
+    assert [r["rule"] for r in ra] == ["R3", "R1", "R1", "R1"]
+    assert ct.rule_check(b) == []
+
+
+def test_wording_tolerance_does_not_merge_enums():
+    a = merge_contract("pooled_rate")
+    b = merge_contract("any_in_window")
+    out = ct.diff(a, b)
+    assert "cap_event" in out["normalized"]["disagree"]
+    a2 = dict(a, quantifier="expected_over_stated_distribution")
+    b2 = dict(a, quantifier="worst_case_over_stated_set")
+    assert "quantifier" in ct.diff(a2, b2)["normalized"]["disagree"]
+    # plural party keys and not_stated vs [not_stated]
+    x = dict(a, outside={"agents": "none"})
+    y = dict(a, outside={"agent": "none"})
+    assert "outside" not in ct.diff(x, y)["normalized"]["disagree"]
+
+
+def test_run3_scores():
+    import json
+    base = os.path.join(os.path.dirname(HERE), "theory", "acceptance-2026-12-10", "two_readers", "run3")
+    a, b = (json.load(open(os.path.join(base, f))) for f in ("reader_a.json", "reader_b.json"))
+    out = ct.diff(a, b)
+    assert out["score"] == {"raw": "5/9", "normalized": "6/9"}
+    assert set(out["normalized"]["disagree"]) == {"information", "outside", "units"}
+    assert ct.rule_check(a) == [] and ct.rule_check(b) == []      # no R1/R3 flag; R2 is not checkable here
+    assert set(out["normalized"]["disagree"]["outside"]) == {"team"}
+    assert out["normalized"]["disagree"]["units"] == {"charge": ("dollars", "dollars per api call")}
+
+
+def test_units_rates_and_deadline_numbers_are_not_merged():
+    a = merge_contract()
+    b = dict(a, units=dict(a["units"], charge="reviewer-days per request"))
+    assert "units" in ct.diff(a, b)["normalized"]["disagree"]
+    c = dict(a, deadline={"value": "1", "unit": "day"})
+    d = dict(a, deadline={"value": "1/10", "unit": "day"})
+    assert "deadline" in ct.diff(c, d)["normalized"]["disagree"]
+    assert [r["rule"] for r in ct.rule_check(dict(a, units=dict(a["units"], time="days per item")))] == ["R3"]
+
+
+def test_extra_control_is_not_absorbed():
+    a = dict(merge_contract(), controls=["reviewer assignment"])
+    b = dict(merge_contract(), controls=["reviewer assignment", "merge order"])
+    assert "controls" in ct.diff(a, b)["normalized"]["disagree"]
