@@ -28,7 +28,7 @@ Start with [Designing an adaptive organization](final-form-2026-12-07/NOTE.md) f
 
 <a id="stakes"></a>
 
-**Higher stakes buy more judgment.** *GENERAL.* Spend is nondecreasing on a fixed menu with slack ruin. [Comparative statics](unified-2026-12-05/COMPANION.md#representation-and-general-comparisons).
+**Higher stakes buy more judgment.** *GENERAL.* Spend is nondecreasing on a fixed menu whose cap-feasible set does not depend on the stake (binding or not). [Comparative statics](unified-2026-12-05/COMPANION.md#representation-and-general-comparisons).
 
 <a id="screen"></a>
 
@@ -78,7 +78,7 @@ Start with [Designing an adaptive organization](final-form-2026-12-07/NOTE.md) f
 
 <a id="swarm"></a>
 
-**Join, stay and leave (the swarm rule).** *SYNTHESIS; WORKED-CLASS-ONLY.* Staying assumes the part does not move the signal. For alignment, shares must match stakes. A subtree game can have a potential; the world may be modeled as one more party. [Stay, align and re-form](swarm/SWARM_RULE.md).
+**Join, stay and leave (the swarm rule).** *SYNTHESIS; WORKED-CLASS-ONLY.* Staying assumes the part does not move the signal. Shares that match stakes align a part; they are needed only at a smooth interior optimum with a common loss curve. A subtree game can have a potential; the world may be modeled as one more party. [Stay, align and re-form](swarm/SWARM_RULE.md).
 
 ## Selection, tests and other routes
 
