@@ -8,7 +8,7 @@ Labels as in `FOLD_INS.md`.
 
 ## 1. The class (named RR)
 
-A part has left (its index is above 1). The whole has a finite menu of responses \(o\), each with a transition time \(\tau_o\) (fixed or random) and a cost \(C_o\) to the whole (what it pays to carry out \(o\) and what it loses afterwards, for example the loss of an entangled part on removal). During the transition the whole is exposed to ruin at hazard \(h_o(t)\): ruin is the first event of a point process with that intensity, independent of the transition time given the option. After the transition, ruin exposure is the same for every option (or is folded into \(C_o\)). The menu used for clause 7 is
+A part has left (its index is above 1). The whole has a finite menu of responses \(o\), each with a transition time \(\tau_o\) (fixed or random) and a cost \(C_o\) to the whole (what it pays to carry out \(o\) and what it loses afterwards, for example the loss of an entangled part on removal). During the transition the whole is exposed to ruin at hazard \(h_o(t)\): ruin is the first event of a point process with that intensity, independent of the transition time given the option. After the transition, ruin exposure is zero for every option, or the cap below is the per-transition cap: with a common post-transition ruin probability \(p\), a lifetime cap \(\varepsilon\) becomes the transition cap \((\varepsilon-p)/(1-p)\), and folding later exposure into \(C_o\) prices it without capping it (corrected 9 Dec 2026; derivation map row N20). The menu used for clause 7 is
 
 | option | transition | hazard during it | cost |
 |---|---|---|---|
@@ -50,4 +50,4 @@ T53's clause 7 moves from CONJECTURE to **PROVED (in-model), ELEMENTARY** in cla
 
 - **Hazard that depends on the response.** RR takes each option's hazard as given. Where removing an entangled part itself raises the hazard (or repricing invites tampering), \(h_o\) must come from a model of the part; not derived.
 - **Responses chosen over time** (start repricing, switch to removal if it stalls) are a stopping problem, not a menu; not worked out.
-- **A ruin cap on the whole's lifetime** rather than per transition needs the post-transition exposure; RR folds it into \(C_o\).
+- **A ruin cap on the whole's lifetime** rather than per transition needs the post-transition exposure; RR folds its cost into \(C_o\), which does not cap it. With option-specific post-transition ruin \(p_o\), option \(o\) meets a lifetime cap iff \(r_o+(1-r_o)p_o\le\varepsilon\).

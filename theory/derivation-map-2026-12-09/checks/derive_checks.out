@@ -1,0 +1,60 @@
+C1 stay-as-per-part-V_eps: 0 mismatches in 2994 draws (grid T in [1e-4,1e4])
+C1b whole pi_W=4.00 -> T_W=inf; part s=0.9 (aligned s=0.5) pi_i=7.20 -> T_i=inf: same choice off s=w/W
+C2 scan whole c=1/20, W=1: reads=3 loss=0 value=3/20
+   argmin set=[(Fraction(3, 1), Fraction(0, 1))]
+C2 scan whole c=1/10, W=1: reads=3 loss=0 value=3/10
+   argmin set=[(Fraction(3, 1), Fraction(0, 1))]
+C2 scan whole c=1/8, W=1: reads=3 loss=0 value=3/8
+   argmin set=[(Fraction(3, 1), Fraction(0, 1))]
+C2 scan whole c=1/6, W=1: reads=3 loss=0 value=1/2
+   argmin set=[(Fraction(3, 1), Fraction(0, 1))]
+C2 scan whole c=1/5, W=1: reads=2 loss=1/5 value=3/5
+   argmin set=[(Fraction(2, 1), Fraction(1, 5)), (Fraction(21, 10), Fraction(9, 50)), (Fraction(11, 5), Fraction(4, 25)), (Fraction(12, 5), Fraction(3, 25)), (Fraction(5, 2), Fraction(1, 10)), (Fraction(13, 5), Fraction(2, 25)), (Fraction(14, 5), Fraction(1, 25)), (Fraction(29, 10), Fraction(1, 50)), (Fraction(3, 1), Fraction(0, 1))]
+C2 scan whole c=1/4, W=1: reads=2 loss=1/5 value=7/10
+   argmin set=[(Fraction(2, 1), Fraction(1, 5))]
+C2 scan whole c=1/3, W=1: reads=1 loss=13/25 value=64/75
+   argmin set=[(Fraction(1, 1), Fraction(13, 25))]
+C2 whole case c=1/4, W=1: argmin (reads,loss)=[(Fraction(2, 1), Fraction(1, 5))]
+C2 part w_i=1/2 s=1/2 aligned=True: reads=2 loss=1/5; same argmin set as whole: True; V_part=(w_i/W)V_whole: True
+C2 part w_i=1/2 s=1/4 aligned=False: reads=3 loss=0; same argmin set as whole: False; V_part=(w_i/W)V_whole: False
+C2 part w_i=1/2 s=3/4 aligned=False: reads=1 loss=13/25; same argmin set as whole: False; V_part=(w_i/W)V_whole: False
+C2 part w_i=1/2 s=3/2 aligned=False: reads=1 loss=13/25; same argmin set as whole: False; V_part=(w_i/W)V_whole: False
+C2 part w_i=1/4 s=1/4 aligned=True: reads=2 loss=1/5; same argmin set as whole: True; V_part=(w_i/W)V_whole: True
+C2 part w_i=1/4 s=1/8 aligned=False: reads=3 loss=0; same argmin set as whole: False; V_part=(w_i/W)V_whole: False
+C2 part w_i=1/4 s=3/8 aligned=False: reads=1 loss=13/25; same argmin set as whole: False; V_part=(w_i/W)V_whole: False
+C2 part w_i=1/4 s=3/4 aligned=False: reads=1 loss=13/25; same argmin set as whole: False; V_part=(w_i/W)V_whole: False
+C2 leave corner (part stake 1/100): reads=0 loss=3/2
+C3 four options {'comply': 0.6, 'open': 0.44999999999999996, 'tamper_enf': 0.35, 'tamper_ch': 0.55}; best=tamper_enf
+C3 channel only: best=open; old test says tamper=True; corrected K < min(D_ch, e - w(r_inf-g)) says tamper=False
+C3 sweep 20000 draws: channel-only old test wrong 880, corrected 0; enforcement test K < min(D_enf, e) wrong 0
+C4 barrier b=1, sigma=1: time-avg e^2=0.1745 (theory b^2/6=0.1667); mean interval=1.0230 (theory b^2=1)
+C4 wp=1.0,k=0.01,s=1.0: barrier excess=0.0816 T*=0.2449; fixed-clock excess=0.1414 T_fix=0.1414
+C4 fixed-clock cost at T_fix: k/T + wp*s*T/2 = 0.1414
+C2b s=9/20 (= 9/10 x aligned): part argmin == whole argmin: True
+C2b s=21/40 (= 21/20 x aligned): part argmin == whole argmin: True
+C2b s=11/20 (= 11/10 x aligned): part argmin == whole argmin: True
+C5 recovered supports (cost and risk): [(0, 1), (1,), (2,), (2, 3), (3, 4)]; finest modules: [(0, 1), (2, 3, 4)] (expected [(0,1),(2,3,4)])
+C6 q=0: risk=0; (3q-q^2)/4=0
+C6 q=1/6: risk=17/144; (3q-q^2)/4=17/144
+C6 q=1/3: risk=2/9; (3q-q^2)/4=2/9
+C6 threshold (3-sqrt7)/2=0.1771243445; risk there=0.125000000000 (1/8=0.125); rho bound=0.0444; 95% upper q from 0/16=0.1707
+C7 J_i(T_cap)=0.52341; w*r_inf=0.25000; w*g_i=0.18688 (part's own best is interior: pi=0.4)
+C7 page/check value J_i - w r_inf = 0.27341; defined D_enf = J_i - w g_i = 0.33653
+C7 indifference mu (check 10c)=0.54683: part's best violating schedule 0.46029, leave 0.52341, comply 0.52341 -> D_enf=0.06312
+C7 supporting mu (P-eps)=0.67307: part's best violating schedule 0.52341, leave 0.58653, comply 0.52341 -> D_enf=0.00000
+C8 tie: merged share 0.70711; symmetric post-exit Nash cost 0.75000 (3/4 = 0.75); M3's assumed leave payoff 0.50000; reader pays 1.00000
+C8 at the symmetric exit equilibrium neither party gains by leaving: True
+C9 q=1/6 w=20: one-finding branch P(2 claims)=1/2, survivors=1/6, repeat saves $2.22 vs $5 -> buys=False
+C9 q=1/6 w=30: one-finding branch P(2 claims)=1/2, survivors=1/6, repeat saves $3.33 vs $5 -> buys=False
+C9 q=1/3 w=20: one-finding branch P(2 claims)=1/2, survivors=1/3, repeat saves $4.44 vs $5 -> buys=False
+C9 q=1/3 w=30: one-finding branch P(2 claims)=1/2, survivors=1/3, repeat saves $6.67 vs $5 -> buys=True
+C9 unconditional q=1/6 w=30: saves $2.50
+C9 unconditional q=1/3 w=30: saves $5.00
+C10 base risk at q=1/3 = 0.222222; independent catches need c >= 0.4686; an all-or-none reader needs c >= 0.4375 (7/16 = 0.4375)
+C11 tau=1 J_S=1.0 J_M=2.0 rates=(3.0, 3.0): memory heat +2.6582; sign of J_M-J_S +1
+C11 tau=1 J_S=1.0 J_M=2.0 rates=(1.0, 1.0): memory heat +0.8861; sign of J_M-J_S +1
+C11 tau=1 J_S=2.0 J_M=1.0 rates=(3.0, 3.0): memory heat -1.3291; sign of J_M-J_S -1
+C11 tau=1 J_S=2.0 J_M=1.0 rates=(1.0, 1.0): memory heat -0.4430; sign of J_M-J_S -1
+C11 tau=1 J_S=2.0 J_M=2.0 rates=(3.0, 3.0): memory heat +0.0000; sign of J_M-J_S +0
+C11 tau=1 J_S=2.0 J_M=2.0 rates=(1.0, 1.0): memory heat +0.0000; sign of J_M-J_S +0
+C12 eps=0.05, post-transition p=0.02: lifetime risk at r_o=0.030612 is 0.050000; the transition cap becomes 0.030612, not 0.05

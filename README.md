@@ -28,7 +28,7 @@ Start with [the two theorems and their cases](theory/final-form-2026-12-07/NOTE.
 
 1. **The cost is a priced sum.** *GENERAL.* Group actual charges once; fixed prices require the representation axioms on specified coordinates. [Representation](theory/README.md#priced-sum).
 2. **Memory costs heat.** *GENERAL.* The steady-state heat bound is on net learning, not on holding a record. [Heat bound](theory/README.md#heat).
-3. **Higher stakes buy more judgment.** *GENERAL.* Spend does not fall on a fixed menu with a slack or absent ruin cap. [Stake comparison](theory/README.md#stakes).
+3. **Higher stakes buy more judgment.** *GENERAL.* Spend does not fall on a fixed menu whose cap-feasible set, binding or not, does not depend on the stake. [Stake comparison](theory/README.md#stakes).
 4. **A boundary can be enough.** *GENERAL; WORKED-CLASS-ONLY.* For exterior tasks screened by the boundary. [Screening](theory/README.md#screen).
 5. **Convex payoffs gain from shocks, and caps can reverse it.** *GENERAL.* Before the cap, a mean-preserving spread cannot lower expected payoff but can leave it unchanged. [Cap reversal](theory/README.md#shocks).
 6. **Zero-gain control drops out.** *GENERAL.* For well-posed dynamics with control entering only through additive drift. [Control identity](theory/README.md#control).
@@ -44,7 +44,7 @@ Start with [the two theorems and their cases](theory/final-form-2026-12-07/NOTE.
 - **Rebuild and gaining from shocks.** *WORKED-CLASS-ONLY; the general joining claim is a CONJECTURE (T50).* [Repair](theory/README.md#repair).
 - **Acting.** *WORKED-CLASS-ONLY.* [Actuation](theory/README.md#acting).
 - **Competing and cooperating parties.** *GENERAL; WORKED-CLASS-ONLY.* Reversible settling iff a shared potential exists, the Nash gap, gatekeepers, aligned shares. [Many parties](CORE.md#many-parties).
-- **Join, stay and leave (the swarm rule).** *SYNTHESIS; WORKED-CLASS-ONLY.* [Membership](theory/README.md#swarm).
+- **Join, stay and leave (the swarm rule).** *SYNTHESIS; WORKED-CLASS-ONLY.* Each clause's route from the design problem, or the reason it has none, is in the rule's §12. [Membership](theory/README.md#swarm).
 
 ![One-bit task minimum, metered read cost, ideal reset comparison and two illustrative systems](figures/judgment_floor.png)
 

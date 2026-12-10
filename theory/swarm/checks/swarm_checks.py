@@ -192,69 +192,82 @@ def main():
               D, ", ".join("%.4f" % x for x in deter), n_star))
 
 
-    # 10. Collateral and the ruin cap. Sharing only the read-and-follow price
-    #     is not enough for D_enf = 0. The whole's leave cost is
-    #     W*r_inf + C + R (collateral C, priced ruin term R). It enforces T
-    #     iff J_W(T) <= W*r_inf + C + R. At s = w/W, J_i(T) = (w/W) J_W(T).
-    #     If C or R is unshared, the part's leave cost stays w*r_inf, and
-    #     D_enf = (w/W)*(J_W(T) - W*r_inf) can be positive. Sharing C or R
-    #     in proportion to stake restores D_enf = 0 whenever the whole
-    #     prefers to enforce.
+    # 10. Collateral and the ruin cap (corrected 9 Dec 2026, derivation-map
+    #     audit rows N19 and S06). The part's tamper gain is measured against
+    #     its own best open schedule on its own information, g_i, which may be
+    #     any interval (a very long one included), or leaving:
+    #     D_enf = J_i(T_enf) - w*g_i (SWARM_RULE.md section 4, "The minimum").
+    #     With full proportional ledgers (s = w/W and every leave or risk
+    #     charge shared at w/W) the part's costs are (w/W) times the whole's,
+    #     so D_enf = 0 exactly when T_enf is the whole's optimum over the same
+    #     options. A designated schedule that is not the whole's optimum
+    #     leaves D_enf > 0 whatever is shared.
     def J_W(T, lam, c, W):
         return lam * c / T + W * A(T)
+
+    def own_best(lam, share, c, w, leave_cost):
+        res = minimize_scalar(part_cost, bounds=(-14, 14), method="bounded",
+                              args=(lam, share, c, w))
+        return min(res.fun, leave_cost)
 
     w = 0.5
     W = 1.0
     c = 1.0
     share = w / W
 
-    # 10a. Unshared collateral, pi_W = 1.6 > 1, designated T_enf = 1.
-    #      J_W > W*r_inf for every finite T; the whole still enforces if
-    #      C covers the gap.
+    # 10a. pi_W = 1.6 > 1, designated T = 1. J_W falls with T toward W*r_inf
+    #      and has no finite minimum, so T = 1 is not the whole's optimum.
+    #      Collateral C is charged on leaving only. Long intervals avoid it,
+    #      so sharing C does not remove the gain at T = 1.
     lam_hi, T_enf = 0.4, 1.0
     JW_a = J_W(T_enf, lam_hi, c, W)
-    gap_a = JW_a - W * R_INF
-    C_a = gap_a + 0.05
+    C_a = JW_a - W * R_INF + 0.05
     Ji_a = sched_cost(T_enf, lam_hi, share, c, w)
-    D_unshared_C = Ji_a - w * R_INF
-    D_shared_C = Ji_a - (w * R_INF + (w / W) * C_a)
-    whole_prefers_a = JW_a <= W * R_INF + C_a
-    print("  10a unshared C=%.5f at pi_W=1.6, T=1: D_enf=%.5f; shared: D_enf=%.5f"
-          % (C_a, D_unshared_C, D_shared_C))
-    check("unshared_collateral_D_positive",
-          whole_prefers_a and D_unshared_C > 0.05 and abs(D_unshared_C - (w / W) * gap_a) < 1e-12,
-          "re-test; unshared C, pi_W=1.6; D_enf=%.5f at s=w/W (must be > 0)" % D_unshared_C)
-    check("shared_collateral_restores_zero",
-          D_shared_C < 0 and abs(D_shared_C - (w / W) * (JW_a - (W * R_INF + C_a))) < 1e-12,
-          "re-test; sharing C restores D_enf=%.5f <= 0 when the whole enforces" % D_shared_C)
+    D_unshared_C = Ji_a - own_best(lam_hi, share, c, w, w * R_INF)
+    D_shared_C = Ji_a - own_best(lam_hi, share, c, w, w * R_INF + share * C_a)
+    decreasing = J_W(2.0, lam_hi, c, W) < JW_a and J_W(100.0, lam_hi, c, W) < J_W(2.0, lam_hi, c, W)
+    print("  10a designated T=1 at pi_W=1.6 (not the whole's optimum): D_enf=%.5f unshared C, %.5f shared C=%.5f"
+          % (D_unshared_C, D_shared_C, C_a))
+    check("designated_schedule_gain_survives_shared_collateral",
+          decreasing and D_unshared_C > 0.05 and D_shared_C > 0.05 and abs(D_shared_C - D_unshared_C) < 1e-6,
+          "re-test; T=1 is not optimal for the whole (J_W falls with T); D_enf=%.5f with C shared" % D_shared_C)
 
-    # 10b. A priced ruin term R is the same additive leave cost as C.
-    R_b = C_a
-    D_unshared_R = Ji_a - w * R_INF
-    D_shared_R = Ji_a - (w * R_INF + (w / W) * R_b)
-    check("priced_ruin_like_collateral",
-          abs(D_unshared_R - D_unshared_C) < 1e-15 and abs(D_shared_R - D_shared_C) < 1e-15,
-          "re-test; a priced ruin term R matches collateral of the same size")
+    # 10b. Full proportional ledgers at the whole's optimum: pi_W = 0.4 with
+    #      collateral C on leaving, shared at w/W. The part's best schedule is
+    #      the whole's, so D_enf = 0 (check 8's case with C added).
+    lam_lo = 0.1
+    T_W0 = best(lam_lo, 1.0, c, W)[0]
+    C_b = 0.1
+    D_prop = sched_cost(T_W0, lam_lo, share, c, w) - own_best(lam_lo, share, c, w, w * R_INF + share * C_b)
+    check("proportional_ledgers_zero_gain_at_whole_optimum", abs(D_prop) < 1e-9,
+          "re-test; T_W=%.6f, D_enf=%.2e" % (T_W0, D_prop))
 
-    # 10c. Unshared ruin cap: pi_W = 0.4 < 1, but the cap forces a short
-    #      schedule T_cap = 0.1 with J_W(T_cap) > W*r_inf. The whole
-    #      enforces because leaving would break the cap. Unshared: D > 0
-    #      at s=w/W. Sharing the shadow price mu = gap restores D = 0.
-    lam_lo, T_cap = 0.1, 0.1
+    # 10c. Ruin cap at pi_W = 0.4: only T <= 0.1 meets the cap, so the whole
+    #      enforces T_cap = 0.1. Ruin rows r(T) = 1 for T > 0.1, 0 otherwise.
+    #      Unshared cap: the part's own best is its interior optimum, so
+    #      D_enf = J_i(0.1) - w*g_i. Theorem P-eps (CORE.md:124-128) gives
+    #      the cap's supporting price lam* = J_W(0.1) - min_T J_W(T) per unit
+    #      of risk; charged at w/W on every plan's risk row it leaves the part
+    #      tied between T_cap and its old optimum (D_enf = 0, a weak tie).
+    #      The indifference price mu = J_W(0.1) - W*r_inf used before this
+    #      correction is too low: the part then prefers its own schedule.
+    T_cap = 0.1
     JW_c = J_W(T_cap, lam_lo, c, W)
-    gap_c = JW_c - W * R_INF
-    mu = gap_c  # shadow price that makes the whole indifferent at T_cap
     Ji_c = sched_cost(T_cap, lam_lo, share, c, w)
-    D_unshared_cap = Ji_c - w * R_INF
-    D_shared_cap = Ji_c - (w * R_INF + (w / W) * mu)
-    print("  10c unshared cap, T_cap=0.1, pi_W=0.4: D_enf=%.5f; shared shadow price: D_enf=%.5f"
-          % (D_unshared_cap, D_shared_cap))
-    check("unshared_ruin_cap_D_positive",
-          gap_c > 0.05 and D_unshared_cap > 0.05 and abs(D_unshared_cap - (w / W) * gap_c) < 1e-12,
-          "re-test; unshared cap forcing T=0.1; D_enf=%.5f at s=w/W (must be > 0)" % D_unshared_cap)
-    check("shared_shadow_price_restores_zero",
-          abs(D_shared_cap) < 1e-12,
-          "re-test; sharing the shadow price restores D_enf=%.2e" % D_shared_cap)
+    g_own = own_best(lam_lo, share, c, w, w * R_INF)
+    D_unshared_cap = Ji_c - g_own
+    lam_star = JW_c - best(lam_lo, 1.0, c, W)[1]
+    mu_old = JW_c - W * R_INF
+    D_old = Ji_c - min(g_own + share * mu_old, w * R_INF + share * mu_old)
+    D_star = Ji_c - min(g_own + share * lam_star, w * R_INF + share * lam_star)
+    print("  10c cap forcing T=0.1 at pi_W=0.4: D_enf=%.5f unshared; %.5f at mu=%.5f; %.2e at P-eps price %.5f"
+          % (D_unshared_cap, D_old, mu_old, D_star, lam_star))
+    check("unshared_ruin_cap_D_positive", D_unshared_cap > 0.3,
+          "re-test; unshared cap forcing T=0.1; D_enf=%.5f at s=w/W, own schedule allowed" % D_unshared_cap)
+    check("indifference_price_too_low", D_old > 0.05,
+          "re-test; sharing mu=%.5f leaves D_enf=%.5f > 0" % (mu_old, D_old))
+    check("supporting_price_ties", abs(D_star) < 1e-9,
+          "re-test; sharing the cap's supporting price %.5f per unit of risk gives D_enf=%.2e (a tie)" % (lam_star, D_star))
 
     if checks_failed:
         print("FAILS %d: %s" % (len(checks_failed), ", ".join(checks_failed)))
