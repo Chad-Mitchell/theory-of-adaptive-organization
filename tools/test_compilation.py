@@ -240,14 +240,32 @@ def test_task_family_two_way():
 def test_declared_format_refusals():
     """Inputs outside the declared format are refused, not reinterpreted."""
     import pytest
-    with pytest.raises(ValueError):
-        ds.normalize({"leaf": {"ruin": 0.9}})
+    for bad in (0.9, F(1, 2), 1.5, "1"):
+        with pytest.raises(ValueError):
+            ds.normalize({"leaf": {"ruin": bad}})
     with pytest.raises(ValueError):
         ds.normalize(ds.tasks([("t", ds.leaf(0, 0, 1)), ("t", ds.leaf(0, 0, 0))]))
     with pytest.raises(ValueError):
         ds.solve({"stake": 1, "cap": 1, "objective": "worst_regret", "tree": ds.leaf(0)})
     assert ds.solve({"stake": 1, "cap": 1, "objective": "worst_regret",
                      "tree": ds.tasks([("only", ds.leaf(0))])})["value"] == 0
+
+
+def test_public_lottery_can_beat_independent_coins_without_recall():
+    """No set is met twice on a path, but Y cannot see X: the public lottery 1/2 (L,A) + 1/2 (R,B) costs 1 at
+    cap 1/2; every pair of independent coins meeting the cap costs at least 2 (grok-4.7 review of #380)."""
+    t = ds.decide("X", {"L": ds.decide("Y", {"A": ds.leaf(0, 0, 1), "B": ds.leaf(100, 0, 1)}),
+                        "R": ds.decide("Y", {"A": ds.leaf(100, 0, 1), "B": ds.leaf(2, 0, 0)})})
+    assert ds.solve({"stake": 1, "cap": F(1, 2), "lottery": True, "tree": t})["value"] == 1
+    best = None
+    for i in range(101):
+        for k in range(101):
+            p, q = F(i, 100), F(k, 100)              # P(L), P(A)
+            risk = 1 - (1 - p) * (1 - q)
+            cost = p * (1 - q) * 100 + (1 - p) * q * 100 + (1 - p) * (1 - q) * 2
+            if risk <= F(1, 2):
+                best = cost if best is None else min(best, cost)
+    assert best == 2
 
 
 def test_fresh_coin_at_a_revisited_set_is_outside_the_declared_class():
