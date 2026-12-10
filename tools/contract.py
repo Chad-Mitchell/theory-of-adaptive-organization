@@ -21,7 +21,7 @@ case description does not determine it; every such leaf is reported by missing()
                 (a stated environment frequency, such as "stale 20% of the time", does not settle it)
 
 Numbers are exact: floats are refused, and "1/100" and "0.01" compare equal. Enumerated fields carry the
-meaning that changes answers ("99% of merges on time" is a per_item scope; "at most 1% chance of any late
+meaning that changes answers ("99% of merges on time" is a pooled_rate scope, the fraction of items; the readers of run 3 were shown an earlier wording that called it per_item, archived unchanged; "at most 1% chance of any late
 merge in a day" is any_in_window; they differ when failures cluster on one day: tools/test_contract.py).
 Three schema rules (10 Dec 2026):
   R1  "none" only where the text states there is no limit. "none" vs "not_stated" for the cap, the cap-event
@@ -38,8 +38,11 @@ Scores. diff() reports two agreement scores over the nine fields:
   raw         literal: free text equal after case, spacing and underscore normalization, numbers exact
   normalized  wording-tolerant: two free-text values agree when one reader's set of content words contains
               the other's (after a fixed list of synonyms and stop words), or when they belong to one declared
-              equivalence class (EQUIV, fixed in this file before reader run 3 but AFTER seeing runs 1 and 2: it
-      contains the one wording pair of run 2, "written instruction" / "rate limit guidance"). Listed comparisons of
+              equivalence class (EQUIV, fixed in this file before reader run 3 but AFTER seeing runs 1 and 2: its members are
+      "written instruction", "rate limit guidance" (run 2's wording pair) and "written instruction on the rate
+      limit"). Content-word containment, which lets one text carry extra words, is also a post-hoc rule: it
+      was written after runs 1 and 2 and tightened after the reviews of #382, which found that it merged a
+      total with a rate. Listed comparisons of
               "outside" options are compared by party after singular/plural key normalization.
               Enumerated values (comparator kind, cap scope, quantifier, cap "none" vs "not_stated") are never
               merged: the normalized score cannot hide a difference in meaning carried by an enum.
@@ -70,7 +73,7 @@ def exact(x):
 
 
 STOP = frozenset("a an the of to for in on at by with and or its their is are be that which this each "
-                 "per from as it they them where".split())
+                 "from as it they them where".split())   # "per" is kept: it marks a rate
 SYNONYM = {"pr": "pull request", "dollars": "dollar", "usd": "dollar", "hours": "hour", "minutes": "minute", "hrs": "hour",
            "prs": "pr", "agents": "agent", "teams": "team", "requests": "request", "reads": "read",
            "fixes": "fix", "quotas": "quota", "instructions": "instruction", "simulated": "simulated"}
@@ -116,7 +119,10 @@ def _similar(x, y):
         return True
     x, y = _canon(x), _canon(y)
     tx, ty = _tokens(x), _tokens(y)
-    return bool(tx) and bool(ty) and (tx <= ty or ty <= tx)
+    if not tx or not ty:
+        return False
+    extra = (tx | ty) - (tx & ty)
+    return "per" not in extra          # "dollars" vs "dollars per API call": a total and a rate differ
 
 
 def _norm(x):
@@ -242,12 +248,13 @@ def _items(v):
 
 def _ndiff(x, y, path):
     """Normalized comparison. Returns None if equal under the wording-tolerant rules."""
-    if path in ENUM_PATHS or not isinstance(x, (str, list, dict)) or not isinstance(y, (str, list, dict)):
+    if path.startswith("units.") and isinstance(x, str) and isinstance(y, str) and NS not in (x, y):
+        return None if _unit(x) == _unit(y) else (x, y)
+    if path in ENUM_PATHS or path == "deadline.value" or \
+            not isinstance(x, (str, list, dict)) or not isinstance(y, (str, list, dict)):
         return None if _norm(x) == _norm(y) else (x, y)
     if isinstance(x, str) and isinstance(y, str):
         return None if _similar(x, y) else (x, y)
-    if path == "information" or path.endswith(".observes") or isinstance(x, list) or isinstance(y, list):
-        pass
     if isinstance(x, dict) and isinstance(y, dict):
         mx = {_plural_key(k): v for k, v in x.items()}
         my = {_plural_key(k): v for k, v in y.items()}
@@ -263,17 +270,41 @@ def _ndiff(x, y, path):
                 if d is not None:
                     out[k] = d
         return out or None
-    # list against list, or list against string, compared as sets of items. Items that one reader merges
-    # and the other splits are joined before matching (contiguous groups of a reader's items).
+    # list against list, or list against string, compared as sets of items. Only for the lists of
+    # observations (information.*.observes) may items that one reader merges and the other splits be joined
+    # before matching; elsewhere (controls, for example) each item needs its own counterpart.
     xs, ys = _items(x), _items(y)
     if not xs and not ys:
         return None                                # both not stated
     if all(isinstance(v, str) for v in xs + ys):
-        only_a, only_b = _grouped_unmatched(xs, ys)
+        if path.endswith(".observes"):
+            only_a, only_b = _grouped_unmatched(xs, ys)
+        else:
+            _, only_a, only_b = _one_to_one(xs, ys)
         if not only_a and not only_b:
             return None
         return {"only_a": only_a, "only_b": only_b}
     return None if _norm(x) == _norm(y) else (x, y)
+
+
+def _one_to_one(xs, ys):
+    """Maximum one-to-one matching of items by _similar."""
+    adj = [[j for j, y in enumerate(ys) if _similar(x, y)] for x in xs]
+    match = {}
+
+    def aug(i, seen):
+        for j in adj[i]:
+            if j in seen:
+                continue
+            seen.add(j)
+            if j not in match or aug(match[j], seen):
+                match[j] = i
+                return True
+        return False
+    for i in range(len(xs)):
+        aug(i, set())
+    used = set(match.values())
+    return match, [x for i, x in enumerate(xs) if i not in used], [y for j, y in enumerate(ys) if j not in match]
 
 
 def _groups(xs):
@@ -312,6 +343,14 @@ def diff(a, b):
             "score": {"raw": f"{len(raw_a)}/9", "normalized": f"{len(n_a)}/9"}}
 
 
+def _unit(t):
+    """A time or charge unit as (token set without 'per', has a 'per' denominator)."""
+    import re
+    words = re.findall(r"[a-z0-9]+", " ".join(str(t).lower().replace("_", " ").split()))
+    words = [SYNONYM.get(w, w) for w in words]
+    return frozenset(w for w in words if w not in STOP and w not in ("per", "simulated")), "per" in words
+
+
 def rule_check(c):
     """Uses of the three schema rules that a contract alone can flag: [{"rule", "path", "detail"}].
     R3: units.time must equal the deadline's unit. R1: every "none" for the cap, cap-event scope or window
@@ -321,7 +360,7 @@ def rule_check(c):
     dl = c.get("deadline")
     un = c.get("units")
     if isinstance(dl, dict) and isinstance(un, dict) and dl.get("unit") != NS and un.get("time") != NS:
-        if _norm(dl["unit"]) != _norm(un["time"]) and not _similar(str(dl["unit"]), str(un["time"])):
+        if _unit(dl["unit"]) != _unit(un["time"]):
             out.append({"rule": "R3", "path": "units.time",
                         "detail": f"units.time {un['time']!r} differs from the deadline's unit {dl['unit']!r}"})
     if c.get("cap") == "none":

@@ -206,5 +206,23 @@ def test_run3_scores():
     a, b = (json.load(open(os.path.join(base, f))) for f in ("reader_a.json", "reader_b.json"))
     out = ct.diff(a, b)
     assert out["score"] == {"raw": "5/9", "normalized": "6/9"}
-    assert set(out["normalized"]["disagree"]) == {"controls", "information", "outside"}
-    assert ct.rule_check(a) == [] and ct.rule_check(b) == []      # R1-R3 respected by both readers
+    assert set(out["normalized"]["disagree"]) == {"information", "outside", "units"}
+    assert ct.rule_check(a) == [] and ct.rule_check(b) == []      # no R1/R3 flag; R2 is not checkable here
+    assert set(out["normalized"]["disagree"]["outside"]) == {"team"}
+    assert out["normalized"]["disagree"]["units"] == {"charge": ("dollars", "dollars per api call")}
+
+
+def test_units_rates_and_deadline_numbers_are_not_merged():
+    a = merge_contract()
+    b = dict(a, units=dict(a["units"], charge="reviewer-days per request"))
+    assert "units" in ct.diff(a, b)["normalized"]["disagree"]
+    c = dict(a, deadline={"value": "1", "unit": "day"})
+    d = dict(a, deadline={"value": "1/10", "unit": "day"})
+    assert "deadline" in ct.diff(c, d)["normalized"]["disagree"]
+    assert [r["rule"] for r in ct.rule_check(dict(a, units=dict(a["units"], time="days per item")))] == ["R3"]
+
+
+def test_extra_control_is_not_absorbed():
+    a = dict(merge_contract(), controls=["reviewer assignment"])
+    b = dict(merge_contract(), controls=["reviewer assignment", "merge order"])
+    assert "controls" in ct.diff(a, b)["normalized"]["disagree"]
