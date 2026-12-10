@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Does a proposed split of a design problem preserve what the advertised result needs? (acceptance test 4)
 
-CORE.md:191 says exact folding must keep the same joint kernel for actions, reports, charges and ruin AND
-must preserve feasible deviations (the same joint kernel for actions, reports, time, charges and ruin). The compact solver checks cost and risk for binary builds
+CORE.md:191 says exact folding must keep the same joint kernel for actions, reports, time, charges and ruin
+AND must preserve feasible deviations. The compact solver checks cost and risk for binary builds
 (theory/design-large-2026-12-08/NOTE.md:53-79). This module adds the strategic half: a split that keeps the
 team's cost and risk can still change which plans a self-interested party wants to break.
 
@@ -16,7 +16,7 @@ enumerates EVERY complete plan profile of the full problem (exact fractions, not
                names alone do not fix who observes what).
   kernel       with accounts removed, the full tree is IDENTICAL to the parts played one after another,
                nobody seeing another part's history (compose(), in the given order or any reordering):
-               the same chance laws, menus, timing, charges, losses and ruin flags on every path. This is
+               the same chance probabilities, menus, timing, charges, losses and ruin flags on every path. This is
                what fixes legal information and the joint kernel (CORE.md:191); equal expected scores
                alone do not (a fair charge of 0 or 2 has the same mean as a constant 1). Problems whose
                parts interleave in time must be written in this sequential form to be checked.
@@ -212,7 +212,7 @@ def split_check(full_spec, agent_of, parts, risk="or_independent", stakes=None, 
             break
     if match is None:
         fail("kernel", "with accounts removed, the full tree is not the parts played one after another "
-             "(chance laws, menus, timing, charges, losses or ruin differ on some path, or a part's choice "
+             "(chance probabilities, menus, timing, charges, losses or ruin differ on some path, or a part's choice "
              "can see another part's history)")
         if stop_at_first:
             return {"ok": False, "failures": fails, "profiles": 0}

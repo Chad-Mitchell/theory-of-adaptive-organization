@@ -19,7 +19,7 @@ So "the team optimum is an equilibrium" holds here, and "every equilibrium imple
 `CORE.md:191` requires exact folding to keep the joint kernel and the feasible deviations. The compact solver checks cost and risk for binary builds (`theory/design-large-2026-12-08/NOTE.md:53-79`). `tools/split_check.py` adds the strategic half. It takes the full problem (a solver tree with leaf accounts) and the proposed parts, and checks the following:
 
 - **Information names.** Each information set is in exactly one part, with the same actions and owner. This is a diagnostic only.
-- **The kernel.** With accounts removed, the full tree must be *identical* to the parts played one after another, with no part seeing another part's history, in some order. That means the same chance laws, menus, timing, charges, losses and ruin on every path. It is what fixes who observes what. Matching names and equal expected scores do not: a fair charge of 0 or 2 has the same mean as a constant 1. A problem whose parts interleave in time must be rewritten in this sequential form before it can be checked.
+- **The kernel.** With accounts removed, the full tree must be *identical* to the parts played one after another, with no part seeing another part's history, in some order. That means the same chance probabilities, menus, timing, charges, losses and ruin on every path. It is what fixes who observes what. Matching names and equal expected scores do not: a fair charge of 0 or 2 has the same mean as a constant 1. A problem whose parts interleave in time must be rewritten in this sequential form before it can be checked.
 - **Accounts on every path.** Each party's account on every path matches the sum of its accounts in the parts.
 
 Then, over every complete plan profile, it checks team cost \(J\), ruin probability under the claimed composition rule (`or_independent` or `sum`), each party's own cost and each party's best unilateral gain. Cost, risk, account and deviation failures return a witness profile, and account and deviation failures also name the party. Kernel and information failures return neither. Exact, not fast; unilateral deviations only. Cap allocation across parts is not checked.
@@ -34,7 +34,7 @@ Then, over every complete plan profile, it checks team cost \(J\), ruin probabil
 | B copies A's bit in the full problem; in the split, B's sets have the same names but follow an independent coin (all scores zero) | holds | holds | names hold; **kernel fails** | holds | holds |
 | a fair charge of 0 or 2 against a constant 1 | holds in expectation | holds | **kernel fails** | — | — |
 | a shared discount when both choose the cheap option | **fails** | — | kernel fails | — | — |
-| a part bills a passive party that the full problem does not | holds | holds | holds | **fails** | — |
+| a part charges a passive party that the full problem does not | holds | holds | holds | **fails** | — |
 
 In the second case the split is right for followers and wrong for self-interested parties: the team value is 0 in the full problem and in the parts, and \((x,v)\) is a pure Nash point of each part. In the full problem A leaves it, and the best pure Nash point costs the team 1.
 
