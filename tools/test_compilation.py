@@ -134,9 +134,11 @@ def test_two_way_on_random_trees():
                 for c in product(*[sorted(sets[I][0]["actions"]) for I in names_all])]
         seen["tie"] += len(vecs) > len(set(vecs))
         seen["infeasible"] += min(v[2] for v in vecs) > 0
+        straddles = []
         for cap in caps:
             lot = ds.solve({"stake": F(3, 2), "cap": cap, "lottery": True, "tree": tree})
-            seen["straddle"] += lot["value"] is not None and len(lot["mix"]) == 2
+            straddles.append(lot["value"] is not None and len(lot["mix"]) == 2)
+        seen["straddle"] += any(straddles)
 
         def on_own_path(n, path=()):
             if "decide" in n:
@@ -151,10 +153,32 @@ def test_two_way_on_random_trees():
     assert all(v >= 5 for v in seen.values()), seen
 
 
+def _family_oracle(allv, w, caps, base):
+    """Independent exact LP over ALL complete plans (not the solver's pruned rows):
+    min z s.t. sum_u q_u (j_t(u) - base_t) <= z, sum_u q_u r_t(u) <= cap_t, q in the simplex."""
+    N, T = len(allv), len(caps)
+    # variables q_1..q_N, z+, z-, cost slacks s_t, risk slacks u_t
+    A, b = [[F(1)] * N + [F(0)] * (2 + 2 * T)], [F(1)]
+    for t in range(T):
+        row = [v[3 * t] + w * v[3 * t + 1] - base[t] for v in allv] + [F(-1), F(1)] + [F(0)] * (2 * T)
+        row[N + 2 + t] = F(1)
+        A.append(row); b.append(F(0))
+        row = [v[3 * t + 2] for v in allv] + [F(0), F(0)] + [F(0)] * (2 * T)
+        row[N + 2 + T + t] = F(1)
+        A.append(row); b.append(caps[t])
+    big = 1 + max(abs(v[3 * t] + w * v[3 * t + 1] - base[t]) for v in allv for t in range(T))
+    A.append([F(0)] * (N + 1) + [F(1)] + [F(0)] * (2 * T) + [F(1)]); b.append(big)
+    for row in A[:-1]:
+        row.append(F(0))
+    c = [F(0)] * N + [F(1), F(-1)] + [F(0)] * (2 * T + 1)
+    res = ds.lp_min(c, A, b)
+    return None if res is None else res[0]
+
+
 def test_task_family_two_way():
     rng = random.Random(7)
-    checked = 0
-    while checked < 30:
+    checked = feasible_lot = infeasible_lot = regret_checked = 0
+    while checked < 40:
         names = [f"I{i}" for i in range(rng.randint(1, 3))]
         subs = [_tree(rng, 3, names) for _ in range(2)]
         tree = ds.tasks([("s", subs[0]), ("t", subs[1])])
@@ -171,20 +195,59 @@ def test_task_family_two_way():
             _legal(root, wit)
             for full in _completions(root, wit):
                 assert ds.evaluate(root, full) == v
-        cap = F(1, 2)
-        det = ds.solve({"stake": 1, "cap": cap, "lottery": False, "objective": "worst_cost", "tree": tree})
-        feas = [max(v[0] + v[1], v[3] + v[4]) for v in allv if v[2] <= cap and v[5] <= cap]
-        assert det["value"] == (min(feas) if feas else None)
-        lot = ds.solve({"stake": 1, "cap": cap, "lottery": True, "objective": "worst_cost", "tree": tree})
-        if lot["value"] is not None:
-            qs = [q for q, _ in lot["mix"]]
-            assert all(q >= 0 for q in qs) and sum(qs) == 1
-            vs = [(q, ds.evaluate(root, next(_completions(root, wit)))) for q, (v, wit) in lot["mix"]]
-            for t in range(2):
-                assert sum(q * v[3 * t + 2] for q, v in vs) <= cap
-            assert max(sum(q * (v[3 * t] + v[3 * t + 1]) for q, v in vs) for t in range(2)) <= lot["value"]
-            assert feas == [] or lot["value"] <= min(feas)
+        for cap in (F(0), F(1, 2)):
+            for objective in ("worst_cost", "worst_regret"):
+                base = [F(0), F(0)]
+                if objective == "worst_regret":
+                    try:
+                        base = [ds.solve({"stake": 1, "cap": cap, "lottery": lot, "tree": sub})["value"]
+                                for sub in subs for lot in [True]]
+                    except ValueError:
+                        continue
+                    if None in base:
+                        continue
+                    regret_checked += 1
+                # deterministic: exact equality with brute force over every complete plan, both directions
+                det_base = base if objective == "worst_cost" else \
+                    [ds.solve({"stake": 1, "cap": cap, "lottery": False, "tree": sub})["value"] for sub in subs]
+                if None in det_base:
+                    det_base = None
+                if det_base is not None:
+                    det = ds.solve({"stake": 1, "cap": cap, "lottery": False, "objective": objective, "tree": tree})
+                    feas = [max(v[0] + v[1] - det_base[0], v[3] + v[4] - det_base[1]) for v in allv
+                            if v[2] <= cap and v[5] <= cap]
+                    assert det["value"] == (min(feas) if feas else None)
+                # lottery: equality with the independent LP over all complete plans, both directions
+                lot = ds.solve({"stake": 1, "cap": cap, "lottery": True, "objective": objective, "tree": tree})
+                want = _family_oracle(allv, F(1), [cap, cap], base)
+                assert lot["value"] == want
+                if want is None:
+                    infeasible_lot += 1
+                    continue
+                feasible_lot += 1
+                qs = [q for q, _ in lot["mix"]]
+                assert all(q >= 0 for q in qs) and sum(qs) == 1
+                vs = [(q, ds.evaluate(root, next(_completions(root, wit)))) for q, (v, wit) in lot["mix"]]
+                for t in range(2):
+                    assert sum(q * v[3 * t + 2] for q, v in vs) <= cap
+                assert max(sum(q * (v[3 * t] + v[3 * t + 1]) for q, v in vs) - base[t] for t in range(2)) \
+                    == lot["value"]
         checked += 1
+    assert feasible_lot >= 10 and infeasible_lot >= 3 and regret_checked >= 10, \
+        (feasible_lot, infeasible_lot, regret_checked)
+
+
+def test_declared_format_refusals():
+    """Inputs outside the declared format are refused, not reinterpreted."""
+    import pytest
+    with pytest.raises(ValueError):
+        ds.normalize({"leaf": {"ruin": 0.9}})
+    with pytest.raises(ValueError):
+        ds.normalize(ds.tasks([("t", ds.leaf(0, 0, 1)), ("t", ds.leaf(0, 0, 0))]))
+    with pytest.raises(ValueError):
+        ds.solve({"stake": 1, "cap": 1, "objective": "worst_regret", "tree": ds.leaf(0)})
+    assert ds.solve({"stake": 1, "cap": 1, "objective": "worst_regret",
+                     "tree": ds.tasks([("only", ds.leaf(0))])})["value"] == 0
 
 
 def test_fresh_coin_at_a_revisited_set_is_outside_the_declared_class():
