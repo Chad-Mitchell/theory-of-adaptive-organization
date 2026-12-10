@@ -2,7 +2,7 @@
 """Does a proposed split of a design problem preserve what the advertised result needs? (acceptance test 4)
 
 CORE.md:191 says exact folding must keep the same joint kernel for actions, reports, charges and ruin AND
-must preserve feasible deviations. The compact solver checks cost and risk for binary builds
+must preserve feasible deviations (the same joint kernel for actions, reports, time, charges and ruin). The compact solver checks cost and risk for binary builds
 (theory/design-large-2026-12-08/NOTE.md:53-79). This module adds the strategic half: a split that keeps the
 team's cost and risk can still change which plans a self-interested party wants to break.
 
@@ -114,7 +114,9 @@ def _account_paths_differ(a, b, path=()):
 
 def compose(trees):
     """The independent product of part trees, played one after another, nobody seeing another part's
-    history: charges, losses and accounts add, ruin is OR. A split of compose(parts) into parts passes."""
+    history: charges, losses and accounts add, ruin is OR. A split of compose(parts) into parts passes when
+    the parts' information-set names are disjoint (a name shared by two parts becomes one set: one action
+    forced in both, and split_check reports an information failure)."""
     trees = [normalize(t) for t in trees]
     out = trees[-1]
     for t in reversed(trees[:-1]):

@@ -40,9 +40,9 @@ def test_exact_product_passes():
 
 
 def _coupled_full(bonus):
-    """Same team charges and ruin as the product, but A's own account carries an extra private cost `bonus`
-    at (x, v): B's choice v makes x expensive for A personally, outside the team ledger. Team cost and risk
-    split exactly; A's private incentives do not."""
+    """Same team charges and ruin as the product, but A's own account carries an off-ledger private charge
+    `bonus` at (x, v) (no offsetting credit to anyone): B's choice v makes x expensive for A personally.
+    Team cost and risk split exactly; A's private incentives do not."""
     t = sc.compose([part_a()["tree"], part_b()["tree"]])
     # walk to the (x, v) leaf and add the bonus to A's account
     xv = t["actions"]["x"]["actions"]["v"]["leaf"]

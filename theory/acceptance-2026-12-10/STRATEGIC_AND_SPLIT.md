@@ -1,6 +1,6 @@
 # Acceptance tests 3 and 4: a bad strict equilibrium in an aligned game, and splits that must keep private deviations (10 Dec 2026)
 
-**The plain version.** Giving every party the same share of the stakes makes the team's best plan one that nobody wants to break. It does not make it the only such plan: two parties can still lock into a worse habit that neither will leave alone. And a problem that splits cleanly for the team's cost and risk can still be wrong to split when parties act for themselves, because what one party pays privately can depend on another part. Both checks below are exact calculations on declared finite models.
+**The plain version.** When each party pays a share of every cost that matches its share of the stakes, with the same plans and information (and, under a risk cap, with the priced risk among the shared costs; `CORE.md:78`), the team's best plan is one that nobody wants to break. It does not make it the only such plan: two parties can still lock into a worse habit that neither will leave alone. And a problem that splits cleanly for the team's cost and risk can still be wrong to split when parties act for themselves, because what one party pays privately can depend on another part. Both checks below are exact calculations on declared finite models.
 
 These are fixtures for two of the eight acceptance tests in the aim check (tests 3 and 4). They add code and tests; they change no stated result.
 
