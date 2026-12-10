@@ -8,7 +8,7 @@
 
 ## 2. A clause the ledger marks false
 
-`THEORY.md:179` (CX2) says parts merge iff the price-of-anarchy gap exceeds \(J_{\mathrm{coupling}}\). It is labeled a conjecture there. Ledger row **SWARM-MERGE** has status `false` for the unqualified clause (false as stated in class MG: with public reads and no member holding more than half the stake no merger is stable against a member leaving; with excludable reads a gap above the coupling can leave the core empty), an open miss with excludability and sub-coalitions deciding. Read the clause as: **false as stated; see SWARM-MERGE.** The "proved half" and the class results (a)–(c) in the same bullet keep their own ledger rows.
+`THEORY.md:179` (CX2) says parts merge iff the price-of-anarchy gap exceeds \(J_{\mathrm{coupling}}\). It is labeled a conjecture there. Ledger row **SWARM-MERGE** has status `false` for the unqualified clause (false as stated in class MG: with public reads and every member holding strictly less than half the stake; at exactly half the post-exit equilibrium matters no merger is stable against a member leaving; with excludable reads a gap above the coupling can leave the core empty), an open miss with excludability and sub-coalitions deciding. Read the clause as: **false as stated; see SWARM-MERGE.** The "proved half" and the class results (a)–(c) in the same bullet keep their own ledger rows.
 
 ## 3. Pointers that moved (the 27 November layout move)
 
@@ -37,3 +37,7 @@ Each path below is named in `THEORY.md` at the lines shown and is not at that pa
 | `theory/SWARM_RULE_2026-11-23.md` | 119 | `theory/swarm/SWARM_RULE.md` |
 
 Paths of `theory/` files that moved again on 2 December 2026 (physics cluster, litmap, four application notes) resolve through `archive/MOVES.tsv`; see `archive/INDEX.md`.
+
+## 4. A shorthand that drops its condition (CT11, `THEORY.md:91`, `:321-330`)
+
+CT11 item 2 reads "Look up rather than hold iff q > q_c = (μu − h)²/(2cW)", with holding priced as min over T ≤ τ_life. The proof prices holding at the interior optimum, so the item holds only where the interior refresh interval is feasible. The full statement is Theorem 8 (`theory/axioms/THEOREMS.md`): lookup beats *interior* holding iff q > q_c, and a refresh band exists iff μu·τ_life > 2c + h·τ_life. The best retained plan refreshes every T = min{τ_life, √(2c/(Wq))} and is kept iff h + c/T + WqT/2 ≤ μu. Check: c = W = τ_life = 1, h = 0, μu = 1/2, q = 1/16 gives q < q_c = 1/8, yet freezing costs 33/32 and lookup 1/2, so lookup wins. A seeded scan over T on 3,000 random parameter sets (`theory/derivation-map-2026-12-09/checks/ct11_mode_checks.py`) agrees with the retained-plan rule on all 3,000 and with the one-line shorthand on 2,440. The ledger row CT11 and `theory/unified-2026-12-05/COMPANION.md` now carry the corrected wording; `THEORY.md` is not edited.

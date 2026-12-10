@@ -89,13 +89,13 @@ J_{\mathrm{phys}}^{\star}(w)=2\sqrt{kT\,a\,v\,w}-kT\,a.
 
 At \(a=v=kT=1\) and stake \(2\) this frontier tracks, cost \(1.828427124746\). The centered spring scored by raw coordinate error is blind at that stake, cost \(2\), because its floor is higher by \(kT a\). The two objectives disagree on whether to track for stakes between \(kT a/v\) and \(4kT a/v\). Where both track, the constant \(kT a\) does not move the minimizing error.
 
-**Per-mode loss.** The frontier is the sum of the scalar frontiers. Mode \(k\) is blind when \(w\le kT a_k/v_k\). For rates \(a,\,a\rho,\,a\rho^2,\ldots\) and equal variances, once the slowest mode pays and until the ladder runs out, the tracked count is
+**Per-mode loss.** The frontier is the sum of the scalar frontiers. Mode \(k\) is blind when \(w\le kT a_k/v_k\). For rates \(a,\,a\rho,\,a\rho^2,\ldots\) and equal variances, once the slowest mode pays and until the ladder runs out, the hard count, which also counts a mode sitting exactly at its threshold (blind, heat \(0\)), is
 
 \[
 \left\lfloor\frac{\log(wv/(kT a))}{\log\rho}\right\rfloor+1.
 \]
 
-Multiplying the stake by \(\rho\) adds one mode. Three modes at rates \((1,10,100)\), unit variance, stake \(2\): only the slowest is tracked, cost \(5.828427124746\).
+Multiplying the stake by \(\rho\) adds one mode. The modes that strictly beat blind, with positive heat, number \(\#\{0\le j<n:\rho^j<R\}=\min(n,\max(0,\lceil\log_\rho R\rceil))\) for \(n\) modes and \(R=wv/(kTa)\); the two counts differ only when \(R\) is an exact power of \(\rho\). Three modes at rates \((1,10,100)\), unit variance, stake \(2\): only the slowest is tracked, cost \(5.828427124746\). At stake \(10\) and \(kT=1\) one mode beats blind, and the hard count gives two because the rate-\(10\) mode sits exactly at its threshold.
 
 **Sum loss.** The design is blind, cost \(w\sum v_k\), when
 
