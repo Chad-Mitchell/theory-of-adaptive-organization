@@ -38,7 +38,7 @@ about the real world.
   after the build) checks that every declaration in a `GTAO.*` module
   depends only on `propext`, `Classical.choice` and `Quot.sound`.  A
   `sorry` anywhere would show up as `sorryAx` and fail the check.  The
-  current total is `audit_count` in `AUDIT.json`, its one source.
+  current total is `audit_count` in `AUDIT.json`, its one source. `GTAO.lean` imports `GTAO.Nesting` and `GTAO.NestingTime`, so the audit covers them.
 
 ## How to build
 
