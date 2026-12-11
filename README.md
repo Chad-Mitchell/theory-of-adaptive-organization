@@ -2,7 +2,7 @@
 
 *Chad Mitchell · Public working draft · CC0*
 
-An organization has to act before it knows how things will turn out. Good judgment can mean checking a signal, remembering an earlier answer, or deciding that a guess is good enough. The best design is the one that costs least on average, counting both the work and the mistakes, while keeping the chance of ruin within an acceptable limit. Once acting late is costly, it can pay to carry a model of the world and act ahead; it pays exactly when the stake on the loss it saves exceeds the model's extra cost. That is judgment: not a new law of physics, but a way to stay in the game under the known ones.
+An organization has to act before it knows how things will turn out. Good judgment can mean checking a signal, remembering an earlier answer, or deciding that a guess is good enough. The best design is the one that costs least on average, counting both the work and the mistakes, while keeping the chance of ruin within an acceptable limit. Once acting late is costly, it can pay to carry a model of the world and act ahead; when the same no-model policy is best across the stakes considered, it pays exactly when the stake exceeds the model's extra cost per unit of expected loss it saves. That is judgment: not a new law of physics, but a way to stay in the game under the known ones.
 
 **The law of adaptive organization (hypothesis): strongly selected systems minimize the cost of judgment.**
 
