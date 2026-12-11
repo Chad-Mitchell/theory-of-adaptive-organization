@@ -277,3 +277,13 @@ At another scale, preserve legal deviations and joint first-hit risk; report sta
 Make the selection prediction before seeing the selected design; let a qualified observation count against it without repricing it.  
 Stop when every boundary of the **declared** claims has that certificate. No finite list proves that no differently formulated theorem can ever be wider.  
 Budget 22–40 runs for this scoped closeout attempt, including review; field qualification and optional physics have no place in that estimate.
+
+## Status update (10 December 2026)
+
+Results added since this audit, each in its stated class only; the rows above are kept as written.
+
+- **Rank 3 (H12), in part.** Overlapping teams with one pair cost per edge have a weighted potential iff share ratios multiply to one around every loop (`theory/nesting-2026-11-28/NESTING.md` §13). A sufficient projective condition for an infinite tower, a depth bound under a per-level price floor, and an example where every finite depth loses are in §14. Still open: an incentive-preserving joint interface for overlapping teams; separate interfaces can misstate joint risk (1/2 against 3/4, §13).
+- **Rank 6 (SL11), in part.** For finitely many known reset worlds with deterministic test reports, a guaranteed safe \(\eta\)-optimal deployment within \(h\) tests exists iff the recursion in `ITEM_05_learning.md` X holds; W remains the matching obstruction. Stochastic reports, surveillance and dwell (SL10) remain open.
+- **Coalitions (`CORE.md:191`).** With excludable reads in class MG, the supportable groupings are exactly the cheapest ones, with at most one club of the largest stakes (`theory/swarm-2026-11-27/MERGE.md` M6). Open membership by a deadline is decided by the update process, not the team optimum; given the process it is computed, and a posted revocable contract implements M6's grouping with a stated activation probability (`ITEM_01_transfer.md`, deadline membership). Formation without a specified process, public-read enforcement and other cost tables stay open.
+- **Stored item or agent (gap G5).** The item's own trigger is necessary at the optimum iff it is cheaper than a timely poll, \(h+pm<q\), in the worked class (`theory/open-items-2026-12-05/NOTE.md` G6).
+- **Rank 2 (PG4, PG6, PH4).** Unchanged here.

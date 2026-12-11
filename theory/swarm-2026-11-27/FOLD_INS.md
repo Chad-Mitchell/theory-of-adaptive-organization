@@ -34,7 +34,7 @@ Reading: a whole that imposes one schedule on parts whose own indices \(c_i/(w_i
 \[
 \pi_i(\ell)=\frac{\lambda s_ic}{w_i\,\Phi_\ell}<1,\qquad \Phi_\ell=\int_\ell^\infty\bigl(r_\infty-r(u)\bigr)\,du ,
 \]
-and \(\Phi_\ell\) is nonincreasing in \(\ell\). In the swarm rule's telegraph class (\(r(u)=(1-e^{-2u})/2\), `theory/swarm/SWARM_RULE.md:115`), \(\Phi_\ell=e^{-2\ell}/4\), so a part at distance \(L\) from the whole, with signal speed \(v\) and \(\ell=\lambda L/v\), follows iff
+and \(\Phi_\ell\) is nonincreasing in \(\ell\). In the swarm rule's telegraph class (\(r(u)=(1-e^{-2u})/2\), `theory/swarm/SWARM_RULE.md:100`), \(\Phi_\ell=e^{-2\ell}/4\), so a part at distance \(L\) from the whole, with signal speed \(v\) and \(\ell=\lambda L/v\), follows iff
 \[
 L<L_{\text{stay}}=\frac{v}{2\lambda}\ln\frac{1}{\pi_i(0)} .
 \]

@@ -24,7 +24,7 @@ The law of adaptive organization (hypothesis): strongly selected systems minimiz
 | SWARM-MERGE-EXCL | excludable reads: merge iff gap ≥ coupling (grand coalition); stake shares in the core iff a per-member bound | MG | PROVED (in-model) | `MERGE.md:25`, `:39` |
 | SWARM-MERGE-PUBLIC | public reads, every member holding less than half the stake: no merger is stable against a member leaving (corrected 9 Dec 2026) | MG | PROVED (in-model) | `MERGE.md:31` |
 | SWARM-MERGE-CORE | gap above coupling with an empty core | MG | PROVED (in-model), counterexample | `MERGE.md:37` |
-| SWARM-MERGE | unqualified "merge iff gap exceeds coupling" | MG | false as stated (OPEN MISS, with diagnosis) | `MERGE.md:52`, `:54` |
+| SWARM-MERGE | unqualified "merge iff gap exceeds coupling" | MG | false as stated (OPEN MISS, with diagnosis); which groupings are stable with excludable reads is SWARM-MERGE-PARTITION (M6, 10 Dec 2026: exactly the cheapest partitions) | `MERGE.md:52`, `:54`, §6 |
 | SWARM-HEAT-PART | T61 applied to a part: exogenous floor untampered; no own-heat floor under tamper (shown at full tamper, and by T61 in general); at full tamper with equal couplings (\(J_S=J_M\)) zero heat with zero knowledge of the world, with unequal couplings heat with zero knowledge; the pair floor at every tamper level | FP | PROVED (in-model) | `FEEDBACK_PART.md:15`, `:29`, `:31`, `:33` |
 
 ## Not derived (open rows)
