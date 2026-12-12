@@ -1,6 +1,6 @@
 # Archive index
 
-*Wednesday 2 December 2026 (America/New_York). Nothing here was deleted: every file was moved with `git mv`, so `git log --follow <new path>` shows its whole history. Every file's old and new path is in [`MOVES.tsv`](MOVES.tsv); a dated record that still names an old path resolves through that table (and through `tools/movemap.py` for the 27 November layout move). `tools/movemap.py` is deliberately not extended: its ledger test treats the move map as old-layout to canonical-layout.*
+*Wednesday 2 December 2026 (America/New_York). Apart from the one folder deleted on 12 December 2026 (packaging pass, below), nothing here was deleted: every file was moved with `git mv`, so `git log --follow <new path>` shows its whole history. Every file's old and new path is in [`MOVES.tsv`](MOVES.tsv); a dated record that still names an old path resolves through that table (and through `tools/movemap.py` for the 27 November layout move). `tools/movemap.py` is deliberately not extended: its ledger test treats the move map as old-layout to canonical-layout.*
 
 ## Why
 
@@ -77,11 +77,11 @@ One file or folder: `git mv archive/physics-tabled/<name> theory/<name>` (tests:
 
 ## Moved 4 December 2026 (packaging)
 
-Packaging pass of 4 December 2026 (local branch `package-2026-12-04`): only a folder that no live page, tool, test, ledger row, lock or preregistration names was moved. Restore with `git mv archive/unreferenced/<name> theory/<name>`.
+Packaging pass of 4 December 2026 (local branch `package-2026-12-04`): only a folder that no live page, tool, test, ledger row, lock or preregistration names was moved. On 12 December 2026 the one folder here was deleted outright: nothing live cited it and its runner needed a virtual environment the repository never had. Its files stay in git history; the frozen records that name `theory/math-checks/...` resolve to the permalink in the table.
 
 | was | files | now | why |
 |---|---|---|---|
-| `theory/math-checks` | 14 | `archive/unreferenced/math-checks` | First-passage, jump and coarse-graining check scripts from the initial import (`54ae2ce`); no live page, tool, test, ledger row or lock cites them (only frozen records do, and those resolve through `MOVES.tsv`); `run_all.sh` needs a `../.venv` that the repository does not have. |
+| `theory/math-checks` | 14 | deleted 12 Dec 2026 ([last tree](https://github.com/Chad-Mitchell/theory-of-adaptive-organization/tree/184c7ba4/archive/unreferenced/math-checks)) | First-passage, jump and coarse-graining check scripts from the initial import (`54ae2ce`); no live page, tool, test, ledger row or lock cites them (only frozen records do, and those resolve through `MOVES.tsv`); `run_all.sh` needs a `../.venv` that the repository does not have. |
 
 ## Parked README rows
 
