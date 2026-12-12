@@ -1,0 +1,2420 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{removal}{Proposition}
+\renewcommand{\theremoval}{3a}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\newcommand{\status}{\par\smallskip\noindent\textbf{Status.}\enspace}
+\newcommand{\step}[1]{\par\medskip\noindent\textit{#1}\enspace\ignorespaces}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The heat cost of inertial memories tracking a binary world through a noisy sensor\par}
+\par\medskip {\large Chad Mitchell}\par {\small Version 1, December 2026}
+\end{center}
+
+\begin{abstract}
+How much heat must a mechanical memory dissipate to track a binary world
+through a noisy sensor? We study regular stationary Kramers designs as
+$m\to0$, $\nu\to\infty$ and $m\nu\to\alpha\in(0,\infty)$, with limsup
+Bayes error at most $0<D<1/2$. Without magnetism the liminf heat rate
+strictly exceeds the full-observation cost $\Phi(D)$, even in growing
+dimension. For non-magnetic designs under kinetic non-concentration the
+sharp floor is $H_\alpha(D)$, the jump-memory cost for an effective sensor.
+Smooth periodic forces approach it. For non-magnetic Euclidean memories
+with reading-switched affine forces, fresh innovations and finite stationary
+second moments we prove the same bound without claiming attainment.
+At $\alpha=1$, $D=0.35$, a workless
+magnetic coupling permits heat near $0.64$ against $H_1=1.0194$. We optimize
+over admissible fields and geometries under force bounds. The unrestricted
+non-magnetic optimum remains open. In fixed dimension, under the frozen
+process and testing hypotheses of Section~\ref{sec:open}, we give separate
+exclusions based on force amplitude, the stationary RMS of the larger of
+the two Jacobian norms, or the maximum slope.
+\end{abstract}
+
+\paragraph{Status of this draft.}
+This AI-assisted working paper has not been independently human-refereed.
+The proofs give the analytic estimates step by step, including the
+non-concentration limit and recovery, the uniform history bound and the
+localized posterior test. The numerical checks concern finite matrices,
+trajectories and discretizations; none establishes a uniform limit.
+
+\section{Introduction and summary}
+
+A memory that must report the state of a fluctuating world, but sees it only
+through a noisy sensor, pays a thermodynamic price for filtering. For Markov jump
+memories this price was computed exactly in the companion
+paper~\cite{Mitchell2026Paper1}. For the benchmark there (unit-rate
+telegraph world, sensor error $0.2$, Hamming error at most $0.35$), the infimum is
+$1.714907\ldots$, which is $9.23$ times the full-observation value
+$\Phi=0.185712$ (rounded).
+
+Mechanical memories have momentum. A light particle whose velocity relaxes over
+time $m/\gamma$ averages the sensor noise over that window. The question is how
+much of the noise premium momentum can remove. The answer turns out to depend on
+whether the mechanical network contains a magnetic (gyroscopic) coupling.
+Throughout the summary, lower bounds are on $\liminf s$ for regular
+sequences with $0<\alpha<\infty$ and limsup Bayes loss at most
+$0<D<1/2$, not inequalities at fixed rates.
+\begin{itemize}
+\item Without magnetism, Theorem~\ref{thm:floor} gives a strict premium over
+$\Phi$. The curve $H_\alpha$ of~\eqref{eq:Halpha} decreases from the jump
+floor to $\Phi$. For non-magnetic designs it is sharp under kinetic
+non-concentration (Theorem~\ref{thm:nc}). For non-magnetic Euclidean
+switched affine designs with fresh innovations and finite stationary
+second moments it is a lower bound (Theorem~\ref{thm3:theorem}).
+\item A static magnetic coupling can beat $H_\alpha$ (Theorem~\ref{thm:mag}).
+Optimizing over allowed fields and geometries under the stated resource
+bounds gives a crossover from $H_\alpha$ to $\Phi$.
+\item For nonlinear forces the question remains open. The exclusions in
+Proposition~\ref{prop:local} require the fixed-dimensional frozen-process
+integrations and stopped change of drift; derivative criteria also require
+stationary moment tests.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Result & Class & Conclusion \\
+\midrule
+Theorem~\ref{thm:floor} & Regular non-magnetic & $\liminf s\ge L_\alpha>\Phi$ \\
+Theorem~\ref{thm:nc} & Non-magnetic with \eqref{thm2:nc} & Sharp floor $H_\alpha$ \\
+Theorem~\ref{thm3:theorem} & Non-magnetic Euclidean switched affine & $\liminf s\ge H_\alpha$ \\
+Theorem~\ref{thm:mag}(a) & Workless magnetic coupling & $0.6398<1.0194$ \\
+Theorem~\ref{thm:mag}(b) & Optimize fields and geometry & Sharp capped crossover \\
+Section~\ref{sec:open} & Proposition~\ref{prop:local}, fixed dimension & Three exclusions \\
+Open & General non-magnetic & Is $S_*=H_\alpha$? \\
+\bottomrule
+\end{tabular}
+\caption{Regular sequences, $0<D<1/2$, $0<\alpha<\infty$: liminf bounds
+except for (a) ($\nu=10^5$, $m\nu=1$, $D=0.35$). Both the \eqref{thm2:nc}
+and affine bounds require non-magnetic dynamics; the affine bound also
+requires fresh innovations and finite second moments. Part (b) needs a field plane
+and force bounds. Section~\ref{sec:open}'s exclusions assume frozen-process
+and drift-change tests, plus moment tests for the derivative criteria;
+RMS refers to the maximum over both readings at $Q$.}
+\label{tab:summary}
+\end{table}
+
+\section{Model and conventions}
+\label{sec:model}
+
+\subsection{World, sensor and memory}
+
+The world $X_t\in\{\pm1\}$ is a stationary symmetric telegraph process of flip
+rate $r_X=1$. The sensor noise $N_t\in\{\pm1\}$ is an independent stationary
+Markov process with mean $b$ and relaxation rate $\nu$. It flips from $+1$ to
+$-1$ at rate $\nu(1-b)/2$ and from $-1$ to $+1$ at rate $\nu(1+b)/2$. The
+reading is $Y_t=X_tN_t$. Throughout,
+\[
+ b=0.6,\qquad e_{\rm sens}=\tfrac{1-b}{2}=0.2,\qquad \rho=1-b^2=0.64,
+\]
+so $\Pr(Y=X)=0.8$ at each instant, and
+\[
+ \langle Y_tY_0\rangle=b^2e^{-2r_X|t|}+\rho\,e^{-(\nu+2r_X)|t|}.
+\]
+The memory is a particle in $\mathbb R^d$ (or a torus, or a domain with specular
+walls) with
+\begin{equation}
+ dQ=V\,dt,\qquad m\,dV=\bigl(F_{Y}(Q)-\gamma V+\mathcal BV\bigr)dt+\sqrt{2\gamma k_BT}\,d\mathcal W,
+ \label{eq:kramers}
+\end{equation}
+where $\mathcal W$ is a standard Brownian motion independent of $(X,N)$, $\gamma=k_BT=1$,
+and $\mathcal B$ is a constant antisymmetric matrix (a static magnetic or
+gyroscopic coupling). A memory is \emph{non-magnetic} if $\mathcal B=0$. The
+force law $F_y$ may depend on the reading but not on the hidden state. This is
+the partial-observation constraint: both world states in a reading layer share
+one force law.
+
+\subsection{Heat, loss, and the asymptotic regime}
+
+The memory heat rate, in units of $k_BT$ per unit time, is the stationary power
+delivered by the forces to the bath:
+\begin{equation}
+ s=\mathbb E[F_Y(Q)\cdot V]=\mathbb E|V|^2-\frac dm.
+ \label{eq:heat}
+\end{equation}
+The antisymmetric (magnetic) coupling does identically zero instantaneous work; the other forces need not.
+We do not price the implementation of the reading-dependent drive.
+Decision loss is the stationary Bayes error for $X_t$ given $(Q_t,V_t)$;
+$D$ denotes its target. A specified readout gives an upper bound on
+Bayes error, while a lower bound on Bayes error applies to every readout.
+
+We study sequences of designs with
+\[
+ m\to0,\qquad \nu\to\infty,\qquad m\nu\to\alpha\in(0,\infty).
+\]
+Here $\alpha$ is the momentum lifetime measured in sensor-noise correlation times ($1/\nu$ is the correlation time of the centered noise $N-b$, not of the reading $Y$).
+The designs, forces, dimension and stiffnesses may change along the sequence.
+Write $u=\sqrt m\,V$ for the scaled velocity and $\mathcal M(u)$ for the
+standard Gaussian. Write $S_*(\alpha,D)$ for the infimum of $\liminf s$
+over non-magnetic sequences with asymptotic loss at most $D$.
+
+\paragraph{Regularity convention.}
+We use non-anticipating stationary solutions with density, the distributional
+forward equation and $\mathbb E(|u|^2+|F_Y\cdot u|)<\infty$ at each design.
+More precisely, given the joint past through $s$ (including the mechanics),
+the conditional law of the future hidden chain and Brownian increments
+is the product of the chain law started at $i_s=(X_s,Y_s)$ and Wiener
+measure. Thus the two innovations are jointly independent of the past
+given $i_s$. We use this filtration convention throughout.
+Forces are locally $C^1$ or locally Lipschitz with the cutoff tests below
+valid. On smooth specular walls assume locally bounded forces up to the
+wall and specular traces (also for any split parts), with local flux
+$L^1$ convergence on parallel interior surfaces at bounded velocities and
+no boundary source. Singular limits are covered only through regular
+diagonal approximations preserving the relevant hypotheses as well as
+heat and loss. Unless stated otherwise $0<D<1/2$; asymptotic loss refers
+to a limsup. We use $\varepsilon=\sqrt m$, $\lambda=m\nu$, $\tau=t/m$,
+$i=(x,y)$, $w_{xy}=(1+bxy)/2$ and $\pi_i=w_{xy}/2$. Joint densities
+$p_i=w_i\mathcal M a_i$ have mass $\pi_i$; set $d\mu=dq\,\mathcal M\,du$.
+For a signed measure TV means
+mass of its variation; probability distance $d_{\rm TV}$ is half that
+norm. Write $F_y=F_0+y f$ for the half-sum and half-difference decomposition.
+
+\subsection{Reference curves}
+
+Put $M=1-2D$ and $\lambda_D=\log\frac{1-D}{D}=2\operatorname{artanh}M$. The
+full-observation level is
+\begin{equation}
+ \Phi(D)=M\lambda_D,\qquad \Phi(0.35)=0.185711762521867\ldots
+\end{equation}
+(the quantity $\Phi_X$ of~\cite{Mitchell2026Paper1}). Define
+\[
+ C_\alpha=\frac{\rho}{b^2(1+\alpha)},\qquad
+ \beta_\alpha(z)=\Bigl(\sqrt{1+C_\alpha\cosh^2(z/2)}+\sqrt{C_\alpha}\cosh(z/2)\Bigr)^2,
+\]
+and
+\begin{equation}
+ \boxed{H_\alpha(D)=M\int_0^{\lambda_D}\beta_\alpha(z)\,dz.}
+ \label{eq:Halpha}
+\end{equation}
+The uncapped floor is
+\begin{equation}
+ \boxed{L_\alpha(D)=\Phi(D)+\frac{2(1-2D)^2}{10+7\sqrt\alpha}.}
+ \label{eq:Lalpha}
+\end{equation}
+
+\paragraph{Relation to the jump-memory floor.} $H_\alpha$ is the jump-memory floor
+$H_{\rm fast}$ of~\cite{Mitchell2026Paper1}, Theorem~1 (the ideal fast-channel infimum), evaluated for an
+\emph{effective} binary symmetric channel with
+\[
+ b_{\rm eff}^2=\frac{b^2(1+\alpha)}{1+\alpha b^2}.
+\]
+Indeed $(1-b_{\rm eff}^2)/b_{\rm eff}^2=C_\alpha$. We also checked the integral to $10^{-9}$ against the closed form
+of~\cite{Mitchell2026Paper1} at six values of $\alpha$. In particular
+$H_0(0.35)=1.714907135254740\ldots$, which is the jump floor itself, and
+$H_\alpha\to\Phi$ as $\alpha\to\infty$. Thus the sharp conditional floor
+admits an effective-channel representation, with $b_{\rm eff}$ fixed by
+$\alpha$. This is a statement about the floor; it does not say that every
+mechanical design filters the sensor by the same factor (the fast-noise
+response of a design also depends, for example, on its stiffness).
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}rccc@{}}
+\toprule
+$\alpha$ & $\Phi(0.35)$ & $L_\alpha(0.35)$ & $H_\alpha(0.35)$\\
+\midrule
+0.1 & 0.185712 & 0.200449 & 1.589354\\
+1   & 0.185712 & 0.196300 & 1.019380\\
+4   & 0.185712 & 0.193212 & 0.585196\\
+10  & 0.185712 & 0.191313 & 0.411582\\
+100 & 0.185712 & 0.187962 & 0.242983\\
+\bottomrule
+\end{tabular}
+\caption{Reference curves at $D=0.35$. The gap between the last two columns is
+the part of the non-magnetic problem left open (Section~\ref{sec:open}).}
+\label{tab:curves}
+\end{table}
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{fig_heat_vs_alpha.pdf}
+\caption{Reference curves at $D=0.35$. The triangle is the lowest heat
+among retained two-dimensional switched endpoints under a Gaussian proxy
+cutoff of $0.3501$, not certified feasible. The star satisfies the actual
+loss constraint by a sign-readout bound (Theorem~\ref{thm:mag}(a)).}
+\label{fig:alpha}
+\end{figure}
+
+\clearpage
+\section{An uncapped non-magnetic floor}\label{sec:uncapped}
+\subsection{Stationary accounting}
+\begin{lemma}[Balance]\label{lem:bal}
+For the stationary law,
+\begin{equation}\label{eq:balance}
+ s=\mathcal D(p):=\mathcal I/m+L_N+L_X,\qquad
+ \mathcal I=4\sum_{xy}w_{xy}\int |\nabla_u\sqrt{a_{xy}}|^2d\mu,
+\end{equation}
+where, with $\Delta$ denoting reading $+$ minus $-$,
+\[
+ L_N=\frac{\nu\rho}4\sum_x\int\Delta a_x\,\Delta\log a_x\,d\mu,
+ \qquad L_X=\sum_{xy}\int p_{xy}\log\frac{a_{xy}}{a_{-x,-y}}\,dq\,du .
+\]
+All three costs are nonnegative and extend homogeneously to subdensities.
+\end{lemma}
+\begin{proof}
+First take $\mathcal B=0$. In the variables $a$, dividing the stationary equation by $w_{xy}\mathcal M$
+gives, with $\nabla=\nabla_u$,
+\begin{align*}
+ 0&=m^{-1}Sa_{xy}+m^{-1/2}\mathcal A_y a_{xy}
+       +\nu(\textstyle\sum_{y'}w_{xy'}a_{xy'}-a_{xy})+a_{-x,-y}-a_{xy},\\
+ S&=\Delta_u-u\cdot\nabla,\quad T_y=u\cdot\nabla_q+F_y\cdot\nabla,
+ \qquad \mathcal A_y=-T_y+F_y\cdot u .
+\end{align*}
+Indeed the noise refreshes from $w_{x\cdot}$ and a world flip preserves
+$xy$. For a sourced law replace the left zero by the source divided by $w_{xy}\mathcal M$.
+Testing the full law by $|u|^2/2$ gives $s=(\mathbb E|u|^2-d)/m$;
+use smooth radial truncations with gradient $O(|u|)$ and bounded Hessian,
+removing spatial cutoffs first.
+
+For entropy take $\phi(a)$ a smooth bounded clipping of $\log a$, flat
+at both ends, with $0\le a\phi'(a)\uparrow1$ on $a>0$, and
+$P(a)=\int_0^a\phi(v)\,dv$. In $w_{xy}d\mu$ the OU term gives
+$-\int\phi'(a)|\nabla a|^2$ (weights understood); streaming integrates
+to $\int(F_y\cdot u)(a\phi-P)$ since $\int T_y P\,d\mu=\int(F_y\cdot u)P\,d\mu$.
+Here $a\phi-P=\int_0^a v\phi'(v)\,dv\uparrow a$.
+Pairing each jump with its reverse gives minus its conductance times
+the density difference times the test difference. The conductances are
+$\nu\rho/4$ at fixed $x$ and $w_{+y}$ from $(+,y)$ to $(-,-y)$.
+Thus dominated convergence of the work term and monotone convergence
+of the dissipations give \eqref{eq:balance},
+with each unordered edge counted once.
+We use the lower semicontinuous entropy conventions at zeros.
+
+Here are details justifying these tests even for weak interior equations.
+Localize first by smooth compact cutoffs, radial in velocity. Mollify
+physical densities in $(q,u)$ in the interior and add $\epsilon w_{xy}\mathcal M$
+locally for positivity. Constant diffusion commutes; the first-order
+divergence commutator tends to zero in local $L^1$: its norm is bounded
+by a local drift Lipschitz constant times the enlarged local $L^1$ norm
+(use $\int |v||\nabla\psi_\epsilon(v)|\,dv=O(1)$ for the mollifier),
+then approximate by smooth functions. The added residual is locally
+$O(\epsilon)$. For the clipped entropy the OU cutoff term can first be
+written $\int P(a)S\chi\,d\mu$ for cutoff $\chi$. Lower semicontinuity
+of the localized gradient square of $\int_0^a\sqrt{\phi'(v)}\,dv$
+gives the dissipation inequality; choose clippings with
+$a\phi'(a)$ smooth squares. Removing cutoffs then clippings gives finite
+Fisher information by the same argument (the primitives tend to $2\sqrt a$
+in local $L^2$). Indeed $|P|\le\|\phi\|_\infty a$; velocity cutoff errors
+vanish first on compact spatial sets by bounded $S\chi$ on escaping shells
+and locally bounded force, then spatial errors by $\int |u|p<\infty$.
+At walls take the boundary limit first: the flux of $P$ cancels by reflection.
+With finite Fisher information the mollified square roots converge strongly
+also in local velocity-gradient $L^2$: Cauchy--Schwarz bounds
+$|\nabla p_\epsilon|^2/p_\epsilon$ by the mollified $|\nabla p|^2/p$
+plus the added term's Fisher density. This gives uniform integrability
+and convergence a.e., including at zeros where the Sobolev gradient
+of $\sqrt p$ vanishes. Division by the smooth positive reference is local.
+Repeating the test now gives equality.
+
+For a constant magnetic field, add $-m^{-1}(\mathcal Bu)\cdot\nabla a$
+to the forward equation. This rotation preserves $\mathcal M$ and radial
+cutoffs and integrates to zero in both tests.
+\end{proof}
+
+\subsection{A bounded velocity-reversal certificate}\label{sec:cert}
+For the certificate and Section~\ref{sec:nc} take $\mathcal B=0$. Allow a joint
+subdensity $0\le g\le p$ with $\mathcal L^*g=\sigma$ a finite signed
+measure in ordinary time, where $\mathcal L^*$ denotes the forward
+operator. Use $a$ for its relative density, and write
+\[
+ h_y=(\sqrt{a_{xy}})_x=e_y+o_y,\quad
+ \delta_y=|o_y|/|e_y|,\qquad
+ d\mathfrak D_y=\frac4m\sum_x w_{xy}|\nabla_u h_{xy}|^2d\mu .
+\]
+Here $e_y,o_y$ are the even and odd parts in $u$; $\delta_y=0$ at vacuum.
+Consider $\mathcal D(g)=O(1)$, including $g=p$ at bounded heat. Write
+$g_x=\sum_y g_{xy}$, $P=g_++g_-$, $t=(g_+-g_-)/P$,
+$z=2\operatorname{artanh}t$ off vacuum. Log-sum on the world edges gives
+$L_X(g)\ge\int Ptz\,dq\,du$; thus $|t|=1$ has zero $P$-mass.
+Since $(a-c)\log(a/c)\ge4(\sqrt a-\sqrt c)^2$
+(integrate $v^{-1/2}$ and use Cauchy--Schwarz),
+\[
+ \int|h_+-h_-|^2d\mu=O(\nu^{-1}),\qquad
+ \sum_{xy}\|g_{xy}-w_{xy}g_x\|_1=O(\nu^{-1/2}).
+\]
+Here $h_\pm$ index readings; the second bound follows by factoring the
+difference of squares. Also $\sum_y\int |o_y|^2d\mu=O(m)$ by Gaussian
+Poincar\'e at each position: for odd fields the mean vanishes and each
+nonconstant orthonormal Hermite mode of degree $n$ costs $n$ times its
+squared coefficient in gradient energy (differentiate the Hermite basis).
+The constant one is attained by linear fields.
+
+Fix a nonnegative smooth even multiplier $k$ of compact support.
+For a nonzero nonnegative two-vector $r$, put $\pi=r/\sum r_x$,
+$l=\log(r_+/r_-)$ and define $G$ by $G(0)=0$ in the $l$ coordinate,
+$dG/dl=k(l)(\pi_-,-\pi_+)^T$. It is constant near either endpoint.
+Writing $P_0=I-\mathbf1\pi^T$,
+\[
+ DG(r)\operatorname{diag}(r)=kP_0,\qquad
+ DG(r)=\frac{k}{\sum r_x}
+ \begin{pmatrix}\pi_-/\pi_+&-1\\-1&\pi_+/\pi_-\end{pmatrix}\succeq0 .
+\]
+The derivative is zero near the faces. We also allow the polynomial
+posterior test of Theorem~\ref{thm:floor}, smooth on the closed simplex. Set componentwise
+$r_y=e_y^2+o_y^2$, $j_y=2e_yo_y$ (the even and odd parts of $a_y$),
+$W_y=\operatorname{diag}(w_{xy})_x$, and
+\[
+ \mathsf K_y=W_y^{-1}DG(r_y)^TW_yj_y,\qquad \mathsf H_y=G(r_y)+\mathsf K_y .
+\]
+Use zero at layer vacuum. Since $|j_{xy}|\le r_{xy}$ and
+$\|D^iG(r)\|\le C_i(\sum r_x)^{-i}$, $\mathsf H$ is uniformly bounded.
+After parity averaging, suppressing $y$, the streaming integrand becomes
+\[
+ G^TW\mathcal A j+j^TWDG\,\mathcal A r
+ =\mathcal A(j^TWG)
+\]
+by $DG\,r=0$ and parity reversal. Its integral vanishes, also at walls
+since reflection commutes with $u\mapsto-u$. No force derivative enters
+this identity. A velocity rotation preserves parity and is not covered.
+
+Let $\Delta$ denote reading $+$ minus reading $-$ and write
+$X_G=\sum_{xy}\int g_{xy}(\mathsf H_{xy}-\mathsf H_{-x,-y})\,dq\,du$.
+For each layer $y$ and derivative $\partial=\partial_{u_\ell}$, pair $u,-u$.
+Suppressing indices, put $r'=2ee'+2oo'$, $j'=2e'o+2eo'$ componentwise
+in the root variables (prime denotes $\partial$). Define
+\[
+ \mathcal P=(r')^TWDG\,r'+(j')^TWDG\,j'+(Wj)^TD^2G[j',r']
+\]
+for $\sum_x r_x>0$, and $\mathcal P=0$ at whole-layer vacuum.
+For smooth positive densities this is the parity average of
+$\sum_x w_{xy}\partial a_{xy}\,\partial\mathsf H_{xy}$;
+differentiating $DG^T$ in $\mathsf K$ gives the last term.
+
+This definition requires no weak gradient of $\mathsf H$ across vacuum.
+Testing by $\mathsf H$ gives
+\begin{align}
+ \mathcal D(g)&=L_X(g)+X_G+\mathcal D_G/m+\nu \mathcal J_G+O(\|\sigma\|_{\rm TV}),
+ \label{thm2:cert}\\
+ \mathcal D_G&=\mathcal I(g)+\sum_{y,\ell}\int \mathcal P_{y,\ell}\,d\mu,
+ \notag\\
+ \mathcal J_G&=L_N(g)/\nu+\tfrac{\rho}{4}\int\Delta a\cdot\Delta \mathsf H\,d\mu .\notag
+\end{align}
+Indeed the signed error is $\int \mathsf H\,d\sigma$ for classical tests.
+In the weak case mollify on interior patches invariant under $u\mapsto-u$,
+using kernels even in velocity and the preceding positivity regularization.
+The mollified source pairing is bounded by $\|\mathsf H\|_\infty\|\sigma\|_{\rm TV}$, with no need to
+define a trace on the source. In square-root variables the paired kinetic
+integrand has bounded degree-zero coefficients as seen by substituting $r=e^2+o^2$, $j=2eo$, hence
+passes by strong gradient convergence, also at vacuum where the root
+gradients vanish. For jump terms, at a layer vacuum the incoming density
+is zero a.e.\ by finite edge entropy. Cutoff errors involve only bounded
+multiples of the density and the OU flux $\mathcal M\nabla a$ in $L^1$
+by Fisher and Cauchy--Schwarz. After the interior smoothing limit,
+pass to the wall at fixed radial velocity cutoff: continuity and linear
+growth of $j^TWG$ give flux convergence from the assumed traces, and
+specular reflection cancels the flux. Then remove velocity and spatial
+cutoffs in that order. No unbounded logarithm tests a source.
+
+For clarity, put $A=(g_x/\mathcal M)_x$. We have
+$\int |j_y|d\mu=O(\sqrt m)$ by Cauchy--Schwarz, hence
+$\int|r_y-A|d\mu=O(\sqrt m+\nu^{-1/2})$ since $w_{xy}\ge1/5$.
+Normalization and bounded simplex derivatives give
+$|A||\mathsf H_y-G(A)|\le C(|r_y-A|+|j_y|)$
+(split at $|r_y|=|A|/2$). This controls even the flipped test under
+the original layer's mass. Consequently
+\begin{equation}
+ X_G=\int Pt\int_0^z k(v)\,dv\,dq\,du+o(1).
+ \label{thm2:world}
+\end{equation}
+
+In particular the full law obeys $s\ge\Phi(D)-o(1)$ even with a field:
+use just \eqref{eq:balance}, world log-sum and Jensen on the increasing
+convex function $2v\operatorname{artanh}v$ for $v=|t|$, since
+$\int P|t|$ is one minus twice Bayes error. This is the tight bound of
+the symmetrized divergence in terms of total variation (cf.~\cite{Sason2015}).
+
+\begin{theorem}[Uncapped floor]\label{thm:floor}
+Under the model and regularity convention of Section~\ref{sec:model},
+any non-magnetic sequence at asymptotic loss at most $D$ satisfies
+$\liminf s\ge L_\alpha(D)>\Phi(D)$, without a dimension, force or stiffness cap.
+\end{theorem}
+\begin{proof}
+Take a bounded-heat subsequence realizing a finite liminf. In the certificate
+for $g=p$ use $G_x=xt_0-t_0^2/2$ with $t_0=(r_+-r_-)/\sum r_x$
+in each layer. Thus $k=1-t_0^2$, and $X_G=2\int Pt^2+o(1)$.
+We bound the extra forms before scaling this test.
+
+\step{Kinetic cost.}
+By homogeneity normalize $\sum r_x=1$ locally. Put $v_x=x-t_0$,
+$g_0=1-t_0^2$, $|a|_*^2=\sum w_{xy}a_x^2/r_x$.
+For each derivative let $A=\partial r$, $B=\partial j$.
+The paired Fisher integrand $I_0$ dominates $(|A|_*^2+|B|_*^2)/2$
+since $r\pm j\le2r$. Now $DG=vv^T$, and
+\[
+ D^2G[A,B]=-\mathbf1(v^TA)(v^TB)
+ -v\{(\mathbf1^TA)(v^TB)+(\mathbf1^TB)(v^TA)\}.
+\]
+For $A^TWDG A$ the symmetric form in starred coordinates has least
+eigenvalue $(g_0-\sqrt{ab'})/2$ where
+$a=\sum r_x w_{xy}v_x^2$, $b'=\sum r_x v_x^2/w_{xy}$:
+these are the squared lengths of the two factors of the rank-one product,
+whose inner product is $g_0$. Their product of lengths is at most
+$5g_0/4$ since $1/w=(1-w)/0.16$ for either weight, so
+$ab'=a(g_0-a)/0.16$. The same holds for $B$. Also
+$|v^TA|,|\mathbf1^TA|\le\sqrt5|A|_*$ by Cauchy--Schwarz,
+$|\mathbf1^TWj|\le4/5$ and $|v^TWj|\le g_0/2$
+by summing $w_{xy}r_x|v_x|$. The Hessian term thus costs at most
+$9|A|_*|B|_*\le9I_0$. Including both quadratic terms loses at most
+$(9+1/4)I_0\le10 I_0$. Zeros follow by restriction to nonzero
+components, since zero-root gradients vanish almost everywhere.
+
+\step{Sensor cost.}
+Write $J_0=L_N/\nu$; $J_0\ge\rho\int(|\Delta e|^2+|\Delta o|^2)d\mu$.
+The even addition $\Delta r\cdot\Delta G$ is nonnegative by monotonicity
+(also $r\cdot G\ge0$). In each layer let $R_y=\sum r_{xy}$,
+$O_y^2=\sum_x w_{xy}o_{xy}^2$. By the formula for $DG$ with the factor
+$1/R_y$ restored,
+\[
+ |\mathsf K_y|_\infty\le5,\qquad
+ \sqrt{R_y}|\mathsf K_y|_\infty\le20 O_y .
+\]
+Indeed use $|v^TWj|\le R_y/2$, or $|v^TWj|\le2\sqrt{R_y}O_y$
+by $j=2eo$ and $\sum r_xv_x^2\le R_y$. Label the larger and smaller
+layers by $l,s$ in order of $R_y$. Up to sign
+$\Delta j=2(o_l\Delta e+e_s\Delta o)$ with consistent differences.
+Consequently
+\[
+ |\Delta j\cdot\Delta\mathsf K|\le20\sqrt5 O_l|\Delta e|
+ +40(O_l+O_s)|\Delta o| .
+\]
+Since $\int\sum O_y^2d\mu\le\mathcal I/4$ by odd Poincar\'e,
+Cauchy--Schwarz bounds the integrated addition from below by
+$-\sqrt{\rho}\sqrt{2000+3200}\sqrt{\mathcal I J_0}/8
+\ge-14\sqrt{\mathcal I J_0}$.
+
+Scale $G$ by $\theta=(10+7\sqrt{m\nu})^{-1}$. The two forms together
+are then at least
+\[
+ (1-10\theta)\mathcal I/m+L_N-
+ 14\theta\sqrt{m\nu}\sqrt{(\mathcal I/m)L_N}\ge0
+\]
+by twice the geometric mean bound. Equations \eqref{thm2:cert} and
+\eqref{thm2:world}, with $\int Pt^2\ge(M-o(1))^2$, give \eqref{eq:Lalpha}.
+\end{proof}
+\status The bound uses balance and the bounded reversal test, not kinetic non-concentration.
+The dimension-free estimates above are conservative; the constants are
+not claimed optimal.
+
+
+\section{The sharp non-magnetic curve under kinetic non-concentration}\label{sec:nc}
+\begin{definition}[Kinetic non-concentration]
+Use the layer roots, defect and Fisher measure of Section~\ref{sec:cert}
+for the density in question. We require for every fixed $\eta>0$,
+\begin{equation*}
+ \frac4m\sum_{xy}\int_{\delta_y>\eta}w_{xy}|\nabla_u h_{xy}|^2\,d\mu
+ \longrightarrow0. \tag{NC}\label{thm2:nc}
+\end{equation*}
+Thus no persistent kinetic cost sits on a layer with order-one relative
+velocity asymmetry. This is a condition on dissipation, not just probability.
+\end{definition}
+
+\begin{theorem}[Sharp conditional bound]\label{thm:nc}
+Under the hypotheses of Theorem~\ref{thm:floor}, assume \eqref{thm2:nc} for $p$.
+Then $\liminf s\ge H_\alpha(D)$. Smooth one-dimensional periodic force laws
+attain this value in a diagonal limit satisfying \eqref{thm2:nc}.
+At $D=0$ the lower bound is infinite by decreasing positive targets.
+\end{theorem}
+
+\begin{removal}[Exceptional histories with a source]\label{thm3:prop}
+Under the same model, limit and loss hypotheses, on bounded-heat sequences
+one can replace \eqref{thm2:nc} for $p$ in the lower bound by the following.
+Write $p=g+c$ with nonnegative parts obeying the testing convention,
+\[
+ \|c\|_1=o(1),\qquad \mathcal L^*g=\sigma=-\mathcal L^*c,\quad
+ \|\sigma\|_{\rm TV}=o(1),\qquad
+ \mathcal D(g)+\mathcal D(c)\le s+o(1),
+\]
+and require \eqref{thm2:nc} for $g$ alone. Then $\liminf s\ge H_\alpha(D)$.
+\end{removal}
+\begin{proof}[Proof of Proposition~\ref{thm3:prop}]
+Convexity and homogeneity of quadratic-over-linear Fisher information and
+paired jump entropy imply $\mathcal D(g)+\mathcal D(c)\ge\mathcal D(p)=s$.
+In particular the assumed upper bound means vanishing excess, and
+$s\ge\mathcal D(g)-o(1)$. Apply Section~\ref{sec:cert} to $g$, keeping
+one fixed smooth even compactly supported $0\le k\le\beta_\alpha-1$.
+
+\step{The local form.}
+Define the symmetric matrix $\mathsf B_y(e)$ by
+\[
+ v^T\mathsf B_y(e)v=v^TW_yv+
+  (e v)^TW_yDG(e^2)(e v),
+\]
+where juxtaposition inside parentheses means componentwise multiplication;
+set $\mathsf B_y(0)=W_y$.
+For common $e$ with positive components put $R=|e|^2$, $\pi=e^2/R$,
+$U_{xy}=o_{xy}/e_x$ and
+$(\Pi U)_{xy}=U_{xy}-\sum_{y'}w_{xy'}U_{xy'}$.
+The sum of $4o_y^T\mathsf B_y(e)o_y$ is
+$4R\langle U,(I+kP_0)U\rangle_{\pi w}$.
+Freeze $j_y=2eo_y$, $\mathsf K_y=W_y^{-1}DG(e^2)^TW_yj_y$.
+Then $\rho(4|\Delta o|^2+\Delta j\cdot\Delta \mathsf K)/4$
+equals $4R\langle U,(I+kP_0)\Pi U\rangle_{\pi w}$:
+indeed $\mathsf K_y/2$ is the adjoint action of $kP_0$ on
+$U_y$ with weights $\pi_x w_{xy}$, and $\Pi$ has edge conductance $\rho/4$.
+Thus the combined form divided by $4R$ is
+$\langle U,(I+kP_0)(I+\alpha\Pi)U\rangle_{\pi w}$, in this order.
+
+Put $t_0=\pi_+-\pi_-$, $s_0=\sqrt{1-t_0^2}$,
+$B=(x-t_0)/s_0$, $E=(y-bx)/\sqrt\rho$, $c_0=bs_0/\sqrt\rho$.
+Conditional centering and unit variance of $E$ give the orthonormal basis
+$1,B,E,EB$; $\Pi$ keeps the last two and $P_0$ maps the four to
+$0,B,-c_0B,EB+c_0$. In coordinates $(U_0,U_B,h_0,h_B)$ this gives
+\[
+ U_0^2+(1+k)U_B^2+(1+\alpha)(h_0^2+(1+k)h_B^2)
+ +k(1+\alpha)c_0(U_0h_B-U_Bh_0).
+\]
+The odd Gaussian gap supplies one; the extra $\alpha$ acts only in the
+sensor directions. Both block determinants equal
+$(1+\alpha)[1+k-k^2(1+\alpha)c_0^2/4]$. They are nonnegative exactly when
+$k^2(1+\alpha)c_0^2\le4(1+k)$, whose positive equality root is
+$\beta_\alpha(l)-1$ since $s_0^{-1}=\cosh(l/2)$.
+At coefficient zero in place of $\alpha$ the inequality is strict
+because $\alpha>0$; testing one reading at a time proves $\mathsf B_y>0$.
+Near faces $\mathsf B_y=W_y$, so compactness gives uniform positivity and the
+combined inequality extends to the faces in $o$ coordinates.
+
+\step{From the form to the limit.}
+Use the paired derivative formula in Section~\ref{sec:cert}.
+Since $r'=2(e\,\partial e+o\,\partial o)$ and
+$j'=2(e\,\partial o+o\,\partial e)$, its coefficients are smooth on
+$|e|=1,\ |o_x|\le e_x$ including the faces. Freezing $o=0$ but keeping
+both derivatives costs at most $C\delta(|\partial e|^2+|\partial o|^2)$
+by homogeneity and the mean value theorem. At vacuum gradients vanish
+a.e. The Fisher term pairs exactly to $4\sum_x w_{xy}(|\nabla e_x|^2+
+|\nabla o_x|^2)$. Since defect sets are even, the integrated error is
+$O(\eta m)+o_\eta(m)$ by \eqref{thm2:nc}, hence $o(m)$.
+The frozen result is $4\sum_y\int\sum_{\partial}
+[(\partial e_y)^T\mathsf B_y\partial e_y+(\partial o_y)^T\mathsf B_y\partial o_y]d\mu$.
+
+Apply odd Gaussian Poincar\'e to $\mathsf B_y(e_y)^{1/2}o_y$. The root is smooth
+on the normalized cone (differentiate the square via the invertible map
+$X\mapsto \mathsf B_y^{1/2}X+X\mathsf B_y^{1/2}$); its derivative costs $C/|e_y|$.
+The extra gradient thus has squared integral at most
+$C\int\delta_y^2|\nabla e_y|^2d\mu=o(m)$, and the mixed term is $o(m)$
+by Cauchy--Schwarz. Dropping the nonnegative even form gives
+\[
+ \mathcal D_G\ge4\sum_y\int o_y^T\mathsf B_y(e_y)o_y\,d\mu-o(m),\qquad
+ \int_{\delta_y>\eta}|o_y|^2d\mu=o_\eta(m).
+\]
+For the second estimate use the odd field $\chi(\delta_y)o_y$, with
+$\chi=0$ below $\eta/2$ and $1$ above $\eta$; its gradient is bounded by
+$C_\eta(|\nabla e_y|+|\nabla o_y|)\mathbf1_{\delta_y>\eta/2}$.
+Both fields extend by zero as Lipschitz maps on the convex cone
+$|o_x|\le e_x$ by the bounded derivative estimates, so the Sobolev
+chain rule applies.
+
+In $\mathcal J_G$ the logarithm dominates $\rho(|\Delta e|^2+|\Delta o|^2)$
+after pairing; the extra term pairs to
+$\rho(\Delta r\cdot\Delta G+\Delta j\cdot\Delta \mathsf K)/4$.
+The first product is nonnegative by $DG\succeq0$, also against vacuum
+since $r\cdot G(r)\ge0$ by integrating the defining derivatives.
+It therefore suffices to bound below
+\[
+ F=4\sum_y o_y^T\mathsf B_y(e_y)o_y+
+ \alpha\rho\left(|\Delta e|^2+|\Delta o|^2+
+                         \tfrac14\Delta j\cdot\Delta \mathsf K\right).
+\]
+Normalize $\sum_y|e_y|^2=1$ by homogeneity, putting $O^2=\sum_y|o_y|^2$.
+Then $F\ge\alpha\rho|\Delta e|^2-CO$ since $\mathsf K$ is bounded.
+For every $\gamma_0>0$, $F\ge-\gamma_0 O^2$ for all sufficiently small
+$O$: otherwise along a violating sequence $O\to0$ we have $\Delta e\to0$,
+so both norms stay away from zero. There $F-\alpha\rho|\Delta e|^2$
+is a quadratic in the odd vectors with continuous coefficients depending
+on $(e,o)$ (factor $j=2eo$ in $\mathsf K$). Replacing both $e_y$ by their mean
+and $o$ by zero \emph{in those coefficients} costs $o(O^2)$ and gives
+the nonnegative common form above, a contradiction.
+If $O\ge a>0$, some $|o_y|\ge a/\sqrt2$, hence $\delta_y>a/2$;
+boundedness on the normalized set bounds the negative part by
+$C_a\sum_{\delta_y>a/2}|o_y|^2$. Undo normalization, integrate and send
+$\gamma_0\downarrow0$ to get $\int Fd\mu\ge-o(m)$.
+Replacing $\alpha$ by $m\nu$ costs at most $o(m)$ from below
+(scale $F$ by $m\nu/\alpha$ and compensate its kinetic term).
+This proves $\liminf(\mathcal D_G/m+\nu \mathcal J_G)\ge0$. All integrated estimates are
+uniform in position geometry and dimension: constants involve only fixed
+tests, channel, $\alpha$ and the heat bound; derivative sums use squared norms.
+
+\step{Posterior optimization.}
+Let $f(v)=v\int_0^{2\operatorname{artanh}v}\beta_\alpha(l)\,dl$ on $[0,1)$.
+It is increasing convex since the integral is nonnegative, increasing and
+convex. Choose $k=\beta_\alpha-1$ on $[-L,L]$ with a smooth taper as above,
+where $L>\lambda_D$ and $\int_0^L\beta_\alpha>f'(M)$.
+Then $t\int_0^z(1+k)$ dominates the tangent to $f$ at $M$ everywhere:
+inside by convexity, outside since the tangent intercept is nonpositive.
+Moreover $\int P=1-o(1)$ and
+$\int P|t|=\|g_+-g_-\|_1\ge\|p_+-p_-\|_1-\|c\|_1\ge M-o(1)$
+by the Bayes formula. Equations \eqref{thm2:cert}--\eqref{thm2:world}
+now give $\liminf s\ge f(M)=H_\alpha(D)$ as in \eqref{eq:Halpha}.
+No posterior limit or growing test is required.
+\end{proof}
+\status The implication requires all three split estimates. Small label mass
+and low excess alone do not supply the ordinary-time source bound.
+
+\subsection{Recovery on a circle}\label{sec:recovery}
+\begin{proof}[Proof of Theorem~\ref{thm:nc}]
+For the lower bound restrict to a subsequence attaining a finite liminf
+and take $g=p$, $c=0$ in Proposition~\ref{thm3:prop}. For the converse
+we must recover both heat and non-concentration.
+
+\step{Fixed smooth periodic forces.}
+On a circle take $F_y=F_0+y f$, now using $f$ for force amplitude.
+Write $A_x=F_0+bx f$, $\xi_{xy}=(y-bx)f$. Stationary laws exist:
+time averages from $u=0$ are tight by the OU solution (the force convolution
+is bounded by $\sqrt m\max|F_y|$ and the noise part has variance at most one).
+The same estimate gives uniform fourth moments for small $m$. Weak limits
+of time averages are invariant by time translation and continuity of the
+flow in initial data under common noise and jumps. They have densities:
+for the force-free semigroup $P_t^0$, stationarity tested on $P_t^0\varphi$
+gives for fixed $T>0$
+\[
+ p\varphi=p P_T^0\varphi+\int_0^T p[(F_y/\sqrt m)\partial_u P_t^0\varphi]\,dt .
+\]
+Here $\varphi$ is smooth compactly supported and $p$ acts by integration.
+The free kernel is a wrapped nonsingular Gaussian times the chain kernel;
+its initial-$u$ derivative has $L^1$ norm $O_m(t^{-1/2})$ near zero:
+scaling increments by $(t^{-3/2},t^{-1/2})$ gives a covariance with
+positive definite limit (Gram matrix of $\sqrt2(1-s)/m,\sqrt{2/m}$
+on $[0,1]$), and scaled mean derivative $O_m(t^{-1/2})$.
+Thus both terms have densities and the balance applies.
+
+For smooth $B=B(x,y,q)$ stationarity of $mVB$ gives exactly
+\[
+ \mathbb E[VB]=\mathbb E[F_yB+u^2 B']
+  +m\mathbb E[V(K_X+\nu K_N)B],
+\]
+where $K_X,K_N$ are the two unit jump generators above and prime denotes
+position derivative. Fourth moments justify velocity cutoffs.
+Split $B=\bar B_x+B^\circ$ by averaging with $w_{xy}$.
+The noise term is zero or $-m\nu\mathbb E[VB^\circ]$ respectively;
+the world term is $O(\sqrt m)$. In particular $s$ is bounded by taking
+$B=F_y$. By the sensor estimate and Gaussian Poincar\'e on $h$ minus
+its velocity mean (factor the difference of squares), the stationary law
+differs in $L^1$ by $o(1)$ from its $(x,q)$ marginal times $w_{xy}\mathcal M$.
+Hence on any weakly converging subsequence of those marginals, with limit
+$P_x$, the moment formula gives
+\[
+ \lim\mathbb E[VB]=\sum_x\int
+ \left(A_x\bar B_x+\bar B_x'+
+ \frac{\sum_y w_{xy}\xi_{xy} B^\circ_{xy}}{1+\alpha}\right)dP_x .
+\]
+Stationarity on functions of $(x,q)$ now gives, in distributions,
+$J_x=A_xP_x-P_x'$, $J_x'=P_{-x}-P_x$.
+These measures have smooth densities: first $J_x$ has derivative a measure,
+so is locally of bounded variation, then so is $P_x$, and the equations
+bootstrap. We construct a positive normalized solution below. It is unique:
+for any other solution divide by the positive one to obtain ratios $r_x$;
+testing the other by $r$ and the positive one by $r^2/2$ and subtracting
+gives $\sum_x\int P_x[(r_x')^2+(r_{-x}-r_x)^2/2]=0$.
+
+Use brackets for $P_x(q)w_{xy}\,dq$, $v_x=J_x/P_x$,
+$R_{xy}=v_x+\xi_{xy}/(1+\alpha)$ and
+$L=\int(P_+-P_-)\log(P_+/P_-)\,dq$.
+Thus $\lim\mathbb E[VB]=\langle RB\rangle$ and
+\begin{equation}
+ \lim s=L+\langle v_x^2\rangle+\frac{\rho}{1+\alpha}\langle f^2\rangle
+ = L+\langle R^2\rangle+\frac{\alpha\rho}{(1+\alpha)^2}\langle f^2\rangle ,
+ \label{thm2:limit}
+\end{equation}
+since $\sum_x\int J_x(\log P_x)'=L$ by integration by parts.
+
+Importantly these designs satisfy \eqref{thm2:nc}. For
+$W=m^{-1/2}\partial_u\log a$, $\mathbb E[WB]=\mathbb E[VB]$ by velocity
+integration by parts (bounded $B$, finite Fisher and first moment).
+Hence $\mathcal I/m=\mathbb E(W-R)^2+\langle R^2\rangle+o(1)$.
+World log-sum and the tangent inequality for the convex homogeneous
+$(a-c)\log(a/c)$ at $(P_+,P_-)$ give $\liminf L_X\ge L$.
+For the sensor use $(a-c)\log(a/c)\ge2(a-c)^2/(a+c)$
+by convexity of the reciprocal on the segment, and
+$d^2/s\ge2dT-sT^2$ with $T=\sqrt m\,u f/(1+\alpha)$:
+\[
+ L_N\ge\frac{\nu\rho}2\sum_x\int
+ [2(a_{x+}-a_{x-})T-(a_{x+}+a_{x-})T^2]\,d\mu .
+\]
+After division by $m$ the two integrated terms inside, summed over $x$,
+tend respectively to $4\langle f^2\rangle/(1+\alpha)^2$ and
+$2\langle f^2\rangle/(1+\alpha)^2$ before subtraction, by the moment
+formula with $B=y f/w_{xy}$ and Maxwell convergence.
+By \eqref{eq:balance} and \eqref{thm2:limit}, $\mathbb E(W-R)^2\to0$.
+Since $R$ is bounded and the defect event has mass $O_\eta(m)$
+($|e|^2\le |o|^2/\eta^2$ there), this proves \eqref{thm2:nc}.
+
+\step{A saturating circle.}
+Seek $P_\pm=P(1\pm t)/2$, $t=\tanh(z/2)$, $P_*=(1-t^2)/4$,
+$J_\pm=\pm J$, $J'=-Pt$. Then $L=\int Jz'\,dq$,
+$w=v_+-v_-=J/(P\,P_*)$ and $2bf=A_+-A_-=z'+w$.
+The first expression in \eqref{thm2:limit} has integrand
+\[
+ P\,P_*\{wz'+w^2+c(z'+w)^2\},\qquad c=C_\alpha/(4P_*).
+\]
+Subtracting $\beta_\alpha(z)Jz'$ leaves
+$P\,P_*(\sqrt{1+c}\,w-\sqrt c\,z')^2$.
+To make this vanish put $a(z)=\sqrt{c/(1+c)}$. On $-\pi\le\theta\le\pi$
+choose $z=-l\cos\theta$, $l>0$, and probability density
+$\mu_n(\theta)\propto\exp(n\cos^2\theta)$. Define
+\[
+ J(\theta)=-\int_0^\theta\mu_n t\,d\theta,\qquad
+ q_\theta=\sqrt{\mu_n P_* a(z) z_\theta/J},\qquad P=\mu_n/q_\theta .
+\]
+Symmetry makes $J$ periodic, positive on $(0,\pi)$ and negative on
+$(-\pi,0)$; its zeros and those of $z_\theta$ are common and simple.
+Thus $q_\theta$ extends smoothly and positively, defining a circle of
+length $\int q_\theta$. We have $J'=-Pt$ and $w=a(z)z'$.
+Set $A_x=(J_x+P_x')/P_x$, $F_0=(A_++A_-)/2$ and
+$f=(A_+-A_-)/(2b)$. These are fixed smooth periodic designs for each
+$(n,l)$, with the required positive solution.
+
+Integrating $\beta_\alpha Jz'$ by parts gives limiting heat
+$\int\mu_n t\int_0^z\beta_\alpha(v)\,dv\,d\theta$.
+The position decision $\operatorname{sign}z$ has limiting error
+$(1-\int\mu_n|t|\,d\theta)/2$ by weak convergence (ties have zero mass).
+As $n\to\infty$ the measure concentrates equally at $0,\pi$ by symmetry
+and exponential separation from the maxima. Take $l\downarrow\lambda_D$
+from above, for each $l$ choosing $n$ large enough for strict feasibility
+and vanishing heat error, then $m$ small with $\nu=\alpha/m$ for the same
+and defect integral below $1/j$ at threshold $1/j$ on diagonal step $j$.
+This gives the asserted upper bound; the lower bound at stricter losses
+rules out any subsequential Bayes improvement in the limit.
+\end{proof}
+\status The lower bound is the unsplit case of Proposition~\ref{thm3:prop}.
+Recovery also requires saturation of the score bound. The fixed-design
+score convergence and the three integrated
+remainder estimates are analytic arguments, not consequences of the
+numerical checks. At the benchmark,
+$H_1(0.35)=1.0193800336019144158\ldots$.
+
+\paragraph{Circle diagnostics.}
+The finite-design check, which is the circle calculation
+bundled in the file \texttt{verify\_lemmas.py}, compares a truncated Hermite solve with \eqref{thm2:limit}. At
+$\alpha=1$, $l=\lambda_D$, $n=0$, $m=3\times10^{-5}$, the heat is
+$0.51076$ against $0.51081$; the limiting loss $0.40351$ misses the
+target. In contrast $n=128$, $l=\lambda_D+0.5/n$ gives limiting heat
+$1.02816$ at position loss $0.34939$.
+
+
+\section{Non-magnetic switched linear springs cannot beat \texorpdfstring{$H_\alpha$}{H-alpha}}
+\label{sec:switched}
+\subsection{Statement}
+We use the world and independent sensor of Section~\ref{sec:model}:
+$i=(x,y)=(X,XN)$, $w_i=(1+bxy)/2$, $\pi_i=w_i/2$, $b=0.6$,
+$\rho=1-b^2$. Ordinary rates $r_{ij}$ to $(-x,-y)$ and $(x,-y)$ are
+$1$ and $\nu w_{x,-y}$ respectively; both edges are reversible.
+With the filtration of Section~\ref{sec:model}, let the autonomous chain
+drive the non-magnetic diffusion on $\mathbb R^{2d}$
+\begin{equation}\label{eq:switched}
+ dQ=V\,dt,\qquad m\,dV=(-K_Y Q+f_Y-V)\,dt+\sqrt2\,d\mathcal W.
+\end{equation}
+\begin{theorem}[Switched-linear exclusion]\label{thm3:theorem}
+Assume joint stationarity with finite second moments for each design,
+$m\to0$, $\nu\to\infty$, $m\nu\to\alpha\in(0,\infty)$, and
+limsup Bayes error for $X$ given $(Q,V)$ at most $0<D<1/2$. Then
+\begin{equation}\label{thm3:floor}
+ \boxed{\displaystyle\liminf s=\liminf(\mathbb E|V|^2-d/m)\ \ge\ H_\alpha(D).}
+\end{equation}
+The real matrices and offsets and the finite dimension may vary arbitrarily;
+there is no symmetry, stiffness, frozen Hurwitz or uniform stability
+assumption. On bounded-heat sequences the decomposition in
+Proposition~\ref{thm3:prop} exists.
+\end{theorem}
+The case $D=0$ follows by decreasing positive $D$ (infinite lower bound).
+No attainment by springs is asserted.
+
+\begin{lemma}[Velocity second moment]\label{lem:ibp}
+For a nonsingular Gaussian $g$ on $(z,u)$, put $R=u+\nabla_u\log g$,
+$\mathfrak s_g^2=\mathbb E_g|R|^2$. For each unit vector $v$,
+$\mathbb E_g(v^Tu)^2\le(1+\mathfrak s_g)^2$.
+\end{lemma}
+\begin{proof}
+Velocity integration by parts gives $\mathbb E_g[(v^Tu)v^T\nabla_u\log g]=-1$.
+Thus $x=\|v^Tu\|_{L^2(g)}$ satisfies $x^2=1+\mathbb E_g[(v^Tu)v^TR]\le1+x\mathfrak s_g$,
+which implies $x\le1+\mathfrak s_g$.
+\end{proof}
+
+\subsection{From conditional moments to a history estimate}
+\begin{proof}[Proof of Theorem~\ref{thm3:theorem}]
+\textit{Two Gaussian laws.}
+Use $u=\varepsilon V$, $\varepsilon=\sqrt m$, $\ell_\nu=\nu^{-1/2}$,
+$\kappa=\varepsilon/\ell_\nu$ and fast time $\tau=t/m$. Write $D_0 v=(0,v)$,
+$A_i$ for the fast drift matrix in $(Q,u)$ and $\Psi$ for its propagator.
+All fixed-design arguments use the two-sided stationary process. On any
+sufficiently short fixed interval of length $l$, the noise Gramian
+$2\int_{t-l}^t\Psi(t,s)D_0D_0^T\Psi(t,s)^Tds$ dominates $cI$, $c>0$,
+uniformly in the path at this design. Indeed the two blocks of
+$\Psi(t,t-v)D_0$ are $\varepsilon vI+O(v^2)$ and $I+O(v)$ by bounded
+coefficients and $Q'=\varepsilon u$. With $v=lr$, scaling the first block
+by $1/l$ gives a uniform limit $(\varepsilon r I,I)^T$ whose integrated
+Gramian on $[0,1]$ is positive definite.
+
+Let $C_i^*$ be the full present-state conditional covariance. By total
+covariance, conditioning also on the intervening chain,
+$C_i^*\ge(\mathcal T C^*)_i+cI$, where
+$(\mathcal T C)_i=\mathbb E[\Psi(t,t-l)C_{i_{t-l}}\Psi(t,t-l)^T\mid i_t=i]$
+(in fast units). Future chain and noise innovations are independent of the
+initial mechanics given the starting state. Thus $\mathcal T C^*\le\theta C^*$
+with $\theta=1-c/\max_i\|C_i^*\|<1$. Positivity and the Markov property iterate this
+bound; initial raw second moments are dominated by a fixed multiple of $C^*$.
+The propagated remote initial state therefore vanishes in $L^2$. Starting
+from zero in the remote past gives the actual solution in $L^2$; conditional
+on the hidden past it is Gaussian (take a subsequence with conditional
+$L^2$ convergence). Its law $g_\tau$ also conditions correctly given the
+whole chain. Its mean and covariance $\Sigma$ propagate continuously by the
+affine mean and Lyapunov equations, including through jumps; using integer
+starting times gives a consistent adapted version. In particular $\Sigma\ge cI$.
+
+In contrast, let the Gaussian $\mathcal G_i$ just match the mean and covariance given the present
+state. Stationary generator tests of degree at most two are valid by smooth
+radial cutoffs: errors are bounded by quadratic tails at fixed design.
+The ordinary mechanical generator is $\varepsilon^{-1}(u\cdot\nabla_Q+
+F_y\cdot\nabla_u)+m^{-1}(\Delta_u-u\cdot\nabla_u)$.
+Testing $|u|^2/2$ gives $s=\mathbb E[F_Y\cdot V]$. For the test
+$\log(\mathcal G_i/\mathcal M)$ all generator terms are quadratic or lower, hence
+can be integrated against $\mathcal G_i$. Divergence-free streaming integrates the
+$\log \mathcal G_i$ part to zero and gives $s$ from $-\log\mathcal M$; the velocity
+Ornstein--Uhlenbeck term gives minus the score square by parts. Each jump
+gives minus a Gaussian relative entropy. Thus
+\begin{equation}\label{eq:31}
+ s=m^{-1}\sum_i\pi_i\mathbb E_{\mathcal G_i}|u+\nabla_u\log \mathcal G_i|^2
+       +\sum_{i\ne j}\pi_i r_{ij}D_{\rm KL}(\mathcal G_i\Vert \mathcal G_j).
+\end{equation}
+For the actual history law put $R_\tau=u+\nabla_u\log g_\tau$,
+$\mathfrak s_\tau^2=\mathbb E_{g_\tau}|R_\tau|^2$. Since $\operatorname{tr}A_i=-d$,
+$(\log\det\Sigma)'=-2d+2\operatorname{tr}((\Sigma^{-1})_{uu})$ a.e.
+The inverse is bounded at fixed design, and $|\log\det\Sigma|\le C+\operatorname{tr}\Sigma$
+is integrable. Integrate over unit time and use stationarity, then expand
+the score square using $\mathbb E_g[u\cdot\nabla_u\log g]=-d$:
+\begin{equation}\label{eq:51}
+ \mathbb E \mathfrak s_\tau^2=ms,\qquad \mathbb E\operatorname{tr}((\Sigma^{-1})_{uu})=d.
+\end{equation}
+
+\step{Normal form.}
+By \eqref{eq:31}, $s\ge0$. Work along any sequence with $s\le S$; for the lower bound
+it suffices to take one realizing a finite liminf.
+Hereafter constants in asymptotic estimates are independent of dimension
+and frequencies; $\|\cdot\|$ is operator norm, $\|\cdot\|_F$ Frobenius.
+Whiten position by the position mean and covariance $C$ given $(+,+)$, i.e. subtract
+its mean and apply $C^{-1/2}$; rotate both coordinates to diagonalize
+$\Lambda=\varepsilon C^{-1/2}$. Call the position $z$, so $z'=\Lambda u$.
+Write the means as $(c_i,v_i)$ and the covariance blocks as
+$(C_i,J_i^T;J_i,P_i)$ in these coordinates. On sensor edges both KL costs
+are $O({\ell_\nu}^2)$, on world edges $O(1)$. For position marginals (KL can only
+decrease by marginalizing over the other variables), twice the sum is
+\begin{equation}\label{thm3:edges}
+ \sum_a(\lambda_a-1)^2/\lambda_a+
+ (c_i-c_j)^T(C_i^{-1}+C_j^{-1})(c_i-c_j),\qquad
+ \lambda_a=\lambda_a(C_i^{-1/2}C_jC_i^{-1/2}).
+\end{equation}
+This follows by adding the two Gaussian trace-minus-log-determinant
+formulas; conditional KL is nonnegative. Bounded sums keep every relative
+eigenvalue in a compact positive interval, where $(\lambda-1)^2/\lambda$
+controls both $(\lambda-1)^2$ and $(1/\lambda-1)^2$.
+Thus along the finite connected graph $C_i\asymp I$, $|c_i|=O(1)$ and
+$\mathbb E|Lz|^2\le C_0\|L\|_F^2$. In the $x=+$ layer alone,
+$\|C_i^{-1}-I\|_F+|c_i|=O(\ell_\nu)$. With $D_i=P_i-J_iC_i^{-1}J_i^T$,
+Gaussian regression of $u$ on $z$ gives the conditional score square in
+\eqref{eq:31} exactly as
+\begin{equation}\label{thm3:regression}
+ |v_i|^2+\|J_i C_i^{-1/2}\|_F^2+
+ \operatorname{tr}(D_i+D_i^{-1}-2I)=O(\varepsilon^2).
+\end{equation}
+Indeed the residual $\xi=u-v_i-J_iC_i^{-1}(z-c_i)$ is independent of $z$
+with covariance $D_i$, and the score equals the conditional mean plus
+$(I-D_i^{-1})\xi$. The same eigenvalue argument and $\|AA^T\|_F\le\|A\|_F^2$ give
+$|v_i|+\|J_i\|_F+\|P_i-I\|_F=O(\varepsilon)$.
+
+Write fast acceleration as $-B_y z+\mathsf a_y-u$. With $q_{ij}=mr_{ij}$,
+stationarity tested on $u$ and $(u-v_i)(z-c_i)^T$ in state $i$ gives
+\begin{equation}\label{thm3:moments}
+\begin{aligned}
+ \mathsf a_y-B_y c_i&=v_i-\sum_{j\ne i}q_{ij}(v_j-v_i),\\
+ B_y C_i&=P_i\Lambda-J_i+
+ \sum_{j\ne i}q_{ij}\{J_j-J_i+(v_j-v_i)(c_j-c_i)^T\}.
+\end{aligned}
+\end{equation}
+Indeed incoming moments are centered at the receiving means, with rates
+$\pi_j q_{ji}/\pi_i=q_{ij}$. These rates are bounded since $\kappa$ is.
+Use $i=(+,y)$, abbreviate $P_y=P_i$, $H_y=C_i^{-1}$, $c_y=c_i$,
+$E_y=P_y\Lambda H_y-B_y$, $d_y=\mathsf a_y-B_y c_y-E_yc_y$. The entire correction
+to $P_i\Lambda$ in the second line is $O(\varepsilon)$ in Frobenius norm.
+Since the drift is shared by both worlds this proves, for the actual process,
+\begin{equation}\label{thm3:normal}
+\begin{aligned}
+ du&=[-P_y\Lambda H_y(z-c_y)-u+E_yz+d_y]d\tau+\sqrt2\,d\mathcal W_\tau,\\
+ \|H_y-I\|_F+|c_y|&=O(\ell_\nu),\qquad
+ \|P_y-I\|_F+\|E_y\|_F+|d_y|=O(\varepsilon).
+\end{aligned}
+\end{equation}
+No small error has been commuted through $\Lambda$. These position and
+orthogonal velocity changes preserve the velocity score norm.
+
+\step{Why the reference and the order matter.}
+Two scalar examples at $m\nu=1$ delimit this reduction. First take
+$K_y=1$, $f_y=y$. For small $m$ the position impulse response is
+$(e^{-at}-e^{-ct})/[m(c-a)]$ with $a<c$ the positive decay rates,
+$m a^2-a+1=m c^2-c+1=0$. Its integral is one and the integral of the
+absolute derivative is twice its bounded peak. Thus the driven position
+and velocity are bounded, the independent thermal position has variance
+one and the heat stays bounded. Testing $XQ,XV$ gives
+$\mathbb E[XV]=2\mathbb E[XQ]$ and $(3+4m)\mathbb E[XQ]=b$.
+By sign symmetry and \eqref{thm3:edges}, the two reading means at fixed
+world converge to $xb/3$. Conditional position variances lie in $[1,2]$.
+Centering at a negative-world reference therefore leaves a nonvanishing
+normalized positive-world mean, not $O(\ell_\nu)$.
+
+Second take $K_y=\nu^2(1+y\ell_\nu)$, $f_y=0$. In coordinates $(\nu Q,u)$ the
+fast homogeneous matrix is
+$A_y=\left(\begin{smallmatrix}0&1/\ell_\nu\\-(1+y\ell_\nu)/\ell_\nu&-1\end{smallmatrix}\right)$.
+Writing $\omega_y^2=(1+y\ell_\nu)/{\ell_\nu}^2-1/4$, the exponential at duration $v$ is
+\[
+ e^{-v/2}\left[I\cos(\omega_y v)+(A_y+I/2)\sin(\omega_y v)/\omega_y\right].
+\]
+The bracket differs from a rotation by $O(\ell_\nu)$ uniformly. With $N_v$ jumps,
+the squared propagator norm is bounded by $e^{-v}(1+C\ell_\nu)^{2(1+N_v)}$;
+Poisson domination at bounded fast intensity gives conditional expectation
+$\le C e^{-v/2}$ for small $\ell_\nu$, from either starting reading and world.
+This yields a stationary finite-variance noise convolution. The covariance
+minus the current equilibrium $\operatorname{diag}((1+y\ell_\nu)^{-1},1)$
+propagates by homogeneous congruence and receives increments $O(\ell_\nu)$ at
+jumps. Starting at equilibrium in the remote past and summing expected
+norms gives $O(\ell_\nu)$ by the same decay conditional just after each jump and
+bounded intensity. This also holds given any present state since its mass
+is bounded below. For energy $[(1+y\ell_\nu)(\nu Q)^2+u^2]/2$, continuous drift
+is $1-u^2$ in expectation and mean jump input is $O({\ell_\nu}^2)$: replacing
+$(\nu Q)^2$ by one cancels by chain stationarity and the error is
+$O(\ell_\nu)$ times $O(\ell_\nu)$. Thus $s=O(1)$, yet after reference whitening the
+acceleration coefficients differ by $2(1+O(\ell_\nu))$. They cannot both
+satisfy $B_y=\Lambda+O(\varepsilon)$.
+
+\step{From a budget to a pathwise bound.}
+We prove for each fixed $A,\delta>0$ that
+\begin{equation}\label{eq:62}
+ \Pr\{\sup_{0\le t\le A} \mathfrak s_{t/m}>\delta\}\longrightarrow0.
+\end{equation}
+Work on ordinary $[-1,A+1]$, i.e.\ fast $I_m=[-1/m,(A+1)/m]$.
+Until the split, time integrals are in fast units. Outside probability
+$C/K+o(1)$, $K\ge1$, impose
+\begin{equation}\label{thm3:budget}
+ \int_{I_m}\mathfrak s_s^2\,ds\le K,\qquad
+ m\int_{I_m}\mathbb E_{g_s}|Lz|^2\,ds\le K,\qquad
+ \sum_{s\in I_m\ {\rm jump}}\mathfrak s_s^2\le K.
+\end{equation}
+The middle bound is for a fixed finite list of deterministic matrices of
+bounded Frobenius norm specified below (both readings). Use Markov's
+inequality, the normalized second moments and \eqref{eq:51}. In particular
+$\mathfrak s_s^2$ is continuous adapted, hence predictable. Bounded fast
+jump intensity gives by compensation
+\[
+ \mathbb E\sum_{s\in I_m\ {\rm jump}}\mathfrak s_s^2
+ \le C\int_{I_m}\mathbb E\mathfrak s_s^2\,ds=O_A(1)
+\]
+by bounded heat. This includes precisely $-1/m\le s<0$ on the negative side.
+Each sliding window of length $\kappa^{-2}$ has at most $N=C\log\nu$ jumps
+with probability tending to one: cover by two adjacent grid cells and use
+Poisson domination of bounded mean over $O(\nu)$ cells. Thus fixed lengths
+$T$ cost at most $C_T N$. These events are for estimates only, not labels.
+
+Split $\Lambda$ at $\kappa$ into low ($\le\kappa$) and high ($>\kappa$)
+blocks $l,H$, omitting empty blocks. Write $\|\cdot\|_2$ for conditional
+$L^2$ on a fixed path. For $a=\|Lz_l\|_2$, differentiation and
+$\mathbb E_g[\phi(z)u]=\mathbb E_g[\phi(z)R]$ by parts give
+$|a'|\le\|L\|\kappa \mathfrak s_s$ (regularize the norm at zero). On length
+$1/(\ell_\nu\kappa^2)$, the mean of $a^2$ is at most $K/\ell_\nu$ and the oscillation
+at most $C\sqrt{K/\ell_\nu}$. Thus $a\le C_K/\sqrt{\ell_\nu}$ on ordinary
+$[-1/2,A+1/2]$ for the low projections in the list.
+
+\step{Terminal regression and the stiff block.}
+Fix fast terminal time $t$ in ordinary $[-1/4,A]$ and fix the chain path.
+Under this chain-conditional law write $X_s^*=(z_s,u_s)$,
+$\widehat U=\mathbb E[U\mid X_t^*]$ and
+$\ell(s)=\widehat{\nabla\log g_s(X_s^*)}$. Let $A_s$ be the transformed
+drift matrix and $m_s^*$ the mean. Reusing $\Sigma,\Psi$, regression gives
+\begin{equation}\label{thm3:projection}
+\begin{aligned}
+ \ell(s)&=\Psi(t,s)^T\nabla\log g_t(X_t^*),\qquad
+ \widehat X_s^*=m_s^*-\Sigma_s\ell(s),\\
+ (\widehat X_s^*)'&=A_s\widehat X_s^*+D_0\mathsf a_y-2D_0\ell_u.
+\end{aligned}
+\end{equation}
+Indeed the cross covariance is $\Sigma_s\Psi(t,s)^T$; differentiate using
+$\ell'=-A_s^T\ell$ and $\Sigma'=A_s\Sigma+\Sigma A_s^T+2D_0D_0^T$.
+Pair with $\psi(X_t^*)$ for any scalar $\psi\in L^2(g_t)$ of norm at most one, writing
+$Z,U,L_u,\mu$ for the pairings of $\widehat z,\widehat u,\ell_u,1$.
+For $v=\mathbb E[\psi\nabla\log g_t]$ conditionally, $v^T\Sigma_t v\le1$
+by projection onto standardized terminal coordinates. The noise Gramian
+on any preceding interval ending at $t$ is at most $\Sigma_t$, so
+$2\int|L_u|^2\le1$ and $\int|U|^2\le 2K+1$ there within our budget,
+since $U+L_u=\mathbb E[R_s\psi]$.
+
+On the preceding length $\kappa^{-2}$ suppress $y$, put $Z^0=Z-c\mu$,
+$D_{hl}=H_{HH}^{-1}H_{Hl}$, $\xi=Z_H^0+D_{hl}Z_l^0$. Between jumps,
+\begin{equation}\label{thm3:high}
+\begin{aligned}
+ \xi'&=\Lambda_H U_H+g,\quad g=D_{hl}\Lambda_l U_l,\qquad
+ U_H'=-P_{HH}\Lambda_H H_{HH}\xi+f,\\
+ f&=(-U+EZ+d_y\mu-2L_u)_H-P_{Hl}\Lambda_l H_{l,:}Z^0.
+\end{aligned}
+\end{equation}
+The list in \eqref{thm3:budget}
+is $E/\varepsilon$, $P_{Hl}\Lambda_l H_{l,:}/\varepsilon$, $D_{hl}/\ell_\nu$ (on low
+coordinates), $(H-I)/\ell_\nu$, and their low column restrictions, padded by zeros.
+All have bounded Frobenius norm. Thus by contraction against $\psi$ and
+the low estimate,
+$\int|f|^2\le C_K$, $\int|g|\le C_K \ell_\nu$, $|\Delta\xi|\le C_K\sqrt{\ell_\nu}$.
+
+Put $P_*=P_{HH}$, $H_*=H_{HH}$,
+$\mathcal E=\xi^TH_*\xi+U_H^TP_*^{-1}U_H$, $S_0=\sup\sqrt{\mathcal E}$
+(including one-sided values). The stiff terms cancel:
+\begin{equation}\label{thm3:virial}
+\begin{aligned}
+ \mathcal E'&=2\xi^TH_*g+2U_H^TP_*^{-1}f,\\
+ (\xi^T J U_H)'&=U_H^TP_*^{-1}U_H-\xi^TH_*\xi+g^T J U_H+\xi^TJf,
+ \qquad J=\Lambda_H^{-1}P_*^{-1}.
+\end{aligned}
+\end{equation}
+The matrices in both forms jump by $O(\ell_\nu)$, so the forms jump by at most $C_K(\ell_\nu S_0^2+\sqrt{\ell_\nu} S_0+\ell_\nu)$ since
+$\|J\|\le C/\kappa$ and $\kappa\asymp1$. The total variation of $\mathcal E$
+is at most $C_K(1+\ell_\nu S_0)$ plus the summed jump bounds by Cauchy--Schwarz.
+Integrate the second line against a cutoff one on the middle half, zero at
+the ends, with derivative $O(\kappa^2)$. The cutoff derivative costs
+$C_K S_0$ by $\int|U|^2\le2K+1$, as do the last two terms by the bounds
+on $f,g$. Thus the middle mean energy is at most $C_K(1+S_0)$ plus
+$C_K N(\ell_\nu S_0^2+\sqrt{\ell_\nu} S_0+\ell_\nu)$. Adding the variation bounds $S_0^2$ by
+the same expression; $N\sqrt{\ell_\nu}\to0$ gives $S_0\le C_K$.
+
+By scalar duality, undoing the shift, this controls only the high blocks
+of position and velocity. For the full velocity use Lemma~\ref{lem:ibp}. Thus, uniformly on ordinary $[-1/4,A]$,
+\begin{equation}\label{thm3:ibp}
+ \|\mathbb E_g z_H z_H^T\|+\|\mathbb E_g u_H u_H^T\|\le C_K,\qquad
+ \|\mathbb E_g uu^T\|^{1/2}\le1+\mathfrak s_s.
+\end{equation}
+For any matrix $L$, $\|L\widehat u\|_2\le\|Lu\|_2\le\|L\|_F(1+\mathfrak s_s)$
+by the trace inequality; similarly $\|L\ell_u\|_2\le\|L\|_F(1+2\mathfrak s_s)$.
+For listed $L$, $\|L\widehat z\|_2\le C_K(1+{\ell_\nu}^{-1/2})$ by the two blocks.
+
+\step{Dual observation.}
+Take $t$ in fast $[0,A/m]$ and $[t-T,t]$, $T\ge1$ fixed. In terminal
+$L^2$ let $a=\ell_z+H(\widehat z-c)$, $b_*=\ell_u+P^{-1}\widehat u$.
+By \eqref{thm3:projection}, between jumps
+\begin{equation}\label{thm3:dual}
+ a'=H\Lambda P b_*-E^T\ell_u,\qquad
+ b_*'=-\Lambda a-b_*+2(I-P^{-1})\ell_u+P^{-1}(E\widehat z+d_y).
+\end{equation}
+Let $\mathfrak s_*=\sup_{[0,A/m]}\mathfrak s_s$.
+By \eqref{thm3:ibp} and the integral budget, the forcing has integrated
+norm $O_{K,T}(\varepsilon(1+{\ell_\nu}^{-1/2}))$. At a jump the projected states
+and scores are continuous; changes of $a,b_*$ cost $C_K\sqrt{\ell_\nu}$ and
+$C\varepsilon(1+\mathfrak s_s)$ respectively. At every jump in the window,
+including those before zero, \eqref{thm3:budget} gives $\mathfrak s_s\le\sqrt K$.
+The total jump norm is $O_{K,T}(N(\sqrt{\ell_\nu}+\varepsilon))$. Since
+$b_*=\widehat R_s+(P^{-1}-I)\widehat u$,
+\begin{equation}\label{thm3:observed}
+ \int\|b_*\|_2^2\le 2K+C\varepsilon^2(T+K),\qquad
+ \|b_*(t)-R_t\|_2\le C\varepsilon(1+\mathfrak s_t).
+\end{equation}
+At the endpoint $\mathfrak s_t=\|R_t\|_2$, so for large indices
+$\mathfrak s_t\le 2\|b_*(t)\|_2+2C\varepsilon$ by local absorption.
+
+Set $W=(H+\tfrac12\Lambda^{-1}P^{-1}\Lambda^{-1})^{-1}$ and use terminal
+inner products in the forms
+\begin{equation}\label{thm3:metric}
+ \mathcal C=a^TW\Lambda^{-1}b_*,\quad
+ \mathcal L=a^TWa+\mathcal C+b_*^TPb_*.
+\end{equation}
+In singular coordinates of $P^{1/2}\Lambda H^{1/2}$ (right for $H^{-1/2}a$,
+left for $P^{1/2}b_*$), homogeneous modes satisfy $A'=\omega B$,
+$B'=-\omega A-B$. Indeed for $\mathsf M=P^{1/2}\Lambda H^{1/2}$ the transformed
+position weight is $H^{1/2}WH^{1/2}=(I+\tfrac12(\mathsf M^T\mathsf M)^{-1})^{-1}$ and
+the cross matrix is this weight times $\mathsf M^{-1}$. With
+$q=2\omega^2/(1+2\omega^2)$ the modal contributions obey
+\begin{equation}\label{thm3:modes}
+\begin{aligned}
+ C_\omega&=(q/\omega)AB,\qquad L_\omega=qA^2+C_\omega+B^2,\\
+ L_\omega'&=-2\{(\omega A+B)^2+\omega^2 B^2\}/(1+2\omega^2),\quad
+ C_\omega'=q(B^2-A^2)-C_\omega.
+\end{aligned}
+\end{equation}
+Since $q/\omega\le\sqrt{2q}$, $L_\omega\asymp qA^2+B^2$ and
+$C_\omega'+L_\omega/4\le5B^2/4$ by completing the square (the residual determinant is
+$15\omega^2/[16(1+2\omega^2)^2]$).
+Also $L_\omega'+2L_\omega=2\omega^2(A^2+B^2)/(1+2\omega^2)$.
+Thus $-2\mathcal L\le\mathcal L'\le0$,
+$\mathcal C'\le-\mathcal L/4+C\|b_*\|_2^2$,
+$|\mathcal C|\le C\sqrt{\mathcal L}\|b_*\|_2$ for homogeneous evolution.
+Also $W\asymp W_0=(I+\Lambda^{-2})^{-1}$, so
+$\mathcal L\asymp\|W_0^{1/2}a\|_2^2+\|b_*\|_2^2$.
+Changes of $W^{-1}$ are bounded between $\pm C\ell_\nu W_0^{-1}$ as forms;
+conjugating by $W_0^{1/2}$ and inverting gives
+$\|W_0^{-1/2}\Delta W W_0^{-1/2}\|\le C\ell_\nu$. Since
+$\|W_0^{1/2}\Lambda^{-1}\|\le1$, both forms change by $O(\ell_\nu)\mathcal L$
+at fixed arguments, even for unrelated frequencies.
+
+Put $S_T=\sup\sqrt{\mathcal L}$ on the window. On any subinterval the
+integrated errors in both derivative estimates, including jumps, are at most
+\begin{equation}\label{thm3:error}
+ C(\ell_\nu C_T N S_T^2+S_T J_T+J_T^2)\le e_n(1+S_T^2),
+\end{equation}
+where $J_T$ sums forcing integral and jump norms; $e_n=o_{K,T}(1)$ uniformly
+on the chosen paths and terminal times. This follows by bilinearity in
+the weighted norm, which is dominated by the unweighted norm.
+Integrate the virial inequality against a squared cutoff $\chi$ equal to
+one on the middle half, zero at the ends, $|\chi'|^2\le C\chi/T^2$.
+Young's inequality absorbs the cutoff term at cost
+$\tfrac18\int\chi\mathcal L+CT^{-2}\int\|b_*\|_2^2$.
+Hence $\int\chi\mathcal L\le CK+C e_n(1+S_T^2)$ for sufficiently
+large $n$, with $C$ independent of $T$. From a middle point below the
+middle average, two-sided Gronwall using $|\mathcal L'|\le C\mathcal L$
+plus the total absolute errors gives
+$S_T^2\le C_T[K+e_n(1+S_T^2)]$.
+Absorb $C_T e_n S_T^2$. Now use only forward nonincrease up to
+\eqref{thm3:error} from that middle point to $t$, and \eqref{thm3:observed}:
+\begin{equation}\label{thm3:bootstrap}
+ \mathfrak s_*^2\le CK/T+o_{K,T}(1).
+\end{equation}
+The local endpoint estimate and the errors are uniform in $t$, so we
+could take the supremum last. Take the design limit, then $T\to\infty$,
+then $K\to\infty$ in the
+exceptional probability. This proves \eqref{eq:62}.
+
+\step{An adapted split in ordinary time.}
+By \eqref{eq:62} choose $\delta_n\downarrow0$ by diagonalization with
+$p_n=\Pr(\sup_{[0,1]}\mathfrak s_{t/m}\ge\delta_n)\to0$ (use half thresholds).
+Let $\sigma$ be the first hit of $[\delta_n,\infty)$, including time zero,
+with $\sigma=\infty$ if missed. This is a hidden-past stopping time.
+Choose $0<\eta=\eta_n\downarrow0$, $\eta<1/2$, $p_n|\log\eta|\to0$.
+Weight the joint law of $S_t=(i_t,Q_t,u_t)$ by
+$1-\eta-(1-2\eta)\mathbf1_{\{t\ge\sigma\}}$ and its complement, respectively,
+and integrate over $[0,1]$ to define $p^g,p^b$. Both lie between $\eta p$
+and $(1-\eta)p$, sum to $p$, and $\|p^b\|_1\le\eta+p_n$. By stationarity
+and stopped Dynkin on $[\sigma,1]$ for compact tests,
+\begin{equation}\label{thm3:source}
+\begin{aligned}
+ \mathcal L^*p^g&=-\mathcal L^*p^b=\sigma_n,\qquad \|\sigma_n\|_{\rm TV}\le2p_n,\\
+ \sigma_n&=(1-2\eta)\mathbb E[\mathbf1_{\{\sigma\le1\}}(\delta_{S_\sigma}-\delta_{S_1})].
+\end{aligned}
+\end{equation}
+Return to original position and scaled velocity. These joint densities
+are positive smooth Gaussian mixtures in each state because the labels use
+only the chain. At fixed design their derivatives of every order are bounded
+by the covariance floor; their logarithms grow at most quadratically
+(restrict to a positive mixing mass with bounded means and covariances).
+Full log gradients are square integrable against their own densities by
+conditional Jensen and the covariance floor. For the full stationary law
+$p$ the entropy test in \eqref{eq:balance} is therefore legitimate:
+with a common radial cutoff at radius $R$,
+transport boundary terms are bounded by quadratic tails on $R<|(Q,u)|<2R$,
+and the diffusion flux times the cutoff gradient and logarithm tends to zero
+by Cauchy--Schwarz with the same tails. Jump integrals are absolutely finite.
+In particular $\mathcal D(p)=s$.
+
+For the sourced equations use only the bounded log ratios
+$\log(p^a/p)\in[\log\eta,0]$, $a=g,b$, and sum the two tests. The identity
+$\sum_a p^a\nabla\log(p^a/p)=0$ cancels transport; the diffusion flux gives
+$-m^{-1}\sum_a\int p^a|\nabla_u\log(p^a/p)|^2$, the negative kinetic excess.
+Pairing reverse edges subtracts precisely the jump excess, since label
+fluxes sum to the original flux. The same cutoffs work, now with bounded
+tests. Convexity (or log-sum on edges) gives
+\begin{equation}\label{eq:83}
+\begin{aligned}
+ 0\le\mathcal D(p^g)+\mathcal D(p^b)-\mathcal D(p)
+ &=-\int\log(p^g/p^b)\,d\sigma_n\\
+ &\le2p_n|\log\eta|=o(1).
+\end{aligned}
+\end{equation}
+
+\step{Non-concentration on the retained subdensity.}
+Put $p_i^g=w_i\mathcal M a_i$, $W_i^g=m^{-1/2}\nabla_u\log a_i$.
+The mixture score is the conditional mean of $R/\sqrt m$ given the joint
+state and good label. Before $\sigma$, Gaussian fourth moments give
+$\mathbb E_g|R|^4\le3\mathfrak s^4\le3\delta_n^2 \mathfrak s^2$ (apply scalar Gaussian moments
+and Cauchy--Schwarz to pairs of coordinates). After $\sigma$ use only the
+weight $\eta$. By Jensen, Cauchy--Schwarz and \eqref{eq:51}, for every
+state event $B$ measurable in $(i,Q,u)$,
+\begin{equation}\label{thm3:NC}
+ \int_B p^g|W^g|^2\le \sqrt{3S}\,\delta_n\sqrt{p^g(B)/m}+\eta S.
+\end{equation}
+Use the even and odd parts $e_y,o_y$ of $\sqrt{a_y}$ as in Section~\ref{sec:nc}.
+
+Gaussian Poincar\'e on odd functions (expand in Hermite degrees $\ge1$,
+whose gradient energies are the degrees times their squared norms) gives
+$\sum_y\int|o_y|^2d\mu\le C\mathcal I(p^g)=O(m)$ by \eqref{eq:83}.
+On $B=\{\delta_y=|o_y|/|e_y|>\zeta\}$ the layer square is bounded by
+$C_\zeta |o_y|^2$, hence $p^g(B)=O_\zeta(m)$. Equation~\eqref{thm3:NC}
+is exactly the required vanishing Fisher mass. This proves all inputs to
+Proposition~\ref{thm3:prop} with $g=p^g$, $c=p^b$: the mass estimate,
+\eqref{thm3:source}, \eqref{eq:83} and \eqref{thm2:nc} on $g$.
+It gives \eqref{thm3:floor} without a fourth moment assumption on the
+stationary mechanics or a claim of non-concentration on the unsplit law.
+\end{proof}
+\status The proof uses Proposition~\ref{thm3:prop} and the uniform estimate
+\eqref{thm3:bootstrap} for the stopping rule. It needs neither periodic
+recovery nor the quantitative improvement in Theorem~\ref{thm:floor}.
+
+
+\subsection{Numerical evidence}
+\paragraph{Heat and switching.}
+For $K_+=30,K_-=3,f_+=15,f_-=-0.6$, $m=1/300$, $\nu=300$,
+\eqref{eq:31} gives $7.309962$ from kinetic and switching terms
+$3.388244$ and $3.921717$ (rounded separately). To resolve disparate
+stiffnesses we rotate both coordinates into modes, scale each position by
+the square root of its stiffness and use fast time. Absent prescribed
+modes, use right singular vectors of the stacked stiffnesses with RMS
+directional stiffness. Solve for the conditional means and distinct
+centered covariance entries, including the incoming mean scatter.
+We check force power, kinetic heat and \eqref{eq:31} (Cholesky scores and
+paired Gaussian divergences), then repeat after a common rotation.
+
+Mean-square stability requires negative spectral abscissa of the coupled
+symmetric second-moment generator, as in the standard theory of
+continuous-time Markov jump linear systems~\cite{CostaFragosoTodorov2013}. Necessity here follows from the
+fixed-design covariance contraction above; conversely exponential decay
+of the homogeneous second moments makes the remote forcing and noise
+integrals converge in $L^2$. Frozen Hurwitz stability is not required:
+$K_+=-0.1$, $K_-=4$, $f_\pm=\pm1$, $m=0.01$, $\nu=100$ gives fast
+abscissa $-0.021822$ and heat $2.22621147$ despite the unstable plus drift.
+
+Of 171 stress designs (\texttt{designs.py}), 62 were mean-square stable
+and 109 unstable. No designs were skipped or solves discarded. Both frozen
+drifts happened to be Hurwitz in all 171 trials. The smallest
+absolute fast abscissa exceeded $10^{-4}$. On stable cases, discrepancies
+from kinetic heat for work and \eqref{eq:31} were below $10^{-11}$, and
+changes under rotation below $10^{-8}$, scaled by $\max(1,|s|)$.
+In the eight stable trials with nominal reading ratio $\ge10^4$, sample minima were
+$1620.997$ for heat and $541.960$ for switching cost. For comparison,
+the nonsymmetric example in \texttt{verify\_paper2.py} gives heats
+$0.7267855491$ and $0.7496831188$ at $\nu=100,1000$, $m\nu=1$;
+these tests impose no loss constraint.
+
+\paragraph{Search.}
+At $\alpha=1$, $\nu=1000$, we repeated the proxy search with balanced
+moments. In dimensions $2,3,5$, respectively, $20,20,18$ of 20 starts
+produced endpoints, all mean-square stable. In dimension five, starts 6
+and 15 (zero-based) exhausted all 31 proposals each; neither is counted as
+unstable. Of the endpoints,
+$20,20,17$ met the Gaussian position proxy cutoff $0.3501$; their lowest
+heats were $1.7606$, $1.7648$, $4.2248$. These are search results, not
+optima or certificates of Bayes feasibility.
+
+\paragraph{Paths.}
+Table~\ref{tab:paths} illustrates \eqref{eq:51} and \eqref{eq:62}.
+Family A switches the scalar stiffness by relative $3/\sqrt\nu$;
+D adds a stiff mode $\nu^{3/2}$ switched by relative $4/\sqrt\nu$
+to a soft mode. E and F apply a non-symmetric perturbation of order
+$\nu^{-1/2}$ in mode-scaled coordinates with stiffnesses up to $\nu^2$.
+For each path we draw the stationary chain label at ordinary time $-3$,
+initialize with its moment Gaussian $\mathcal G_i$ (not the infinite-past
+law) and propagate means and covariances by matrix exponentials. In order
+of increasing $\nu$, observation lengths are $(40,20,6)$ for A,
+$(30,10,3)$ for D and E, and $(20,6,2)$ for F.
+
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.06}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Family & $d$ & $\nu$ & spread & heat & trace & $\max\mathfrak s$ & $\max U$ & $R_4$ & $\bar R\pm{\rm SE}$\\
+\midrule
+A & 1 & $10^{2}$ & 1.0 & 2.0785 & 1.0000 & 0.354 & 1.134 & 1.0941 & $1.002\pm0.019$\\
+A & 1 & $10^{3}$ & 1.0 & 2.1129 & 1.0000 & 0.114 & 1.013 & 1.0923 & $0.958\pm0.016$\\
+A & 1 & $10^{4}$ & 1.0 & 2.1240 & 1.0000 & 0.035 & 1.001 & 1.1630 & $0.995\pm0.036$\\
+D & 2 & $10^{2}$ & $3.5\times10^{2}$ & 2.7469 & 1.9997 & 0.325 & 1.271 & 1.0099 & $1.007\pm0.024$\\
+D & 2 & $10^{3}$ & $8.9\times10^{3}$ & 2.9610 & 2.0004 & 0.127 & 1.129 & 0.9659 & $0.964\pm0.018$\\
+D & 2 & $10^{4}$ & $2.6\times10^{5}$ & 3.0458 & 2.0002 & 0.053 & 1.042 & 1.0277 & $1.018\pm0.039$\\
+E & 3 & $10^{2}$ & $3.3\times10^{2}$ & 2.8896 & 2.9997 & 0.321 & 1.123 & 1.0496 & $0.998\pm0.028$\\
+E & 3 & $10^{3}$ & $8.7\times10^{3}$ & 2.8563 & 3.0001 & 0.131 & 1.056 & 1.0164 & $0.964\pm0.017$\\
+E & 3 & $10^{4}$ & $2.6\times10^{5}$ & 2.8866 & 3.0001 & 0.055 & 1.016 & 1.0792 & $1.020\pm0.039$\\
+F & 5 & $10^{2}$ & $2.6\times10^{3}$ & 12.4794 & 4.9998 & 0.617 & 1.528 & 0.8955 & $0.971\pm0.024$\\
+F & 5 & $10^{3}$ & $2.7\times10^{5}$ & 8.4170 & 4.9998 & 0.327 & 1.163 & 0.8880 & $1.003\pm0.018$\\
+F & 5 & $10^{4}$ & $2.6\times10^{7}$ & 7.3868 & 5.0000 & 0.128 & 1.033 & 0.8094 & $1.006\pm0.012$\\
+\bottomrule
+\end{tabular}
+\caption{Conditional histories at $\alpha=1$. Spread is the ratio of extreme
+stiffness eigenvalue moduli at $y=+$. Heat uses stationary moments.
+Trace denotes $\langle\operatorname{tr}(\Sigma^{-1})_{uu}\rangle$,
+$U=\|\mathbb E_g uu^T\|_{\rm op}$ and
+$R=\langle\mathfrak s^2\rangle/(ms)$. Trace, sampled maxima on $[0,1]$
+and $R_4$ use seed 1 and four right endpoints per hold. The final column
+uses integrated ratios from eight independent histories.}
+\label{tab:paths}
+\end{table}
+
+For $R_4$ we clip the first panel at zero, omit the unfinished last
+panel and normalize by covered time. An inverse trace close to $d$ need
+not resolve the order-$m$ difference in \eqref{eq:51}. Indeed for F at
+$10^4$, integrating the same history gives $1.0247$ instead of $0.8094$.
+
+For the final column we integrate over the full interval without time
+quadrature. In fast units the score integral equals the integral of
+$\mathbb E_g|u|^2-d$ plus half the change in $\log\det\Sigma$.
+On each hold, center $Z$ at the frozen equilibrium mean. For frozen drift
+$A$ solve $A^TH+HA=-\operatorname{diag}(0,I)$; the derivative of
+$\mathbb E_g Z^THZ$ is $2\operatorname{tr}H_{uu}-\mathbb E_g|u|^2$.
+This diagnostic uses stable frozen drifts only in these families.
+The reported error is the sample standard deviation across seeds 1--8
+divided by $\sqrt8$. Extending seed 1 back to $-6$ by a reversed chain,
+keeping the common future, changed integrated ratios by less than
+$10^{-6}$. Neither this sensitivity check nor the sampling errors bound
+initialization bias or prove the stationary identity or supremum limit.
+
+\section{Magnetic coupling: counterexample and crossover}\label{sec:magnetic}
+\begin{theorem}[Static field]\label{thm:mag}
+(a) Take two coordinates $(q,z)$ with velocities $(v,w)$, forces
+$(-kq+fy,-Kz)$ and rotation $\mathcal B(v,w)=(Bw,-Bv)$.
+For $k=36$, $K=10^4$, $B=24$, $f=5.5$, $m=1/\nu$, the heat at
+$\nu=10^5$ is approximately $0.6397766705$, about $37\%$ below
+$H_1(0.35)$, with sign loss below $0.30825$. Along this sequence
+$s\to58814591/92408500$ and the limiting upper loss is below $0.35$.
+
+(b) In fixed dimension at least two, over the class of flat periodic and
+Euclidean geometries (including products), impose
+$\|F_0\|_\infty+\|f\|_\infty+\|\nabla f\|_\infty=o(\sqrt\nu)$.
+Optimizing jointly over these geometries, forces and common constant
+fields of operator norm at most $B_{\max}$, the infimum of $\liminf s$
+at limsup loss at most $D$ is \eqref{eq:Halpha} with $C_\alpha$ replaced by
+\begin{equation}\label{eq:magC}
+ C_{\alpha,B_{\max}}=\frac{\rho}{b^2}\frac{1+\alpha}{(1+\alpha)^2+B_{\max}^2}.
+\end{equation}
+Denote this curve by $H_{\alpha,B_{\max}}(D)$.
+\end{theorem}
+\begin{proof}
+\textit{The explicit design.}
+The undriven oscillator is stable: its mechanical energy decreases at rate
+$v^2+w^2$, and only the origin stays in the zero-loss set. The independent
+thermal solution has Gibbs covariance by substitution, since rotation is
+workless and divergence free. Both thermostats count in \eqref{eq:heat}.
+Let $A$ be the drift matrix on $(q,z,v,w)$ and $g=(0,0,f/m,0)^T$.
+For $h(a)=(aI-A)^{-1}g$, elimination of $q,z,w$ gives
+\[
+ h_3(a)=f\chi(a),\qquad
+ \chi(a)=\left(1+ma+k/a+\frac{B^2}{1+ma+K/a}\right)^{-1}.
+\]
+Convolving the impulse response with the two terms of the reading
+correlation gives the driven state--reading moment
+$c=b^2 h(2)+\rho h(\nu+2)$. Spring work averages to zero, so
+$s=fc_3=f^2[b^2\chi(2)+\rho\chi(\nu+2)]$. Substituting $m=1/\nu$
+gives the stated heats. At high frequency the field reduces the noise
+power by the factor $(1+\alpha)^2/((1+\alpha)^2+B^2)$ in the limit,
+while $K$ limits its effect on the slow response.
+
+Write $q=q_{\rm th}+q_{\rm d}$, $Z=\sqrt k X q_{\rm d}$. The thermal
+part is independent normal with variance $1/k$. Thus the sign loss is
+$\mathbb E\mathcal N_{\rm cdf}(-Z)\le\mathcal N_{\rm cdf}(-\mu_Z)
++\operatorname{Var}(Z)/\sqrt{8\pi\exp(1)}$ by the supremum of the
+absolute second derivative. The cross-correlation of $X$ with earlier
+$Y$ is $b e^{-2t}$ at lag $t\ge0$, whence $\mu_Z=\sqrt k b h_1(2)$.
+Differentiating the driven second moment $T$ gives
+\[
+ AT+TA^T=-gc^T-cg^T,\qquad \operatorname{Var}(Z)=kT_{11}-\mu_Z^2 .
+\]
+Solving this linear system gives the upper bound $0.3082493683$
+(rounded) at $10^5$. Inverting $I\otimes A+A\otimes I$ on the vectorized
+right side before taking $m\downarrow0$ gives
+$T_{11}\to564162863/63959428000$, $\mu_Z\to165033/318650$;
+the resulting bound is below $0.30823$.
+
+\step{Paying for a magnetic signal.}
+For (b) restrict to bounded heat. Let $W=\varepsilon^{-1}\nabla_u\log a_i$,
+$Z=(Q,u)$, $\zeta=Y-bX$, $h_N=\mathbb E[Y\mid X,Z]$,
+$d_N=h_N-bX$. Pairing the two reading probabilities gives
+\begin{equation}\label{eq:noise}
+ L_N=\nu\mathbb E[d_N(\operatorname{artanh}h_N-\operatorname{artanh}(bX))],
+ \qquad \|d_N\|_2=O(\varepsilon),
+\end{equation}
+since the derivative of $\operatorname{artanh}$ is at least one.
+Write $J=d_N/(\operatorname{artanh}h_N-\operatorname{artanh}(bX))$,
+continued by $\rho$ at equality. Then $|J-\rho|\le C|d_N|$ by smoothness
+near $bX$ and boundedness elsewhere. The velocity has uniformly bounded
+fourth moment: in the fast OU solution the rotation is isometric,
+the force convolution is bounded by $\varepsilon\max_y\|F_y\|_\infty$,
+and the remote initial term tends to zero in probability. In particular,
+for any matrix field $T(Q)$ bounded at each design,
+\[
+ |\mathbb E[(uu^T-I):T]|\le C\varepsilon\|T\|_\infty,
+\]
+by velocity integration by parts against $W$ and Cauchy--Schwarz.
+We will also need a localized bound. For any position weight $l\ge0$,
+\[
+ \mathbb E[l|u|^2]\le 2d\,\mathbb E l+\varepsilon^2\|l\|_\infty\mathbb E|W|^2
+\]
+by the same integration by parts and Young's inequality.
+
+Put $A=(1+\lambda+2m)I-\mathcal B$, $c=A^{-1} f$, $a=\|c\|_2$
+(stationary position norm). Stationarity of $\zeta u\cdot A^{-T}c$
+in fast time yields
+\[
+ \varepsilon^{-1}\mathbb E[\zeta u\cdot c]=\rho a^2+o(1)(1+a).
+\]
+Indeed the jump eigenvalue is $-(\lambda+2m)$; the force average is
+$\rho f+d_N(F_0-bX f)$ conditional on $(X,Z)$, and the derivative
+error is bounded by $C\|d_N\|_2\|\nabla f\|_\infty\|u\|_4^2=o(1)$.
+By parts the left side is $\mathbb E[\zeta W\cdot c]$; subtracting
+$\bar W_X=\mathbb E[W\mid X,Z]$ costs $O(\varepsilon\|c\|_\infty)=o(1)$.
+Since $\mathbb E[\zeta^2\mid X,Z]=\rho-2bXd_N$,
+$\mathbb E[\zeta^2|c|^2]=\rho a^2+o(1)a$. Cauchy--Schwarz first gives
+$a=O(1)$ and then $\mathbb E|W-\bar W_X|^2\ge\rho a^2-o(1)$.
+
+For the noise cost we need $\mathbb E[J(u\cdot c)^2]=\rho a^2+o(1)$.
+For bounded velocities this replacement of $J$ costs
+$O(\varepsilon\|c\|_\infty a)$ at fixed cutoff. The tail is uniformly
+small in the limit: apply Gaussian integration by parts to
+$|c|^2u\chi_R(|u|)$, with $\chi_R$ zero below $R$, one above $2R$,
+$|u||\nabla\chi_R|\le C$. The first terms cost
+$C\mathbb E[|c|^2\mathbf1_{|u|>R}]=O(R^{-2})$ by the localized bound;
+the score term costs $O(\varepsilon\|c\|_\infty)$ by that bound again.
+Without $J$, the second moment differs from $a^2$ by
+$\varepsilon\mathbb E[(u\cdot c)(W\cdot c)]=o(1)$ by the localized bound.
+Thus \eqref{eq:noise} and Cauchy--Schwarz on $d_N(u\cdot c)$ give
+$L_N\ge\lambda\rho a^2-o(1)$ (divide along subsequences with $a$
+bounded away from zero; otherwise use positivity). As
+$\|A\|^2\le(1+\lambda+2m)^2+B_{\max}^2$, the combined payment is at
+least $b^2 C_{\alpha,B_{\max}}\mathbb E|f|^2-o(1)$.
+
+\step{Posterior comparison.}
+Write $t=\mathbb E[X\mid Z]$, $p_*=(1+t)/2$, $P_*=p_*(1-p_*)$,
+$z=2\operatorname{artanh}t$, $d_*=\bar W_+-\bar W_-$,
+$g=\mathbb E[F_Y\mid +,Z]-\mathbb E[F_Y\mid -,Z]$.
+On positive fibers with $z$ in a compact interval $I$, the root chain
+rule gives $\nabla_u z=\varepsilon d_*$ and $P_*$ is bounded below.
+Here and in Section~\ref{sec:open} we differentiate smooth truncations
+agreeing with $z$ on $I$ and constant near the odds endpoints, pairing
+through the density roots as below. Pairings are zero at joint vacuum;
+no global Sobolev regularity of the log ratio is asserted. Conditional
+variance gives $\mathbb E[P_*|g-2bf|^2]\le\|f\|_\infty^2\mathbb E d_N^2=o(1)$.
+$C=C_{\alpha,B_{\max}}$, balance, projection and world log-sum now give
+\[
+ s\ge\mathbb E[tz+P_*|d_*|^2+(C/4)\mathbf1_{z\in I}|g|^2]-o(1).
+\]
+Use the compact $G$ of Section~\ref{sec:cert} on these marginal odds,
+with $k$ supported in $I$. The position and magnetic transports cancel
+since $p_*G_+'+(1-p_*)G_-'=0$; the remaining velocity current is
+$(F_Y-W)/\varepsilon$. Hence
+\[
+ \mathbb E\left[t\int_0^z k\right]=\mathbb E[P_* k(g-d_*)\cdot d_*].
+\]
+For weak solutions first sum over readings, localize and mollify in
+$(q,u)$ as in Lemma~\ref{lem:bal}, including the velocity currents.
+Keep the commutators of the common linear transports with convolution:
+they vanish in local $L^1$ by the lemma, against bounded tests. Add the
+same small Maxwellian to both world densities. The smooth common
+transports cancel by the derivative identity above, up to cutoff errors.
+The other fluxes divided by the square root of the respective density
+converge in local $L^2$ by Jensen and uniform integrability (bounded
+force at this design and finite score energy). The test gradients times
+that root converge by the root-gradient argument detailed in step 5 of
+Proposition~\ref{prop:local}. Remove cutoffs by integrability of currents.
+Taking $k$ below the new $\beta-1$ gives $P_*k^2\le C(1+k)$, so completing the square in $d_*$
+and using the tangent of Section~\ref{sec:nc} proves the lower bound.
+
+\step{Realizing the field crossover.}
+Take a scalar recovery circle from Section~\ref{sec:recovery} with the
+new $C$ and scalar forces $F_y(q)$. On its product with a transverse line
+use $(F_y(q),-K\tanh z)$, $B=B_{\max}$. Extra coordinates may be free
+circles. This bounded transverse force permits the resource limit.
+First fix the circle and $K>2|B|\max|F_y|+1$. For existence start at
+rest and average in time. The corrected coordinate
+$Z_c=z+m(w-Bv)/(1+B^2)$ has drift $(-K\tanh z-BF_Y)/(1+B^2)$ and
+diffusion coefficient $1/(1+B^2)$ in the generator. Testing $Z_c^2$
+and using $z\tanh z\ge |z|-1$ and the OU moment bounds gives tight
+position averages. As in Section~\ref{sec:recovery} this gives an invariant
+density (the free kernel with rotation has the same leading short-time
+Gramian). Transverse work vanishes by stationarity of truncated
+$K\log\cosh z$. Thus $s=\mathbb E[F_Y(q)W_1]\le\max|F_y|\sqrt{s}$.
+Testing a primitive of $\tanh Z_c$ with bounded derivative by truncation,
+then using $\mathbb E|Z_c-z|=O_K(\sqrt m)$, gives
+$\limsup_{m\to0}\mathbb E\tanh^2 z\le(1+|B|\max|F_y|)/K$.
+
+Take successive limits $m\to0$, then $K\to\infty$, by diagonal selection
+with $\varepsilon K\to0$. Thus $z\to0$ in probability. For smooth
+$T(X,q)$, $\mathbb E[wT]\to0$: test a bounded primitive in $z$ with
+derivative one near zero, vanishing value at zero and compact support,
+times $T$. The other terms vanish by position concentration and
+$\mathbb E[V\cdot U]=\mathbb E[W\cdot U]$ for velocity-independent
+vectors $U$, which also removes the derivative cutoff. Now test the
+longitudinal momentum against $T$ as in Section~\ref{sec:recovery}.
+The magnetic term $B\mathbb E[wT]$ vanishes, giving exactly the scalar
+current and marginal equations there, with the same unique solution.
+For the centered work use the vector momentum test against
+$\zeta A^{-T}(f(q),0)^T$. The derivative error vanishes as above, and
+$\varepsilon K\to0$ controls the conditional force error. Inverting the
+rotation block gives the first equality of \eqref{thm2:limit} with the
+modified noise coefficient:
+\[
+ \lim s=L+\langle v_x^2\rangle+
+ \frac{\rho(1+\alpha)}{(1+\alpha)^2+B^2}\langle f^2\rangle .
+\]
+We do not use the scalar score $R$ in its second equality. The same
+strictly feasible diagonal circles approach the asserted value; at each
+stage choose $m$ small enough for all three resource bounds.
+\end{proof}
+\status The explicit design is checked separately by a kinetic Lyapunov
+solve. Its unbounded springs are not the recovery in (b). The lower
+bound in (b) holds for each admissible field; sharpness uses a field
+plane at the cap, not every field below it.
+
+\begin{corollary}[Unrestricted static fields]
+With access to a two-dimensional field plane and the recovery geometries
+of Theorem~\ref{thm:mag}(b), the infimum of $\liminf s$ over unrestricted
+static fields and admissible designs is $\Phi(D)$.
+\end{corollary}
+\begin{proof}
+The balance gives the lower bound. Let $B_{\max}\to\infty$ in
+\eqref{eq:magC} and diagonalize the recovery sequences.
+\end{proof}
+In fixed dimension one the field must vanish, so Theorem~\ref{thm:floor}
+precludes this conclusion.
+
+\begin{remark}[Why non-magnetic dynamics matter]\label{rem:mag-nc}
+The sequence in Theorem~\ref{thm:mag}(a) satisfies \eqref{thm2:nc}.
+Indeed, set $D_0=I-\mathcal B$, $K_0=\operatorname{diag}(36,10^4)$,
+$T=D_0^{-1}K_0$. For the stationary noise-free response to the reading,
+put $h=V_{\rm d}+TQ_{\rm d}$. In ordinary time,
+\[
+ Q_{\rm d}'=-TQ_{\rm d}+h,\qquad
+ mh'=-(D_0-mT)h-mT^2Q_{\rm d}+5.5Y e_1 .
+\]
+The response is bounded at each fixed mass by stability. Now $T$ is
+similar to $K_0^{1/2}D_0^{-1}K_0^{1/2}$ with positive definite symmetric
+part, while the symmetric part of $D_0-mT$ is at least $I/2$ for small $m$.
+Convolution from the past gives $\|Q_{\rm d}\|_\infty\le C\|h\|_\infty$
+and $\|h\|_\infty\le 2(5.5+m\|T^2\|\,\|Q_{\rm d}\|_\infty)$.
+Absorption bounds $V_{\rm d}$ uniformly. Given the chain, the remaining
+thermal state is Gibbs, so differentiation of the shifted Maxwellian
+mixture gives $W=\mathbb E[V_{\rm d}\mid i,Q,u]$. Thus $W$ is uniformly
+bounded. As in Section~\ref{sec:cert}, odd Poincar\'e gives
+$\Pr(\delta_Y>\eta)=O_\eta(m)$, so the Fisher cost
+$\mathbb E[|W|^2\mathbf1_{\{\delta_Y>\eta\}}]$ vanishes. Yet the limiting
+heat is $0.636463$ (rounded), below $H_1(0.35)$. Thus \eqref{thm2:nc}
+alone does not give the $H_\alpha$ bound without the non-magnetic hypothesis.
+\end{remark}
+
+At $\alpha=1$, $D=0.35$ the crossover takes the values $1.019380$,
+$0.877551$, $0.372991$, $0.217704$ and $0.192964$ at $B_{\max}=0$, $1$, $5$, $24$
+and $100$, and tends to $0.185712$ (Figure~\ref{fig:crossover}). The explicit
+design at $B=24$ is far from optimal.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.89\textwidth]{fig_crossover.pdf}
+\caption{Crossover at $\alpha=1$, $D=0.35$. Dots mark the four positive
+caps; zero field is the dashed reference, off the logarithmic axis.
+Star: the explicit design of Theorem~\ref{thm:mag}(a), joint-limit heat $0.6365$.}
+\label{fig:crossover}
+\end{figure}
+\newpage
+\section{The open problem: strongly nonlinear non-magnetic forces}
+\label{sec:open}
+Theorems~\ref{thm:floor} and~\ref{thm:nc} bracket the unrestricted infimum:
+\[
+ \Phi(D)+\frac{2(1-2D)^2}{10+7\sqrt\alpha}\le S_*(\alpha,D)\le H_\alpha(D).
+\]
+Equality on the right remains conjectural. To narrow the
+gap we charge only a spatially averaged reading force. The argument does
+not require Gaussian histories or assume \eqref{thm2:nc}.
+
+\subsection{A local force criterion}
+\label{open:local}
+
+\begin{proposition}[Local force criterion]\label{prop:local}
+Use the non-magnetic model of Section~\ref{sec:model}, $0<\alpha<\infty$,
+$0<D<1/2$, in fixed dimension on a flat torus or Euclidean space.
+Put $\varepsilon=\sqrt m$, $\lambda=m\nu$, and write $\mu_Q$ for the
+stationary position law. Use the regularity and fresh-innovation convention
+of Section~\ref{sec:model}. For each reading frozen for one fast time unit,
+assume nonexplosion, the forward equation and the stopped change of drift
+of step 2. Require the following entropy tests of step 1, with vanishing
+cutoff errors. For each initial conditional law, take the frozen law
+relative both to that initial law and to the evolving mixture at the same
+reading. Require absolute continuity with respect to each reference and
+finite, absolutely continuous relative entropies in time, with the two
+integrated identities specified there. The following conditions need only hold along
+bounded-heat subsequences.
+
+Suppose there are locally Lipschitz $0\le\phi\le1$ and comparison forces
+$\widetilde F_y(q)$, all allowed to vary with the design, such that
+\begin{align}
+ &\mathbb E(1-\phi)+\mathbb E|\nabla\phi|^2=o(1),\qquad
+ \varepsilon\max_y\|\widetilde F_y\|_\infty=o(1),\nonumber\\
+ &\mathbb E\big[{\bf1}_{\{\phi>1/4\}}|F_Y-\widetilde F_Y|^2\big]=o(1).
+ \label{open:cut}
+\end{align}
+Then asymptotic Bayes error at most $D$ implies $\liminf s\ge H_\alpha(D)$.
+In particular no spatial derivative restriction at all is needed for
+$\max_y\|F_y\|_\infty=o(\sqrt\nu)$.
+Two other sufficient conditions, each by itself, are
+\begin{align}
+ &m\mathbb E\max_y\|\nabla F_y(Q)\|_{\rm op}^2=o(1),
+ \label{open:rms}\\
+ &\max_y {\rm Lip}(F_y)=o\big(\nu/\log\nu\big).
+ \label{open:lip}
+\end{align}
+For these last two statements assume locally Lipschitz forces. For each
+shell $0<a<r$ with $T_y$ as in step 6, require the stationary fast generator
+identity for $u\cdot T_Y$ in \eqref{open:lip} and for
+$u\cdot T_Y/\sqrt{1+|u|^2}$ in \eqref{open:rms}. Specifically, after local
+smooth approximation, remove radial velocity cutoffs first at fixed
+compact position cutoff, then exhaust position space: all cutoff errors
+must vanish and the tested terms have finite limits at each design.
+No uniform bound on offsets is needed.
+\end{proposition}
+\begin{proof}
+\textit{1. Information on a short interval.}
+Work along $s\le S$. Let $Z=(Q,u)$, $i=(x,y)$ and
+$W=\varepsilon^{-1}\nabla_u\log a_i$. By \eqref{eq:balance},
+$\mathbb E|W|^2\le S$. Use $h_N,d_N$ and the sensor identity
+\eqref{eq:noise}, which need neither a magnetic field nor a force bound.
+Consequently, for $\pi_x(q)=\Pr(X=x\mid Q=q)$,
+\begin{equation}
+ \int d\mu_Q(q)\,{\rm Hel}^2\big({\mathcal L}(X,Y,u\mid q),
+              \pi_x(q)w_{xy}{\mathcal M}(u)\big)=O(m).
+ \label{open:fiber}
+\end{equation}
+Here ${\rm Hel}^2$ is the integral of the squared difference of square
+roots. Indeed Gaussian Poincar\'e applied to each conditional square root
+costs at most twice its gradient energy (replace its mean by its root
+mean square); the sensor replacement at fixed $X,q$ costs
+$O(\mathbb E d_N^2)$ by conditioning and $\min w_{xy}>0$.
+
+We need a spatial version of \eqref{open:fiber}. First freeze one reading
+$y$, and let $\varpi_i$ be $p_i/\pi_i$, the normalized stationary law of $Z$ given $i$.
+In fast time $\tau=t/m$ the frozen generator is
+\[
+ A_y=\varepsilon u\cdot\nabla_q+(\varepsilon F_y-u)\cdot\nabla_u+\Delta_u .
+\]
+Write $\varpi_i^\tau$ for its evolution from $\varpi_i$,
+$\gamma_\tau=\varpi_i^\tau/\varpi_i$. Given initial $i$, no hidden jump
+through $\tau\le1$ has probability $e^{-\tau\sum_{j\ne i}q_{ij}}\ge c>0$.
+By freshness, conditioning on this event leaves the initial mechanics
+and Brownian increments with law $\varpi_i$ times Wiener measure.
+Its contribution to the final joint law is thus at least
+$c\pi_i\varpi_i^\tau$ in state $i$. Stationarity gives $\gamma_\tau\le1/c$.
+Detailed balance of the hidden chain gives
+$A_y^*\varpi_i=-\sum_j q_{ij}(\varpi_j-\varpi_i)$ with fast rates $q_{ij}$.
+For $D_i(\tau)={\rm KL}(\varpi_i^\tau\Vert\varpi_i)$ the first assumed
+identity on $[s,t]\subset[0,1]$ is
+\[
+ D_i(t)-D_i(s)+\int_s^t\!\!\int\varpi_i^\tau|\nabla_u\log\gamma_\tau|^2\,d\tau
+ =-\sum_j q_{ij}\int_s^t\!\!\int(\gamma_\tau-1)(\varpi_j-\varpi_i)\,d\tau .
+\]
+Formally use $\gamma A_y\log\gamma=A_y\gamma-\gamma|\nabla_u\log\gamma|^2$.
+The right side is at most $C\int_s^t(D_i(\tau)+m)\,d\tau$.
+Indeed $\int\varpi_i(\gamma_\tau-1)^2\le C D_i(\tau)$ by boundedness of $\gamma_\tau$.
+Split $\varpi_j-\varpi_i=2\sqrt{\varpi_i}(\sqrt{\varpi_j}-\sqrt{\varpi_i})
++(\sqrt{\varpi_j}-\sqrt{\varpi_i})^2$. The sensor squared Hellinger distance
+is $O(m)$ by the jump budget, and the world rate is $m$.
+Since $D_i(0)=0$, Gronwall and the stationary Fisher bound imply
+\begin{equation}
+ \int_0^1\!\!\int \varpi_i^\tau
+   |\nabla_u\log(\varpi_i^\tau/{\mathcal M})|^2\,d\tau=O(m).
+ \label{open:frozen}
+\end{equation}
+
+Mix the two initial $\varpi_{xy}$ at this same $y$ with their conditional
+world weights, and keep the label $X$ fixed. Both components evolve
+by the \emph{same} kernel $\mathcal K_y$ over the unit interval.
+Put $a_x=\Pr(X=x\mid Y=y)$, $f_x^\tau=\varpi_{xy}^\tau$ and
+$f^\tau=\sum_x a_x f_x^\tau$. The second assumed identity is
+\[
+ \left[{\rm KL}(f_x^\tau\Vert f^\tau)\right]_s^t
+ =-\int_s^t\!\!\int f_x^\tau
+ \left|\nabla_u\log(f_x^\tau/f^\tau)\right|^2\,d\tau,
+ \qquad 0\le s<t\le1 .
+\]
+Summing with weights $a_x$ bounds the loss of mutual information about
+$X$ by $O(m)$ by conditional variance and \eqref{open:frozen}.
+Equivalently the loss is the mean KL divergence from the initial
+posterior given $Z_0$ to the final posterior given $Z_1$, by
+$X\to Z_0\to Z_1$. Thus if $a^{\rm in}_y(z),a^{\rm out}_y(z')$ denote the two posterior
+square-root vectors in this experiment,
+\begin{equation}
+ \int {\mathcal L}(dz\mid y)\,\mathcal K_y(z,dz')\,|a^{\rm in}_y(z)-a^{\rm out}_y(z')|^2=O(m).
+ \label{open:predict}
+\end{equation}
+
+\step{2. Smoothing does not erase the decision.}
+Let $\chi=(2\phi-1)_+$, use the subprobability
+$\langle U\rangle=\mathbb E[\chi(Q)^2 U]$, and independently add to
+$Q$ a displacement of density $\psi_\ell$, a smooth probability
+kernel supported on the ball of radius $\ell=L\varepsilon$, $L\ge1$.
+Take it to be a rescaled square of a smooth bump so that its translation
+Fisher information is at most $C/\ell^2$. Periodize if necessary.
+Write $R$ for the displaced position, $Z'=(R,u)$, and $\pi^R$ for the
+world distribution given $R$ under the subprobability. For each fixed $L$,
+\begin{equation}
+ \big\langle |\sqrt{\pi(Q)}-\sqrt{\pi^R}|^2\big\rangle=O_L(m).
+ \label{open:smooth}
+\end{equation}
+Here and below conditional laws under a subprobability are normalized.
+
+To prove this, fix one $y$. In \eqref{open:predict} replace the initial
+law by $\mu_Q(dq){\mathcal M}(u)du$ and $a^{\rm in}_y$ by
+$T_y(\sqrt{\pi(q)})$, where $T_y$ multiplies components by $\sqrt{w_{xy}}$
+and renormalizes. The estimate remains $O(m)$. Indeed the joint initial
+square roots differ in $L^2$ by $O(\varepsilon)$ by \eqref{open:fiber};
+taking their vector norms gives the same marginal estimate, and subtracting
+the marginal error gives the weighted posterior estimate. A bounded
+squared error transfers between the two laws by the triangle inequality
+on square roots. The reference $q$ weight given $y$ is comparable to
+$\mu_Q$, and $T_y$ and its inverse are Lipschitz on the positive unit sphere.
+
+For $|u|,|\tilde u|\le1$ and $|q-\tilde q|\le2L\varepsilon$, the
+two free ($F=0$) terminal kernels have overlap mass at least $c_L>0$.
+Indeed in coordinates $(Q/\varepsilon,u)$ these are translates of a
+fixed nonsingular Gaussian (the noise kernels $1-e^{-t},e^{-t}$ are
+linearly independent in $L^2[0,1]$). Projection onto a torus cannot reduce overlap.
+We justify using this bound for $\mathcal K_y$ on $\{\chi>0\}$ outside an initial
+set of $\mu_Q{\mathcal M}$-mass $O_L(m)$, restricted to $|u|\le1$.
+Stop the force at the first $\phi\le1/4$ or $|u|\ge J$, continuing
+freely thereafter. By the Brownian change of drift, the path KL to free
+motion is at most
+\[
+ \tfrac m4\,\mathbb E_z\int_0^{1\wedge{\rm stop}} |F_y(Q_\tau)|^2\,d\tau .
+\]
+This follows by taking expectation of the log likelihood for noise
+$\sqrt2\,d\mathcal W$ (localize first). The $\widetilde F_y$ part is uniformly $o(1)$;
+the remainder integrated against $\varpi_i$ is $o(m)$ by $\varpi_i^\tau\le C \varpi_i$
+and \eqref{open:cut}. One can use the initial mixture given $y$ here.
+The probability of reaching the low-$\phi$ boundary first, from
+$\phi>1/2$, averaged over that mixture, is at most
+$C m J^2\int_0^1\mathbb E|\nabla\phi(Q_\tau)|^2d\tau=o_J(m)$,
+by integrating $\phi$ along the trajectory up to stopping and using
+the same domination. Choose $J$ so the free velocity exit probability
+is below $c_L/32$ uniformly for $|u|\le1$. By Markov's inequality and
+the Pinsker bound $d_{\rm TV}\le\sqrt{\mathrm{KL}/2}$, off a set of mass $O_L(m)$ the stopped path $d_{\rm TV}$ error
+and low-$\phi$ exit probability are each below $c_L/32$.
+The velocity exit probability is then at most $2c_L/32$; coupling up
+to exit gives terminal $d_{\rm TV}$ error below $c_L/4$. Exceptional-set mass
+transfers to $\mu_Q{\mathcal M}$ by \eqref{open:fiber}. Thus the actual
+overlap is at least $c_L/2$ for good pairs.
+
+Draw two independent positions given the same $R$ under the weighted
+law, with independent Maxwellian velocities conditioned on $|u|\le1$.
+Integrate the triangle inequality squared through the common part of
+their two terminal kernels: the squared difference of their $T_y$ vectors
+is bounded by $4/c_L$ times the sum of the two prediction errors
+averaged over the respective kernels. Bad pairs cost $O_L(m)$ by the
+marginals. Removing $T_y$ proves the pairwise estimate. Replacing the
+second vector by $\sqrt{\pi^R}$ costs no more, by concavity of the
+square root. This proves \eqref{open:smooth}.
+
+\step{3. The averaged force.}
+Write $\widetilde F_y=\widetilde F_0+y \widetilde f$, and $A(R)=\mathbb E_\chi[\widetilde f(Q)\mid R]$,
+where the subscript denotes the weighted law. Take $L\to\infty$
+sufficiently slowly that the square-root errors $O_L(\varepsilon)$
+in steps 1--2 tend to zero even after multiplication by
+$1+\max_y\|\widetilde F_y\|_\infty$. This is a diagonal choice using
+\eqref{open:cut}, not uniform Gaussian overlap at diverging distances.
+Under the weighted law the true joint distribution of $(Q,R,X,Y,u)$
+is within these errors in Hellinger distance of the law retaining $(Q,R)$
+and drawing $(X,Y,u)$ from $\pi_x^R w_{xy}{\mathcal M}$.
+In particular the true posterior given $Z'$ differs from $\pi^R$
+in weighted mean absolute error by $o(1)$ by marginalization.
+The original posterior given $Z$ is close to $\pi(Q)$ by
+\eqref{open:fiber}, hence also to $\pi^R$ by \eqref{open:smooth}.
+Hence for $t=\mathbb E_\chi[X\mid Z']$,
+$\langle|t|\rangle\ge M-o(1)$.
+
+Let $\bar F_x=\mathbb E_\chi[F_Y\mid X=x,Z']$,
+$\bar W_x=\mathbb E_\chi[W\mid X=x,Z']$, $g=\bar F_+-\bar F_-$,
+$d_*=\bar W_+-\bar W_-$ and $P_*=(1-t^2)/4$. Then
+\begin{equation}
+ \langle P_*|g-2bA|^2\rangle=o(1).
+ \label{open:g}
+\end{equation}
+Indeed the conditional mean of $\widetilde F_Y$ in the reference law is
+$\mathbb E_\chi[\widetilde F_0\mid R]+bxA$. For any bounded vector, changing
+the law changes its conditional mean in actual $L^2$ by at most
+$4$ times its supremum times joint Hellinger distance: subtract
+the square-root marginal error as in step 2 and use Cauchy--Schwarz
+on conditional densities. The actual force remainder is small by
+conditional Jensen. Taking conditional variance over $x$ proves
+\eqref{open:g}.
+
+\step{4. Paying the sensor cost.}
+Set $a^2=\langle|A|^2\rangle$, $\zeta=Y-bX$ and
+$U=\langle|W-\bar W_X|^2\rangle$. We show
+\begin{equation}
+ a=O(1),\qquad U+L_N\ \ge\ \frac{\rho}{1+\alpha}a^2-o(1).
+ \label{open:charge}
+\end{equation}
+Take a fixed smooth compactly supported odd vector $v(u)$ with
+$\mathbb E_{\mathcal M}Dv=I$. Use the stationary fast generator on
+$\chi^2\zeta\,v\cdot A(R)$, averaging the independent displacement
+before differentiating. Write $\widehat A(q)=\int\psi_\ell(r-q)A(r)\,dr$.
+The kernel Fisher bound gives
+$\|\chi\nabla\widehat A\|_{L^2(\mu_Q)}\le C a/\ell$ by Cauchy--Schwarz.
+After division by $\varepsilon$, Gaussian integration by parts for
+the OU term and the hidden eigenvalue $-(\lambda+2m)$ for $\zeta$ give
+\begin{equation}
+ \rho a^2 =
+ \langle\zeta W\cdot Dv^{\top} A\rangle+
+ \frac{\lambda+2m}{\varepsilon}\langle d_N\,v\cdot A\rangle
+ +o_v(1)a .
+ \label{open:test}
+\end{equation}
+Here are the errors explicitly. The derivative of $\chi^2$ costs
+$C_v\|\nabla\chi\|_2 a$; the other position derivative costs
+$C_v\|d_N\|_2 a/\ell=O_v(a/L)$ since $uv^\top$ is bounded.
+The force term is $\langle\zeta F_Y\cdot Dv^\top A\rangle$.
+Replace $F$ by $\widetilde F$ at cost $o_v(1)a$ and use \eqref{open:fiber}
+at the original $q$: the conditional mean of $\zeta Dv \widetilde F_Y$ is
+$\rho \widetilde f(q)$ up to $O_v(\varepsilon\max_y\|\widetilde F_y\|_\infty)$ in
+$L^2(\mu_Q)$. Projection onto $R$ gives exactly $\rho a^2$.
+
+In the first term on the right subtract $\bar W_X$ at cost
+$O_v(\|A\|_\infty\|d_N\|_2\sqrt S)=o_v(1)$.
+The squared norm of its test vector is at most
+$\rho c_v a^2+o_v(1)a$, where
+$c_v=\|\mathbb E_{\mathcal M} Dv Dv^\top\|_{\rm op}$.
+For the second term use \eqref{eq:noise} with
+$J=d_N/(\operatorname{artanh}h_N-\operatorname{artanh}(bX))$,
+extended by $\rho$ at equality. Since $|J-\rho|\le C|d_N|$,
+\[
+ \langle J(v\cdot A)^2\rangle\le \rho e_v a^2+o_v(1)a,\qquad
+ e_v=\|\mathbb E_{\mathcal M}vv^\top\|_{\rm op}.
+\]
+Both second-moment replacements follow from \eqref{open:fiber} and
+Cauchy--Schwarz, bounding one $A$ by its supremum and keeping the
+other in weighted $L^2$; $\varepsilon\|A\|_\infty=o(1)$.
+Using Cauchy--Schwarz in the two terms together yields
+\[
+ \rho a^2\le \sqrt{U+L_N}
+ \sqrt{\rho[c_v+(\lambda+2m)^2 e_v/\lambda]a^2+o_v(1)a}
+ +o_v(1)(1+a).
+\]
+This first bounds $a$ since $U+L_N\le S$. On subsequences with
+$a$ bounded away from zero divide by $a$, then approximate $u$ by
+radially cut off $u$, normalized by its mean derivative, so that
+$c_v,e_v\to1$. On subsequences $a\to0$ the bound is automatic.
+This proves \eqref{open:charge}.
+
+\step{5. Posterior comparison.}
+Write $z=2\operatorname{artanh}t$, $p_*=(1+t)/2$.
+On positive world fibers in any compact log-odds interval $I$, velocity
+differentiation commutes with the weighted position average, so
+$\nabla_u z=\varepsilon d_*$ there in the truncated sense of
+Section~\ref{sec:magnetic}. Set pairings to zero at joint vacuum.
+Conditional variance, log-sum on world flips (the weight and kernel are
+common), and \eqref{open:g}--\eqref{open:charge} give
+\[
+ s\ge\langle tz+P_*|d_*|^2+(C_\alpha/4){\bf1}_{z\in I}|g|^2\rangle-o(1).
+\]
+Indeed $P_*$ is bounded below there, so \eqref{open:g} gives unweighted
+$L^2$ replacement on $I$, and $C_\alpha b^2=\rho/(1+\alpha)$.
+
+Choose even smooth $0\le k\le\beta_\alpha-1$ supported inside $I$.
+Let $G_\pm(0)=0$, $G_+'=(1-p_*)k$, $G_-'=-p_*k$. We claim
+\begin{equation}
+ \left\langle t\int_0^z k(v)\,dv\right\rangle
+ =\langle P_* k(g-d_*)\cdot d_*\rangle+o(1).
+ \label{open:post}
+\end{equation}
+First form the weak equation before testing the odds. Write $T h$ for
+convolution in position with $\psi_\ell$ after summing over $y$ at fixed
+$x$. Set $n_x=T(\chi^2p_{xy})$, $J_x=T(\chi^2p_{xy}(F_y-W))$ and
+$B_x=T(2\chi p_{xy}u\cdot\nabla\chi)$. Multiplication by the weight
+(by local Lipschitz approximation) and convolution give in ordinary time
+\[
+ 0=-\varepsilon^{-1}(u\cdot\nabla_R n_x+\nabla_u\cdot J_x)
+   +n_{-x}-n_x+\varepsilon^{-1}B_x .
+\]
+Here $B_x$ is integrable by Cauchy--Schwarz and vanishes a.e.\ on
+$\{n_x=0\}$. Conditional Jensen bounds $\int |J_x|^2/n_x$ by the
+weighted second moment of $F_Y-W$ on this world. This is finite by
+balance and \eqref{open:cut} since $\chi>0$ implies $\phi>1/2$;
+no unweighted force second moment is used.
+
+At fixed design mollify this entire equation locally in $u$, including
+$J_x,B_x$. For a mollifier $\eta_h$ the streaming commutator is
+$\int v\cdot\nabla_R n_x(R,u-v)\eta_h(v)\,dv$, up to sign. Its local
+$L^1$ norm tends to zero since $\|\nabla\psi_\ell\|_1<\infty$.
+With compact cutoffs add $h\mathcal M$ to each mollified density and
+test by $G_x$ of the resulting log odds. This addition has zero streaming
+and world terms. Position transport cancels since
+$\sum_x n_{x,h}\nabla_R G_x=0$ for the regularized pair. The commutator
+cost vanishes by boundedness of $G_x$.
+
+To pass to the limit, $J_{x,h}/\sqrt{n_{x,h}}$ converges strongly in
+local $L^2$: its square is bounded by the convolution of $|J_x|^2/n_x$,
+which supplies uniform integrability and convergence to zero at vacuum.
+Similarly $\sqrt{n_{x,h}}\nabla_u G_x$ is a bounded linear combination
+of the two root gradients on the compact odds support, where the density
+ratio is bounded in both directions. Those gradients converge strongly
+by Lemma~\ref{lem:bal} and conditional Jensen for the score. At joint
+vacuum the limiting root gradients vanish; at a single zero the odds
+derivative eventually vanishes. Thus the pairing converges. The bounded
+source and jump tests pass by $L^1$ convergence of their densities
+and a.e.\ convergence of tests off joint vacuum. Cutoff errors vanish
+by integrability of $|u|n_x$ and $|J_x|$.
+
+World flips now give the left side of \eqref{open:post} after changing
+sign, and the velocity pairing gives the displayed main term since
+$\nabla_u z=\varepsilon d_*$ on the derivative support.
+
+For the source put $D_x=T(\chi p_{xy}\nabla\chi)$. Distributionally,
+\[
+ \operatorname{div}_u D_x=-u\cdot D_x+
+ \varepsilon T(\chi p_{xy}W\cdot\nabla\chi),\qquad
+ |D_x|^2/n_x\le T(p_{xy}|\nabla\chi|^2).
+\]
+Thus integrating $-G_x\operatorname{div}_u D_x$ by parts gives
+$+D_x\cdot\nabla_u G_x$, justified by the same mollified flux argument;
+the other term is integrable by Cauchy--Schwarz. Consequently
+\[
+ \frac2\varepsilon\mathbb E[\chi G_X u\cdot\nabla\chi]
+ =2\mathbb E[\chi (G_X W+G_X'd_*)\cdot\nabla\chi]
+ =O_k(\|\nabla\chi\|_2\sqrt S)=o(1).
+\]
+Indeed $P_*$ is bounded below on the derivative support, so only the
+weighted score bound is needed, not unweighted $L^2$ control of $d_*$.
+Now $P_* k^2\le C_\alpha(1+k)$, so completing the square on
+$I$ proves
+\[
+ s\ge\left\langle t\left(z+\int_0^z k(v)\,dv\right)\right\rangle-o(1).
+\]
+On $0\le t<1$, $t\int_0^{2\operatorname{artanh}t}\beta_\alpha$
+is increasing convex by positivity and monotonicity of $\beta_\alpha$
+there. Take $k=\beta_\alpha-1$ until the integrated $\beta_\alpha$
+exceeds the slope of its supporting line at $M$ (the line for the
+whole convex function), then taper. The truncated function still
+dominates that line, whose intercept is nonpositive. Use
+$\langle|t|\rangle\ge M-o(1)$ to conclude.
+
+\step{6. Derivative criteria.}
+Set $R_F=\varepsilon\max_y|F_y|$, $K(q)=\max_y\|\nabla F_y(q)\|_{\rm op}$,
+$P(r)=\mu_Q\{R_F>r\}$. For any position event $E$,
+\[
+ \mathbb E[{\bf1}_E|u|^2]\le C(\mu_Q(E)+m)
+\]
+by integrating once against the Gaussian and absorbing
+$\varepsilon\mathbb E[{\bf1}_E u\cdot W]$.
+For $0<a<r$, take a vector $T_y$ in direction $F_y$, zero for
+$\varepsilon|F_y|\le a$, increasing linearly in magnitude to one
+at $r$, then of unit length. Thus
+$\|\nabla T_y\|\le C\varepsilon K{\bf1}_{R_F>a}/(r-a)$.
+For \eqref{open:lip} only, testing $u\cdot T_Y$ in fast time gives
+\begin{equation}
+ c r P(r)\le C r m + C\varepsilon\sqrt{P(a)}
+ +\frac{Cm}{r-a}\mathbb E[{\bf1}_{R_F>a}K|u|^2].
+ \label{open:shell}
+\end{equation}
+Indeed $\varepsilon F_Y\cdot T_Y$ dominates $r$ on the actual
+reading tail, whose probability is at least $cP(r)-Cm$ by
+\eqref{open:fiber}. The friction and hidden-generator terms are
+linear in $u$ with bounded coefficients supported on $R_F>a$;
+Gaussian integration by parts gives their stated bound.
+
+For \eqref{open:lip} put $K_0=\max_y{\rm Lip}(F_y)$.
+Fix $r>0$ and split $[r/2,r]$ into
+$N=\lceil 3\log_2(1/m)\rceil$ equal steps. For successive endpoints
+$a,r'$ use \eqref{open:shell}, the position-event estimate and Young's
+inequality. Since $mK_0N=o(1)$, eventually
+$P(r')\le P(a)/2+C_r m$. Iteration gives $P(r)=O_r(m)$.
+A cutoff equal to one up to $r$, vanishing above $2r$, with slope
+$O(1/r)$ in $R_F$, costs at most
+$C_r m K_0^2P(r)=o(1)$ in squared gradient. Send $r$ slowly to zero,
+taking $\widetilde F_y$ to be $F_y$ clipped at $2r/\varepsilon$.
+
+For \eqref{open:rms} we prove a tail estimate even when
+$m\mathbb E K^2\le C$. Use instead the bounded monotone vector
+$v(u)=u/\sqrt{1+|u|^2}$ in the test $v\cdot T_Y$. This avoids requiring
+$\mathbb E K|u|^2<\infty$, which does not follow from separate second moments.
+The OU and hidden terms are bounded odd functions supported on
+$R_F>r/2$ taking $a=r/2$, of mean at most
+$C\varepsilon\sqrt{P(r/2)}$ in absolute value by \eqref{open:fiber}
+and Cauchy--Schwarz in $q$.
+The force term is nonnegative, and dominates $c_J r$ on the actual
+reading tail with $|u|\le J$ for any fixed $J>0$, since $Dv$
+is positive definite there. That event has probability at least
+$c'_J P(r)-C_Jm$ by \eqref{open:fiber}. The position derivative costs
+at most $Cm\|K\|_2(\mathbb E[{\bf1}_{R_F>r/2}|u|^2])^{1/2}/r$.
+Hence for $0<r\le1$, $B(r)=1+P(r)/m$ satisfies
+\[
+ B(r)\le C r^{-2}\sqrt{B(r/2)},\qquad P(r)\le C' m r^{-4}.
+\]
+Indeed iterate the log inequality at fixed design: the final term
+is at most $2^{-j}\log(1+1/m)$ and $\sum j2^{-j}<\infty$.
+Under \eqref{open:rms} the same cutoff now costs at most
+$C_r m\mathbb E K^2=o(1)$. \end{proof}
+\status The overlap estimate needs fixed dimension and fixed smoothing
+multiple before diagonalization.
+
+\begin{remark}[Scope]
+Continuous piecewise affine switches with the Lipschitz bound
+\eqref{open:lip} qualify under the stated integrations, as do smooth
+approximations with the same bound and converging heat and loss.
+For a fixed finite number of potential steps of height at most $A_m$
+and width at least $w_m$ with uniformly bounded rescaled first derivative,
+their force contribution is $O(A_m/w_m)$. Thus $w_m\gtrsim\sqrt m$
+and $A_m=o(1)$ suffice on a background of size $o(m^{-1/2})$.
+Width alone does not imply the hypotheses for a unit-height step.
+An arbitrary distortion on a set $E$ is harmless if the background
+obeys the comparison cap and the distortion has vanishing stationary
+mean square, or if one can set $\phi=0$ on $E$ in \eqref{open:cut}.
+For example a buffer of thickness $l$ with
+$\mu_Q(E_l)=o(1)$ and $\mu_Q(E_l\setminus E)=o(l^2)$ suffices by the
+truncated distance function, where $E_l$ is the $l$-neighborhood.
+Vanishing occupation alone gives neither estimate: on a uniform circle
+of length one, a perturbation of size $m^{-1/2}$ on length $m$ costs
+one in mean square, and a cutoff vanishing there with mean tending to
+one has gradient norm bounded below by its oscillation. This is an
+example about estimates, not a mechanical violation.
+\end{remark}
+
+\begin{proposition}[Transfer from a switched affine reference]
+Write $\mathcal L_0$ for its ordinary-time
+generator, $P_t^0$ for its semigroup and $\sigma_0$ for its stationary
+law. Let the actual force differ by $R_Y(Q)$, with stationary law
+$\sigma$. Suppose there is a time $T$ (possibly design dependent) with
+\[
+ T\mathbb E_\sigma |R_Y|^2=o(1),\qquad
+ \|\sigma P_T^0-\sigma_0\|_{\rm TV}=o(1).
+\]
+Suppose a test $U_0$ in the stationary generator domain of both laws
+solves
+\[
+ -\mathcal L_0 U_0=(|u|^2-d)/m-s_0,\qquad
+ \varepsilon^{-1}\mathbb E_\sigma |R_Y\cdot\nabla_u U_0|=o(1),
+\]
+where $s_0$ is reference heat. For affine drift the Poisson equation
+can be tested by matching coefficients of hidden-state quadratics;
+solvability and the displayed estimates are hypotheses.
+Assume the path change of drift holds. Then the reference lower bound
+transfers whenever its other hypotheses hold.
+\end{proposition}
+\begin{proof}
+Path entropy relative to reference evolution from the same initial law
+is bounded by $T\mathbb E_\sigma|R_Y|^2/4$ by the drift formula.
+By Pinsker and projection, $d_{\rm TV}$ between the actual final law and
+$\sigma P_T^0$ is at most $\sqrt{T\mathbb E_\sigma |R_Y|^2/8}$.
+Thus the Bayes risks differ by $o(1)$, and stationarity applied to
+$U_0$ gives $s-s_0=\varepsilon^{-1}\mathbb E_\sigma R_Y\cdot\nabla_u U_0$.
+This transfers in particular Theorem~\ref{thm3:theorem}.
+\end{proof}
+\status Neither fast mixing nor a uniform Poisson bound is automatic.
+
+\subsection{What a violation would require}
+\label{open:boundary}
+
+\begin{corollary}[Force obstruction]\label{cor:force}
+Take a subsequence with $s\le H_\alpha(D)-\Delta$, $\Delta>0$.
+In the fixed-dimensional setting of Proposition~\ref{prop:local}, at asymptotic loss at most $D$,
+\begin{equation}
+ \liminf \inf_{0\le\phi\le1,\,\widetilde F_\pm}
+ \left\{\mathbb E(1-\phi+|\nabla\phi|^2)
+ +m\max_y\|\widetilde F_y\|_\infty^2
+ +\mathbb E[{\bf1}_{\phi>1/4}|F_Y-\widetilde F_Y|^2]\right\}>0 ,
+ \label{open:capacity}
+\end{equation}
+with the admissible tests of \eqref{open:cut}. The consequences below
+hold on the same subsequence.
+\end{corollary}
+\begin{proof}
+If the lower limit vanished, choose
+near-minimizers on a further subsequence, contradicting Proposition~\ref{prop:local}. In particular a fixed
+$r>0$ sufficiently small has
+$\liminf\mathbb E[|F_Y|^2{\bf1}_{\varepsilon|F_Y|>r}]>0$
+by clipping with $\phi=1$. For locally Lipschitz forces with the
+moment tests of step 6,
+\[
+ \liminf m\mathbb E K^2>0,\qquad
+ \liminf m\log(1/m)\max_y{\rm Lip}(F_y)>0 .
+\]
+More locally, for every sufficiently small fixed $r>0$,
+\[
+ \liminf\left[P(r)+\frac{m}{r^2}
+ \mathbb E\big[K^2{\bf1}_{r<R_F<2r}\big]\right]>0
+\]
+by the shell cutoff. These are occupation-weighted or supremum
+statements, not a claim of co-location with kinetic dissipation.
+\end{proof}
+\status This obstruction is conditional on the local criterion's testing hypotheses.
+
+\begin{proposition}[Spatial coincidence]
+Take the fixed-dimensional violating subsequence of Corollary~\ref{cor:force},
+including its loss, frozen-process and testing hypotheses. Assume locally
+Lipschitz forces and the bounded velocity shell tests of step 6.
+If $m\mathbb E K^2$ stays bounded, there exist fixed $r,b_0,c,L_0>0$ such that eventually
+\begin{equation}
+ \mathbb E\left[|W|^2{\bf1}_{\{Q\in E_{L_0\varepsilon}\}}\right]\ge c,
+ \qquad E=\{R_F>r,\ mK>b_0\}.
+ \label{open:near}
+\end{equation}
+Here $E_l$ denotes a spatial neighborhood, with derivatives taken
+at differentiability points (one can use essential closure).
+Thus a fixed fraction of kinetic dissipation must be within a
+bounded number of thermal flight lengths of a force of order at least
+$\sqrt\nu$ with Jacobian of order at least $\nu$ in the maximum
+over readings. The underlying set has probability $O_r(m)$ by step 6;
+no such estimate is asserted for its neighborhood.
+\end{proposition}
+\begin{proof}
+If the conclusion fails, take a further diagonal
+subsequence on which the left side tends to zero for every fixed
+positive $r,b_0,L_0$ (use nested sets). Also take limits of
+\[
+ e_j^2=m\mathbb E[K^2{\bf1}_{r_j<R_F<2r_j}],\qquad r_j=2^{-j},
+ \quad j\ge1,
+\]
+for every fixed $j$. The limits are summable, so their square roots
+tend to zero. Use the shell cutoff of step 6 with $r=r_j$,
+$\widetilde F_y$ clipped at $2r/\varepsilon$, and put
+$D_\phi=\|\nabla\phi\|_2\le C e_j/r$. We may let $j$ grow sufficiently
+slowly that $e_j\to0$, $\varepsilon/r^2\to0$, and
+$P(r)\to0$. We check all changes needed when $D_\phi$ need not vanish.
+
+In step 2 the stopped force contribution is bounded by $2r$ in fast units.
+For fixed $L$, the low-$\phi$ exit estimate is now $O_L(mD_\phi^2)$,
+so the square-root errors through step 3 are at most
+$C_L\varepsilon(1+D_\phi)$. Even after multiplication by the
+comparison cap they are at most $C_L'(r+e_j)$, tending to zero.
+Choose $L\to\infty$ sufficiently slowly. In step 4 the derivative
+of $\chi^2$ costs at most
+$C_v\|A\|_\infty\|d_N\|_2 D_\phi=O_v(e_j)$ by conditioning
+$\zeta$ on $(X,Z)$ before estimating. Thus the additive error
+in \eqref{open:test} is now $o_v(1)(1+a)$, which suffices.
+
+Only the posterior weight derivative in step 5 remains. Split
+$\nabla\chi$ into $mK\le b_0$ and its complement. The first part
+has norm at most $C b_0\sqrt{P(r)/m}/r\le C'b_0/r^3$; choose
+$b_0=r^4$. For the second part its support is in $E$ and the
+integration-by-parts bound improves to
+\[
+ C_k D_\phi
+ \left(\mathbb E[|W|^2{\bf1}_{Q\in E_{2L\varepsilon}}]\right)^{1/2}.
+\]
+Indeed the $W$ term is localized already. For $G_X'd_*$, $Q\in E$
+forces $R$ within $L\varepsilon$ of $E$; there use
+$P_*|d_*|^2\le\mathbb E_\chi[|W|^2\mid Z']$ and the derivative
+support. All contributing original positions lie within
+$2L\varepsilon$ of $E$. For fixed $j,L$ the last display vanishes
+by the diagonal assumption and bounded $D_\phi$ at fixed $j$.
+Precisely, first prescribe integer $L$, then choose $j$ large for
+the overlap errors using the limiting $e_j$, then take the sequence
+index large for this finite choice, repeating with increasing $L$.
+All errors vanish, so step 5 contradicts the violation.
+This proves \eqref{open:near}; it also excludes $m\mathbb E K^2=O(1)$
+with $m\max_y{\rm Lip}(F_y)=o(1)$.
+\end{proof}
+\status This refinement uses a bounded scaled second moment of the
+maximum Jacobian; the two maxima need not come from the same reading.
+
+\begin{proposition}[Parity obstruction]
+There is also a dimension-independent requirement, with no use of the
+short-time kernel. In the notation of Section~\ref{sec:nc} there are
+fixed $\eta,c>0$ on the violating subsequence such that eventually
+\begin{equation}
+ \sum_y\int_{\delta_y>\eta}d\mathfrak D_y\ge c,\qquad
+ \Pr(\delta_Y>\eta)\le C m S/\eta^2 .
+ \label{open:parity}
+\end{equation}
+Here $s\le S$ along any non-magnetic sequence with the same fixed gap and
+loss constraint under Theorem~\ref{thm:floor}.
+\end{proposition}
+\begin{proof}
+The first assertion follows already from Theorem~\ref{thm:nc} by diagonal
+extraction; the second follows from odd Gaussian Poincar\'e on $o_y$
+and $|h_y|^2\le4|e_y|^2$.
+In particular at least $c/S$ of the kinetic dissipation is there.
+No visit frequency or residence time follows from these two measures.
+
+For precision, here is a quantitative way to see the first implication.
+Use the compactly tapered $k$ of step 5 in the reversal test of
+Section~\ref{sec:cert}, now for the \emph{original} densities.
+Write $D_\eta=\sum_y\int_{\delta_y>\eta}d\mathfrak D_y$.
+For each $\xi>0$ there are $\eta>0,C_\xi<\infty$ such that
+\begin{equation}
+ \frac{\mathcal D_G}{m}+\nu\mathcal J_G
+ \ge -\xi S-C_\xi D_\eta-o(1).
+ \label{open:remainder}
+\end{equation}
+Indeed, writing $\nabla=\nabla_u$ and integrating against
+$dq\,{\mathcal M}\,du$, put $E_y=|\nabla e_y|^2+|\nabla o_y|^2$.
+Then $\sum\int E_y\le CmS$ and
+$\sum\int_{\delta_y>a} E_y\le CmD_a$ by reflection.
+The kinetic form at $o=0$ is
+$4\sum_y[(\nabla e_y)^\top \mathsf B_y \nabla e_y+
+(\nabla o_y)^\top \mathsf B_y\nabla o_y]$, with $\mathsf B_y$ the symmetric
+matrix given by
+\[
+ v^\top \mathsf B_yv=\sum_x w_{xy}v_x^2+
+ (\operatorname{diag}(e_y)v)^\top W_y DG(e_y^2)
+                  \operatorname{diag}(e_y)v .
+\]
+The error is bounded by $C\sum_y\delta_y E_y$: substitute
+$r=e^2+o^2$, $j=2eo$ componentwise and use bounded smooth coefficients
+on $|e|=1$, $|o|\le1$, with posterior derivatives cut off at the ends.
+The matrices are uniformly positive since $\alpha>0$ gives strict
+kinetic slack in the two-block test at $\lambda=0$.
+Their square roots have derivative bounded by $C/|e_y|$.
+Poincar\'e on $(\mathsf B_y)^{1/2}o_y$ therefore replaces the odd gradients
+from below by the odd values with error at most
+$C m[S a+D_a+\sqrt{S(a^2S+D_a)}]$, by Cauchy--Schwarz.
+Poincar\'e on $o_y$ times a smooth cutoff from $a/2$ to $a$ in
+$\delta_y$ gives $\sum\int_{\delta_y>a}|o_y|^2\le C_a mD_{a/2}$:
+the derivative of the product is bounded by $C_a\sqrt{E_y}$
+on $\delta_y>a/2$ and zero elsewhere.
+
+For the jump calculation only, let $\Delta$ mean a reading difference,
+$\mathsf K_y=W_y^{-1}DG(r_y)^\top W_yj_y$,
+$R=\max_y|e_y|$, $O=\max_y|o_y|$. Suppress the positive factor
+$\rho/4$. The log term dominates $4(|\Delta e|^2+|\Delta o|^2)$,
+and $\Delta r\cdot\Delta G\ge0$ since $DG$ is symmetric
+positive semidefinite. The remaining term is
+$\Delta j\cdot\Delta\mathsf K$. Where $|\Delta e|\le aR$ and $O\le aR$
+($a<1/4$), replace both even vectors by the larger one in the
+odd kinetic values and odd jump correction and linearize $\mathsf K$ in $o$.
+Normalized smoothness bounds the error by $CaO^2$.
+The resulting common-even form is precisely the nonnegative
+two-block form in Section~\ref{sec:nc} with $\alpha$ in place of
+$\lambda$ (an integrated $O(|\lambda-\alpha|mS)$ error before
+division by $m$). In detail for common $e$ insert $U_{xy}=o_{xy}/e_x$:
+after division by $4|e|^2$ the kinetic and jump terms give
+$\langle U,(I+kP_0)(I+\alpha\Pi)U\rangle_{\pi w}$,
+where $\pi_x=e_x^2/|e|^2$, $P_0$ subtracts the $\pi$-mean at fixed
+reading and $\Pi$ subtracts the $w$-mean at fixed world.
+Zero components follow by continuity.
+
+Elsewhere $|\Delta j\cdot\Delta\mathsf K|\le CRO$ since $\mathsf K_y$ is
+bounded. If $O\le c_0 a^2 R$ with $c_0$ small enough, necessarily
+$|\Delta e|>aR$ and the even log term absorbs the correction.
+Otherwise $RO\le C_a O^2$ and the layer attaining $O$ has
+$\delta_y>c_0a^2$. Use the cutoff estimate above. Zero total layers
+may be treated by a limit, with the all-zero pair contributing zero.
+Taking $a$ small, using Young's inequality on $\sqrt{S D_a}$ and
+decreasing $\eta$ proves \eqref{open:remainder}.
+Finally $L_X$ dominates the original posterior $tz$ by log-sum;
+the extra world term differs from the posterior primitive by $o(1)$
+by \eqref{thm2:world}, boundedness and normalized Lipschitz continuity
+of $G$, and $\int |o|^2=O(m)$ (the flipped layers have the same
+reference posterior). The supporting line of step 5 now gives
+$c=\Delta/(2C_\xi)$ after taking $\xi S<\Delta/4$ and $m$ small.
+\end{proof}
+\status The parity obstruction does not require
+the fixed-dimensional overlap estimate.
+
+\paragraph{Missing inequality.}
+For every bounded-heat sequence it would suffice to have, for a
+streaming-cancelling extension of the tapered sharp test,
+\begin{equation*}
+ \liminf\left(\mathcal D_G/m+\nu\mathcal J_G\right)\ge0 .
+ \tag{P}\label{open:P}
+\end{equation*}
+Here $\mathcal D_G,\mathcal J_G$ are exactly the forms in \eqref{thm2:cert},
+with the proposed extension in place of $\mathsf H$.
+The extension must retain the world-term limit. This is sufficient,
+not logically necessary: surplus world cost can offset a deficit.
+For the displayed reversal test a violation requires an integrated
+deficit at least the heat gap up to $o(1)$. A transition channel
+carrying asymmetric velocities on very small stationary mass is a
+candidate mechanism, not a construction. Neither \eqref{open:capacity}
+nor \eqref{open:parity} proves that the same points carry both defects.
+
+\begin{remark}[Failure of pointwise positivity]
+At $\alpha=1$, $W_+=\operatorname{diag}(0.8,0.2)$,
+$r=(0.5,0.5)$, $j=(-0.4,0.4)$, the variation
+$\partial r=\partial j=(0,1)^\top$ gives the paired value
+$4/9-(4/25)(\beta_1(0)-1)<0$ by differentiation
+($k'(0)=0$). These are local density data, not a stationary solution.
+\end{remark}
+\status The local sign calculation does not settle the integrated
+inequality \eqref{open:P}, which remains unproved.
+
+\subsection{Numerical tests of nonlinear forces}
+On a periodic line we tuned the broad tilt of a two-well landscape
+with a reading-dependent sharp step, a continuous polygonal force
+with a narrow switched pulse, and a double well with switched barrier
+coefficient. The first two included widths $0.65,1,1.45$ times
+$\sqrt m$. At $\alpha=1$, the best retained heats on the primary
+refinement grids and full-state Bayes losses were
+\[
+\begin{array}{lcc}
+ &\nu=100&\nu=300\\
+ \text{step}&1.3760\ (0.34945)&1.3244\ (0.34945)\\
+ \text{polygonal}&1.3033\ (0.34952)&1.2278\ (0.34952)\\
+ \text{barrier}&1.4713\ (0.34945)&1.4153\ (0.34945).
+\end{array}
+\]
+All exceed $H_1(0.35)=1.019380\ldots$; these are not minima over
+the families. The stationary Hermite hierarchy was truncated and
+solved with periodic finite differences, then the six winners were
+checked with Fourier differentiation and a finer sixth-order stencil.
+Heat changes from the primary values were below $0.00034$, loss changes
+below $0.000017$. Checks included hidden-block negative mass,
+Hermite tail, stationary residual and work versus kinetic heat.
+These are discretization checks, not certified error intervals or a
+test of the limit for every force sequence.
+The bundled \texttt{check\_C\_refined.jsonl} and \texttt{check\_C\_cross.jsonl}
+record these comparisons; the step is named \texttt{gate} there. The verifier
+re-solves the six primary systems and checks the recorded secondary grids
+and parameters against the selected designs.
+
+
+\section{Relation to known work}
+\label{sec:related}
+
+The harmonic heating formula for a confined particle under persistent forcing in
+the underdamped regime is known~\cite{Frydel2023}. Entropy production with odd
+(velocity) variables, and the special role of time reversal in the Kramers
+equation, have substantial
+precedent~\cite{Ge2014,Yeo2016,Landi2013,Lyu2024}, as do underdamped
+uncertainty relations and current bounds~\cite{VuHasegawa2019,Dechant2022,LeeParkPark2021}
+and anomalous thermodynamics under homogenization~\cite{Lim2019,LimWehrLewenstein2020}.
+For sensing and information processing, see~\cite{BaratoHartichSeifert2013,BaratoHartichSeifert2014,HartichBaratoSeifert2016,Still2012}
+and the references in~\cite{Mitchell2026Paper1}. For background on Kramers equations
+and stochastic energetics, see~\cite{Risken1989,Sekimoto2010,Seifert2012}.
+Here partial observation enters through a common force for both worlds
+in each reading layer. The proofs combine standard entropy, Gaussian
+Poincar\'e and covariance calculations with an ordered posterior form,
+a conditional-history estimate and a fixed-reading smoothing argument.
+The comparison is selective; it does not establish priority for these
+bounds or for the magnetic crossover. Passive network synthesis and
+control with antisymmetric mobility warrant further comparison.
+
+\section{Reproducibility}
+Run \texttt{python3 -B verify\_paper2.py} in \texttt{paper2} with NumPy,
+SciPy, SymPy and mpmath. Runtime is machine dependent. A nonzero exit
+indicates failure. The verifier checks selected algebra and finite examples,
+including high-precision reference values, circle solves, the switched census
+and plot inputs. It replays the seeded starting proposals (including exhausted
+starts), recomputes all saved proxy endpoints and regenerates the paths in
+Table~\ref{tab:paths}. It selects nonlinear winners from saved screen and
+refinement records, recomputes primary heat and loss and compares them
+with saved secondary results. It does not rerun optimizers, scans or
+secondary solves. Record labels are not confidence estimates.
+Run \texttt{python3 -B make\_figures.py} with Matplotlib to render the plots.
+See \texttt{REPRODUCE.md} for seeds,
+inputs and regeneration instructions.
+
+\section{Conclusion}
+For regular non-magnetic sequences with $0<\alpha<\infty$ and limsup
+loss at most $0<D<1/2$, the liminf heat strictly exceeds $\Phi(D)$.
+For non-magnetic designs under \eqref{thm2:nc} the sharp floor is $H_\alpha$.
+For non-magnetic Euclidean switched affine designs with fresh innovations
+and finite stationary second moments, $H_\alpha$ is a lower bound; their
+attainable infimum is unknown.
+Optimizing over admissible fields and geometries with a field plane
+permits approach to $\Phi$ as the cap grows. Without magnetism a fixed
+improvement on $H_\alpha$ requires kinetic concentration on a small
+parity-defective set. Under the fixed-dimensional frozen-process and
+change-of-drift hypotheses of Proposition~\ref{prop:local}, it must escape
+the amplitude test and, with the stationary moment tests, the Lipschitz
+and RMS tests (maximum Jacobian norm over both readings at $Q$).
+Whether stationary mechanics can realize such an improvement remains open.
+
+\bibliographystyle{unsrt}
+\bibliography{paper2}
+\end{document}

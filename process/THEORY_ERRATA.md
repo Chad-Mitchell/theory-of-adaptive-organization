@@ -45,3 +45,16 @@ CT11 item 2 reads "Look up rather than hold iff q > q_c = (μu − h)²/(2cW)", 
 ## 5. The CT31 price-of-anarchy bound needs one common read price (`THEORY.md:179`, `:491`, `:567`)
 
 CT31 states \(\mathrm{PoA}\le(N+1)/(2\sqrt N)\) for the shared-driver class, but the derivation (`THEORY.md:491`) is the equal-read-price case: with prices \(c_i\), the party with the largest \(w_i/c_i\) is the one that reads at Nash, and the bound does not follow. Check (Dec 2026): \(q=2\), stakes \((1,200)\), read prices \((1,100)\) give the second party reading alone at total \(F=\sqrt2\), Nash total cost \(100\sqrt2+201/\sqrt2=283.5498\), joint optimum \(2\sqrt{201}=28.3549\), ratio \(10.00003\) against the stated bound \(3/(2\sqrt2)=1.0607\). Read the bound as holding at one common read price. Also, when the largest stakes tie, only the total read \(F_a\) is determined; "the largest-stake party reads alone" is then not unique. `CORE.md:79`, `theory/COADAPTATION.md:71` and `theory/MASTER_EQUATION.md:237` carry the scope; `THEORY.md` is not edited.
+
+
+## 6. The per-window ruin budget, and "stops at B_min" (CT25, `THEORY.md:402`; `:82`, `:186`)
+
+The union bound \(\varepsilon_r\tau/T_h\) is a sufficient per-window budget, not the exact one: for \(n\) independent windows the exact per-window budget is \(1-(1-\varepsilon_r)^{1/n}\). Separately, the clauses "and stops at B_min" (`THEORY.md:82`) and "and stops at B_min (CT22)" (`THEORY.md:402`) are not established: the survival lemma (CT22) says no design is *certified* below B_min by a sufficient bound, which does not show that the strengthening-under-stress effect stops there. Keep "needs an adaptation rule (K7, open)" and drop the rest. Found in the Track 5/6 errata pass (12 Dec 2026). `THEORY.md` is not edited.
+
+## 7. CT22 at the slack edge, and what its certificate bounds (`THEORY.md:440`)
+
+At \(B = B_{\mathrm{slack}}\) the constraint is active at equality with \(\mu_s = 0\), so "for \(B \ge B_{\mathrm{slack}}\) the constraint is slack" should read slack only for \(B > B_{\mathrm{slack}}\). The certificate bounds the scalar diffusion approximation (Lemma B9). It does not bound the original squared-error check cycles: a one-cycle lower bound exceeds the claimed lifetime bound (Track 6, `reserve.py`). `THEORY.md` is not edited.
+
+## 8. CT40 states its stressor loosely (`THEORY.md:587`)
+
+The CT40 row's stressor is the variance (power) scale, not \(\sigma\). The result is Taleb–Douady convexity in that variable, not their full fragility definition, which also needs a severity or tail-sensitivity constraint. The matching live edits are in `theory/ROBUSTNESS.md` §6 and R2-a (R2-a's \(B \ge z_\varepsilon\sigma\sqrt\tau\) is a terminal-value tail; the first-passage tail is \(2\bar\Phi(z)\), Lemma B8). `THEORY.md` is not edited.
