@@ -12,7 +12,7 @@ The hypothesis sentence is unchanged:
 
 On these graphs the minimum cost scales with the sites the decision names. It does not scale with the Hausdorff dimension or the spectral dimension.
 
-The field is the equilibrium Gaussian field of the holographic note, \(Q=\alpha I+\beta L\), with \(kT=\alpha=\beta=1\) and tolerance \(\varepsilon=1/18\). The heat floor of holding every mode at that tolerance is \(N/\varepsilon-\operatorname{tr}(Q)\). The trace is the degree sum. Two fractals and the square lattice therefore share one formula, \(17\) minus the mean degree:
+The field is the equilibrium Gaussian field of the holographic note, \(Q=\alpha I+\beta L\), with \(kT=\alpha=\beta=1\) and tolerance \(\varepsilon=1/18\). The heat floor of holding every mode at that tolerance is \(N/\varepsilon-\operatorname{tr}(Q)\). The trace is \(N\) plus the degree sum (\(\operatorname{tr}Q=N+\sum_i\deg i\) for \(Q=I+L\)). Two fractals and the square lattice therefore share one formula, \(17\) minus the mean degree:
 
 | World | Mean degree in the limit | Cost per site in the limit | At the largest locked size |
 |---|---|---|---|
