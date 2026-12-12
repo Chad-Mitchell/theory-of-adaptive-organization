@@ -19,7 +19,7 @@ public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
 
 /-!
-# Moran stationary law, architecture free energy, reversal
+# Moran stationary distribution, architecture free energy, reversal
 
 Finite set `ι` of heritable designs, neutral weights `μ i > 0`, costs
 `J i`, selection strength `β`.
@@ -34,7 +34,7 @@ Finite set `ι` of heritable designs, neutral weights `μ i > 0`, costs
   `Coadaptation.LogLinearChain.ratio` assumes this shape as a field; here it
   is a theorem.
 * `π i = μ i exp(-β J i) / Z(β)`, with `Z(β) = ∑ μ i exp(-β J i)`, is in
-  detailed balance for `q`, hence is a stationary law.
+  detailed balance for `q`, hence is a stationary distribution.
 * On a nonempty class `A`, `J*_A` is the minimum cost,
   `M_A(β) = ∑_{i ∈ A} μ i exp(-β (J i - J*_A))` the effective multiplicity,
   and `F_β(A) = J*_A - (1/β) log M_A(β)` (`β > 0`) the architecture free
@@ -308,7 +308,7 @@ theorem rate_ratio_of_uniform_neutral (K : NeutralKernel ι) {ρ : ι → ι →
   rw [rate_ratio_identity K hρ i j hq, hμ j i]
   field_simp [(K.μ_pos i).ne']
 
-/-! ### Partition function and stationary law -/
+/-! ### Partition function and stationary distribution -/
 
 /-- Boltzmann weight `μ i exp(-β J i)`. -/
 noncomputable def weight (μ J : ι → ℝ) (β : ℝ) (i : ι) : ℝ :=

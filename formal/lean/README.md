@@ -209,13 +209,16 @@ energy `F_β(A) = J*_A - (1/β) log M_A(β)` satisfies
 composition bound, and the accessibility-adjusted tail
 `P(J - J* > δ) ≤ (μ(all) / m₀) exp(-β δ)`.
 
-`GTAO/NoisySensorXOR.lean` is the algebraic core of the explicit finite-speed
-binary-symmetric XOR excess. The posterior residual is
-`R = -4 r A² - 2 ν B (δc - A δa)`. At stationarity, a memory margin `M > 0`
-carried by the posterior amplitude yields
-`excess ≥ ν ((1-b²) M / (1 + b + ν/r))²` with `b = 1-2e`, and the excess is
-strictly positive for `r > 0`, `ν > 0`, `e ∈ (0, 1/2)`, `M > 0`. The bound
-does not depend on the size of the memory graph. The constant is attained.
+`GTAO/NoisySensorXOR.lean` is a conditional scalar inequality, not a
+derivation from a Markov sensor-memory generator. The residual identity is
+`R = -4 r A² - 2 ν B (δc - A δa)`. If `R = 0`, the gap is `2 r A² / (ν B)`.
+Excess is defined as `ν` times the square of that gap. If, in addition,
+`2 r A² ≥ ν B (1-b²) M / (1 + b + ν/r)` with `b = 1-2e` (an input, not a
+consequence of stationarity), then
+`excess ≥ ν ((1-b²) M / (1 + b + ν/r))²`. For `r > 0`, `ν > 0`,
+`e ∈ (0, 1/2)` and `M > 0` that right-hand side is positive, so the excess
+of any scalars meeting both inputs is positive. Real numbers can saturate
+the inequality; a sensor and a memory that attain it are not formalized.
 
 ## What is not formalized
 

@@ -1,9 +1,10 @@
 /-
 Copyright (c) 2026 Chad Mitchell. Public domain (CC0).
-Algebraic core of the explicit finite-speed noisy-sensor XOR excess bound.
+Conditional algebraic inequality for a binary-symmetric sensor residual.
 Notation follows `theory/universal-floor-2026-12-05/` and
 `GTAO/Universal/Gap.lean`: fair source of flip rate `r`, binary symmetric
 sensor of error `e` and refresh rate `ν`, bias `b = 1 - 2e`.
+A Markov jump process for the sensor and the memory is not formalized here.
 -/
 module
 
@@ -15,32 +16,37 @@ public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
 
 /-!
-# Finite-speed noisy-sensor XOR excess
+# Finite-speed noisy-sensor XOR excess, as a conditional inequality
 
-Algebraic core of the explicit memory-size-independent excess lower bound
-for a binary symmetric sensor. The posterior-mean residual splits into a
-world piece and a sensor piece:
+Scalar algebra for a binary symmetric sensor. It does not derive a margin
+from a Markov generator, and it does not exhibit a sensor-memory system.
 
-* world flips contribute `-4 r A²` to the squared posterior amplitude `A`;
-* a sensor refresh of rate `ν`, weight `B`, correct-branch correlation `δc`
-  and anti-branch correlation `δa` contributes `-2 ν B (δc - A δa)`.
+The posterior-mean residual is defined as the sum of two scalar pieces:
 
-Their sum is the residual identity
+* a world piece `-4 r A²` in the squared posterior amplitude `A`;
+* a sensor piece `-2 ν B (δc - A δa)`, with refresh rate `ν`, weight `B`,
+  correct-branch correlation `δc` and anti-branch correlation `δa`.
+
+Their sum is the identity
 `R = -4 r A² - 2 ν B (δc - A δa)`.
 
-At a stationary residual the identity solves the sensor gap
-`A δa - δc = 2 r A² / (ν B)`. The excess dissipation carried by that gap is
-`ν` times its square, which does not depend on the number of memory states.
-If the stationary amplitude is large enough to carry memory margin `M`
-through the bias and the speed ratio,
-`2 r A² ≥ ν B (1 - b²) M / (1 + b + ν / r)`,
-the gap is at least the attenuated margin and
-`excess ≥ ν ((1 - b²) M / (1 + b + ν / r))²`.
+If `R = 0`, `ν ≠ 0` and `B ≠ 0`, the identity solves the sensor gap
+`A δa - δc = 2 r A² / (ν B)`. Define `excess = ν * gap²`. This expression
+does not mention a memory graph. It is a lower bound on a physical
+dissipation only when those scalars are the gap and the dissipation of a
+real design; that identification is not a theorem here.
 
-The constant is attained by an explicit choice of `A`, `B`, `δc`, `δa`.
-Under `r > 0`, `ν > 0`, `e ∈ (0, 1/2)` and `M > 0` the right-hand side is
-strictly positive, and so is the excess of every stationary design meeting
-the margin inequality.
+The amplitude hypothesis
+`2 r A² ≥ ν B (1 - b²) M / (1 + b + ν / r)`
+is an input. Together with stationarity it is exactly `gap` at least the
+attenuated margin. Squaring then gives
+`excess ≥ ν ((1 - b²) M / (1 + b + ν / r))²`.
+The hypothesis is not derived from stationarity.
+
+Scalar reals can saturate the inequality. That witness is not a Markov
+realization. Under `r > 0`, `ν > 0`, `e ∈ (0, 1/2)` and `M > 0` the
+right-hand side is strictly positive, so the excess of any scalars meeting
+the hypotheses is strictly positive too.
 -/
 
 @[expose] public section
@@ -129,9 +135,11 @@ theorem sensorGap_of_stationary {r ν A B δc δa : ℝ} (hν : ν ≠ 0) (hB : 
   rw [eq_div_iff hden]
   linarith
 
-/-- **Excess lower bound.** From the residual identity at stationarity, a
-posterior amplitude that meets the attenuated memory margin forces
-`excess ≥ ν ((1 - b²) M / (1 + b + ν / r))²`. -/
+/-- **Conditional excess inequality.** Stationarity turns the residual
+identity into `gap = 2 r A² / (ν B)`. The hypothesis `hmargin` is the
+further input `2 r A² ≥ ν B * attenuatedMargin`, i.e. `gap` at least that
+margin. It is not a consequence of `R = 0`. Under it,
+`excess = ν * gap² ≥ ν * (attenuated margin)²`. -/
 theorem excess_lower_bound {e r ν M A B δc δa : ℝ}
     (he0 : 0 < e) (he1 : e < 1 / 2) (hr : 0 < r) (hν : 0 < ν) (hM : 0 < M) (hB : 0 < B)
     (hR : posteriorResidual r ν A B δc δa = 0)
@@ -157,9 +165,10 @@ theorem lowerBound_pos {e r ν M : ℝ} (he0 : 0 < e) (he1 : e < 1 / 2) (hr : 0 
   rw [← attenuatedMargin_eq]
   exact mul_pos hν (sq_pos_of_pos (attenuatedMargin_pos he0 he1 hr hν hM))
 
-/-- **Strict excess.** Whenever `r > 0`, `ν > 0`, `e ∈ (0, 1/2)` and `M > 0`,
-a stationary design whose amplitude meets the margin inequality has
-`excess > 0`. -/
+/-- **Strict excess, conditional.** For `r > 0`, `ν > 0`, `e ∈ (0, 1/2)` and
+`M > 0`, the displayed right-hand side is positive. Any scalars whose
+residual vanishes and whose amplitude meets `hmargin` therefore have
+`excess > 0`. The parameter signs alone do not produce a dissipation. -/
 theorem excess_pos {e r ν M A B δc δa : ℝ}
     (he0 : 0 < e) (he1 : e < 1 / 2) (hr : 0 < r) (hν : 0 < ν) (hM : 0 < M) (hB : 0 < B)
     (hR : posteriorResidual r ν A B δc δa = 0)
@@ -170,10 +179,11 @@ theorem excess_pos {e r ν M A B δc δa : ℝ}
   rw [attenuatedMargin_eq] at hlow
   exact lt_of_lt_of_le hpos hlow
 
-/-- The bound is attained: there is a stationary choice of amplitude, sensor
-weight and branch correlations whose excess equals
-`ν ((1 - b²) M / (1 + b + ν / r))²`. -/
-theorem excess_bound_attained {e r ν M : ℝ}
+/-- **Algebraic saturation.** There exist real scalars `A`, `B`, `δc`, `δa`
+satisfying `R = 0` and `hmargin` for which `excess` equals the displayed
+right-hand side. These scalars are not a Markov jump process, a sensor, or
+a memory. -/
+theorem excess_bound_saturated_by_scalars {e r ν M : ℝ}
     (he0 : 0 < e) (he1 : e < 1 / 2) (hr : 0 < r) (hν : 0 < ν) (hM : 0 < M) :
     ∃ A B δc δa : ℝ, 0 < B ∧
       posteriorResidual r ν A B δc δa = 0 ∧
