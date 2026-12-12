@@ -72,7 +72,7 @@ Tools and fixtures added after the final form: [wrong inputs, no coordinator and
 
 <a id="repair"></a>
 
-**Rebuild and gaining from shocks.** *WORKED-CLASS-ONLY; the general joining claim is a CONJECTURE (T50).* A miss can justify repair when its feedback predicts avoidable loss. [What remains conjectural](ANTIFRAGILITY_CONJECTURE_2026-11-23.md).
+**Rebuild and gaining from shocks.** *WORKED-CLASS-ONLY; the general joining claim is a CONJECTURE (T50).* A miss can justify repair when its feedback predicts avoidable loss. [What remains conjectural](ANTIFRAGILITY_CONJECTURE_2026-11-23.md). Across scales (12 December 2026): a whole gains from fragile parts only through a capture channel, with exact gates (a captured discovery must be worth more than two rebuilds under independent shocks) and a fixed shape for the optimal exposure plan under one ruin cap. [Cross-scale antifragility](keepers-2026-12-12/CROSS_SCALE_ANTIFRAGILITY.md).
 
 <a id="acting"></a>
 
@@ -92,3 +92,4 @@ The selection hypothesis is untested. After deriving an attainable design benchm
 - [Unified theorem](UNIFIED_THEOREM.md). One attainable set for the information bounds, the physical floors (including the noisy-sensor heat floor), the curve \(\varepsilon\mapsto V_\varepsilon\), and selection with multiplicity. The exact coverage band there is for a new prediction. T27 stays failed.
 - [Records and physics](oph-bridge-2026-12-05/NOTE.md) is a side question. The optional [draft journal comparison](oph-journal-order-2026-12-05/PREREG.md) tests a link to Bernhard Mueller's Observer Patch Holography implementation, not the cost-of-judgment core. It is not locked or run; the other [physics work](../archive/physics-tabled/) stays parked.
 - [Current prior-art comparisons](../measurement/PRIOR_ART.md), [archive index and moved paths](../archive/INDEX.md), [frozen evidence](../records/README.md).
+- 12 December 2026 worked results: [classical versus quantum memory on the tracking floor](keepers-2026-12-12/CLASSICAL_VS_QUANTUM_TRACKING.md) (no quantum edge: a classical rotor beats the best qubit and approaches the information floor) · [finite-message trade and the stopped cascade](keepers-2026-12-12/MARKET_AND_CASCADE_NOTES.md) (an exact trade bound whose priority is unverified; the cascade tail is the known Yule–Simon distribution).

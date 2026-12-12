@@ -18,7 +18,7 @@ This page is the canonical home for that use and for the conjecture in §3. `COR
 
 ### Option route (PROVED (in-model), KNOWN, linear-Gaussian class, ruin slack)
 
-Taleb and Douady 2013 (doi 10.1080/14697688.2013.800219) define antifragility as convexity of the payoff in a stressor. Applied to this cost: a concave cost gains from a spread of the stressor (`theory/ROBUSTNESS.md` §6, CT40).
+Taleb and Douady 2013 (doi 10.1080/14697688.2013.800219) define antifragility as convexity of the payoff in a stressor. Applied to this cost: a concave cost gains from a spread of the stressor (`theory/ROBUSTNESS.md` §6, CT40). *Clarification (12 December 2026): convexity is Taleb and Douady's detection heuristic and the condition of their fragility-transfer theorem; their definition of fragility is the sensitivity of the left tail to the lower semi-deviation, and antifragility adds a favorable right-tail sensitivity. A concave cost is the convexity condition applied to this cost, not their full definition (`theory/ROBUSTNESS.md` §6 carries the same scope).*
 
 In the linear-Gaussian class, with the ruin cap slack, the minimized cost \(J^*\) is concave in volatility, so a spread of volatility lowers expected cost if the system can redesign per regime (Jensen). In this class \(J^*\) is also nondecreasing: more volatility never lowers the best attainable cost. With one fixed design there is no such gain. That is the Oi–Hartman–Abel effect, read inside this cost (Oi 1961, doi 10.2307/1907687; Hartman 1972, doi 10.1016/0022-0531(72)90105-6; Abel 1984, doi 10.1016/0165-1889(84)90047-2). The option to redesign is worth buying only when redesign is faster than the regime and cheaper than the Jensen gain. The cost of redesign is not in \(J\) (**OPEN**). A binding ruin cap can break this concavity.
 
@@ -74,3 +74,4 @@ The cheapest next test of the conjecture is in-model: score the spread of the mi
 - Barbell: `theory/DYNAMICS.md`.
 - Closed loop with payoff: `theory/ANTIFRAGILE_LOOP_2026-11-23.md`.
 - Open work: T50 in [`OPEN_WORK.md`](https://github.com/Chad-Mitchell/theory-of-adaptive-organization/blob/1eed183f3888e8e3eead5956bbf1e8cb4233510a/OPEN_WORK.md).
+- Across scales (12 December 2026): when fragile parts lower the whole's cost, with exact gates and the shape of the optimal exposure plan; this does not settle T50. [Cross-scale antifragility](keepers-2026-12-12/CROSS_SCALE_ANTIFRAGILITY.md).
