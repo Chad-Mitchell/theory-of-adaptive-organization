@@ -2,7 +2,7 @@
 
 *Tuesday 24 November 2026 (America/New_York). Live maintained process rulebook (`tools/check_consistency.py`). It replaces an older wording rule that described misses with a word that §2 now bans. Dated records such as `records/reviews/lock_2026-11-18/PROCESS.md` are not edited.*
 
-> **The law of adaptive organization (hypothesis): strongly selected systems minimize the cost of judgment.** (`CORE.md:7`)
+> **The law of adaptive organization (hypothesis): Across adaptive systems that qualify ahead of time, measured costs, mistakes, and survival limits predict which reachable designs are favored. Independently measured reachability and selection dynamics predict how often those designs appear and how fast. With strong selection and enough time, observed costs settle within a calculable distance of the best reachable safe design.** (`CORE.md:7`)
 
 ## 1. Derivation from the cost of judgment
 
@@ -35,7 +35,7 @@ Checking what follows from $J$ versus what is a sharpened correction or a proces
 
 | Rule | Standard | Disallowed in new / maintained text |
 |---|---|---|
-| Hypothesis sentence | Byte-identical: `The law of adaptive organization (hypothesis): strongly selected systems minimize the cost of judgment.` | Paraphrasing or dropping `(hypothesis)` |
+| Hypothesis sentence | Byte-identical: `The law of adaptive organization (hypothesis): Across adaptive systems that qualify ahead of time, measured costs, mistakes, and survival limits predict which reachable designs are favored. Independently measured reachability and selection dynamics predict how often those designs appear and how fast. With strong selection and enough time, observed costs settle within a calculable distance of the best reachable safe design.` | Paraphrasing or dropping `(hypothesis)` |
 | Theory / `'law'` | Call GTAO a **theory**; use `'law'` only inside the labeled hypothesis sentence or prior-art / physics names | Never call GTAO a `'law'` or a `'theory of everything'` |
 | Cost / `'solved'` | Say **cost** (not `'bill'`); never claim GTAO or an open problem is `'solved'` (negations such as `'not solved'` are fine) | `'bill'` for cost; `'solved'` for open problems |
 | Errors & outcomes | Call a prediction error a **miss** (with signed size, location, and update); log hits too. The line fixed before data past which a prediction counts as a miss is the **miss line** (or **miss rule**) | `'puzzle'`, `'kill'`, `'failure'` as a generic outcome label, an unlabeled bare `'verdict'`, or `'kill line'` / `'kill rule'` (`records/reference/THEORY_v1.4.29.md` and dated records keep their wording) |

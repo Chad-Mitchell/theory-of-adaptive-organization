@@ -113,7 +113,7 @@ def test_changed_hypothesis_sentence():
         path = os.path.join(root, "README.md")
         text = open(path, encoding="utf-8").read()
         assert cc.HYPOTHESIS in text
-        changed = cc.HYPOTHESIS.replace("minimize", "maximizes")
+        changed = cc.HYPOTHESIS.replace("predict", "forecast")
         open(path, "w", encoding="utf-8").write(text.replace(cc.HYPOTHESIS, changed, 1))
         got = fails_of(root)
         assert "hypothesis sentence" in got, got

@@ -54,7 +54,8 @@ RULE_FILES = {"process/PROCESS.md", "process/VOCABULARY.md", "process/FAILURES.m
 RULE_SAYS = re.compile(r"\b(banned|bans?|never say|do not say|don't say|not say|wording rule|no \w+ wording)\b", re.I)
 
 
-HYPOTHESIS = "The law of adaptive organization (hypothesis): strongly selected systems minimize the cost of judgment."
+HYPOTHESIS = "The law of adaptive organization (hypothesis): Across adaptive systems that qualify ahead of time, measured costs, mistakes, and survival limits predict which reachable designs are favored. Independently measured reachability and selection dynamics predict how often those designs appear and how fast. With strong selection and enough time, observed costs settle within a calculable distance of the best reachable safe design."
+LEGACY_HYPOTHESIS = "The law of adaptive organization (hypothesis): strongly selected systems minimize the cost of judgment."  # frozen pages
 LAW = re.compile(r"\blaws?\b", re.I)
 _NAMED = (r"power|area|volume|inverse[- ]square|conservation|gas|"
           r"Arrhenius|Zipf|Kleiber|Benford|Moore|Amdahl|Gustafson|Pareto|Heaps|Hick|Fitts|Stevens|Weber|Fechner|"
@@ -77,7 +78,7 @@ def law_hits(line, path=""):
     """Uses of "law"/"laws" outside the hypothesis sentence and prior-art or physics names, or []."""
     if ESCAPE.search(line):
         return []
-    s = line.replace(HYPOTHESIS, " ")
+    s = line.replace(HYPOTHESIS, " ").replace(LEGACY_HYPOTHESIS, " ")
     s = LINK_TEXT.sub(" ", s)
     s = LAW_ID.sub(" ", s)
     s = unquoted(s)

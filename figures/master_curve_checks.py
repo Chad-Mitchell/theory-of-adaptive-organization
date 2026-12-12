@@ -111,11 +111,12 @@ check("matched-error heat ratio separate/shared = K = %d" % K, near(sep_heat / s
 # repo number: unequal rates (1,100), sum error 0.5: separate heat 141 vs mu 103.887732673340
 check("repo ratio 141/103.887732673340 = 1.357234", near(141 / 103.887732673340, 1.357234, 1e-6))
 
-# 9. Hypothesis sentence byte-identical to README.md
+# 9. Hypothesis sentence byte-identical to the frozen THEORY.md
 root = __file__.rsplit("/", 2)[0]
 sent = "The law of adaptive organization (hypothesis): strongly selected systems minimize the cost of judgment."
-for f in ("README.md", "CORE.md", "THEORY.md"):
-    check("hypothesis sentence present in " + f, sent in open(root + "/" + f, encoding="utf-8").read())
+# The figure carries the wording of the frozen THEORY.md; README.md:7 and CORE.md:7 carry the sharpened sentence
+# (tools/gate.py HYPOTHESIS_LINE), so the figure is checked against THEORY.md only.
+check("hypothesis sentence present in THEORY.md", sent in open(root + "/THEORY.md", encoding="utf-8").read())
 check("figure uses the same sentence", P["hypothesis"] == sent)
 
 # 10. T41 field/cut panel (HOLOGRAPHIC_2026-11-22.md line 130): recomputed with the repo checker's own functions.

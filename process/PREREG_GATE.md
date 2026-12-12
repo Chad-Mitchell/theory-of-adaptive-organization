@@ -2,7 +2,7 @@
 
 *Tuesday 24 November 2026 (America/New_York). Maintained process rule, in the same family as [`PROCESS.md`](PROCESS.md) and [`MISS_LOG_TEMPLATE.md`](MISS_LOG_TEMPLATE.md). It adds no result. `THEORY.md` and `CORE.md` are not edited. Locked preregistrations keep their text. The process miss that prompted it is logged in [`misses/2026-11-24_T84_T84b_T85.md`](misses/2026-11-24_T84_T84b_T85.md).*
 
-> **The law of adaptive organization (hypothesis): strongly selected systems minimize the cost of judgment.** (`CORE.md:7`)
+> **The law of adaptive organization (hypothesis): Across adaptive systems that qualify ahead of time, measured costs, mistakes, and survival limits predict which reachable designs are favored. Independently measured reachability and selection dynamics predict how often those designs appear and how fast. With strong selection and enough time, observed costs settle within a calculable distance of the best reachable safe design.** (`CORE.md:7`)
 
 ## 1. Why, from the cost
 
