@@ -195,6 +195,31 @@ a named hypothesis or structure field.
 | `pairwise_telegraph` | `theory/GENERAL_FLOOR_FINITE_2026-11-23.md:107` | **Faithful** to the lower bound `I_alt ≥ r L(ε)` for `ε < 1/2`. Equality and the converse are not declarations. |
 | `cube_tensorization` | `theory/RECORD_REPAIR_FLOOR_2026-11-23.md:75` | **WEAKER.** Strictly positive `p`; the zero-atom case, where the note's `σ` is `+∞`, is miss LP-tensor-zero. |
 
+## Selection free energy and finite-speed XOR excess
+
+`GTAO/SelectionFreeEnergy.lean` derives the Moran rate ratio that
+`Coadaptation.LogLinearChain.ratio` assumes as a field. Neutral reversibility
+`μ i · m i j = μ j · m j i` and fixation probabilities with
+`ρ i j = ρ j i · exp(-β (J j - J i))` (proved for the haploid Moran kernel at
+`β = α (N-1)`) give
+`q i j / q j i = (μ j / μ i) · exp(-β (J j - J i))` and detailed balance of
+`π i = μ i exp(-β J i) / Z(β)`. On nonempty classes the architecture free
+energy `F_β(A) = J*_A - (1/β) log M_A(β)` satisfies
+`P(B)/P(A) = exp(-β (F_β(B) - F_β(A)))`, the reversal criterion, the
+composition bound, and the accessibility-adjusted tail
+`P(J - J* > δ) ≤ (μ(all) / m₀) exp(-β δ)`.
+
+`GTAO/NoisySensorXOR.lean` is a conditional scalar inequality, not a
+derivation from a Markov sensor-memory generator. The residual identity is
+`R = -4 r A² - 2 ν B (δc - A δa)`. If `R = 0`, the gap is `2 r A² / (ν B)`.
+Excess is defined as `ν` times the square of that gap. If, in addition,
+`2 r A² ≥ ν B (1-b²) M / (1 + b + ν/r)` with `b = 1-2e` (an input, not a
+consequence of stationarity), then
+`excess ≥ ν ((1-b²) M / (1 + b + ν/r))²`. For `r > 0`, `ν > 0`,
+`e ∈ (0, 1/2)` and `M > 0` that right-hand side is positive, so the excess
+of any scalars meeting both inputs is positive. Real numbers can saturate
+the inequality; a sensor and a memory that attain it are not formalized.
+
 ## What is not formalized
 
 None of the following is claimed as proved in Lean.

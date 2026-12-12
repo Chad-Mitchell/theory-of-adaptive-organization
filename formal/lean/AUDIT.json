@@ -1,4 +1,4 @@
 {
-  "audit_count": 2498,
+  "audit_count": 2646,
   "how": "tools/check_lean.sh in /tmp/gtao-lean prints 'AxiomAudit: OK (N GTAO declarations ...)'; tools/test_lean.py fails when N differs from audit_count"
 }
