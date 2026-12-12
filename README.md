@@ -113,3 +113,5 @@ Which file governs what:
 [Run the finite solver and its checks](theory/design-solver-2026-12-08/NOTE.md) · [Reproduce the compact solver and its certificates](theory/design-large-2026-12-08/NOTE.md#evidence-and-reproduction) · [Reproduce the finite design and its certificate](theory/final-form-2026-12-07/ITEM_02_design.md#a-design-from-parts) · [What Lean checks](theory/final-form-2026-12-07/ITEM_02_design.md#what-lean-checked-items-1-and-2) · [Earlier checks and repository guide](theory/unified-2026-12-05/READING_NOTES.md#how-to-check-it) · <a id="waiting-on-chad"></a>[Decision history](process/DECISIONS_HISTORY.md) · [Archive and move map](archive/INDEX.md).
 
 </details>
+
+**Papers:** two standalone papers on the heat cost of tracking a binary world through a noisy sensor ([papers/](papers/README.md)): [Paper 1](https://doi.org/10.5281/zenodo.25132791) (the sharp floor for Markov jump memories) and [Paper 2](https://doi.org/10.5281/zenodo.25132855) (inertial memories), both on Zenodo.

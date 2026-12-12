@@ -1,0 +1,102 @@
+Psi_cont(closed form) = 1.7149071352547401896  quad = 1.714907135254741
+Phi = 0.185711762521867  ratio = 9.23424080396
+PASS Psi = 1.714907135
+PASS closed form == quadrature
+PASS Phi = 0.185711763
+PASS ratio = 9.2342408
+PASS C = coth^2(Lam/4) = 9 = b_+(0)
+PASS linear response Psi/Phi -> 9 as M->0  9.0000024000
+ladder n=  16: heat=1.730952821 gap=1.605e-02 loss=0.350000000000 |p-planned|=1.1e-15 resid=4.2e-20
+PASS ladder n=16 loss exactly D
+PASS ladder n=16 heat above infimum
+ladder n=  64: heat=1.715910277 gap=1.003e-03 loss=0.350000000000 |p-planned|=2.2e-14 resid=3.4e-21
+PASS ladder n=64 loss exactly D
+PASS ladder n=64 heat above infimum
+PASS ladder n=64 gap shrinking
+ladder n= 256: heat=1.714969988 gap=6.285e-05 loss=0.350000000000 |p-planned|=6.2e-15 resid=4.0e-23
+PASS ladder n=256 loss exactly D
+PASS ladder n=256 heat above infimum
+PASS ladder n=256 gap shrinking
+PASS 400 random finite designs (cycles allowed): heat >= (1-2L)A(1-2L)  min relative slack (heat-bound)/bound=0.4729 over 434 checks with 1-2L>0.02
+PASS explicit premium at (r,e,D,nu)=(1,.2,.35,5) = 1.8822e-5  1.882208e-05
+PASS C on product face matches 1-(1-m^2)(1-b^2)/(1-b^2m^2)  max err 4.4e-16
+PASS R(q0) matches -4rm^2(1-b^2)^2/(1-b^2m^2)^2  max err 4.3e-14
+PASS R(q) is the world-only derivative of C (finite difference)  max rel err 1.9e-08
+PASS Step 1: F_N(q) >= nu d(q)^2 on all samples  min slack 8.69e-17
+PASS Step 3: |R(q)-R(q0)| <= [6(r+nu)+8r/e] d(q) on all samples  max ratio/L = 0.4341 at (r,nu,e)=(1, 0.1, 0.05) (observed 72.326 vs L=166.600)
+  adversarial sup ratio at (r,nu,e)=(1,5,0.2): 15.0000  L=76.000  slack factor 5.07
+  adversarial sup ratio at (r,nu,e)=(1,0.1,0.01): 395.9599  L=806.600  slack factor 2.04
+  adversarial sup ratio at (r,nu,e)=(10,0.1,0.4): 49.8008  L=260.600  slack factor 5.23
+  adversarial sup ratio at (r,nu,e)=(0.1,100,0.05): 200.0000  L=616.600  slack factor 3.08
+  adversarial sup ratio at (r,nu,e)=(1,1,0.49): 3.1868  L=28.327  slack factor 8.89
+PASS Step 3 survives adversarial search  max ratio/L 0.4909
+PASS 300 random finite XOR memories: E R(q) >= 0
+PASS 300 random finite XOR memories: heat-Phi_X(D) >= nu (E d)^2
+PASS 300 random finite XOR memories: heat-Phi_X(D) >= explicit bound  min premium/bound = 3.31e+04
+XOR (1,.2,5,.35): Phi_X=0.185712; best small-memory heat found=1.340836 (penalized search, loss tolerance 1e-4; not a certified upper value); first-estimate lower premium=1.882e-05
+sweep: r  e    nu     D     PhiX       explicit premium   premium/PhiX
+      1  0.2  5      0.35  0.18571    1.8822e-05         1.014e-04
+      1  0.2  1      0.35  0.18571    8.0412e-06         4.330e-05
+      1  0.2  0.2    0.35  0.18571    1.9520e-06         1.051e-05
+      1  0.2  50     0.35  0.18571    9.0812e-06         4.890e-05
+      1  0.05 5      0.2   0.83178    3.5172e-07         4.229e-07
+      1  0.4  5      0.45  0.02007    2.1667e-06         1.080e-04
+      1  0.2  5      0.1   1.75778    9.5179e-04         5.415e-04
+      10 0.2  5      0.35  1.85712    4.5280e-05         2.438e-05
+  maximiser over nu at r=1,e=.2,D=.35: nu*=7.668 (analytic nu*=r+4r/(3e)=7.667), max=1.9695e-05
+PASS identity (23): R(q) = -4rA^2 - 2nu B(dc - A da)  max rel err 2.6e-10
+PASS d(q) = max(|da|,|dc|)  max err 4.4e-16
+PASS improved Lipschitz |R(q)-R(q0)| <= (4r/e+2nu) d  max ratio/L' = 0.9426
+PASS Theorem 3 premium at benchmark = 0.0042314050  0.00423140496
+PASS Theorem 3 >= first estimate on this parameter grid (grid only, not a theorem)
+PASS 400 random finite XOR memories: heat-Phi_X(D) >= Theorem 3 bound  min premium/Thm3 = 127
+PASS optimised small XOR memories (r=1,e=.2,nu=5) never beat Theorem 3  min premium/Thm3 found = 235.034
+---- Part E: Theorem 4 (fast-refresh limit) and Theorem 5 (finite response rate) ----
+PASS Thm 4: Psi_e(D) at benchmark equals H_fast = 1.714907135
+PASS Thm 4: smallest admissible clip level = 1.2173627  1.21736275
+PASS Thm 4: B_l closed form = quadrature = 10.902139  10.9021393
+PASS Thm 4: c_l = 11.004299, mu = 0.5431982
+PASS Thm 4: branches 27.255348 (boundary) > 22.051852 (kink)
+PASS Thm 4: p_e = 0.6598897, m_e = 4.455627 > 4
+PASS Thm 4: m_e is the minimum secant slope of logit at e
+PASS Thm 4: C = G^2/m_e = 166.72  166.7227
+PASS Thm 4: bound positive for nu > 97.22 r; within 1% for nu > 9,722 r  97.220, 9722.0
+PASS Thm 4 remark: architecture floor 20.10 (nu ~ 11.7 r)  20.0985
+PASS Thm 4 remark: crude constant C_l^2/4 ~ 5,667 (positive for nu >~ 3,300 r), about 34x larger  5667.2
+PASS Sec 5: 9 Phi_X(D) = 1.6714  1.671406
+PASS Lemma 1: |Err| <= G d on 500000 random/extreme posteriors at 5 (e,D)  max |Err|/(G d) = 1.0000000
+PASS Thm 4 Step 5: KL >= (m_e/4) d^2 on the same posteriors  min ratio = 1.0000001
+PASS Thm 4 Step 4: refresh term Rf >= 0 on the same posteriors  min Rf = -3.27e-14
+PASS Thm 4 Steps 4-5: generator identities for the telegraph and refresh terms  max err 5.7e-14
+PASS Thm 4: 135 random finite XOR memories (e in .05,.2,.4; nu = 1..1e4) obey H >= Psi_e(D) - C r^2/nu  min margin 0.0165
+PASS Sec 5: Part B small optimized memory at nu=5r (loss <= D+1e-4) lies below H_fast and below 9 Phi_X  1.3408
+PASS Sec 5: explicit two-state XOR memory at nu=1r: loss <= 0.35, s_M = 0.818, below H_fast and 9 Phi_X  s_M=0.81832 loss=0.34999990
+PASS Sec 5: explicit two-state XOR memory at nu=5r: loss <= 0.35, s_M = 1.346, below H_fast and 9 Phi_X  s_M=1.34560 loss=0.34999990
+  ladder n=16: peak exit rate 8.5553e+04, excess 1.6046e-02, excess*sqrt(peak) 4.6933
+  ladder n=64: peak exit rate 2.1977e+07, excess 1.0031e-03, excess*sqrt(peak) 4.7027
+  ladder n=256: peak exit rate 5.6255e+09, excess 6.2853e-05, excess*sqrt(peak) 4.7142
+PASS Sec 6: ladder excess*sqrt(peak exit) = 4.69, 4.70, 4.71
+PASS Sec 6 table: fitted log-log slope = -0.506  -0.5063
+PASS Sec 6 table: excess*sqrt(Gamma) = 1.027, 1.005, 0.999, 0.991, 0.988, 0.9864
+---- Part D: numbers quoted in the paper ----
+PASS Sec 2.2: Phi_X(D)=0.185711762521867  0.18571176252186703
+PASS Sec 2.2: H_fast(D)=1.714907135254740  1.7149071352547402
+PASS Sec 2.2: ratio = 9.234240803959926  9.2342408039599257
+PASS Abstract: infimum 1.714907135 and ratio 9.234240804
+PASS Sec 4.4: Theorem 3 term = 5(0.64*0.3/6.6)^2 = 0.00423140495868  0.00423140495868
+PASS Sec 4.4: certified bound 0.18994316748054  0.18994316748054
+PASS Remark: first estimate at benchmark = 1.88e-5  1.8822e-05
+PASS Remark: sharpened estimate at benchmark = 1.21e-4  1.2080e-04
+PASS Remark: Theorem 3 = 4.23e-3 at benchmark
+PASS Remark: at the benchmark Theorem 3 exceeds both estimates
+  counterexample (r,e,nu,D)=(1, 0.25, 1000, 0.1): Theorem 3 = 3.589224e-04, sharpened estimate = 5.102041e-04, first estimate = 5.687727e-05
+PASS Fix 1: at (r,e,D,nu)=(1,.25,.1,1000) sharpened estimate = 5.10e-4  5.1020408e-04
+PASS Fix 1: at the same point Theorem 3 = 3.59e-4  3.5892243e-04
+PASS Fix 1: sharpened estimate EXCEEDS Theorem 3 there (so 'Theorem 3 dominates both' is false)
+PASS Fix 1: exact values 0.0005102041 and 0.0003589224
+PASS Fix 1: 120 random finite memories at (r,e,nu)=(1,.25,1000): premium >= both bounds (both valid)  min premium/max-bound = 8.52e+04
+PASS Sec Repro: ladder heats 1.730952821, 1.715910277, 1.714969988
+PASS Ladder convention: P=1/2, eta=n^-2 equal over n-1 interior vertices, well mass 1-P-eta
+PASS Ladder convention: t0 preserves the conditional mean of the action-0 group  -1.500e-01
+SUMMARY: 73 checks PASS, 0 FAIL
+ALL PASS

@@ -118,7 +118,7 @@ distribution (Bayes) or for **every** world in an ambiguity set (robust). Both g
 (plug-in) model.
 
 **R2-a (reserve and checking under an ambiguity set; PROVED (in-model)).** Choose τ and a buffer B carried at price r:
-min c/τ + wσ̂²τ/2 + rB subject to B ≥ z_ε·σ·√τ for every σ ∈ [σ̂, σ̂(1+u)]. With x = √τ and a = r·z_ε·σ̂(1+u),
+min c/τ + wσ̂²τ/2 + rB subject to B ≥ z_ε·σ·√τ for every σ ∈ [σ̂, σ̂(1+u)] (a terminal-value tail; the first-passage tail is 2Φ̄(z), Lemma B8). With x = √τ and a = r·z_ε·σ̂(1+u),
 J(x) = c/x² + (wσ̂²/2)x² + a·x is strictly convex, and at its optimum (sympy, `r2_ambiguity.py`)
 **d ln x / d ln a = −a / (8Ax + 3a) ∈ (−1/3, 0)**, A = wσ̂²/2. Hence, as the uncertainty u grows: the robust
 interval τ\* falls (check faster), the robust buffer B\* = z_ε σ̂(1+u)x rises with elasticity in (2/3, 1), so
@@ -198,6 +198,8 @@ are the standard repairs. What is the theory's own is only the placement inside 
 Definition used: Taleb & Douady (2013, doi 10.1080/14697688.2013.800219): a system is antifragile to a stressor when
 its payoff is **convex** in that stressor over the relevant range (so it gains from variation), fragile when concave.
 Applied to costs: antifragile when the cost is **concave** in the stressor.
+
+Scope note (12 Dec 2026): the stressor in (a)–(c) is the variance (power) scale a, not the volatility σ; the convexity is Taleb–Douady convexity in that variable. It is not their full fragility definition, which also needs a severity or tail-sensitivity constraint.
 
 Setting: 𝓜_LG, ruin slack, world signal scaled by a ("volatility"), sensing noise fixed.
 

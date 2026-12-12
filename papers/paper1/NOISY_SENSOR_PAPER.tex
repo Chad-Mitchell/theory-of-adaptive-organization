@@ -1,0 +1,2177 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The sharp dissipation floor for Markov jump memories
+tracking a binary world through a noisy sensor\par}
+\par\medskip {\large Chad Mitchell}\par {\small Version 3, December 2026}
+\end{center}
+
+\begin{abstract}
+We consider finite-state stationary Markov jump memories that track
+a binary continuous-time Markov process through a prescribed
+observation channel. Memory transitions may depend on the current
+reading but not otherwise on the hidden state. Their thermodynamic
+cost is evaluated with the reading channels resolved.
+
+For an ideal fast observation channel, we obtain the exact
+infimum (the sharp floor, which no finite memory attains) of
+memory-reservoir heat over arbitrary finite memory graphs and finite
+transition rates. A posterior-dependent
+potential gives a lower bound valid on graphs with cycles.
+A sequence of explicitly constructed finite stationary ladders
+approaches the bound at exactly the prescribed error.
+
+For a unit-rate symmetric telegraph process, a binary symmetric
+channel of error $0.2$, and Hamming error at most $0.35$, the
+infimum is $1.714907135\ldots$ in units of $k_{\rm B}T$ per
+unit time, or $9.234240804\ldots$ times the full-observation
+infimum.
+
+For a different model in which independent XOR noise refreshes
+at a positive finite rate, we prove an explicit positive
+excess above the full-observation infimum, uniformly over
+memory size and memory rates. We also prove that, as the
+refresh rate $\nu$ grows, the unrestricted finite-refresh
+infimum converges to the ideal fast-channel value, with an
+explicit one-sided correction $-C(e,D)r^2/\nu$
+($C=166.72$ at the parameters above); that value is a
+fast-refresh limit, not a finite-speed bound. In the
+fast-channel model, capping the total exit rate of every
+memory state at $\Gamma$ raises the infimum by an amount of
+order $r\sqrt{r/\Gamma}$, uniformly over memory graphs,
+whereas a cap on individual transition rates alone does not
+raise it. An erasure channel shows why
+such strictness is not universal for imperfect observations.
+The results concern the specified memory reservoir and do not
+constitute a lower bound on the cost of supplying an arbitrary
+physical sensor. The result is specific to the stated
+jump-memory model and does not establish a universal cost of
+noisy observation for arbitrary classical or quantum memories.
+\end{abstract}
+
+\paragraph{Status of this draft.}
+This is version 3 of a working draft (December 2026). Version 3 adds
+Theorem~4 (the fast-refresh limit) and Theorem~5 (finite response rate),
+which address Open Problems~2 and~4 of version 2 in the forms stated below;
+Theorem~4 is proved in full, while the proof of Theorem~5 is a detailed
+sketch with non-explicit constants, and a complete write-up remains to be done.
+The proofs have been checked by
+automated adversarial review and independent numerical computation (see
+\emph{Reproducibility} below) but have \emph{not} yet been reviewed by an
+independent human expert in stochastic thermodynamics, and the literature
+comparison in Section~\ref{sec:related} is based on a targeted, not exhaustive, search.
+
+\section{Model and thermodynamic conventions}
+
+\subsection{World, memory and decisions}
+
+Let $X\in\{0,1\}$ be a continuous-time Markov process.
+In the principal model, $X$ flips in either direction at
+rate $r>0$, independently of the memory.
+
+The memory has a finite state space $\mathcal S$.
+Its reported action is a deterministic function
+$a:\mathcal S\to\{0,1\}$.
+The stationary joint probabilities are denoted by $p_{xs}$,
+and
+\[
+ P_s=\sum_x p_{xs},\qquad
+ q_s=\Pr(X=1\mid S=s).
+\]
+Unoccupied memory states are discarded.
+The stationary Hamming loss is
+\[
+ L=\Pr(a(S)\ne X).
+\]
+We impose $L\le D$, where $0<D<1/2$, and write
+\[
+ M_D=1-2D,\qquad
+ \lambda_D=\log\frac{1-D}{D}
+           =2\operatorname{artanh}M_D.
+\]
+
+World jumps leave the memory state fixed.
+Memory jumps leave the world state fixed.
+In particular, the action is not a free instantaneous
+readout of the current observation.
+
+All logarithms are natural.
+
+\subsection{Ideal fast observation channel}
+
+Let $w_{xy}$ be a finite stochastic matrix,
+with $\sum_y w_{xy}=1$.
+A memory transition $s\to t$ at reading $y$ has rate
+parameter $k^y_{st}$.
+The physical constraint defining partial observation is
+that the same parameter is used for both hidden states.
+The effective memory generator conditional on $X=x$ has
+off-diagonal entries
+\[
+ \bar k^x_{st}=\sum_y w_{xy}k^y_{st}.
+\]
+
+For each reading and unordered memory edge, the two
+directions are either both inactive or both have strictly
+positive finite rate parameters.
+No common upper bound on the rates is imposed across designs.
+
+At stationarity the reading-resolved directed traffic is
+\[
+ F^y_{x,st}=p_{xs}w_{xy}k^y_{st}.
+\]
+The dimensionless memory heat rate is defined by
+\begin{equation}
+ s_M=
+ \sum_{s<t}\sum_{x,y}
+ \bigl(F^y_{x,st}-F^y_{x,ts}\bigr)
+ \log\frac{k^y_{st}}{k^y_{ts}}.
+ \label{eq:heat}
+\end{equation}
+Inactive pairs contribute zero.
+
+Under a single-temperature local-detailed-balance
+interpretation of the specified mechanisms, the heat
+delivered to the memory reservoir per unit time is
+$k_{\rm B}T s_M$.
+
+The reading labels are retained when evaluating
+\eqref{eq:heat}. Replacing $k^y$ by its observation average
+inside the logarithm defines a different cost.
+For example, if positive microscopic traffic pairs
+$(f_i,g_i)$ are merged into
+$f=\sum_i f_i$ and $g=\sum_i g_i$, then
+\begin{align}
+ \sum_i(f_i-g_i)\log\frac{f_i}{g_i}
+ &=(f-g)\log\frac fg
+   +fD_{\rm KL}(P\Vert Q)+gD_{\rm KL}(Q\Vert P),
+ \label{eq:coarse}
+\end{align}
+where $P_i=f_i/f$ and $Q_i=g_i/g$.
+The additional terms are nonnegative.
+Here $D_{\rm KL}$ denotes relative entropy.
+
+The optimization includes all finite memory graphs,
+all admissible rate parameters, action maps and stationary
+distributions. Additional hardware constraints, including
+rate ties between different edges, are not imposed.
+
+The cost of supplying the observation channel, constructing
+the memory, and implementing unspecified external machinery
+is outside the objective.
+The mathematical design class allows independently driven
+rate ratios; it is not restricted to passive equilibrium
+implementations.
+
+\subsection{Full-observation comparison}
+
+For a stationary bipartite process, define the memory
+contribution to the rate of change of mutual information by
+\[
+ l_X=\sum_{s<t,x,y}
+ (F^y_{x,st}-F^y_{x,ts})
+ \log\frac{\Pr(X=x\mid S=t)}
+              {\Pr(X=x\mid S=s)}.
+\]
+The stationary partial entropy-production inequality gives
+\begin{equation}
+ s_M\ge l_X.
+ \label{eq:learning}
+\end{equation}
+Indeed, the memory-edge entropy production is a sum of
+nonnegative terms $(f-g)\log(f/g)$.
+Splitting the traffic logarithms into rate and occupancy
+logarithms and using stationary memory-marginal balance
+identifies this sum with $s_M-l_X$.
+
+For the exogenous symmetric telegraph process, stationarity
+also gives
+\[
+ l_X=r\sum_s P_s(2q_s-1)
+               \log\frac{q_s}{1-q_s}.
+\]
+The function
+\[
+ u\longmapsto r(2u-1)\log\frac{u}{1-u}
+\]
+is symmetric about $1/2$, convex, and increasing on
+$[1/2,1)$. Applying Jensen's inequality to conditional
+correctness gives the full-observation lower bound
+\begin{equation}
+ \Phi_X(D)=rM_D\lambda_D.
+ \label{eq:full}
+\end{equation}
+
+For completeness, this bound is sharp with unrestricted
+full-state observation.
+Use two memory states, reporting their own labels, and
+let the rate from an incorrect to a correct state be
+$\alpha$ and the reverse rate be $\gamma$.
+The stationary error is
+\[
+ D=\frac{r+\gamma}{2r+\alpha+\gamma}.
+\]
+Choose
+\[
+ \alpha=\frac{1-D}{D}\gamma+\frac{rM_D}{D}.
+\]
+Then the stationary memory heat is
+$rM_D\log(\alpha/\gamma)$, which tends to
+\eqref{eq:full} as $\gamma\to\infty$.
+
+This comparison is a statement about a steady tracking
+rate, not the cost of erasing a single stored bit.
+
+\section{Exact floor for ideal fast observations}
+
+\subsection{Likelihood-ratio geometry}
+
+Assume first that the observation channel is strictly
+positive and informative. Define
+\[
+ h_y=\log\frac{w_{1y}}{w_{0y}},\qquad
+ h_L=\min_y h_y,\qquad h_H=\max_y h_y,
+\]
+and
+\[
+ h_*=\frac{h_H+h_L}{2},\qquad
+ \Lambda=\frac{h_H-h_L}{2}>0,\qquad
+ \mathcal S_0=\sinh(\Lambda/2).
+\]
+Introduce the two positive functions
+\begin{align}
+ d_*(z)&=\frac{\cosh((z+h_*)/2)}{\mathcal S_0},
+ \\
+ \beta_\pm(z)&=
+ \exp\!\left[\pm2\operatorname{arsinh}d_*(z)\right].
+ \label{eq:branches}
+\end{align}
+In particular, $\beta_-\beta_+=1$.
+
+\subsection{Symmetric observation channels}
+
+\paragraph{Theorem 1 (exact symmetric-channel floor).}
+Suppose $h_H=-h_L=\Lambda>0$.
+For the exogenous symmetric telegraph process and
+$0<D<1/2$, the infimum of \eqref{eq:heat} is
+\begin{equation}
+ \boxed{\displaystyle
+ H_{\rm fast}(D)=
+ rM_D\int_0^{\lambda_D}\beta_+(z)\,dz.}
+ \label{eq:symmetric-floor}
+\end{equation}
+The infimum is over arbitrary finite memory graphs and
+finite rates. It is approached by a sequence of finite
+stationary nearest-neighbor memories with loss exactly $D$.
+It is not attained by a single finite-rate design.
+
+For a binary symmetric channel with crossover probability
+$0<e<1/2$, set
+\[
+ b=1-2e,\qquad
+ \rho=4e(1-e)=1-b^2,\qquad
+ M=M_D,
+\]
+and
+\[
+ v_*=\operatorname{arsinh}
+       \frac{M\sqrt{\rho}}{\sqrt{1-M^2}}.
+\]
+Then \eqref{eq:symmetric-floor} has the closed form
+\begin{equation}
+ \boxed{\displaystyle
+ H_{\rm fast}(D)=\frac{rM}{b^2}
+ \left[
+ \lambda_D+2v_*+
+ \frac{2\rho M+2M\sqrt{\rho}\sqrt{1-b^2M^2}}
+      {1-M^2}
+ \right].}
+ \label{eq:bsc-floor}
+\end{equation}
+
+\paragraph{Example.}
+For $r=1$, $e=0.2$ and $D=0.35$,
+\[
+ \Phi_X(D)=0.185711762521867\ldots,
+\]
+whereas
+\[
+ H_{\rm fast}(D)=1.714907135254740\ldots.
+\]
+The ratio is
+\[
+ \frac{H_{\rm fast}(D)}{\Phi_X(D)}
+ =9.234240803959926\ldots.
+\]
+Thus the specified noisy observation constraint raises
+the infimum by a factor of approximately $9.23$.
+The ratio concerns resolved memory heat in the ideal
+fast-channel model, not an independently specified
+sensor-plus-memory apparatus or a finite-speed sensor.
+
+\subsection{Asymmetric channels and a steering extension}
+
+To state the general binary formula, allow the action
+to bias the world rates. Write
+\[
+ d_s=2a(s)-1,\qquad t_s=2q_s-1.
+\]
+The world flips from $0$ to $1$ at rate $r(1+\kappa d_s)$
+and from $1$ to $0$ at rate $r(1-\kappa d_s)$,
+where $|\kappa|<1$.
+The exogenous telegraph is recovered at $\kappa=0$.
+
+Let $M=1-2L=\mathbb E[d_St_S]$ now denote the actual
+signed accuracy, rather than its required minimum.
+
+\paragraph{Theorem 2 (asymmetric-channel formula).}
+For a strictly positive informative finite channel,
+$-1<M<1$, and $M\ne\kappa$, put
+\[
+ t_+=\kappa+\frac{M-\kappa}{2P},\qquad
+ t_-=-\kappa-\frac{M-\kappa}{2(1-P)},
+ \qquad z_\pm=2\operatorname{artanh}t_\pm.
+\]
+The fixed-loss infimum is
+\begin{equation}
+ \boxed{\displaystyle
+ H_*(M)=
+ r\inf_{\substack{0<P<1\\ |t_\pm|<1}}
+ \ \max_{\beta\in\{\beta_+,\beta_-\}}
+ \frac{M-\kappa}{2}
+ \int_{z_-}^{z_+}\beta(z)\,dz .}
+ \label{eq:asymmetric}
+\end{equation}
+Set $H_*(\kappa)=0$.
+For a loss cap, take the infimum over
+$M\ge1-2D$ in the feasible domain.
+
+Only the extreme likelihood ratios enter the formula.
+This is a result for a binary hidden world, not for a
+memory restricted to two physical states.
+
+For symmetric likelihood-ratio extremes and
+$M_D>\max(0,\kappa)$, the loss-capped answer is
+\[
+ r(M_D-\kappa)\int_0^{\lambda_D}\beta_+(z)\,dz.
+\]
+For general steering the memory heat need not be
+nonnegative. The designated world-reservoir contribution is
+\[
+ -r(M-\kappa)\log\frac{1+\kappa}{1-\kappa}.
+\]
+It must be added before minimizing if total stationary
+entropy production of the two named mechanisms is the
+objective.
+
+\section{Proof of the fast-channel results}
+
+\subsection{A potential inequality valid on graphs with cycles}
+
+Consider a single oriented memory edge $s\to t$ and one
+active reading $y$. Write $a,b'>0$ for its forward and
+reverse rates. Define, for $0\le\theta\le1$,
+\[
+ M_x(\theta)=(1-\theta)ap_{xs}+\theta b'p_{xt},
+ \quad U=\sum_x M_x,\quad T=\sum_x w_{xy}M_x.
+\]
+Use the logistic function $\sigma(z)=1/(1+e^{-z})$ and set
+\[
+ z=\log(M_1/M_0),\quad q=\sigma(z),\quad
+ u=\sigma(z+h_y),\quad v=\sigma(z+h_*).
+\]
+All quantities in this interpolation are finite on occupied
+states because the world flip rates are positive.
+
+The constant hidden currents and their sum are
+\[
+ J_x=w_{xy}(ap_{xs}-b'p_{xt}),\qquad
+ j=J_0+J_1.
+\]
+Primes denote differentiation with respect to $\theta$.
+Since $Tu=w_{1y}M_1$,
+\[
+ j=-T',\qquad
+ J_1=-(Tu)'=ju-Tu(1-u)z'.
+\]
+Let $H_y=j\log(a/b')$ and write $\Delta$ for endpoint
+increments. The corresponding information current is
+\[
+ I_y=\sum_xJ_x\Delta\log q_x
+ =\int_0^1(J_1-jq)z'\,d\theta,
+\]
+where $q_1=q$ and $q_0=1-q$.
+Furthermore, differentiation of $\log(T/U)$ gives
+\[
+ H_y+j\log\frac{P_s}{P_t}
+ =\int_0^1
+ \left[\frac{j^2}{T}+j(u-q)z'\right]d\theta.
+\]
+
+For a positive multiplier $\beta(z)$ define primitives
+\[
+ V_x'(z)=\beta(z)(x-\sigma(z)),\qquad
+ G'(z)=(\beta(z)-1)(\sigma(z)-\sigma(z+h_*)).
+\]
+Here the primes on $V_x,G$ denote differentiation in $z$.
+Subtracting $\sum_x J_x\Delta V_x+j\Delta G$ from the
+last adjusted-heat identity gives the integral of
+\begin{equation}
+ \frac{j^2}{T}
+ +(\beta-1)(v-u)jz'
+ +\beta Tu(1-u)(z')^2.
+ \label{eq:quadratic}
+\end{equation}
+
+The logistic identity
+\[
+ \frac{|v-u|}{\sqrt{u(1-u)}}=
+ 2\sqrt{v(1-v)}
+ \left|\sinh\frac{h_y-h_*}{2}\right|
+ \le \frac{\mathcal S_0}{\cosh((z+h_*)/2)}
+\]
+shows that \eqref{eq:quadratic} is nonnegative whenever
+\[
+ |\beta-1|
+ \frac{\mathcal S_0}{\cosh((z+h_*)/2)}
+ \le2\sqrt\beta.
+\]
+The two endpoints of this admissible interval are precisely
+$\beta_\pm$ in \eqref{eq:branches}.
+
+Restoring the endpoint mass logarithms yields
+\begin{equation}
+ H_y\ge
+ \sum_xJ_x\Delta V_x+j\Delta(\log P+G).
+ \label{eq:edge-certificate}
+\end{equation}
+The functions $V_x$ and $G$ are the same for every reading
+and every edge.
+
+Summing over readings and memory edges removes the last
+term. Indeed, the marginal memory current has zero divergence
+at every stationary memory state, because world transitions
+do not move the memory. Consequently every common
+memory-state potential has zero total increment against
+that current. No detailed balance or tree topology is
+required.
+
+For comparison, the constant choice
+\[
+ C=\coth^2(\Lambda/4)
+\]
+is admissible at every $z$, since
+$(C-1)\mathcal S_0=2\sqrt C$.
+With this multiplier $V_x=C\log q_x$ up to constants,
+so \eqref{eq:edge-certificate} gives
+\begin{equation}
+ s_M\ge C l_X.
+ \label{eq:constant}
+\end{equation}
+For the binary symmetric example of Theorem~1, $C=9$.
+This bound is weaker than the exact posterior-dependent
+one.
+
+Two points of scope. First, $l_X$ in \eqref{eq:constant}
+is the actual net information flow of the design, not a
+full-observation learning rate at the same loss. In the
+exogenous class ($\kappa=0$) the argument of Section~1.3 gives
+$l_X\ge\Phi_X(D)$, hence $s_M\ge C\Phi_X(D)$, which exceeds
+$\Phi_X(D)$ because $\Phi_X(D)>0$ for $D<1/2$. Under steering
+$l_X$ can be negative, and replacing it by $\Phi_X(D)$ is not
+licensed. Second, \eqref{eq:constant} and the factor
+$9.23$ of Theorem~1 are statements about the ideal fast
+channel. They do not extend to finite refresh speed
+(Section~\ref{sec:limit}).
+
+\subsection{Reduction to posterior means}
+
+Let
+\[
+ W_s=p_{0s}r(1+\kappa d_s)
+     -p_{1s}r(1-\kappa d_s)
+     =rP_s(\kappa d_s-t_s).
+\]
+This is the world influx into hidden state $1$ at memory
+state $s$.
+Joint stationarity converts the memory-current sum
+in \eqref{eq:edge-certificate} into minus the corresponding
+world-current sum. Hence
+\begin{equation}
+ s_M\ge-\sum_s W_s B_\beta(z_s),\qquad
+ B_\beta(z)=\int_0^z\beta(u)\,du,
+ \quad z_s=2\operatorname{artanh}t_s.
+ \label{eq:world-bound}
+\end{equation}
+An additive constant in $B_\beta$ has no effect because
+$\sum_sW_s=0$.
+
+Define
+\[
+ A_\beta(t)=B_\beta(2\operatorname{artanh}t).
+\]
+For either endpoint multiplier,
+$|(\log\beta)'(z)|\le1$, directly from
+\eqref{eq:branches}. Therefore
+\begin{equation}
+ -\frac2{1+t}\le
+ \frac{A_\beta''(t)}{A_\beta'(t)}
+ =\frac{2[t+(\log\beta)'(z)]}{1-t^2}
+ \le\frac2{1-t}.
+ \label{eq:convexity}
+\end{equation}
+For a fixed action sign $d$, the function
+\[
+ F_d(t)=(t-\kappa d)A_\beta(t)
+\]
+is convex. To see this, divide its second derivative by
+$A_\beta'>0$ and use the lower bound in
+\eqref{eq:convexity} when $t\ge\kappa d$, and the upper
+bound otherwise. The resulting lower bounds are
+$2(1+\kappa d)/(1+t)$ and $2(1-\kappa d)/(1-t)$,
+respectively.
+
+Let $P=\Pr(a(S)=1)$.
+Stationary world balance and the accuracy constraint give
+\[
+ \mathbb Et_S=\kappa\mathbb Ed_S,\qquad
+ \mathbb E(d_St_S)=M.
+\]
+Solving for the two conditional means of $t_S$ gives
+the $t_\pm$ of Theorem~2.
+
+Conditional Jensen applied to \eqref{eq:world-bound}
+separately within the two action groups now implies
+\[
+ s_M\ge
+ r\frac{M-\kappa}{2}
+ \left[A_\beta(t_+)-A_\beta(t_-)\right].
+\]
+Both endpoint choices are valid, so their maximum is
+a lower bound. Infimizing in $P$ proves the converse
+in \eqref{eq:asymmetric}.
+
+When $M=\kappa$, the same convexity argument gives
+$s_M\ge0$; a constant action at its corresponding world
+equilibrium achieves zero.
+
+For symmetric extremes, $A_\beta$ is odd. Writing the
+signed confidence as $m_s=d_st_s$, \eqref{eq:world-bound}
+reduces to
+\[
+ s_M\ge r\mathbb E[(m_S-\kappa)A_\beta(m_S)].
+\]
+The preceding convexity argument permits unconditional
+Jensen. In the positive-correction regime
+$M>\max(0,\kappa)$, the larger branch is $\beta_+$ and
+the resulting bound is increasing in $M$.
+Thus the loss cap is saturated at the infimum.
+Setting $P=1/2$ in Theorem~2 gives precisely this lower
+bound.
+
+\subsection{Recovery by finite stationary ladders}
+
+We construct an admissible sequence approaching the
+lower bound at any fixed feasible $P,M$ with
+$M\ne\kappa$ and $z_+\ne z_-$.
+
+Place one well of probability mass $P$ at posterior
+coordinate $t_+$, with action $1$.
+Subdivide the interval between $z_-$ and $z_+$ into $n$
+equal steps. Give its $n-1$ interior vertices total mass
+$\eta=n^{-2}$, distributed equally, all with action $0$.
+If $\bar t_{\rm int}$ is their average posterior coordinate,
+give the remaining well mass $1-P-\eta$ and coordinate
+\[
+ t_0=\frac{(1-P)t_- -\eta\bar t_{\rm int}}{1-P-\eta}.
+\]
+This preserves both conditional means exactly, and hence
+the loss and stationary world balance exactly.
+For sufficiently large $n$, $|t_0|<1$ and the endpoint
+displacement is $O(\eta)$.
+
+Order the vertices by increasing log odds.
+The hidden-state-$1$ memory current required across
+edge $i$ is the sum $K_i$ of the $W_s$ to the left
+of its cut. The hidden-state-$0$ current must be $-K_i$.
+Uniformly over the edges,
+\[
+ K_i=K+O(\eta),\qquad
+ K=\operatorname{sgn}(z_+-z_-)\frac{r(M-\kappa)}2.
+\]
+In particular all cut currents have the same nonzero
+sign for sufficiently large $n$.
+
+Use $\beta=\beta_+$ for $K>0$ and $\beta=\beta_-$ for
+$K<0$. Write $\tau=\operatorname{sgn}(\beta-1)$.
+Consider an edge from $z$ to $z+\delta$, $\delta>0$.
+Use only the two extreme readings $H,L$, and put
+\[
+ u_y=\sigma(z+h_y),\qquad s_y=\sqrt{u_y(1-u_y)},
+ \qquad j_H=\tau,\quad j_L=-\tau.
+\]
+Choose forward and reverse marginal traffics
+\[
+ f_y=\frac1{\delta\sqrt{\beta(z)}s_y},\qquad
+ g_y=f_y-j_y.
+\]
+Both are positive for sufficiently small $\delta$.
+
+For a vertex $i$ write
+$p(y,i)=\sum_xp_{xi}w_{xy}$.
+Implement the forward and reverse rates as
+\[
+ k^y_{i,i+1}=\frac{f_y}{p(y,i)},\qquad
+ k^y_{i+1,i}=\frac{g_y}{p(y,i+1)}.
+\]
+These are rates depending only on the reading and
+memory state, as required.
+
+The unscaled hidden-state-$1$ current $k$ and memory
+heat $h$ of this edge satisfy
+\begin{align}
+ k&=\tau(u_H-u_L)
+       -\frac{s_H+s_L}{\sqrt\beta}+O(\delta),
+ \\
+ h&=\delta\left[
+       \tau(u_H-u_L)+\sqrt\beta(s_H+s_L)
+       \right]+O(\delta^2).
+ \label{eq:local-expansion}
+\end{align}
+For the first equality, expand
+$\sum_y[f_yu_y(z)-g_yu_y(z+\delta)]$.
+For the second, use
+\[
+ h=\sum_y j_y\log(f_y/g_y)
+   +\sum_y j_y\Delta\log w_y(q),
+ \qquad
+ w_y(q)=(1-q)w_{0y}+qw_{1y}.
+\]
+The memory-mass logarithms cancel because $\sum_yj_y=0$,
+and $d\log w_y(q)/dz=u_y-q$.
+The expansions are uniform on a compact neighborhood of
+the well interval.
+
+The midpoint logistic identity gives
+\[
+ \frac{u_H-u_L}{s_H+s_L}
+ =\frac{\mathcal S_0}{\cosh((z+h_*)/2)}
+ =\frac{2\sqrt\beta}{|\beta-1|}.
+\]
+Thus the leading current is
+\[
+ k_0=(s_H+s_L)
+       \frac{\beta+1}{\sqrt\beta(\beta-1)}.
+\]
+It has the required sign and is bounded away from zero
+on that compact interval. Equation~\eqref{eq:local-expansion}
+therefore yields
+\[
+ \frac hk=\delta\beta(z)+O(\delta^2).
+\]
+
+Finally multiply both directions' rates at both readings
+on edge $i$ by $K_i/k>0$.
+This imposes the required currents exactly, including
+the opposite hidden-state-$0$ current.
+The cut equations imply joint stationarity at every
+vertex. World dynamics on the interior vertices have
+not been neglected.
+
+The heat converges by Riemann summation:
+\[
+ \sum_i K_i\frac{h_i}{k_i}
+ \longrightarrow
+ K\int_{\min(z_-,z_+)}^{\max(z_-,z_+)}
+       \beta(z)\,dz.
+\]
+Indeed the maximum mesh size tends to zero,
+$\sum_i\delta_i^2\to0$, and the perturbation of the
+endpoint and cut currents vanishes.
+The limiting value is exactly the maximizing branch in
+\eqref{eq:asymmetric}.
+
+If $z_+=z_-$, the two wells have the same posterior.
+Orient their edge from action $0$ to action $1$,
+choose opposite reading currents with
+$j_H(u_H-u_L)=r(M-\kappa)/2$, and send the common
+forward traffics to infinity while retaining these
+currents. The reading-probability increments vanish,
+and the heat tends to zero, as required.
+
+This proves the matching upper bound and establishes
+Theorems~1 and 2.
+
+\subsection{Closed form and nonattainment}
+
+For a binary symmetric channel,
+$\mathcal S_0=b/\sqrt{\rho}$.
+Expanding $\beta_+$ in \eqref{eq:branches} gives
+\[
+ \beta_+(z)=1+
+ \frac{2\cosh^2(z/2)}{\mathcal S_0^2}
+ +\frac{2\cosh(z/2)
+       \sqrt{\mathcal S_0^2+\cosh^2(z/2)}}{\mathcal S_0^2}.
+\]
+Integrating the last term by the substitution
+$u=\sinh(z/2)$ yields \eqref{eq:bsc-floor}.
+
+For symmetric finite distinct extremes, strict convexity
+in the positive-correction regime implies that equality
+in the Jensen step requires every occupied signed
+confidence to equal $M_D$.
+A positive net correction current then requires an active
+edge crossing between the two distinct posterior values.
+
+On such an edge $z$ varies strictly along the mass
+interpolation. Equality of the nonnegative quadratic
+\eqref{eq:quadratic} with $\beta=\beta_+$ would require
+$j\ne0$ and
+\[
+ \frac{J_1}{j}
+ =u\pm\sqrt{\frac{u(1-u)}{\beta_+(z)}}
+\]
+to be constant on an open interval of $z$,
+with a fixed sign choice.
+Both candidate functions are real analytic for finite
+$h_y$ and tend to zero and one at the two opposite
+infinite endpoints. Neither can be constant on an open
+interval. Equality is therefore impossible at finite
+rates.
+
+The result is an infimum approached by finite designs,
+not a minimum achieved by one finite design.
+
+\section{An explicit strict gap at finite XOR refresh speed}
+
+\subsection{Physical observation process}
+
+We now change the observation model.
+Let $X$ be an exogenous fair telegraph of flip rate $r$
+and let $N\in\{0,1\}$ be independent refresh noise with
+rates
+\[
+ 0\longrightarrow1:\nu e,\qquad
+ 1\longrightarrow0:\nu(1-e),
+ \qquad 0<e<1/2,\quad 0<\nu<\infty.
+\]
+The observation is $Y=X\oplus N$.
+Memory transitions depend only on $S$ and the current
+$Y$, and leave $(X,N)$ unchanged.
+The action continues to be a function of $S$ alone.
+
+Let $Z=(X,N)$, let $K=K_X+K_N$ be its row generator,
+and let $\pi=\pi_X\otimes\pi_N$ be its stationary law.
+The joint world-noise generator is irreducible.
+The observation is a deterministic partition of the
+four hidden states.
+
+In this section we also use the sign representation
+$X,Y\in\{-1,1\}$, chosen so that
+$XY=(-1)^N$. Thus $b=1-2e$ is the stationary mean
+of $XY$.
+
+\paragraph{Theorem 3 (explicit finite-speed premium).}
+For every stationary memory in the preceding model,
+with stationary error at most $D\in(0,1/2)$,
+\begin{equation}
+ \boxed{\displaystyle
+ s_M\ge \Phi_X(D)+
+ \nu\left[
+ \frac{(1-b^2)M_D}{1+b+\nu/r}
+ \right]^2.}
+ \label{eq:finite-premium}
+\end{equation}
+The bound is independent of memory size, graph topology
+and memory rate scale. If the specified loss is infeasible,
+the infimum is understood to be $+\infty$.
+
+\subsection{Heat controls noise disequilibrium}
+
+For an occupied memory state let
+$q=\Pr(Z=\cdot\mid S)$ be its posterior and put
+\[
+ q^0=q_X\otimes\pi_N,\qquad
+ d(q)=\|q-q^0\|_1,\qquad
+ F(q)=-(qK)\cdot\log(q/\pi).
+\]
+All occupied posteriors have positive entries:
+a zero cell reachable by a world transition from positive
+mass would violate joint stationarity.
+
+World-only evolution preserves the memory marginal and
+evolves each posterior by $K$.
+The stationary learning-rate identity applied to the
+complete hidden process $Z$ gives
+\begin{equation}
+ s_M\ge\mathbb EF(q).
+ \label{eq:finite-learning}
+\end{equation}
+The expectation here and below is over stationary memory
+states.
+
+Decompose $F=F^{(X)}+F_N$ by the two independent
+generators. Log-sum over the noise coordinate gives,
+with $u=q(X=1)$,
+\[
+ F^{(X)}(q)\ge r(2u-1)\log\frac{u}{1-u}.
+\]
+As in the full-observation proof, convexity and the loss
+constraint imply
+$\mathbb EF^{(X)}\ge\Phi_X(D)$.
+
+Write $q_x=q(X=x)$ and $p_x=q(N=1\mid X=x)$.
+The exact noise contribution is
+\[
+ F_N(q)=\nu\sum_xq_x(p_x-e)
+     [\operatorname{logit}(p_x)-\operatorname{logit}(e)].
+\]
+Since $\operatorname{logit}'(p)=1/[p(1-p)]\ge4$,
+\[
+ F_N(q)\ge4\nu\sum_xq_x(p_x-e)^2
+ \ge\nu d(q)^2,
+\]
+where $d(q)=2\sum_xq_x|p_x-e|$.
+Consequently
+\begin{equation}
+ s_M-\Phi_X(D)\ge\nu\mathbb E d(q)^2.
+ \label{eq:distance-energy}
+\end{equation}
+
+\subsection{A bounded conditional-information constraint}
+
+Consider the bounded functional of the stationary joint law
+\[
+ C=\mathbb E\left[\mathbb E(X\mid Y,S)^2\right].
+\]
+During memory-only evolution conditional on $Y$, the new
+memory state $S'$ is generated by a stochastic map of
+$(Y,S)$ independent of $X$. Therefore
+\[
+ \mathbb E(X\mid Y,S')
+ =\mathbb E[\mathbb E(X\mid Y,S)\mid Y,S'].
+\]
+Conditional Jensen implies that memory-only evolution
+cannot increase $C$.
+
+At stationarity the derivative from the world-noise
+generator must therefore be nonnegative.
+For a single posterior define
+\[
+ t_y(q)=\mathbb E_q(X\mid Y=y).
+\]
+The posterior contribution to $C$ is
+\[
+ C(q)=\sum_y
+ \frac{\left(\sum_{z:f(z)=y}x_zq_z\right)^2}{q_y}.
+\]
+Differentiating in the direction $qK$ gives
+\[
+ R(q)=\sum_z(qK)_z
+       [2x_z t_{f(z)}(q)-t_{f(z)}(q)^2].
+\]
+Thus stationary memory dynamics impose
+\begin{equation}
+ \mathbb ER(q)\ge0.
+ \label{eq:conditional-stationarity}
+\end{equation}
+
+On the product set $q^0$, let $m=\mathbb E_qX$.
+Then $q_y^0=(1+ybm)/2$ and
+$t_y(q^0)=(m+yb)/(1+ybm)$.
+It follows that
+\[
+ C(q^0)=1-\frac{(1-m^2)(1-b^2)}{1-b^2m^2}.
+\]
+The product set is invariant under the world-noise
+semigroup, and there $\dot m=-2rm$. Hence
+\[
+ R(q^0)=
+ -\frac{4rm^2(1-b^2)^2}{(1-b^2m^2)^2}.
+\]
+This is strictly negative on every informative product
+posterior. We next quantify the departure from the
+product set that is necessary to satisfy
+\eqref{eq:conditional-stationarity}.
+
+\subsection{A quantitative moment estimate}
+
+Within a posterior let
+\[
+ m=\mathbb E_qX,\qquad
+ a=\mathbb E_qY,\qquad
+ c=\mathbb E_qXY,
+ \qquad
+ \delta_a=a-bm,\quad \delta_c=c-b.
+\]
+Here $a$ is a posterior moment, not the action map
+of the preceding sections.
+
+The joint sign distribution is
+\[
+ q(x,y)=\tfrac14(1+xm+ya+xyc).
+\]
+Subtracting its product-set counterpart gives
+\begin{equation}
+ d(q)=\tfrac12\bigl(
+ |\delta_a+\delta_c|+|\delta_a-\delta_c|
+ \bigr)
+ =\max(|\delta_a|,|\delta_c|).
+ \label{eq:sign-distance}
+\end{equation}
+
+Write the binary regression of $X$ on $Y$ as
+\[
+ t_y=A+By,\qquad
+ A=\frac{m-ac}{1-a^2},\qquad
+ B=\frac{c-am}{1-a^2}.
+\]
+In particular,
+\begin{equation}
+ m=A+aB,\qquad c=B+aA,\qquad |A|+|B|\le1.
+ \label{eq:regression}
+\end{equation}
+The last inequality follows from $|t_{\pm1}|\le1$.
+
+For world-noise evolution the moments obey
+\[
+ \dot m=-2rm,\qquad
+ \dot a=-2ra-\nu\delta_a,\qquad
+ \dot c=-\nu\delta_c.
+\]
+The derivative of $C(q)$ in any normalized direction is
+\[
+ \dot C(q)=2A\dot m+2B\dot c-2AB\dot a.
+\]
+For example, this follows by substituting $t_y=A+By$
+into the gradient $2xt_y-t_y^2$.
+Using \eqref{eq:regression} gives the exact identity
+\begin{equation}
+ R(q)=-4rA^2-2\nu B(\delta_c-A\delta_a).
+ \label{eq:moment-derivative}
+\end{equation}
+
+The stationary marginal of $N$ is $\pi_N$, irrespective
+of the memory design. Thus $\mathbb E\delta_c=0$.
+Since $B=b+\delta_c-aA$, equations
+\eqref{eq:conditional-stationarity} and
+\eqref{eq:moment-derivative} imply
+\begin{align}
+ 4r\mathbb EA^2
+ &\le2\nu\mathbb E[-B\delta_c+AB\delta_a]
+ \notag\\
+ &=2\nu\mathbb E[
+   -\delta_c^2+aA\delta_c+AB\delta_a]
+ \notag\\
+ &\le4\nu\mathbb E[|A|d(q)].
+ \label{eq:moment-bound}
+\end{align}
+Cauchy--Schwarz yields
+\begin{equation}
+ \|A\|_2\le\frac{\nu}{r}\|d(q)\|_2,
+ \label{eq:A-control}
+\end{equation}
+with the zero-norm case immediate.
+
+The algebraic identity
+\[
+ (1-b^2)m=(1-a^2)A+a\delta_c+b\delta_a
+\]
+now gives, using \eqref{eq:sign-distance},
+\[
+ (1-b^2)\|m\|_2
+ \le\|A\|_2+(1+b)\|d(q)\|_2.
+\]
+If the reported sign is $\widehat X(S)$, the loss
+condition gives
+\[
+ M_D\le\mathbb E[\widehat X(S)X]
+     =\mathbb E[\widehat X(S)m]
+     \le\|m\|_2.
+\]
+Combining these inequalities with \eqref{eq:A-control},
+\[
+ \|d(q)\|_2\ge
+ \frac{(1-b^2)M_D}{1+b+\nu/r}.
+\]
+Substitution into \eqref{eq:distance-energy} proves
+Theorem~3.
+
+\paragraph{Numerical illustration.}
+At $r=1$, $e=0.2$, $D=0.35$ and $\nu=5$, the additional
+term in \eqref{eq:finite-premium} is
+\[
+ 5\left(\frac{0.64\times0.3}{6.6}\right)^2
+ =0.00423140495868\ldots.
+\]
+Hence every admissible finite memory satisfies
+\[
+ s_M\ge0.18994316748054\ldots.
+\]
+This is a certified lower bound, not an estimate of the
+optimal finite-speed design.
+
+\paragraph{Limits of the estimate.}
+The premium in \eqref{eq:finite-premium} vanishes as
+$\nu\downarrow0$ and as $\nu\to\infty$.
+Neither behavior identifies the corresponding limit
+of the optimal heat. The large-$\nu$ limit is settled
+separately by Theorem~4, which shows that the unrestricted
+finite-speed infimum converges to the ideal fast-channel
+value. At any fixed $\nu$ the larger of the bounds
+\eqref{eq:finite-premium} and \eqref{eq:limit-bound} applies.
+
+
+\section{The fast-refresh limit}\label{sec:limit}
+
+Theorem~3 separates the finite-refresh model from full
+observation, but its premium vanishes as $\nu\to\infty$.
+We now show that the unrestricted finite-refresh infimum
+converges to the ideal fast-channel value of Theorem~1,
+with an explicit one-sided rate.
+
+Throughout this section we stay in the model of
+Section~4 with $0<e<1/2$, $0<D<1/2$, and write
+$H_\nu(D)$ for the infimum of $s_M$ over all finite
+reading-conditioned jump memories with stationary error
+at most $D$. No bound is imposed on memory size, graph
+topology or rates, and no reversibility is assumed.
+Write $\Psi_e(D)$ for the value \eqref{eq:bsc-floor} of
+Theorem~1 for a binary symmetric channel of crossover $e$,
+$b=1-2e$ and $h=\log\frac{1-e}{e}$.
+
+\subsection{Constants}
+
+Let $\beta_+$ be the symmetric branch \eqref{eq:branches}
+for this channel, $F(t)=t\int_0^{2\operatorname{artanh}t}\beta_+(z)\,dz$,
+and
+\[
+ \mathcal B(z)=\int_0^{z}(\beta_+(v)-1)\mathbf 1_{\{|v|\le\ell\}}\,dv,
+ \qquad \mathcal B_\ell=\mathcal B(\ell).
+\]
+A clip level $\ell>0$ is \emph{admissible} if
+$\ell\ge\lambda_D$ and $\ell+\mathcal B_\ell\ge F'(M_D)$.
+Admissible levels exist because $\ell+\mathcal B_\ell$
+increases to infinity. Put $\mu=\tanh(\ell/2)$,
+$c_\ell=\beta_+(\ell)-1$,
+\[
+ \mathcal G_{e,D}=\max\left\{
+ \frac{\mathcal B_\ell}{2e},\;
+ \frac{\mu(1-b\mu)c_\ell}{2e(1-\mu)}\right\},
+\]
+and let $m_e=1/[p_e(1-p_e)]$, where $p_e\in(1/2,1)$ is the
+unique solution of
+$(p_e-e)/[p_e(1-p_e)]=\operatorname{logit}p_e-\operatorname{logit}e$.
+Then $m_e$ is the minimum over $p\ne e$ of the secant slope
+$[\operatorname{logit}p-\operatorname{logit}e]/(p-e)$, and $m_e>4$.
+Both branches of $\mathcal G_{e,D}$ increase with $\ell$,
+so the smallest admissible clip level is used.
+
+\paragraph{Theorem 4 (convergence to the fast-channel floor).}
+For every $\nu>0$,
+\begin{equation}
+ \boxed{\displaystyle
+ H_\nu(D)\ge\Psi_e(D)-C(e,D)\frac{r^2}{\nu},
+ \qquad C(e,D)=\frac{\mathcal G_{e,D}^2}{m_e},}
+ \label{eq:limit-bound}
+\end{equation}
+and
+\begin{equation}
+ \lim_{\nu\to\infty}H_\nu(D)=\Psi_e(D).
+ \label{eq:limit}
+\end{equation}
+
+\paragraph{Benchmark values.}
+At $r=1$, $e=0.2$, $D=0.35$ the smallest admissible clip
+level is $\ell=1.2173627$, with $\mathcal B_\ell=10.902139$,
+$c_\ell=11.004299$ and $\mu=0.5431982$.
+The first branch of $\mathcal G$ is $27.255348$ and the
+second is $22.051852$, so $\mathcal G_{e,D}=27.2553$.
+Also $p_e=0.6598897$ and $m_e=4.455627$. Hence
+\[
+ C(0.2,0.35)=\frac{27.2553^2}{4.4556}\approx166.72.
+\]
+The bound \eqref{eq:limit-bound} is positive for
+$\nu>C r^2/\Psi_e(D)$, that is for $\nu>97.22\,r$, and it lies
+within $1\%$ of $\Psi_e(D)=1.714907135\ldots$ for $\nu>9{,}722\,r$.
+
+\paragraph{The floor is a limit, not a finite-speed bound.}
+The correction in \eqref{eq:limit-bound} is negative, and it
+is needed. Numerically optimized small memories at the same
+loss cap lie well below $\Psi_e(D)$ at moderate refresh speed.
+Explicit two-state memories with loss at most $0.35$ reach
+$s_M=0.818$ at $\nu=r$ and $s_M=1.346$ at $\nu=5r$
+(both re-evaluated in Section~\ref{sec:repro}), and a separate
+local search over four-state memories reached about $0.74$ at $\nu=r$. The value $1.7149\ldots$ is therefore
+the fast-refresh limit of the physical noise process, not a
+lower bound at finite $\nu$. In the same way, the factor
+$9.23$ of Theorem~1 is a fast-channel statement: both
+numerical values above are also below $9\Phi_X(D)=1.6714\ldots$.
+
+\subsection{Proof of Theorem 4}
+
+Use $x,y\in\{0,1\}$ and, at an occupied memory state, write
+$q_{xy}>0$ for the posterior of $(X,Y)$, $q=q_{10}+q_{11}$,
+$t=2q-1$, $z=\operatorname{logit}q$, and $q^0_{xy}=q_xw_{xy}$
+with $w_{11}=w_{00}=1-e$. Let $d=\|q-q^0\|_1$ as in
+Section~4.2. Introduce the reading-specific coordinates
+\[
+ z_1=\log\frac{q_{11}}{q_{01}}-h,\qquad
+ z_0=\log\frac{q_{10}}{q_{00}}+h,
+\]
+which both equal $z$ on the product set. Let
+$c(z)=(\beta_+(z)-1)\mathbf 1_{\{|z|\le\ell\}}$ and define
+$W_x$ by $W_x(0)=0$ and $W_x'(z)=c(z)(x-\sigma(z))$
+almost everywhere, so $W_1-W_0=\mathcal B$.
+
+\emph{Step 1 (exact heat decomposition).}
+Let $E_M\ge0$ be the hidden-state-resolved memory-edge
+entropy production, a sum of terms $J\log(f/g)$.
+Splitting its traffic logarithms into rate and occupancy
+logarithms, as in the proof of \eqref{eq:learning} and of
+\eqref{eq:finite-learning}, gives the identity
+\[
+ s_M=E_M+\mathbb EF_X(q)+\nu\,\mathbb E\,\mathrm{KL}(q),
+\]
+where $F=F^{(X)}+F_N$ is as in Section~4.2, $F_X=F^{(X)}$,
+and $F_N=\nu\,\mathrm{KL}$ with
+\[
+ \mathrm{KL}(q)=\sum_xq_x(n_x-e)
+ [\operatorname{logit}n_x-\operatorname{logit}e],
+ \qquad n_x=q(N=1\mid X=x).
+\]
+As in Section~4.2, $F_X(q)\ge rtz$.
+
+\emph{Step 2 (edge certificate in reading-specific coordinates).}
+On a memory edge at reading $y$, interpolate the two
+hidden-state traffic vectors linearly as in Section~3.1.
+With $T$ the interpolated total, $u$ the interpolated
+fraction with $X=1$, $j$ the net current and
+$z_y=\operatorname{logit}u-h_y$ ($h_1=h$, $h_0=-h$),
+one has $J_1=ju-Tu(1-u)z_y'$, and
+$\sum_xJ_x\log(f_x/g_x)-\sum_xJ_x\Delta W_x(z_y)$ is the
+integral of \eqref{eq:quadratic} with $\beta=1+c(z_y)$ and
+$z$ replaced by $z_y$. Since $1\le\beta\le\beta_+$ and $h_*=0$
+for the binary symmetric channel, the logistic identity of
+Section~3.1 makes it nonnegative. No rate approximation is made.
+
+\emph{Step 3 (stationarity).}
+The function $(x,y,s)\mapsto W_x(z_y(s))$ is a function of the
+joint state. Joint stationarity, with no detailed balance or
+tree assumption, converts the summed certificates into
+\[
+ E_M\ge-\mathbb E\bigl[(qK_X)\cdot W\bigr]
+       -\mathbb E\bigl[(qK_N)\cdot W\bigr],
+\]
+where $W$ denotes the vector $(W_x(z_y))_{xy}$.
+
+\emph{Step 4 (the refresh term has a favorable sign).}
+Refresh drives the posterior toward the product set:
+$qK_N=\nu(q^0-q)$. Write
+$a=q(Y=1\mid X=1)$ and $b'=q(Y=1\mid X=0)$, and set
+$\mathrm{Rf}(q)=\sum_{xy}(q_{xy}-q^0_{xy})W_x(z_y)$.
+Integrating $W_x'$ gives
+\[
+ \mathrm{Rf}(q)=\int_{z_0}^{z_1}c(v)
+ \bigl[q(a-1+e)(1-\sigma(v))-(1-q)(b'-e)\sigma(v)\bigr]dv.
+\]
+The bracket has the sign of $(a-1+e)-e^{v-z}(b'-e)$, an affine
+function of $e^{v-z}$. At both endpoints its sign is that of
+$R=a(1-b')e^2-b'(1-a)(1-e)^2$, and
+$\operatorname{sign}(z_1-z_0)=\operatorname{sign}R$.
+Hence $\mathrm{Rf}(q)\ge0$ for every positive posterior,
+however far from the product set. This step is what removes
+any dependence on the memory rates.
+
+\emph{Step 5 (telegraph term).}
+A world flip changes both $X$ and $Y$ and leaves $N$ fixed.
+With $\alpha=q_{11}-q_{00}$ and $\gamma=q_{10}-q_{01}$,
+\[
+ -\frac{(qK_X)\cdot W}{r}
+ =\alpha[W_1(z_1)-W_0(z_0)]+\gamma[W_1(z_0)-W_0(z_1)]
+ =t\,\mathcal B(z)+\mathrm{Err}(q),
+\]
+which defines $\mathrm{Err}$. Lemma~1 below gives
+$|\mathrm{Err}(q)|\le\mathcal G_{e,D}\,d(q)$.
+The secant bound gives
+$\mathrm{KL}\ge m_e\sum_xq_x(n_x-e)^2\ge\frac{m_e}{4}d^2$,
+by Cauchy--Schwarz and $d=2\sum_xq_x|n_x-e|$.
+Combining Steps 1--5 and completing the square,
+\[
+ s_M\ge r\,\mathbb E\bigl[t(z+\mathcal B(z))\bigr]
+ +\mathbb E\Bigl[\frac{\nu m_e}{4}d^2-r\mathcal G_{e,D}d\Bigr]
+ \ge r\,\mathbb E\,\phi(t)-\frac{\mathcal G_{e,D}^2}{m_e}\frac{r^2}{\nu},
+\]
+with $\phi(t)=t(z+\mathcal B(z))$, $z=2\operatorname{artanh}t$.
+
+\emph{Step 6 (clipping and tangent).}
+On $|z|\le\ell$, $\phi=F$. The function $\phi$ is even.
+For $t>\mu$, $\phi'(t)\ge z+\mathcal B_\ell\ge\ell+\mathcal B_\ell\ge F'(M_D)$,
+and $\phi(\mu)=F(\mu)$, so $\phi$ stays above the tangent of
+the convex function $F$ at $M_D\le\mu$. For $t<0$ evenness and
+$F'(M_D)>0$ give the same. With the signed confidence
+$m_S=d_St_S$, $\phi(t_S)=\phi(m_S)$ and
+$\mathbb Em_S=1-2L\ge M_D$, so
+$r\,\mathbb E\phi(t_S)\ge rF(M_D)=\Psi_e(D)$.
+This proves \eqref{eq:limit-bound}.
+
+\emph{Step 7 (upper limit).}
+Fix $D'<D$ and a finite irreducible ladder of Section~3.3
+with loss $D'$. Keep its reading-conditioned rates and let
+$\nu\to\infty$. Any subsequential stationary limit satisfies
+the noise block of the stationary equations divided by $\nu$,
+so it factorizes as $p_{xs}\pi_N$; summing over $N$ gives the
+fast-channel stationary equations, whose solution is unique by
+irreducibility. Heat and loss are continuous in the stationary
+law with fixed coefficients, so they converge to the ladder's
+fast-channel values, and the strict slack makes the design
+feasible for large $\nu$. Letting the ladder heat excess vanish and
+$D'\uparrow D$ (with $\Psi_e$ continuous) gives
+$\limsup_{\nu\to\infty}H_\nu(D)\le\Psi_e(D)$.
+Together with \eqref{eq:limit-bound} this proves
+\eqref{eq:limit}. \hfill$\square$
+
+\paragraph{Lemma 1 (sharp telegraph-error bound).}
+For every strictly positive posterior,
+$|\mathrm{Err}(q)|\le\mathcal G_{e,D}\,d(q)$. The constant is the
+least possible, even for the harmful sign of $\mathrm{Err}$ alone.
+Moreover
+\[
+ \mathcal B_\ell=\frac{\ell+\sinh\ell+2\bigl[u\sqrt{\varpi+u^2}
+ +\varpi\operatorname{arsinh}(u/\sqrt{\varpi})\bigr]}{\mathcal S_0^2},
+ \qquad u=\sinh(\ell/2),\quad \varpi=1+\mathcal S_0^2.
+\]
+The proof is a case analysis on the position of the two
+reading coordinates relative to the posterior; it is given in
+Appendix~\ref{app:lemma}. The first branch of $\mathcal G$ is
+attained in a boundary limit ($q\to1$ with $n_1\to0$,
+$n_0=e$) and the second at the clip kink $z=\ell$.
+
+\paragraph{Remarks.}
+(i) A shorter proof of Step~5 with a cruder constant uses
+the global Lipschitz bound of $p\mapsto W_x(\operatorname{logit}p)$,
+giving $|\mathrm{Err}|\le C_\ell d$ with
+$C_\ell=c_\ell(1+e^\ell)/[2e(1-e)]$, and $\mathrm{KL}\ge d^2$.
+At the benchmark, with the same clip level, this gives $C\approx5{,}667$, positive only
+for $\nu\gtrsim3{,}300\,r$; Lemma~1 and the secant slope
+reduce it by a factor of about $34$.
+(ii) With this clip level and the pointwise completion of the
+square against $\mathrm{KL}$ used in Step~5, the constant cannot fall
+below $(\mu c_\ell b)^2/[4e(1-e)]$ (take $z=\ell$, $n_1=e-\epsilon$,
+$n_0=e+\epsilon$ and let $\epsilon\to0$), which is $20.10$ at the
+benchmark ($\nu\approx11.7\,r$), from posteriors near the product
+set at the kink. A different clip criterion changes this value, so it
+is a limit of this particular argument, not of the problem.
+Whether the order $1/\nu$ is sharp is open.
+(iii) The theorem uses the binary symmetric channel and the
+fair telegraph, both built into the XOR model. Asymmetric noise
+and steered worlds are not covered. For fixed $(e,D)$ the
+constant is finite; it diverges as $e\to0$ or $1/2$ and as $D\to0$.
+
+\section{Finite response rate}\label{sec:rate}
+
+The ladders that approach the floor of Theorem~1 leave every
+bounded kinetic class. We now quantify the cost of a bounded
+response rate in the ideal fast-channel model with a binary
+symmetric channel.
+
+Let $H_\Gamma(D)$ be the infimum of $s_M$ over finite memories
+satisfying, in addition to the assumptions of Theorem~1,
+\begin{equation}
+ \sum_{t\ne s}k^y_{st}\le\Gamma
+ \quad\text{for every occupied memory state $s$ and every reading $y$.}
+ \label{eq:rate-cap}
+\end{equation}
+In words, no reading can make the memory leave any state at a
+total rate above $\Gamma$.
+
+\paragraph{Theorem 5 (square-root premium for a bounded exit rate).}
+For fixed $0<e<1/2$ and $0<D<1/2$ there are constants
+$0<c_1\le c_2<\infty$, depending only on $(e,D)$, such that for
+$\Gamma/r$ sufficiently large
+\begin{equation}
+ \boxed{\displaystyle
+ c_1\,r\sqrt{\frac r\Gamma}\le H_\Gamma(D)-H_{\rm fast}(D)
+ \le c_2\,r\sqrt{\frac r\Gamma}.}
+ \label{eq:rate-premium}
+\end{equation}
+The lower bound holds uniformly over memory size and topology,
+cycles included. The theorem is a scaling law, not a
+leading coefficient.
+
+\subsection{Proof sketch}
+
+Rescale time so that $r=1$. Constants depend on $(e,D)$ only.
+Write $\beta=\beta_+$, $\Delta=s_M-H_{\rm fast}(D)$ and
+$m_s=d_st_s$.
+
+\emph{Step 1 (two sources of excess).} Keeping the nonnegative
+remainders of \eqref{eq:edge-certificate} gives the exact identity
+$s_M=\sum_sP_sF(m_s)+\sum_aS_a$, where $a$ runs over
+reading-resolved unordered memory edges and $S_a\ge0$ is the
+integrated quadratic \eqref{eq:quadratic}. Strict convexity of $F$
+and $\mathbb Em_S\ge M_D$ give $\sum_aS_a\le\Delta$ and, for a
+fixed interval $I$ around $z=0$ on which the tangent remainder is
+uniformly positive, $\Pr(z_S\in I)\le C\Delta$.
+
+\emph{Step 2 (single-edge slack).} Orient every edge by increasing
+posterior coordinate. Edges whose two endpoints have the same
+coordinate carry no current across any cut; they are dropped from
+the cut argument below and keep their nonnegative slack. For an edge
+from $z_0<z_1$ at
+reading $y$ with marginal traffics $f,g$, put $j=f-g$,
+$J=fu(z_0)-gu(z_1)$ with $u=\sigma(z+h_y)$, $s=\sqrt{u(1-u)}$,
+$a(z)=ju(z)-J$, which is positive on $(z_0,z_1)$ for $z_0<z_1$, and
+$v_y=u-\xi_ys/\sqrt\beta$, with $\xi_y=\pm1$
+for the high and low readings. For the binary symmetric channel
+the logistic inequality is an equality, and completing the square
+gives the exact identity
+\[
+ S_a=\int_{z_0}^{z_1}\frac{\beta(z)}{a(z)}[J-jv_y(z)]^2\,dz.
+\]
+Let $\delta_a$ be the length of $[z_0,z_1]\cap I$ and $B_a=|j|+|J|$.
+We claim $S_a\ge cB_a\delta_a^3$. Since $a(z)\le CB_a$, the integrand
+is at least $c[J-jv_y(z)]^2/B_a$. If $|j|\le\kappa B_a$ for a small
+fixed $\kappa$, then $|J|\ge(1-\kappa)B_a$ and $|J-jv_y|\ge cB_a$
+on $I$. If $|j|>\kappa B_a$, then since $v_y'\ge c>0$ on $I$ the
+affine-in-$v_y$ quantity $J-jv_y$ has derivative of size at least
+$c|j|$, so its square integrates to at least $cj^2\delta_a^3\ge
+cB_a^2\delta_a^3$ over $[z_0,z_1]\cap I$. In both cases
+$S_a\ge cB_a\delta_a^3$.
+
+\emph{Step 3 (tracking needs current through uncertain states).}
+Summing hidden-state-$1$ balance over the states left of a cut at
+$z$ gives cut current $-\sum_{z_s\le z}P_st_s$. Since
+$\mathbb Et_S=0$ and $\mathbb E|t_S|\ge M_D$, this is at least
+$M_D/4$ for cuts near zero. Integrating over a smaller central
+interval $I_0$ gives $\sum_a|J_a|\,|[z_{0,a},z_{1,a}]\cap I_0|\ge c_0$.
+Only stationarity is used.
+
+\emph{Step 4 (long jumps do not help).} Take $I_0$ strictly inside
+$I$. An edge that meets $I_0$ and has an endpoint outside $I$ meets
+$I$ in an interval of length at least
+$\operatorname{dist}(I_0,\partial I)>0$, so by Step~2 the total $B_a$
+of such edges is $O(\Delta)$. Edges that do not meet $I_0$ carry no
+current across cuts in $I_0$. Hence, for $\Delta$ below a fixed
+threshold (otherwise the lower bound is immediate), edges with both
+endpoints in $I$ must carry a fixed share of the current of Step~3.
+
+\emph{Step 5 (the cap).} For these local edges with total traffic
+$T_a$, $U_a=\int a\,dz$ satisfies $U_a\le CT_a\delta_a^2$ and
+$U_a\le B_a\delta_a$, so $U_a^2\le CS_aT_a$, and Cauchy--Schwarz
+gives $\sum U_a\le C\sqrt{\Delta\sum T_a}$. Here \eqref{eq:rate-cap}
+enters: every local traffic leaves a state with posterior in $I$,
+so $\sum T_a\le\Gamma\Pr(z_S\in I)\le C\Gamma\Delta$. Since $|u-v_y|$
+is bounded below on $I$, $|J|\le C(a+|J-jv_y|)$, and integrating
+with Step~2 yields $c_0'\le C(\sqrt\Gamma\Delta+\Gamma^{1/4}\Delta)$.
+Hence $\Delta\ge c\,\Gamma^{-1/2}$.
+
+\emph{Step 6 (matching construction).} Use a symmetric ladder with
+$n$ edges, two end wells of mass $(1-\eta)/2$ each, interior mass
+$\eta=n^{-2}$, MAP actions and midpoint-evaluated traffics. Place the
+end wells not at $\pm\lambda_D$ but at signed accuracy $\pm a_n$ with
+$a_n=(M_D-\eta\,\overline{|t|}_{\rm int})/(1-\eta)=M_D+O(n^{-2})$,
+where $\overline{|t|}_{\rm int}$ is the mean of $|t|$ over the
+interior vertices. Then $\mathbb E|t_S|=M_D$ exactly, so the loss is
+exactly $D$ and the world stays balanced; with the wells at
+$\pm\lambda_D$ the loss would exceed $D$ at every finite $n$. The
+displacement changes the mesh and the rates by a relative $O(n^{-2})$.
+The edge slacks are $O(\delta^3)$ and the Jensen excess is $O(n^{-2})$,
+so $\Delta=O(n^{-2})$, while the required peak exit rate is $O(n^4)$.
+Choosing $n\asymp\Gamma^{1/4}$ gives $\Delta\le C\Gamma^{-1/2}$.
+Restoring $r$ by time rescaling proves \eqref{eq:rate-premium}.
+\hfill$\square$
+
+The constants in Steps 1--5 are existential, and Steps 3 and 5
+are written at the level of a detailed sketch; a complete write-up
+with explicit intervals is a remaining task.
+
+\paragraph{Why a square root.} The unrestricted optimum must spend
+almost all its time in confident states, yet move between them
+through many small changes of confidence, because large jumps cost
+extra irreversibility. The first requirement makes intermediate
+states rare; the second needs heavy traffic through them. A bounded
+exit rate cannot supply both, and the balance costs $\Gamma^{-1/2}$.
+
+\paragraph{Which rate is capped matters.}
+\begin{itemize}
+\item A cap on each individual transition rate, with unbounded
+degree, gives no correction: $H=H_{\rm fast}$. Replace every state
+by $m$ copies and split each transition equally among the copies of
+its target. Heat, loss and every exit total are unchanged, and each
+single rate falls by the factor $m$.
+\item Under a cap on the mean dynamical activity $\mathcal A$
+(average number of memory transitions per unit time) the same
+machinery suggests a premium of order $r^2/\mathcal A$. We state
+this only as a conjecture. A $1/\mathcal A$ form is close to known
+activity and Wasserstein speed limits \cite{Dechant2022}.
+\end{itemize}
+
+\paragraph{Numerics.}
+At $r=1$, $e=0.2$, $D=0.35$, constrained local optimization over
+dense graphs, chains and perturbed ladders under the exact cap
+gave the following best excesses ($\Gamma$ rounded to integers).
+The optimized memories are not distributed with this version, and the
+verification script checks only the slope and products of the
+recorded values. Local optimization cannot
+certify a global optimum; the table supports the exponent and
+the absence of a faster escape, not a coefficient.
+\begin{center}
+\begin{tabular}{rrr}
+$\Gamma$ & best excess $H-H_{\rm fast}$ & excess$\times\sqrt\Gamma$\\\hline
+$100$ & $0.102695$ & $1.027$\\
+$300$ & $0.058040$ & $1.005$\\
+$624$ & $0.040006$ & $0.999$\\
+$2{,}588$ & $0.019475$ & $0.991$\\
+$7{,}427$ & $0.011464$ & $0.988$\\
+$34{,}058$ & $0.005345$ & $0.9864$
+\end{tabular}
+\end{center}
+The fitted log--log slope is $-0.506$; a $1/\Gamma$ law would need
+$-1$. The product excess$\times\sqrt\Gamma$ levels off near
+$0.98$--$0.99$. The unoptimized ladders of Section~3.3 also obey
+the square-root law: their excess times the square root of their
+peak exit rate is $4.69$, $4.70$, $4.71$ at $n=16,64,256$.
+
+\paragraph{Scope.} The cap acts on the coefficients of the ideal
+fast-channel generator. Theorem~5 is not a statement about the
+finite-refresh XOR model, and the estimates are pointwise in
+$(e,D)$, not uniform as $e$ or $D$ approach $0$ or $1/2$.
+
+\section{Counterexample and physical scope}
+
+\subsection{Scope: jump memories only; other memory classes}
+
+\begin{sloppypar}
+Our optimization is over finite-state continuous-time Markov
+jump memories with reading-conditioned nonnegative transition
+rates and reading-resolved reservoir heat; the infimum allows
+arbitrary finite state-space size and rates. The resulting
+noisy-observation premium is asserted only for this class.
+No claim is made here for other classical memories (for example
+overdamped or underdamped diffusions, including those driven by
+reading-dependent Hamiltonian forces) or for quantum memories.
+Approximating a diffusion by jump processes does not by itself
+show that the same heat inequality carries over.
+\end{sloppypar}
+
+\paragraph{Companion work (not part of this paper).}
+Reversible signed control, in which reading-dependent forces or
+Hamiltonian couplings can be weighted by the inverse channel so that
+they cancel under fast observation averaging, appears to escape the
+jump-memory premium in the ideal fast limit, leaving only the
+full-observation floor $\Phi_X(D)$. We regard this as a separate
+result under development. Its proofs lie outside the Markov-jump scope
+of this paper, are not given here, and nothing above relies on it. The
+costs of generating the observations, supplying the control
+bandwidth, and recovering work during switching are not included in the
+memory heat defined here. The underlying physical mechanisms are
+established: inertia filters fast force noise and changes the entropy
+production of driven particles \cite{Frydel2023}, and time-scale separation
+can hide entropy production from a coarse description
+\cite{WangKawaguchiSasaTang2016}. We do not claim them.
+
+\subsection{An imperfect sensor with no strict premium}
+
+Consider a fast erasure channel with erasure probability
+$0<\epsilon<1$. Its columns are
+\[
+ (1-\epsilon)\begin{pmatrix}1\\0\end{pmatrix},
+ \qquad
+ (1-\epsilon)\begin{pmatrix}0\\1\end{pmatrix},
+ \qquad
+ \epsilon\begin{pmatrix}1\\1\end{pmatrix}.
+\]
+The erasure symbol does not reveal the hidden state.
+
+Take any full-observation design with rates $k^x_{st}$.
+On the corresponding revealing reading use rates
+$k^x_{st}/(1-\epsilon)$, and set the erasure-reading
+rates to zero.
+Each effective hidden-state generator is unchanged.
+The nonzero resolved traffics are unchanged, and
+multiplication of both directional rates by the same
+factor leaves their log ratio unchanged.
+
+Thus the fast erasure model can reproduce every
+full-observation design at exactly its memory heat.
+The full-observation converse gives the reverse inequality,
+so the two infima agree.
+
+The counterexample relies on unrestricted rate scaling.
+It does not assert that erasure is costless under a
+bounded kinetic budget or when the production of
+revealing observations is separately charged.
+
+\subsection{The observation process is part of the model}
+
+A snapshot channel does not specify the heat dissipated
+by a physical sensor. For example, an autonomous
+three-state ring with clockwise and counterclockwise
+rates $\nu\alpha$ and $\nu\gamma$ has a uniform
+stationary reading distribution.
+Holding $\alpha+\gamma$ fixed also fixes its escape rate,
+but its reservoir entropy flow is
+\[
+ \nu(\alpha-\gamma)\log(\alpha/\gamma).
+\]
+This quantity can vanish or be positive at the same
+snapshot distribution and escape rate.
+
+The microscopic behavior at a world jump also matters.
+If a physical sensor coordinate $Y$ is held fixed when
+$X$ jumps and then relaxes rapidly and reversibly to
+a strictly positive $w_x$, the world-transition entropy
+production of a fixed finite design acquires, in the
+fast-relaxation limit, an additional term
+\[
+ \sum_{x,s}\sum_{x'\ne x}
+ p_{xs}L^{a(s)}_{xx'}
+ D_{\rm KL}(w_x\Vert w_{x'}).
+\]
+Here $L^{a(s)}$ is the world generator.
+This statement assumes irreducible fast relaxation,
+an irreducible averaged slow chain, fixed finite slow
+rates and bidirectional active channels.
+
+Indeed the limiting joint distribution factors as
+$p_{xs}w_{xy}$. Inserting this product into the
+world-transition traffic logarithm gives the displayed
+conditional KL term. The deviations from conditional
+equilibrium are $O(\nu^{-1})$ for a fixed finite design,
+so fast reversible sensor-edge entropy production
+vanishes in the limit.
+
+For the XOR embedding a world flip instead holds $N$
+fixed and changes $Y$. The preceding surcharge cannot
+be transferred to it without a separate derivation.
+
+Finally, fixed-design averaging is not a proof that
+an infimum over unrestricted memory sizes and rates
+commutes with the fast limit. The ladder sequence in
+the fast-channel theorem leaves every uniformly bounded
+kinetic class.
+
+\section{Relation to known work}\label{sec:related}
+
+\paragraph{Bipartite second laws and the learning rate.}
+The inequality \eqref{eq:learning} is an instance of the
+established stochastic thermodynamics of bipartite systems.
+Horowitz and Esposito \cite{HorowitzEsposito2014} formulate
+subsystem entropy balances with continuous information flow;
+Hartich, Barato and Seifert \cite{HartichBaratoSeifert2014}
+derive related information-flow and transfer-entropy inequalities;
+Diana and Esposito \cite{DianaEsposito2014} relate mutual entropy
+production to time-reversed mutual information; and Horowitz
+and Sandberg \cite{HorowitzSandberg2014} compare the resulting
+second-law-like bounds. Barato, Hartich and Seifert introduced
+the learning rate of a sensor tracking an external Markov
+signal and the efficiency it bounds
+\cite{BaratoHartichSeifert2013,BaratoHartichSeifert2014};
+Brittain, Jones and Ouldridge \cite{BrittainJonesOuldridge2017}
+analyze what the learning rate does and does not measure, and
+Matsumoto and Sagawa \cite{MatsumotoSagawa2018} sharpen such
+bounds using sufficient statistics. The full-observation value
+$\Phi_X(D)=rM_D\lambda_D$ of \eqref{eq:full} follows from these
+known inequalities together with Jensen's inequality and a
+two-state construction; we do not claim it, or any new
+bipartite second law, as a result of this paper.
+
+\paragraph{Sensing with layered sensor--memory devices.}
+The structure ``hidden signal $\to$ reading $\to$ memory'' is
+that of the layered devices of Bo, Del Giudice and Celani
+\cite{BoDelGiudiceCelani2015}, who bound the information stored
+in a memory monitoring a sensory layer by the entropy produced,
+and of the sensor and sensor--memory models of Hartich, Barato
+and Seifert \cite{HartichBaratoSeifert2015,HartichBaratoSeifert2016}.
+Those works characterize information stored, information
+acquired and efficiency; to our knowledge they do not compute
+the infimum of memory heat over all finite memory graphs at a
+prescribed stationary Hamming loss, nor compare it in closed
+form with the full-observation value. Energy--accuracy
+tradeoffs in cellular sensing more broadly are studied in
+\cite{MehtaSchwab2012,LanEtAl2012,SartoriEtAl2014,GovernTenWolde2014,OuldridgeGovernTenWolde2017,HarveyLahiriGanguli2023,BryantMachta2023};
+these concern estimation of concentrations, adaptation,
+copying, or signal transmission rather than the fixed-loss,
+reading-constrained memory optimization treated here.
+The thermodynamics of prediction \cite{StillSivakBellCrooks2012}
+relates dissipation to nonpredictive information retained by a
+driven system; our objective is decision loss rather than
+predictive information.
+
+\paragraph{Error--dissipation tradeoffs and coarse graining.}
+Logarithmic error--dissipation tradeoffs for computation under
+time-symmetric control are derived by Riechers \emph{et al.}
+\cite{RiechersEtAl2020}. The minimum cost of maintaining a
+target nonequilibrium state against prescribed dynamics is
+studied by Horowitz, Zhou and England
+\cite{HorowitzZhouEngland2017}; here the target distribution is
+itself optimized under a decision-loss constraint, and the
+allowed corrective transitions share rates across hidden states
+that produce the same reading. The identity \eqref{eq:coarse},
+which shows that averaging over readings inside the logarithm
+underestimates the resolved cost, is the log-sum inequality
+underlying the coarse-graining analysis of Esposito
+\cite{Esposito2012}. Ito and Sagawa \cite{ItoSagawa2013} develop
+information thermodynamics on causal networks; we have not
+established an equivalence between the quantitative bound in
+Theorem~3 and a general causal-network fluctuation relation.
+
+\paragraph{Closest recent preprints.}
+Three recent preprints treat neighboring questions.
+Wu \cite{Wu2026} shows, for one-shot binary classification
+from a finite symmetric experiment with finite operation time
+and bounded rates, that replacing the error constraint by its
+necessary mutual-information threshold strictly lowers the
+infimal entropy production; that result assumes a common
+integrated mobility budget, a sufficiently large finite rate cap,
+and a target error strictly between the Bayes error and chance.
+The present setting differs: a stationary autonomous memory
+tracking a continuous-time source, with no rate cap in
+Theorems~1--4, and an exact infimum rather than a separation. We
+do not claim an analogue of Wu's separation here; in the symmetric
+fast-channel model the accuracy and information constraints may
+give the same infimum, and we leave that comparison open.
+Dobrynin and Stroujkova \cite{DobryninStroujkova2026} derive a
+low-power bound on predictive information, uniform over the
+number of memory states, for autonomous memories fed by a
+rarely sampling sample-and-hold sensor with readout from the
+memory alone. Their objective (predictive information under
+rare observations) differs from the fast-channel Hamming-loss
+infimum and the XOR premium proved here. Hasegawa
+\cite{Hasegawa2026} derives error--cost tradeoffs for binary
+classifiers in terms of entropy production and dynamical
+activity, without a hidden-source tracking constraint.
+
+\paragraph{What is claimed.}
+The results proved here are the all-graph posterior
+certificate and its matching finite-ladder construction in
+the binary fast-channel model (Theorems~1 and~2, including the
+closed form \eqref{eq:bsc-floor}), the explicit
+finite-speed XOR separation (Theorem~3), the convergence of the
+finite-speed XOR infimum to the fast-channel floor with an
+explicit $O(1/\nu)$ one-sided rate (Theorem~4), and the
+$\Theta(\Gamma^{-1/2})$ premium for a bounded per-state exit rate
+(Theorem~5, whose proof is a detailed sketch). Theorem~4 belongs to the learning-rate family of
+techniques of \cite{HorowitzEsposito2014,HartichBaratoSeifert2014};
+its new ingredients are reading-specific posterior coordinates and
+the favorable sign of the refresh term. For Theorem~5 the closest
+work in spirit is \cite{DobryninStroujkova2026}, which also lets
+memory architecture fix an attainable scaling under bounded rates,
+in a different objective; finite-time Landauer bounds
+\cite{Proesmans2020} give
+$1/\tau$-type corrections for erasure protocols rather than
+stationary tracking. A search of the
+literature cited above did not locate a prior statement of
+these results, but we have not established priority over every
+related formulation in the sensing, information-thermodynamics,
+filtering or stochastic-control literature.
+
+\section{Open problems}
+
+Several questions remain.
+
+\begin{enumerate}
+\item
+Determine the exact stationary heat infimum at finite
+XOR refresh speed. In particular, characterize the
+feasible accuracy range and the structure of optimizing
+memory graphs.
+
+\item
+\emph{Resolved in version 3 (Theorem~4):} the unrestricted
+finite-speed XOR infimum converges to the ideal fast-channel
+value, with $H_\nu\ge\Psi_e-C(e,D)r^2/\nu$. What remains is the
+sharp order and constant of the correction: whether $1/\nu$ is
+the true order, and how far $C$ can fall from $166.72$ (the
+argument of Section~\ref{sec:limit} cannot go below $20.10$ at the
+benchmark; a separate numerical maximization, not part of the
+verification script, puts the KL-only sharp value near $31$).
+
+\item
+Determine whether the finite-speed optimum is monotone
+in the refresh rate. The explicit lower bounds proved
+here do not settle this question. Numerically, a separate local search over
+small memories (not part of the verification script) reaches about $0.74$ at $\nu=r$, far below
+the limit $1.7149\ldots$ at the benchmark.
+
+\item
+\emph{Addressed in version 3 for a per-state exit-rate cap
+(Theorem~5, proof sketch):} the finite-rate correction is
+$\Theta_{e,D}(r\sqrt{r/\Gamma})$. What remains is a complete
+proof with explicit intervals and constants, the leading
+coefficient (numerically about $0.99$ at the benchmark), the corresponding law under
+a cap on mean dynamical activity (conjecturally of order
+$r^2/\mathcal A$), finite-size corrections at fixed memory size,
+and restrictions on independently adjustable affinities.
+
+\item
+Classify observation channels and dynamical observation
+processes for which a strict premium above full
+observation is unavoidable. The existence of
+revealing readings, task-irrelevant noise and constraints
+on observation kinetics must be distinguished.
+
+\item
+Extend the sharp posterior-dependent construction
+to hidden worlds with more than two states.
+In higher dimensions a reading transports an entire
+hidden-state current vector, and independently optimized
+binary comparisons need not be jointly realizable.
+
+\item
+Determine the corresponding optimum for fully specified
+physical sensor-memory architectures, including the
+cost of generating readings and the actual restrictions
+imposed by microscopic energetic couplings.
+
+\item
+Compare jump, underdamped and quantum memories under a
+common, explicitly specified resource budget: control
+bandwidth, force or Hamiltonian norm, finite refresh rate,
+and work recovery during switching.
+\end{enumerate}
+
+\section{Reproducibility}\label{sec:repro}
+A self-contained script (\texttt{verify\_paper.py}; Python~3 with
+NumPy, SciPy and mpmath; run \texttt{python3 verify\_paper.py}, which
+exits with status 0 only if every check passes) recomputes
+$H_{\rm fast}$ by quadrature and by the closed form \eqref{eq:bsc-floor}
+(agreement $<10^{-12}$), builds the finite ladders of Section~3.3 from
+their generators with $P=1/2$ and interior mass $\eta=n^{-2}$ shared
+equally among the $n-1$ interior vertices (heats $1.730952821$,
+$1.715910277$, $1.714969988$ at $n=16,64,256$ with loss exactly $0.35$),
+checks the lower bound of Theorem~1 on several hundred random finite
+memories with cycles, verifies every identity used in Section~4 on random
+posteriors, checks Theorem~3 against random and numerically optimized finite
+XOR memories, and recomputes the closed-form and explicit-memory numbers
+quoted in the text, including the parameter point of the remark below at
+which Theorem~3 is not the largest available bound. It does not reproduce
+the locally optimized excesses in the table of Section~\ref{sec:rate}
+(it checks their fitted slope and products from the recorded values), the
+four-state value $0.74$, or the KL-only value near $31$; those come from
+separate local searches. Part~E, added in version 3, recomputes every constant of
+Section~\ref{sec:limit} from its closed form (including $\mathcal B_\ell$ by
+quadrature and in closed form, $\mathcal G_{e,D}$, $m_e$, $C=166.72$, the
+thresholds $97.22\,r$ and $9{,}722\,r$, and the floor $20.10$),
+checks $|\mathrm{Err}|\le\mathcal G_{e,D}d$, $\mathrm{KL}\ge(m_e/4)d^2$,
+$\mathrm{Rf}\ge0$ and the identity of Step~5 on random and extreme
+posteriors, checks \eqref{eq:limit-bound} on random finite XOR memories
+over a range of $\nu$, recomputes the peak exit rates of the ladders of
+Section~3.3 for Section~\ref{sec:rate}, and checks the fitted slope of the
+table in Section~\ref{sec:rate}. Part~E also re-evaluates the two explicit
+two-state XOR memories quoted in Section~\ref{sec:limit}.
+
+\paragraph{Remark (a weaker derivative-comparison bound).}
+A first version of Theorem~3 compared $R(q)$ with its value on the
+product set through the uniform estimate
+$|R(q)-R(q^0)|\le[6(r+\nu)+8r/e]\,d(q)$, giving the premium
+$\nu\bigl[4rM_D^2(1-b^2)^2/(6(r+\nu)+8r/e)\bigr]^2$
+($1.88\times10^{-5}$ at the example parameters). That estimate is
+correct, and the identity \eqref{eq:moment-derivative} sharpens its
+constant to $4r/e+2\nu$, which replaces the denominator
+$6(r+\nu)+8r/e$ in the same formula. At the numerical benchmark
+$(r,e,D,\nu)=(1,0.2,0.35,5)$ the premiums from the first estimate, from the
+sharpened estimate, and from Theorem~3 are
+$1.88\times10^{-5}$, $1.21\times10^{-4}$ and $4.23\times10^{-3}$,
+so Theorem~3 improves on both. This is not uniform in the parameters: at
+$(r,e,D,\nu)=(1,0.25,0.1,1000)$ the sharpened estimate gives
+$5.10\times10^{-4}$, exceeding the Theorem~3 premium $3.59\times10^{-4}$.
+Both are valid lower bounds, so the better of the available bounds may be
+used at any given parameter point.
+
+\section{Conclusion}
+
+\begin{sloppypar}
+A noisy observation constraint can impose a strictly
+positive thermodynamic premium even when the memory
+graph and its transition rates are unrestricted within
+the class of finite stationary Markov jump designs.
+For an ideal fast binary channel, the infimum is given
+by a posterior-dependent integral and is approached by
+explicit finite stationary ladders.
+For independent finite-speed XOR noise, a bounded
+conditional second-moment functional gives an explicit
+size-independent separation from the full-observation
+floor.
+\end{sloppypar}
+
+In the finite-refresh model the infimum converges to the
+fast-channel floor as the refresh rate grows, with an explicit
+$O(1/\nu)$ one-sided correction, so the floor is the fast-refresh limit
+of a physical noise process. In the fast-channel model a bounded
+per-state exit rate costs a premium of order $r\sqrt{r/\Gamma}$.
+
+Neither result is a universal cost of imperfect
+information. The erasure example, the distinction
+between resolved and averaged transition channels,
+and the dependence on the physical sensor embedding
+are essential qualifications.
+
+\appendix
+\section{Proof of Lemma 1}\label{app:lemma}
+
+\emph{Local notation.} This appendix uses its own symbols. Here
+$L=\ell$ is the clip level, $M=\mu=\tanh(L/2)$, $k=b=1-2e$, $A=1-e$,
+$B=\mathcal B_\ell$, $c_L=c_\ell$, $S_0=\mathcal S_0$, $S=W_1+W_0=-\int_0^z c(v)\tanh(v/2)\,dv$,
+$n_1=q(N=1\mid X=1)=q_{10}/q$ and $n_0=q(N=1\mid X=0)=q_{01}/(1-q)$.
+The target constant is $\mathcal G_{e,D}=\max\{B_L/(2e),\,M(1-kM)c_L/(2e(1-M))\}$ with $B_L=B$.
+The symbols $D,P,Q,R,T,U,V,F_i,G_i$ are local to this proof.
+In the original variable, $f(s)\,ds=c(z)\,dz$ and $sf(s)\,ds=c(z)\tanh(z/2)\,dz$
+with $s=\tanh(z/2)$, so $B_M=B_L$ and $T_M=-S(L)$. The error has the two forms
+\[
+ \mathrm{Err}=\alpha[W_1(z_1)-W_0(z_0)]+\gamma[W_1(z_0)-W_0(z_1)]-t\mathcal B(z)
+ =t\Bigl[\tfrac{\mathcal B(z_1)+\mathcal B(z_0)}{2}-\mathcal B(z)\Bigr]
+ +\tfrac{\alpha-\gamma}{2}\bigl(S(z_1)-S(z_0)\bigr).
+\]
+
+\paragraph{Step A1: Coordinates and two scalar estimates.}
+
+Complementing both bits exchanges \(z_0,z_1\) with \(-z_1,-z_0\),
+negates \(t\) and \(\alpha-\gamma\), and preserves the error and distance
+by the parity of \(B,S\). Thus write \(Q=t\ge0\). Define
+\[
+ x_i=\tanh(z_i/2),\quad U=q(e-n_1),\quad V=(1-q)(n_0-e),
+ \quad D=U+V,\quad N=|U|+|V|=d/2 .
+\]
+Here \(D\) is signed and is used only in this proof. Then
+\(\lambda=\alpha-\gamma=kQ+2D\), with \(|\lambda|\le1\). The four cells
+in order \(11,10,01,00\) are \(qA+U,qe-U,(1-q)e+V,(1-q)A-V\).
+Cross-multiplying the two reading odds gives
+\[
+\begin{aligned}
+ Q-x_0&=(1-x_0)U/e-(1+x_0)V/A,\\
+ Q-x_1&=(1+x_1)V/e-(1-x_1)U/A. 
+\end{aligned}\tag{A1}
+\]
+If both \(x_i\le Q\), then \(U,V\ge0\): the odds comparisons are
+\(U/q\ge(e/A)V/(1-q)\) and \(V/(1-q)\ge(e/A)U/q\);
+substitute each in the other and use \(e/A<1\).
+
+On \((-1,1)\) set
+\[
+ g(s)=\beta_+(2\operatorname{artanh}s)-1,\qquad
+ f(s)=\frac{2g(s)}{1-s^2}\mathbf1_{\{|s|\le M\}},\qquad
+ B_a=\int_0^a f(s)\,ds,\quad T_a=\int_0^a s f(s)\,ds .
+\]
+In this proof subscripts \(a\) on the last two primitives are in the
+new coordinate; write \(B=B_M=B_L\) (original clip integral) and \(T=T_M\).
+For \(0\le a\le M\) put
+\[
+ J_a=a g(a)\frac{1-ka}{1-a},\qquad H_a=\max(B_a,J_a),\quad H=H_M .
+\]
+We prove \(e|\mathrm{Err}|\le HN\).
+
+On the unclipped interval \(0<s<M\), \(g\) is increasing, and
+\[
+ \frac{s}{1-s^2}\le \frac{g'(s)}{g(s)}\le\frac{2s}{1-s^2},
+ \qquad \frac{f'(s)}{f(s)}\le\frac{4s}{1-s^2}.
+\]
+Indeed
+\[
+ g=2v\exp(\operatorname{arsinh}v),\qquad v=\frac{1}{S_0\sqrt{1-s^2}},
+\]
+and its logarithmic derivative is
+\((1+v/\sqrt{1+v^2})s/(1-s^2)\). Consequently
+\[
+ B_a\le 2a g(a),\qquad B_a\ge a(1-a)f(a)\quad(0\le a\le M). \tag{A2}
+\]
+For the first inequality differentiate \(2a g(a)\): the derivative is
+at least \(f(a)\). For the second, the derivative of
+\(B_a-a(1-a)f(a)\) is at least
+\([2a-4a^2/(1+a)]f(a)\ge0\); both comparisons start at zero.
+In particular \((1-a)B_a/a\) is nonincreasing for \(0<a<1\):
+its derivative is \([a(1-a)f(a)-B_a]/a^2\) off the clip, and the
+function is continuous there. Thus for \(0\le x<Q\),
+\[
+ \frac{Q(1-x)}{Q-x}(B_Q-B_x)\le B_Q. \tag{A3}
+\]
+For \(x=0\) this is equality.
+
+Let \(R=\min(Q,M)\), \(\Delta=T-T_R\), \(P=H-e\Delta\). We will use
+\[
+ H_R\le P,\qquad \frac{1+M}{2}B\le P. \tag{A4}
+\]
+For the first, \(B_R+e\Delta\le B\). Also
+\(J_a=k\,a g(a)+(1-k)a g(a)/(1-a)\).
+The first term is increasing and the derivative of \(a g(a)/(1-a)\)
+is at least \(g(a)/(1-a)^2\ge a f(a)/2\).
+Since \(1-k=2e\), this gives \(J_R+e\Delta\le J_M\).
+For the second, (A2) gives
+\[
+ H/B\ge\max\{1,\tfrac12+eM/(1-M)\}
+ \ge (1+M)/2+eM .
+\]
+For the last step use the first entry if \(eM\le(1-M)/2\), the
+second otherwise. Now \(\Delta\le MB\) proves (A4).
+
+\paragraph{Step A2: Separate the signed first moments.}
+
+Write
+\[
+ F_i=\int_{x_i}^Q f(s)\,ds,\qquad G_i=\int_{x_i}^Q s f(s)\,ds,
+ \qquad \epsilon_0=1,\quad\epsilon_1=-1 .
+\]
+The expression for the error in terms of \(B,S\), with
+\(s=\tanh(z/2)\), gives exactly
+\[
+ -\mathrm{Err}=\sum_{i=0}^1 \frac{QF_i+\epsilon_i\lambda G_i}{2}.
+\]
+Call a reading \emph{inner} if \(-Q\le x_i\le Q\), \emph{upper} if \(x_i>Q\),
+and \emph{lower} if \(x_i<-Q\). By evenness of \(f\),
+\(G_i=T_R-T_{|x_i|}\), so \(G_i\ge0\) for inner readings and
+\(-\Delta\le G_i\le0\) otherwise. Put
+\[
+ A_i=\tfrac Q2(F_i+\epsilon_i kG_i),\qquad
+ E_i=A_i+\epsilon_i D\max(G_i,0).
+\]
+Thus \(E_i\) is the actual contribution for an inner reading and \(A_i\)
+otherwise. Since the two discarded moments enter with opposite signs,
+\[
+ |-\mathrm{Err}-(E_0+E_1)|
+ =|D|\,|\min(G_0,0)-\min(G_1,0)|\le N\Delta . \tag{A5}
+\]
+It suffices to show \(e|E_0+E_1|\le PN\).
+
+For \(x_i\ne Q\) define the nonnegative coefficients
+\[
+ a_i=(1-\epsilon_i x_i)\frac{A_i}{Q-x_i},\qquad
+ b_i=\frac eA(1+\epsilon_i x_i)\frac{A_i}{Q-x_i}.
+\]
+Nonnegativity follows from \(1+\epsilon_i ks>0\). When \(x_i=Q\)
+take both coefficients zero, since \(A_i=G_i=0\).
+Equation (A1) gives
+\[
+ eA_0=a_0 U-b_0 V,\qquad eA_1=a_1 V-b_1 U. \tag{A6}
+\]
+
+\paragraph{Step A3: Upper and lower readings.}
+
+We claim \(0\le a_i,b_i\le P\) for both types outside the inner interval.
+
+\emph{Lower.} Write \(x_i=-w\), \(w>Q\). Then
+\[
+ F_i+|G_i|=B_Q+B_w+T_w-T_Q\le 2B_w\le2B ,
+\]
+because \(s\le1\) on \([Q,w]\). Each coefficient is at most
+\(Q(1+w)B/(Q+w)\le(1+Q)B/2\), since \(w\ge Q\) and \(Q<1\).
+If \(Q\le M\) use (A4); if \(Q>M\), \(\Delta=0\) and \(B\le P\).
+
+\emph{Upper.} If \(Q\ge M\) the integral vanishes. Otherwise write \(x=x_i>Q\).
+All four possible coefficient integrands, before multiplication by
+\(Q f(s)/(2(x-Q))\), are bounded on \(Q\le s\le x\) by
+\((1+x)(1-ks)\). Indeed
+\((1-x)(1+ks)\le(1+x)(1-ks)\) since \(ks\le x\), and
+\((e/A)(1+ks)\le1-ks\) since \(s\le1\); the fourth comparison is immediate.
+The resulting bound only increases on replacing \(x>M\) by \(M\),
+since the integral stops at \(M\) and \((1+x)/(x-Q)\) decreases.
+Hence assume \(Q<x\le M\). We must bound
+\[
+ \frac{Q(1+x)}{2(x-Q)}\int_Q^x (1-ks)f(s)\,ds .
+\]
+Split \(1-ks=k(1-s)+(1-k)\). The part with factor \(k\) removed
+is at most \(Q(1+x)g(M)/(1+Q)\le M g(M)\), using
+\((1-s)f(s)/2=g(s)/(1+s)\).
+The part with factor \(1-k\) removed is at most
+\(Q(1+M)f(M)/2\), by monotonicity. Since
+\(\Delta\le(M-Q)M f(M)\), adding \(e\Delta=(1-k)\Delta/2\)
+to the combined bound gives at most
+\[
+ k M g(M)+(1-k)M(1+M)f(M)/2=J_M.
+\]
+This proves the claim. In particular upper readings have \(E_i=A_i\le0\)
+and lower readings have \(E_i=A_i\ge0\).
+
+\paragraph{Step A4: Inner readings.}
+
+Here \(F_i\ge0\) and \(0\le G_i\le QF_i\), so \(E_i\ge0\) by
+\(|\lambda|\le1\). For an inner endpoint \(x<Q\), omit the subscript
+on its integrals and set
+\[
+ Z(x)=\frac{1-x}{2(Q-x)}(QF+G).
+\]
+Then \(Z(x)\le B_R\). For \(x\ge0\) this follows from \(G\le QF\)
+and (A3). For \(x=-w<0\), use
+\(F=B_Q+B_w\), \(G=T_Q-T_w\le Q(B_Q-B_w)\);
+thus \(Z(x)\le Q(1+w)B_Q/(Q+w)\le B_Q\).
+
+\emph{Reading 0.} Since \(E_0\le(QF_0+G_0)/2\), (A1) gives
+\[
+ eE_0\le Z(x_0)\left(U-\frac{e(1+x_0)}{A(1-x_0)}V\right).
+\]
+For the unrestricted single-reading estimate the factor of \(V\)
+here need not be at most one. Instead use (A6):
+\[
+ eE_0=(a_0+eG_0)U-(b_0-eG_0)V.
+\]
+We have \(a_0+eG_0\le Z(x_0)\), because
+\(Qk+2e(Q-x_0)/(1-x_0)\le1\).
+Also \(b_0\le a_1(x_0)\), where \(a_1(x)\) means the reading-1
+coefficient evaluated at the same endpoint \(x\): this follows from
+\((e/A)(1+ks)\le1-ks\). The bound \(a_1(x)\le H_R\) is proved just below.
+Since \(eG_0\le B_R\), these inequalities give \(eE_0\le H_R N\).
+When both \(U,V\ge0\), the displayed bound with \(Z\) gives the stronger
+\(eE_0\le B_R U\).
+
+\emph{Reading 1.} We first prove for every inner \(x<Q\) that
+\[
+ a_1(x)=\frac{Q(1+x)}{2(Q-x)}(F-kG)\le H_R. \tag{A7}
+\]
+For \(x<0\), use \(F\le2B_R\), \(G\ge0\), and \(Q(1+x)/(Q-x)\le1\).
+For \(x\ge M\) the integral is zero. For \(0\le x<M\) with \(Q>M\)
+replace \(Q\) by \(M\), since \(Q/(Q-x)\) is nonincreasing and the
+integrals do not change. We are left with \(0\le x<R\), upper endpoint
+\(R\). Split \(1-ks=k(1-s)+(1-k)\) again. For the first part,
+\((1+x)g(s)/(1+s)\le g(R)\) on \([x,R]\); for the second,
+\((1+x)f(s)/2\le(1+R)f(R)/2\). Thus the sum is at most
+\(kR g(R)+(1-k)R(1+R)f(R)/2=J_R\), proving (A7).
+
+Now
+\[
+ eE_1=(a_1-eG_1)V-(b_1+eG_1)U .
+\]
+The first coefficient has absolute value at most \(H_R\) by (A7)
+and \(eG_1\le B_R\). For the second,
+\(b_1\le a_0(x_1)\) by \((e/A)(1-ks)\le1+ks\) for \(s\ge-1\).
+Thus \(b_1+eG_1\le Z(x_1)\le B_R\).
+This proves \(eE_1\le H_R N\); if \(U,V\ge0\) it also gives
+\(eE_1\le H_R V\). All inner estimates at \(x=Q\) hold directly by
+vanishing of the integrals.
+
+\paragraph{Step A5: Assembly and sharpness.}
+
+\begin{itemize}
+\item If neither reading is inner, (A6) gives
+  \(e(E_0+E_1)=(a_0-b_1)U+(a_1-b_0)V\). Each difference lies in
+  \([-P,P]\) by Step A3.
+\item If an inner reading is paired with an upper reading, their signs
+  are opposite. Each has magnitude at most \(PN/e\) by Steps A3--A4
+  and (A4), hence so does their sum.
+\item Otherwise, with at least one inner reading, both \(x_i\le Q\), so
+  \(U,V\ge0\). Both contributions are nonnegative. The inner estimates
+  give \(eE_0\le PU\) or \(eE_1\le PV\) as applicable; for a lower
+  reading the identical bounds follow from (A6) by dropping the
+  subtracted term. Summing gives \(e(E_0+E_1)\le PN\).
+\end{itemize}
+
+These cases include \(Q=0\) and all clip equalities. By (A5),
+\(e|\mathrm{Err}|\le(P+e\Delta)N=HN\), proving the upper bound.
+
+For the boundary limit take \(q=1-\eta,\ n_1=\eta^2,\ n_0=e\) as
+\(\eta\downarrow0\). Then \(z,z_1\to+\infty,\ z_0\to-\infty\);
+the clipped \(S\)-values coincide, \(\mathrm{Err}\to-B\), and
+\(d\to2e\). For the kink take \(z=L,\ U=0,\ V\downarrow0\) positive.
+Then \(x_0>M\) and \(x_1<M\), with
+\(M-x_1=(1+x_1)V/e\) by (A1). Continuity from the left gives
+\[
+ \lim\frac{-\mathrm{Err}}{d}
+ =\frac{M(1-kM)(1+M)f(M)}{4e}=\frac{J_M}{2e}.
+\]
+Both sequences consist of positive posteriors for sufficiently small
+parameters, and both limits have the harmful sign. This proves sharpness.
+
+
+
+
+\begingroup\raggedright
+\begin{thebibliography}{99}
+
+\bibitem{HorowitzEsposito2014}
+J.~M. Horowitz and M. Esposito, ``Thermodynamics with continuous information flow,'' Phys. Rev. X \textbf{4}, 031015 (2014), doi:10.1103/PhysRevX.4.031015.
+
+\bibitem{HartichBaratoSeifert2014}
+D. Hartich, A.~C. Barato, and U. Seifert, ``Stochastic thermodynamics of bipartite systems: transfer entropy inequalities and a Maxwell's demon interpretation,'' J. Stat. Mech. (2014) P02016, doi:10.1088/1742-5468/2014/02/P02016.
+
+\bibitem{DianaEsposito2014}
+G. Diana and M. Esposito, ``Mutual entropy production in bipartite systems,'' J. Stat. Mech. (2014) P04010, doi:10.1088/1742-5468/2014/04/P04010.
+
+\bibitem{HorowitzSandberg2014}
+J.~M. Horowitz and H. Sandberg, ``Second-law-like inequalities with information and their interpretations,'' New J. Phys. \textbf{16}, 125007 (2014), doi:10.1088/1367-2630/16/12/125007.
+
+\bibitem{BaratoHartichSeifert2013}
+A.~C. Barato, D. Hartich, and U. Seifert, ``Information-theoretic versus thermodynamic entropy production in autonomous sensory networks,'' Phys. Rev. E \textbf{87}, 042104 (2013), doi:10.1103/PhysRevE.87.042104.
+
+\bibitem{BaratoHartichSeifert2014}
+A.~C. Barato, D. Hartich, and U. Seifert, ``Efficiency of cellular information processing,'' New J. Phys. \textbf{16}, 103024 (2014), doi:10.1088/1367-2630/16/10/103024.
+
+\bibitem{BrittainJonesOuldridge2017}
+R.~A. Brittain, N.~S. Jones, and T.~E. Ouldridge, ``What we learn from the learning rate,'' J. Stat. Mech. (2017) 063502, doi:10.1088/1742-5468/aa71d4.
+
+\bibitem{MatsumotoSagawa2018}
+T. Matsumoto and T. Sagawa, ``Role of sufficient statistics in stochastic thermodynamics and its implication to sensory adaptation,'' Phys. Rev. E \textbf{97}, 042103 (2018), doi:10.1103/PhysRevE.97.042103.
+
+\bibitem{BoDelGiudiceCelani2015}
+S. Bo, M. Del Giudice, and A. Celani, ``Thermodynamic limits to information harvesting by sensory systems,'' J. Stat. Mech. (2015) P01014, doi:10.1088/1742-5468/2015/01/P01014.
+
+\bibitem{HartichBaratoSeifert2015}
+D. Hartich, A.~C. Barato, and U. Seifert, ``Nonequilibrium sensing and its analogy to kinetic proofreading,'' New J. Phys. \textbf{17}, 055026 (2015), doi:10.1088/1367-2630/17/5/055026.
+
+\bibitem{HartichBaratoSeifert2016}
+D. Hartich, A.~C. Barato, and U. Seifert, ``Sensory capacity: An information theoretical measure of the performance of a sensor,'' Phys. Rev. E \textbf{93}, 022116 (2016), doi:10.1103/PhysRevE.93.022116.
+
+\bibitem{MehtaSchwab2012}
+P. Mehta and D.~J. Schwab, ``Energetic costs of cellular computation,'' Proc. Natl. Acad. Sci. USA \textbf{109}, 17978--17982 (2012), doi:10.1073/pnas.1207814109.
+
+\bibitem{LanEtAl2012}
+G. Lan, P. Sartori, S. Neumann, V. Sourjik, and Y. Tu, ``The energy--speed--accuracy trade-off in sensory adaptation,'' Nat. Phys. \textbf{8}, 422--428 (2012), doi:10.1038/nphys2276.
+
+\bibitem{SartoriEtAl2014}
+P. Sartori, L. Granger, C.~F. Lee, and J.~M. Horowitz, ``Thermodynamic costs of information processing in sensory adaptation,'' PLoS Comput. Biol. \textbf{10}, e1003974 (2014), doi:10.1371/journal.pcbi.1003974.
+
+\bibitem{GovernTenWolde2014}
+C.~C. Govern and P.~R. ten Wolde, ``Optimal resource allocation in cellular sensing systems,'' Proc. Natl. Acad. Sci. USA \textbf{111}, 17486--17491 (2014), doi:10.1073/pnas.1411524111.
+
+\bibitem{OuldridgeGovernTenWolde2017}
+T.~E. Ouldridge, C.~C. Govern, and P.~R. ten Wolde, ``Thermodynamics of computational copying in biochemical systems,'' Phys. Rev. X \textbf{7}, 021004 (2017), doi:10.1103/PhysRevX.7.021004.
+
+\bibitem{HarveyLahiriGanguli2023}
+S.~E. Harvey, S. Lahiri, and S. Ganguli, ``Universal energy-accuracy tradeoffs in nonequilibrium cellular sensing,'' Phys. Rev. E \textbf{108}, 014403 (2023), doi:10.1103/PhysRevE.108.014403; arXiv:2002.10567.
+
+\bibitem{BryantMachta2023}
+S.~J. Bryant and B.~B. Machta, ``Physical constraints in intracellular signaling: The cost of sending a bit,'' Phys. Rev. Lett. \textbf{131}, 068401 (2023), doi:10.1103/PhysRevLett.131.068401.
+
+\bibitem{StillSivakBellCrooks2012}
+S. Still, D.~A. Sivak, A.~J. Bell, and G.~E. Crooks, ``Thermodynamics of prediction,'' Phys. Rev. Lett. \textbf{109}, 120604 (2012), doi:10.1103/PhysRevLett.109.120604.
+
+\bibitem{RiechersEtAl2020}
+P.~M. Riechers, A.~B. Boyd, G.~W. Wimsatt, and J.~P. Crutchfield, ``Balancing error and dissipation in computing,'' Phys. Rev. Research \textbf{2}, 033524 (2020), doi:10.1103/PhysRevResearch.2.033524; arXiv:1909.06650.
+
+\bibitem{HorowitzZhouEngland2017}
+J.~M. Horowitz, K. Zhou, and J.~L. England, ``Minimum energetic cost to maintain a target nonequilibrium state,'' Phys. Rev. E \textbf{95}, 042102 (2017), doi:10.1103/PhysRevE.95.042102.
+
+\bibitem{Esposito2012}
+M. Esposito, ``Stochastic thermodynamics under coarse graining,'' Phys. Rev. E \textbf{85}, 041125 (2012), doi:10.1103/PhysRevE.85.041125.
+
+\bibitem{ItoSagawa2013}
+S. Ito and T. Sagawa, ``Information thermodynamics on causal networks,'' Phys. Rev. Lett. \textbf{111}, 180603 (2013), doi:10.1103/PhysRevLett.111.180603.
+
+\bibitem{Proesmans2020}
+K.~Proesmans, J.~Ehrich and J.~Bechhoefer,
+Finite-time Landauer principle,
+\emph{Phys.\ Rev.\ Lett.} \textbf{125}, 100602 (2020).
+
+\bibitem{Wu2026}
+X. Wu, ``When information is not enough: Accuracy-constrained thermodynamic costs of binary classification,'' arXiv:2610.00291 (2026).
+
+\bibitem{DobryninStroujkova2026}
+A.~V. Dobrynin and A. Stroujkova, ``Logarithmic thermodynamic cost of prediction from rare observations,'' arXiv:2611.20248 (2026).
+
+\bibitem{Frydel2023}
+D. Frydel, ``Entropy production of active particles formulated for underdamped dynamics,'' Phys. Rev. E \textbf{107}, 014604 (2023), doi:10.1103/PhysRevE.107.014604; arXiv:2211.02082.
+
+\bibitem{WangKawaguchiSasaTang2016}
+S.-W. Wang, K. Kawaguchi, S.-i. Sasa, and L.-H. Tang, ``Entropy production of nanosystems with time scale separation,'' Phys. Rev. Lett. \textbf{117}, 070601 (2016), doi:10.1103/PhysRevLett.117.070601.
+
+\bibitem{Dechant2022}
+A. Dechant, ``Minimum entropy production, detailed balance and Wasserstein distance for continuous-time Markov processes,'' J. Phys. A: Math. Theor. \textbf{55}, 094001 (2022), doi:10.1088/1751-8121/ac4ac0; arXiv:2110.01141.
+
+\bibitem{Hasegawa2026}
+Y. Hasegawa, ``Thermodynamics of classifiers,'' arXiv:2605.24365 (2026).
+
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -40,6 +40,8 @@ No sign was predicted. The admissible point is below the identical-unit referenc
 
 Admissible official argmin: precision \(1/4\), rate \(2\), cost \(15.5593525440\), ruin probability \(0.049900\). That is \(0.085375\) above \(15.473978\), and \(3.559353\) above its own inadmissible zero.
 
+Note (12 Dec 2026): recomputed exactly, the true ruin risk at this argmin is 0.0512 > 0.05. The empirical screen stands as scored.
+
 Admissible mean-field argmin: the same pair, cost \(15.5188578966\), which is \(0.121633\) above \(15.3972245773\).
 
 Quality here scales aim and hazard only. Every unit pays the heat of the installed precision. At the admissible argmin the cost is above the identical-unit reference.

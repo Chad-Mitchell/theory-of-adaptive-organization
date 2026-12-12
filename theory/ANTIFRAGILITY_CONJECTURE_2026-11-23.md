@@ -48,6 +48,8 @@ The barbell is not a general result of this cost (`theory/DYNAMICS.md`; independ
 
 **CONJECTURE.** Antifragility is not a separate principle. It falls out of minimizing the cost of judgment once a system closes the predict-act-correct loop.
 
+**Status (12 Dec 2026):** the universal single-loop form is FALSE. Minimizing the cost does not by itself produce a gain from disorder: optimal active correction costs kσ²/(1+k), which rises with σ. The conditional pricing form (§2) stands. Whether fragile parts with turnover give an antifragile whole across scales is a separate question and is OPEN.
+
 This is a bet, not a result. The proved pieces in §2 do not jointly show that closing the loop is what produces a gain from disorder. The option route is a known convexity effect, read inside this cost, and needs the option to redesign. The learning-route level drop is open-loop, and in that class a spread raises the cost. In the scored closed-loop model, at unit stake, the minimizing cost rises with volatility.
 
 The joining theorem that would tie both routes to acting on the world is **OPEN**. It is the synthesis already named as a conjecture in `theory/ACTING_LOOP_2026-11-22.md` §8, not a proof. If the conjecture holds, it would explain why systems that last look antifragile. That sentence is a consequence of the bet, not a measurement.
