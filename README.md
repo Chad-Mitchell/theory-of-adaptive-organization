@@ -4,7 +4,7 @@
 
 An organization has to act before it knows how things will turn out. Good judgment can mean checking a signal, remembering an earlier answer, or deciding that a guess is good enough. The best design is the one that costs least on average, counting both the work and the mistakes, while keeping the chance of ruin within an acceptable limit. Once acting late is costly, it can pay to carry a model of the world and act ahead. That is judgment: not a new law of physics, but a way to stay in the game under the known ones.
 
-**The law of adaptive organization (hypothesis): strongly selected systems minimize the cost of judgment.**
+**The law of adaptive organization (hypothesis): Across adaptive systems that qualify ahead of time, measured costs, mistakes, and survival limits predict which reachable designs are favored. Independently measured reachability and selection dynamics predict how often those designs appear and how fast. With strong selection and enough time, observed costs settle within a calculable distance of the best reachable safe design.**
 
 This is a way to design any adaptive organization: a cell, a colony, a brain, a team, a firm or an AI system. Write the world down and the method computes its minimum, or certified bounds on it (conditions below); measure a real organization against it. A cheaper design that is actually feasible shows how much a change would save; a gap to a bound that may be loose only limits how much could be saved. In the model, [carrying a record pays](CORE.md#structure) once the stake on a mistake exceeds the record's extra cost per unit of loss it saves. Exact or certified-gap answers are available for small or narrowly coupled systems (see below). Compare whole plans. A second sensor might tell you nothing useful on its own, yet give you the answer when you combine its reading with the first. A message that arrives after the decision is too late, however accurate it is.
 
@@ -21,6 +21,24 @@ The math does not supply the parts list. You must say how the world responds, wh
 The [untested prediction](CORE.md#6-the-hypothesis-and-how-a-miss-is-read) is that strongly selected systems stay within a preset margin of the cheapest safe-enough design they could reach. No field result qualifies as a test yet, and simulations so far are mixed. For a new finite-menu prediction the margin is the exact coverage band in [the unified theorem](theory/UNIFIED_THEOREM.md). A general test still uses the minimum qualification width in [the protocol](measurement/FRAMEWORK.md), and a locked test is not rescored. The design side is already in live use: this repository runs its own review pipeline as a design problem ([note](theory/applications/repo-pipeline-2026-12-09/NOTE.md)) and logs every miss in [`process/FAILURES.md`](process/FAILURES.md), and the method has been applied to AI agent swarms and assistant memory ([cases](theory/applications/README.md)). In a worked model, [comparisons can reveal which parts interact](theory/design-large-2026-12-08/SELECTION_MODULES.md) (PROVED-IN-CLASS); whether real populations find them is OPEN. To test the prediction, use independently measured costs and a named rival.
 
 Start with [the two theorems and their cases](theory/final-form-2026-12-07/NOTE.md). [Core argument](CORE.md) · [Theory index](theory/README.md) · Claim statuses: [`measurement/CLAIM_MAP_v2.md`](measurement/CLAIM_MAP_v2.md).
+
+**Three ways to read this repository**
+
+1. **Understand the theory:** this page, then [CORE.md](CORE.md). The shortest route in is [the two theorems and their cases](theory/final-form-2026-12-07/NOTE.md).
+2. **Check the mathematics:** [the unified theorem](theory/UNIFIED_THEOREM.md), then the proof it cites, then [REPRODUCE.md](REPRODUCE.md) for the command that re-runs it. [What Lean covers](formal/lean/README.md).
+3. **Assess the evidence:** the headline ledger in [`measurement/CLAIM_MAP_v2.md`](measurement/CLAIM_MAP_v2.md) (compact view: [claim index](measurement/CLAIM_INDEX.md)), then the preregistration and the result or the logged miss in [`process/FAILURES.md`](process/FAILURES.md).
+
+Which file governs what:
+
+| File | Role |
+|---|---|
+| [`CORE.md`](CORE.md) | Governs the cost and the argument. |
+| [`theory/UNIFIED_THEOREM.md`](theory/UNIFIED_THEOREM.md) | Governs selection with multiplicity and the coverage band for a new prediction. |
+| [`measurement/CLAIM_MAP_v2.md`](measurement/CLAIM_MAP_v2.md) | Governs every claim status. |
+| [`measurement/CLAIM_INDEX.md`](measurement/CLAIM_INDEX.md) | Generated copy of the ledger, one line per claim. Never edited by hand. |
+| [`THEORY.md`](THEORY.md) | Frozen earlier formulation, kept with its proofs and errata. |
+| [`records/`](records/README.md) | Frozen evidence: tests, reviews, results. |
+| [`archive/`](archive/INDEX.md) | Historical investigations; they do not govern anything current. |
 
 <details><summary>Class results, work registers and reproduction</summary>
 
@@ -41,7 +59,7 @@ Start with [the two theorems and their cases](theory/final-form-2026-12-07/NOTE.
 - **The exact floor for a fully read finite world.** *WORKED-CLASS-ONLY.* [Flux and steering](theory/README.md#full-read).
 - **Through a noisy sensor.** *GENERAL; WORKED-CLASS-ONLY.* [Sensor bounds](theory/README.md#sensor).
 - **Layers.** *WORKED-CLASS-ONLY.* [Count](theory/README.md#layers).
-- **Holographic memory.** *WORKED-CLASS-ONLY.* [Shared or local](theory/README.md#sharing).
+- **Shared-statistic memory.** *WORKED-CLASS-ONLY.* [Shared or local](theory/README.md#sharing).
 - **Boundary.** *WORKED-CLASS-ONLY.* [Capacity](theory/README.md#boundary).
 - **Rebuild and gaining from shocks.** *WORKED-CLASS-ONLY; the general joining claim is a CONJECTURE (T50).* [Repair](theory/README.md#repair).
 - **Acting.** *WORKED-CLASS-ONLY.* [Actuation](theory/README.md#acting).

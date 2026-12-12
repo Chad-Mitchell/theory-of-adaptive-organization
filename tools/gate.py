@@ -22,8 +22,12 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UPSTREAM = "Chad-Mitchell/theory-of-adaptive-organization"
-HYPOTHESIS_LINE = ("**The law of adaptive organization (hypothesis): strongly selected systems minimize the cost of "
-                   "judgment.**")
+HYPOTHESIS_LINE = ("**The law of adaptive organization (hypothesis): " + 'Across adaptive systems that qualify ahead of time, measured costs, mistakes, and survival limits predict which reachable designs are favored. Independently measured reachability and selection dynamics predict how often those designs appear and how fast. With strong selection and enough time, observed costs settle within a calculable distance of the best reachable safe design.' + "**")
+# The wording before the 11 Dec 2026 sharpening. Frozen pages (THEORY.md, dated theory notes, PREREGs, the archive) keep
+# it byte for byte, so the claim and vocabulary checks accept it on those pages only; README.md:7 and CORE.md:7 carry
+# HYPOTHESIS_LINE.
+LEGACY_HYPOTHESIS_LINE = ("**The law of adaptive organization (hypothesis): strongly selected systems minimize the cost of "
+                          "judgment.**")
 
 # Folders whose history broke the order before this check existed (main at GATE_ADOPTED, 28 Nov 2026): a PREREG
 # committed with its results (imports of 18-21 Nov work), edited by the 18 Nov path scrub d513528, or a later prereg

@@ -130,7 +130,7 @@ A model is selected only if all four of the following hold:
 - **(S3) Drift inside the hold band:** q_f < q < q_c (Theorem 8). In evolutionary terms, the environment must change on time scales between "slow enough to be frozen into the genome" and "too fast or unpredictable to track." Below q_f, constitutive (frozen) wins; above q_c, lookup or bet-hedging wins. Kussell & Leibler (2005) is the KNOWN phenotype-switching version.
 - **(S4) The first nat pays (Theorem P).** For proportional-betting (Kelly-type) fitness, the growth value of a cue carrying I nats is at most I nats per generation, with equality in many cases (Donaldson-Matasci, Bergstrom & Lachmann 2010). Rivoire & Leibler (2011) treat general fitness structures.
 
-  Suppose the cost of acquiring and using I nats is at least β_phys·kT·I per generation, and a cell needs energy E_gen per division. Spending ΔE then slows growth by about ΔE/E_gen nats per generation. Including the fixed cost κ₀ of building the sensing machinery (protein burden) [R-FIX7], net gain ≥ I·(1 − β_phys·kT/E_gen) − κ₀/E_gen. The Landauer part alone is positive iff
+  Suppose the cost of acquiring and using I nats is at least β_phys·kT·I per generation, and a cell needs energy E_gen per division. Spending ΔE then slows growth by about ΔE/E_gen nats per generation. Including the fixed cost κ₀ of building the sensing machinery (protein burden) [R-FIX7], net gain ≤ I·(1 − β_phys·kT/E_gen) − κ₀/E_gen. The Landauer part alone is positive iff
 
   **E_gen > β_phys · kT,**
 

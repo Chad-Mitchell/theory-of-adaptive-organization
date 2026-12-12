@@ -24,9 +24,12 @@ from work_registers import HIST_BLOCK, work_lines
 
 import gate  # one sentence: CORE.md:7 is gate.HYPOTHESIS_LINE; this is that line without the bold marks
 HYPOTHESIS = gate.HYPOTHESIS_LINE.strip("*")
+LEGACY_HYPOTHESIS = gate.LEGACY_HYPOTHESIS_LINE.strip("*")  # frozen pages keep the wording they were written with
 HYP_FILES = [
     "README.md",
     "CORE.md",
+]
+LEGACY_HYP_FILES = [
     "THEORY.md",
     "theory/COADAPTATION.md",
     "theory/GROWTH_BRIDGE.md",
@@ -34,7 +37,7 @@ HYP_FILES = [
     "theory/swarm/SWARM_RULE.md",
     "theory/AREA_LAW_PROBE_2026-11-23.md",
 ]
-FRONT = ["README.md", "CORE.md", "THEORY.md"]
+FRONT = ["README.md", "CORE.md"]  # THEORY.md is frozen and keeps LEGACY_HYPOTHESIS
 # Claims views are retired (25 November 2026): each front page carries a one-line link to the ledger instead.
 LINK_FILES = ["README.md", "CORE.md", "THEORY.md"]
 LINK_RX = re.compile(r"\[`?measurement/CLAIM_MAP_v2\.md`?\]\(measurement/CLAIM_MAP_v2\.md\)")
@@ -301,6 +304,10 @@ def check_hypothesis(root):
             continue
         if HYPOTHESIS not in read(root, path):
             errors.append("claims: hypothesis sentence changed or missing in %s" % path)
+    for path in LEGACY_HYP_FILES:
+        full = os.path.join(root, path)
+        if os.path.isfile(full) and LEGACY_HYPOTHESIS not in read(root, path):
+            errors.append("claims: legacy hypothesis sentence changed or missing in frozen page %s" % path)
     for path in FRONT:
         full = os.path.join(root, path)
         if os.path.isfile(full) and HYPOTHESIS not in read(root, path):
@@ -314,7 +321,7 @@ def check_hypothesis(root):
         if not os.path.isfile(full):
             continue
         for ln, line in enumerate(read(root, path).splitlines(), 1):
-            if mark in line and HYPOTHESIS not in line:
+            if mark in line and HYPOTHESIS not in line and LEGACY_HYPOTHESIS not in line:
                 errors.append("claims: hypothesis sentence altered or incomplete in %s:%d" % (path, ln))
     return errors
 

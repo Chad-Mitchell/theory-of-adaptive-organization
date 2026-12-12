@@ -4,7 +4,7 @@
 
 **Theorem U — complete-policy replacement. PROVED (in-model).** Among plans that the parts can carry out and that meet the same ruin cap, a replacement is better exactly when the stake times the loss it saves exceeds its extra charge. An optimal plan is one that no feasible replacement improves on.
 
-**The law of adaptive organization (hypothesis): strongly selected systems minimize the cost of judgment.**
+**The law of adaptive organization (hypothesis): Across adaptive systems that qualify ahead of time, measured costs, mistakes, and survival limits predict which reachable designs are favored. Independently measured reachability and selection dynamics predict how often those designs appear and how fast. With strong selection and enough time, observed costs settle within a calculable distance of the best reachable safe design.**
 
 A plan says what to install and what each part will do at every history it can distinguish, including after a miss or an action it seldom takes. It need not store a table. Give it only its actual records, signals, clocks, shared resources and opportunities to act. Score the paths *its own actions* produce. Let \(c_u\) be its actual expected charge, \(d_u\) its expected decision loss, and \(r_u\) its probability of ever crossing the stated ruin boundary by the horizon. With a nonnegative stake \(w\), put all charges and staked losses in the same units, per run or per unit time as specified. The design problem is
 

@@ -46,7 +46,7 @@ def test_hypothesis_lines(tmp_path):
     for name in ("CORE.md", "README.md"):
         open(tmp_path / name, "w").write("\n".join(lines))
     assert gate.hypothesis_fails(str(tmp_path)) == []
-    open(tmp_path / "README.md", "w").write("\n".join(lines[:6] + [gate.HYPOTHESIS_LINE.replace("minimize", "minimise")]))
+    open(tmp_path / "README.md", "w").write("\n".join(lines[:6] + [gate.HYPOTHESIS_LINE.replace("predict", "forecast")]))
     assert gate.hypothesis_fails(str(tmp_path)) == ["hypothesis: README.md:7 differs from CORE.md:7"]
     open(tmp_path / "CORE.md", "w").write("\n".join(["x"] * 7 + lines[6:]))     # the sentence moved to line 8
     assert "hypothesis: CORE.md:7 is not the locked sentence" in gate.hypothesis_fails(str(tmp_path))

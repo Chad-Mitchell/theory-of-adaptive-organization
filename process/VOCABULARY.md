@@ -2,7 +2,7 @@
 
 *Tuesday 24 November 2026 (America/New_York). Proposed maintained vocabulary, in the same spirit as the miss vocabulary in [`PROCESS.md`](PROCESS.md). It fixes words, not results: it adds no theorem, changes no status, and does not edit `THEORY.md` (`THEORY.md` governs wherever it differs; see section 4). Applies to new and maintained text. Historical files, locked preregistrations and dated notes keep their wording.*
 
-> **The law of adaptive organization (hypothesis): strongly selected systems minimize the cost of judgment.**
+> **The law of adaptive organization (hypothesis): Across adaptive systems that qualify ahead of time, measured costs, mistakes, and survival limits predict which reachable designs are favored. Independently measured reachability and selection dynamics predict how often those designs appear and how fast. With strong selection and enough time, observed costs settle within a calculable distance of the best reachable safe design.**
 
 **Labels.** **DECIDED** is a naming decision, not a claim about the world (the CLAIM_MAP status of N30). **PROVED (in-model)**, **KNOWN**, **CONJECTURE**, **OPEN**, **INTERPRETATION**, **FAILS**, **SIM-FAIL** are used as in `CORE.md` §Status words (the scope words GENERAL, WORKED-CLASS-ONLY, SYNTHESIS and CONJECTURE: the scope header of `measurement/CLAIM_MAP_v2.md`), `theory/swarm/SWARM_RULE.md:7` and the CLAIM_MAP. Each entry says which words are the decision and which are the cited results.
 
