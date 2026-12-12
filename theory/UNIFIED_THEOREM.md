@@ -30,57 +30,55 @@ The **joint attainable set** \(\mathcal{A}\) is the set of tuples \((c_u, d_u, r
 
 ## 1. Impossible: causality and information
 
-**Theorem (blind bits; PROVED, finite positive case).** Bound the loss of a path in \([0,1]\). Let \(P\) be the path distribution of a causal policy, and let \(D=\mathbb{E}_P[\ell]\). Let \(Q\) be a blind replacement: at each paid port \(V_t\), with free history \(G_t\), replace the kernel of \(V_t\) by a kernel the receiver can generate from \(G_t\) alone, and leave every other kernel as in \(P\). Write \(D_0\) for a number with \(\mathbb{E}_Q[\ell]\ge D_0\), and assume the path probabilities that \(P\) and \(Q\) both charge are strictly positive, the alphabets are finite, and
+**Theorem (blind comparison; PROVED, finite case).** This is the conditional-marginal form in `theory/universal-floor-2026-12-05/STEP_04_causal_network.md`. It is not a heat bound. Fix a finite causal experiment, possibly a hierarchy or a changing swarm, run to a deadline. At each paid observation port \(t\), specify the full past \(H_t\) (including the current latent world state) and the pre-read free information \(G_t=f_t(H_t)\) available to its receiver. Omitted opportunities, stopping decisions and timing signals are represented, with a null symbol if needed. Free public signals, clocks, and actions that steer the world stay available. A blind replacement at a cut may synthesize any symbol from \(G_t\) and local randomization, and from no paid observation. Let \(D_0\) be the least blind mean loss in this same causal architecture. Do not impose on that comparison a cap the comparison distribution might violate. For a realized strategy \(P\), with loss \(\ell(\mathrm{path})\in[0,1]\) and \(\mathbb{E}_P\ell\le D<D_0\),
 
 \[
-0 < \mathbb{E}_P[\ell] \le D < D_0 \le \mathbb{E}_Q[\ell] < 1.
+B(P)\,:=\,\sum_t I_P(V_t;H_t\mid G_t)\ \ge\ \mathrm{kl}_2(D\Vert D_0).
 \]
 
-Then the paid conditional information satisfies
+Logs are base two, and \(\mathrm{kl}_2\) is Bernoulli relative entropy,
 
 \[
-b(P) \;=\; \sum_t I_P(V_t; H_t\mid G_t) \;\ge\; \mathrm{kl}_2(D\Vert D_0),
+\mathrm{kl}_2(a\Vert b)=a\log_2\frac{a}{b}+(1-a)\log_2\frac{1-a}{1-b}.
 \]
 
-where \(H_t\) is the history the paid kernel may see and
+The result is nonstationary, permits feedback and arbitrary finite channel kernels, and makes no optimal-selection assumption. It says something even without an economic price. For loss at or above blind performance the bound is zero. The same statement applies to a ruin indicator. If the channels are already free in the chosen account, this is still an information bound, not a bound on that account.
+
+*Proof.* Construct one blind path distribution \(Q\) by leaving every non-cut conditional kernel unchanged, including later action-dependent world transitions, and replacing each paid kernel \(P(V_t\mid H_t)\) by the conditional marginal \(P(V_t\mid G_t)\) taken under \(P\). Off the support of \(P\), any valid kernel may be used. On a finite alphabet, positivity on every \(P\)-path follows by finite conditional averaging. Factoring both path distributions and taking the \(P\)-expectation gives exactly
 
 \[
-\mathrm{kl}_2(a\Vert b) \;=\; a\log_2\frac{a}{b} + (1-a)\log_2\frac{1-a}{1-b}.
+\mathrm{KL}_2(P\Vert Q)=B(P).
 \]
 
-The blind replacement is not required to obey a ruin cap that \(P\) was holding. A cap the simulator can violate does not raise this number.
-
-*Proof.* Work in bits (divide by \(\ln 2\) to pass between nats and bits; the inequality is homogeneous). Because \(Q\) differs from \(P\) only at the paid kernels, the chain rule on the finite trajectory cancels every shared kernel. One paid cut is enough to see the cancellation: if a history \(h\) has weight \(\mu(h)\), the paid kernel is \(K(v\mid h)\) under \(P\) and \(K'(v\mid h)\) under \(Q\), and a downstream kernel \(R(r\mid h,v)\) is shared and sums to 1 in \(r\), then
-
-\begin{align*}
-&\sum_{h,v,r}\mu(h)K(v\mid h)R(r\mid h,v)
-  \log_2\frac{\mu(h)K(v\mid h)R(r\mid h,v)}{\mu(h)K'(v\mid h)R(r\mid h,v)}\\
-&\qquad=\sum_h\mu(h)\sum_v K(v\mid h)\log_2\frac{K(v\mid h)}{K'(v\mid h)},
-\end{align*}
-
-since the ratio inside the logarithm does not depend on \(r\) and \(\sum_r R=1\). Iterating over the paid cuts gives \(\mathrm{KL}_2(P\Vert Q)=b(P)\).
-
-Append a coin \(S\in\{0,1\}\) with \(P(S=1\mid\mathrm{path})=\ell(\mathrm{path})\), and use the same coin kernel under \(Q\). The coin multiplies both path weights by the same factor, so the path divergence is unchanged. The log-sum inequality on the sets \(\{S=1\}\) and \(\{S=0\}\) is data processing for that coin:
+One cut shows the cancellation. With history weight \(\mu(h)\), paid kernels \(K\) and \(K'=P(\cdot\mid G)\), and a shared downstream kernel \(R\) that sums to 1,
 
 \[
-\mathrm{KL}_2(P\Vert Q)\;\ge\;\mathrm{kl}_2(\mathbb{E}_P\ell\Vert\mathbb{E}_Q\ell).
+\sum_{h,v,r}\mu(h)\,K(v\mid h)\,R(r\mid h,v)
+\log_2\frac{K(v\mid h)}{K'(v\mid h)}
+=\sum_h\mu(h)\sum_v K(v\mid h)\log_2\frac{K(v\mid h)}{K'(v\mid h)},
 \]
 
-It remains only to move the arguments to \((D, D_0)\). For \(0<a\le b<1\),
+because the ratio does not depend on \(r\). That inner sum is the conditional mutual information at the cut. Any other blind kernel \(b_t(\cdot\mid G_t)\) adds \(\sum_t\mathbb{E}_P\mathrm{KL}_2\bigl(P(\cdot\mid G_t)\Vert b_t\bigr)\ge 0\). The conditional marginal is the KL projection at the specified cuts. It is not asserted to be the blind replacement with the best score. Append a Bernoulli coin with probability \(\ell\) of landing on one, using the same coin kernel under \(P\) and under \(Q\). The coin does not change the path divergence. Log-sum after marginalizing the path gives
 
 \[
-\frac{\partial}{\partial b}\mathrm{kl}_2(a\Vert b)
-  =\frac{b-a}{b(1-b)\ln 2}\ge 0,
+B(P)\ge\mathrm{kl}_2(\mathbb{E}_P\ell\Vert\mathbb{E}_Q\ell).
+\]
+
+\(Q\) is a blind policy, so \(\mathbb{E}_Q\ell\ge D_0\). For \(0<a\le b<1\),
+
+\[
+\frac{\partial}{\partial b}\mathrm{kl}_2(a\Vert b)=\frac{b-a}{b(1-b)\ln 2}\ge 0,
 \qquad
-\frac{\partial}{\partial a}\mathrm{kl}_2(a\Vert b)
-  =\frac{1}{\ln 2}\ln\frac{a(1-b)}{b(1-a)}\le 0.
+\frac{\partial}{\partial a}\mathrm{kl}_2(a\Vert b)=\frac{1}{\ln 2}\ln\frac{a(1-b)}{b(1-a)}\le 0.
 \]
 
-So \(\mathrm{kl}_2\) is decreasing in its first argument and increasing in its second on that triangle, and \(\mathrm{kl}_2(\mathbb{E}_P\ell\Vert\mathbb{E}_Q\ell)\ge\mathrm{kl}_2(D\Vert D_0)\). ∎
+Bernoulli KL therefore increases in its second argument and decreases in its first on this triangle, and \(B(P)\ge\mathrm{kl}_2(D\Vert D_0)\). The bound is sharp for at least one family: a fair hidden bit, one binary-symmetric read of error \(D\le 1/2\), and the report of that read, with \(D_0=1/2\) and \(B=1-h_2(D)\). ∎
 
-The same coin argument with the ruin indicator in place of \(\ell\) bounds information about ruin. One application does not bound loss and ruin by the sum of two binary divergences. A free port contributes nothing to \(b(P)\), because it was not replaced.
+An arbitrary blind distribution is not this \(Q\). A policy that is already a function of \(G_t\) has \(B(P)=0\), and its conditional-marginal replacement has the same mean loss, so \(D_0\) cannot sit strictly above that mean. Feeding the numbers \(0.1\) and \(0.9\) to \(\mathrm{kl}_2\) produces about \(2.536\) bits and does not lower-bound that zero. The identity uses \(P(V_t\mid G_t)\), then compares with the best blind mean.
 
-**Theorem (technology price; PROVED from the previous bound).** Let \(C^*(b)\) be the infimum of expected charge over policies in the class that acquire at least \(b\) counted bits, and let \(g(d)=\mathrm{kl}_2(d\Vert D_0)\) for \(d<D_0\) and \(g(d)=0\) otherwise. Any causal policy whose loss is some \(d\le D\) then has staked cost at least
+The same coin argument with the ruin indicator in place of \(\ell\) bounds information about ruin. One application does not bound loss and ruin by the sum of two binary divergences. A free port contributes nothing to \(B(P)\), because it was not replaced.
+
+**Theorem (technology price; PROVED from the previous bound).** Let \(D_0\) be the least blind mean loss of the previous theorem. Let \(C^*(b)\) be the infimum of expected charge over policies in the class that acquire at least \(b\) counted bits, and let \(g(d)=\mathrm{kl}_2(d\Vert D_0)\) for \(d<D_0\) and \(g(d)=0\) otherwise. Any causal policy whose loss is some \(d\le D\) then has staked cost at least
 
 \[
 \inf_{0\le d\le D}\bigl(C^*(g(d))+wd\bigr).

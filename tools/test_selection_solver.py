@@ -181,6 +181,61 @@ class Uniformization(unittest.TestCase):
         self.assertEqual(law["band"], 1)  # P(B) is about 0.63, so the 0.99 band reaches cost 1
 
 
+class AuditFixes(unittest.TestCase):
+    def test_band_is_excess_and_invariant_under_cost_shift(self):
+        # P(cost = 1) = 1/(1+e^{-3}) ≈ 0.953 < 0.99, so the 0.99 excess is 3, not the absolute cost 4.
+        low = S.solve([S.Factor(("a",), {("A",): (1, 1), ("B",): (4, 1)})], beta=1.0)
+        high = S.solve([S.Factor(("a",), {("A",): (6, 1), ("B",): (9, 1)})], beta=1.0)
+        self.assertEqual(low.band(), 3)
+        self.assertEqual(high.band(), low.band())
+        self.assertEqual(low.band(0.5), 0)  # the cheaper state already holds more than half the mass
+
+        def menu(shift):
+            return [S.Factor(("a",), {("A",): (shift, F(1, 2)), ("B",): (shift + 3, F(1, 2))})]
+
+        base = S.solve(menu(0), "ln2")
+        moved = S.solve(menu(5), "ln2")
+        self.assertEqual(base.band(), 3)
+        self.assertEqual(moved.band(), base.band())
+        self.assertEqual(moved.mean_cost() - base.mean_cost(), 5)
+
+    def test_float_large_costs_do_not_underflow(self):
+        result = S.solve([S.Factor(("a",), {("A",): (1200, 1), ("B",): (1201, 1)})], beta=1.0)
+        self.assertAlmostEqual(result.odds(), math.exp(-1.0), delta=1e-12)
+        self.assertEqual(result.band(), 1)
+        share = math.exp(-1.0) / (1.0 + math.exp(-1.0))
+        self.assertAlmostEqual(result.mean_cost(), 1200.0 + share, delta=1e-9)
+        self.assertAlmostEqual(result.mass_at_most(1200), 1.0 - share, delta=1e-12)
+
+    def test_uniformize_long_horizon(self):
+        Q = [[-2.0, 2.0], [1.0, -1.0]]
+        v = S.uniformize(Q, 400.0, [1.0, 0.0])
+        self.assertAlmostEqual(v[0], 1.0 / 3.0, delta=1e-9)
+        self.assertAlmostEqual(v[1], 2.0 / 3.0, delta=1e-9)
+        self.assertGreater(sum(v), 0.5)
+
+    def test_exact_fractional_costs_are_not_truncated(self):
+        # int(1/2) == 0 and int(3/2) == 1 would keep the gap, but the mean would become 1/3.
+        # The rational weights are 2^{-1/2} and 2^{-3/2}; their ratio is 1/2 and the mean is 5/6.
+        result = S.solve([S.Factor(("a", "s"), {
+            ("A", 0): (F(1, 2), 1),
+            ("B", 0): (F(3, 2), 1),
+        })], "ln2")
+        brute = S.brute([S.Factor(("a", "s"), {
+            ("A", 0): (F(1, 2), 1),
+            ("B", 0): (F(3, 2), 1),
+        })], "ln2")
+        self.assertEqual(result.odds(), F(1, 2))
+        self.assertEqual(brute.odds(), F(1, 2))
+        self.assertEqual(result.mean_cost(), F(5, 6))
+        self.assertEqual(result.band(), 1)
+        self.assertEqual(result.band(), brute.band())
+        # Exponent difference 1/6 is not an integer, so 2 to that power is irrational.
+        with self.assertRaises(ValueError) as caught:
+            S.solve([S.Factor(("a",), {("A",): (F(1, 3), 1), ("B",): (F(1, 2), 1)})], "ln2").odds()
+        self.assertIn("irrational", str(caught.exception))
+
+
 class Nonreversible(unittest.TestCase):
     def test_tree_formula_breaks_gibbs_form(self):
         # N = 2, alpha = ln 2, costs (0, 0, 1). Proposal rates 3 along 0→1→2→0
