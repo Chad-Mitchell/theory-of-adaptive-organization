@@ -88,5 +88,7 @@ public import GTAO.FinalForm.Drift
 public import GTAO.FinalForm.TermsCap
 public import GTAO.FinalForm.ModelError
 public import GTAO.FinalForm.PrivateCoins
+public import GTAO.Nesting
+public import GTAO.NestingTime
 public import GTAO.SelectionFreeEnergy
 public import GTAO.NoisySensorXOR
