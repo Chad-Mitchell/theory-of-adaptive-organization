@@ -16,6 +16,8 @@ Start with [Designing an adaptive organization](final-form-2026-12-07/NOTE.md) f
 
 [Review reports](final-form-2026-12-07/reviews/) · [Calculations and compiler outputs](final-form-2026-12-07/code/) · [Earlier worked examples and credits](unified-2026-12-05/COMPANION.md) · [Earlier comparison proofs](unified-2026-12-05/NOTE.md).
 
+Tools and fixtures added after the final form: [wrong inputs, no coordinator and private coins](model-error-deadline-2026-12-09/NOTE.md) (tools/model_error.py, tools/deadline.py, tools/private_coins.py) · [acceptance tests 3 and 4: a bad strict equilibrium in an aligned game, and splits that must keep private deviations](acceptance-2026-12-10/STRATEGIC_AND_SPLIT.md) · [map of the 5 December unified merge (historical, not a live queue)](unified-2026-12-05/PR_MAP.md).
+
 ## General results
 
 <a id="priced-sum"></a>
