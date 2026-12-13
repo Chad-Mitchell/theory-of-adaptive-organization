@@ -51,7 +51,7 @@ explicit intervals and constants" can point to this supplement.
 
 - The leading coefficient. Proved window at the benchmark: [1.4·10⁻⁴, 9.14]; numerics ≈ 0.99; the supplement's ladders ≈ 1.197
   (numerical estimate). Not attempted.
-- The mean-activity cap law (conjectured r²/𝒜), finite-size corrections at fixed memory size, restricted affinities: not attempted.
+- The conjectured mean-activity cap scaling ( r²/𝒜), finite-size corrections at fixed memory size, restricted affinities: not attempted.
 
 ## Verification
 
@@ -69,7 +69,7 @@ a second automated reviewer; its findings were checked and the fixes applied.
 
 ## Confidence
 
-- Scaling law H_Γ − H_fast = Θ(r√(r/Γ)), lower bound uniform over size and topology: **97%** (derivation plus 7,480 checks, and
+- Scaling statement H_Γ − H_fast = Θ(r√(r/Γ)), lower bound uniform over size and topology: **97%** (derivation plus 7,480 checks, and
   an independent second review that found nothing fatal).
 - Exact benchmark constants (c1(∞) ≈ 1.417·10⁻⁴; c2 = 9.14 for Γ ≥ 6.88): **95%** (grid with margin, and interval arithmetic
   with monotonicity, agreeing).
