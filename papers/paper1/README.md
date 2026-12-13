@@ -1,4 +1,4 @@
-# Noisy-sensor paper: release bundle (version 3)
+# Noisy-sensor paper: release bundle (version 4)
 
 **The sharp dissipation floor for Markov jump memories tracking a binary world through a noisy sensor**
 
@@ -7,10 +7,10 @@
 | File | What it is |
 |---|---|
 | `NOISY_SENSOR_PAPER.tex` | LaTeX source (self-contained; bibliography is inline `thebibliography`, so there is no separate `.bib`) |
-| `NOISY_SENSOR_PAPER.pdf` | Compiled paper, 28 pages |
+| `NOISY_SENSOR_PAPER.pdf` | Compiled paper, 34 pages |
 | `verify_paper.py` | Verification script; exits 0 only if every check passes |
 | `verify_output.txt` | Captured output of one full run |
-| `theorem5/` | Supplement: complete proof of Theorem 5 with explicit constants (proof, status, verification scripts) |
+| `theorem5/` | Supplement behind Appendix B: the standalone write-up of the Theorem 5 proof, its status, and the verification scripts (`verify_thm5.py`, `astra_interval_check.py`) |
 
 ## Reproduce
 
@@ -40,6 +40,14 @@ The last lines of the script output are `SUMMARY: 73 checks PASS, 0 FAIL` and `A
 
 Well of mass P=1/2 with action 1 at the upper log-odds end; n-1 interior vertices equally spaced in log odds, sharing total mass eta=n^-2 equally, action 0; the remaining well has mass 1-P-eta at the coordinate that preserves both conditional means. Checked explicitly in Part D.
 
+## Version 4 changes (from version 3)
+
+1. **Theorem 5: complete proof (new Appendix B).** The detailed proof sketch of version 3 is replaced by a full proof with explicit constants, written along the sketch's six steps. No step of the sketch was false; several lines were missing and are supplied (tangent point in Step 1, the cubic slack when the minimizer is not a zero, the explicit cut-current bound, the weighted Cauchy-Schwarz step behind the Gamma^(1/4) term, the end-well condition of the ladder).
+2. **Statement strengthened.** The lower bound now holds for every Gamma > 0 (version 3: Gamma/r sufficiently large), uniformly over memory size and topology. The upper bound holds for Gamma/r >= Gamma_0, with explicit Gamma_0.
+3. **Benchmark constants (e = 0.2, D = 0.35, r = 1).** Lower: c1(infinity) = 1.417e-4 (interval-arithmetic value 1.41753e-4), c1(1) = 1.03e-5. Upper: c2 <= 9.14 (interval-arithmetic value 9.13717) for Gamma >= 6.88. The leading coefficient is still open: numerics about 0.99, explicit ladders about 1.197.
+4. **Scope stated plainly.** Interval arithmetic covers the benchmark only. For other (e, D) the constants are explicit formulas whose extrema were evaluated on a grid with a safety margin. The constants are pointwise in (e, D) and degenerate as D -> 1/2.
+5. **Text changes elsewhere:** version string, abstract and status paragraph, the claims paragraph of the related-work section, Open Problem 4, the reproducibility section, and the conclusion. Sections 1 to 5 and the other appendix are unchanged. Paper 1's Zenodo version 3 is unchanged by this change.
+
 ## Version 2 corrections (from version 1)
 
 1. **Comparison remark.** Version 1 said "Theorem 3 dominates both" earlier derivative-comparison estimates. That is false in general: at (r, e, D, nu) = (1, 0.25, 0.1, 1000) the sharpened estimate gives 5.102e-4 against 3.589e-4 for Theorem 3. Both are valid lower bounds. The text now says Theorem 3 improves on both at the numerical benchmark (1, 0.2, 0.35, 5), and states the counterexample. Theorem 3 itself is unchanged. The check is in Part D of `verify_paper.py`.
@@ -49,7 +57,7 @@ Well of mass P=1/2 with action 1 at the upper log-odds end; n-1 interior vertice
 ## Version 3 changes (from version 2)
 
 1. **Theorem 4 (new Section 5, addresses Open Problem 2; full proof).** Unrestricted finite XOR refresh converges to the fast-channel floor: H_nu(D) >= Psi_e(D) - C(e,D) r^2/nu with C = G^2/m_e (166.72 at r=1, e=0.2, D=0.35), and lim H_nu = Psi_e. Lemma 1 (sharp telegraph-error constant) with full proof in Appendix A. Remark that 1.7149 is a fast-refresh limit, not a finite-speed floor.
-2. **Theorem 5 (new Section 6, addresses Open Problem 4 for a per-state exit-rate cap; detailed proof sketch).** H_Gamma - H_fast = Theta(r sqrt(r/Gamma)); proof sketch; cloning remark (per-transition cap gives no correction); activity cap stated only as a conjecture; numerics table.
+2. **Theorem 5 (new Section 6, addresses Open Problem 4 for a per-state exit-rate cap; detailed proof sketch, completed in version 4).** H_Gamma - H_fast = Theta(r sqrt(r/Gamma)); proof sketch; cloning remark (per-transition cap gives no correction); activity cap stated only as a conjecture; numerics table.
 3. **Scope tightenings.** l_X in the constant-multiplier bound is the design's own information flow (can be negative under steering); the multiplier 9 and ratio 9.23 are fast-channel statements and do not extend to finite refresh.
 4. **Citations added.** Frydel, Phys. Rev. E 107, 014604 (2023); Wang, Kawaguchi, Sasa and Tang, Phys. Rev. Lett. 117, 070601 (2016); Dechant, J. Phys. A 55, 094001 (2022). All fields checked against Crossref and the arXiv API.
 5. **Open problems 2 and 4** marked addressed, with the remaining sharper questions stated (for Theorem 5, a complete proof with explicit constants).
