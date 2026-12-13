@@ -1,7 +1,7 @@
 # Theorem 5 proof supplement: status
 
 Paper 1 (papers/paper1/NOISY_SENSOR_PAPER.tex, version 3), Theorem 5, finite response rate. Based on repo main d5ede8a1.
-NOISY_SENSOR_PAPER.tex and the PDF are unchanged and match the Zenodo version.
+Update (13 Dec 2026): Paper 1 version 4 (branch paper1/v4-theorem5-complete) folds the proof into the paper as Appendix B and rewrites Section 6; the statements below describe the proof, which is unchanged. Until version 4 is published, the Zenodo version 3 still carries only the sketch.
 
 ## Bottom line
 
@@ -49,7 +49,7 @@ explicit intervals and constants" can point to this supplement.
 
 ## Still open (Open Problem 4)
 
-- The leading coefficient. Proved window at the benchmark: [1.4·10⁻⁴, 9.14]; numerics ≈ 0.99; the supplement's ladders ≈ 1.197
+- The leading coefficient. Proved at the benchmark: liminf ≥ 1.4·10⁻⁴ and (H_Γ − H_fast)√Γ ≤ 9.14 for Γ ≥ 6.88 (at finite Γ the lower coefficient is c1(Γ) < c1(∞)); numerics ≈ 0.99; the supplement's ladders ≈ 1.197
   (numerical estimate). Not attempted.
 - The conjectured mean-activity cap scaling ( r²/𝒜), finite-size corrections at fixed memory size, restricted affinities: not attempted.
 

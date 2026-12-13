@@ -7,7 +7,7 @@
 \begin{center}
 {\LARGE\bfseries The sharp dissipation floor for Markov jump memories
 tracking a binary world through a noisy sensor\par}
-\par\medskip {\large Chad Mitchell}\par {\small Version 3, December 2026}
+\par\medskip {\large Chad Mitchell}\par {\small Version 4, December 2026}
 \end{center}
 
 \begin{abstract}
@@ -42,7 +42,8 @@ explicit one-sided correction $-C(e,D)r^2/\nu$
 fast-refresh limit, not a finite-speed bound. In the
 fast-channel model, capping the total exit rate of every
 memory state at $\Gamma$ raises the infimum by an amount of
-order $r\sqrt{r/\Gamma}$, uniformly over memory graphs,
+order $r\sqrt{r/\Gamma}$, uniformly over memory graphs, with
+explicit constants (complete proof in Appendix~\ref{app:thm5}),
 whereas a cap on individual transition rates alone does not
 raise it. An erasure channel shows why
 such strictness is not universal for imperfect observations.
@@ -54,11 +55,19 @@ noisy observation for arbitrary classical or quantum memories.
 \end{abstract}
 
 \paragraph{Status of this draft.}
-This is version 3 of a working draft (December 2026). Version 3 adds
+This is version 4 of a working draft (December 2026). Version 3 added
 Theorem~4 (the fast-refresh limit) and Theorem~5 (finite response rate),
-which address Open Problems~2 and~4 of version 2 in the forms stated below;
-Theorem~4 is proved in full, while the proof of Theorem~5 is a detailed
-sketch with non-explicit constants, and a complete write-up remains to be done.
+which address Open Problems~2 and~4 of version 2, with Theorem~4 proved in full and
+the proof of Theorem~5 a detailed sketch with non-explicit constants.
+Version 4 replaces that sketch by a complete proof of Theorem~5 with
+explicit constants (Appendix~\ref{app:thm5}) and states its lower bound for every
+$\Gamma>0$, not only for $\Gamma/r$ large. The constants are certified by interval arithmetic
+at the benchmark parameters only; for other $(e,D)$ they are explicit formulas
+whose extrema were evaluated on a grid. The leading coefficient of the
+square-root premium remains open. Nothing else in the paper
+changes except the version string, the statements about the proof status
+of Theorem~5, the open-problem and reproducibility notes, and the
+numerical remark that the explicit ladders reach about $1.197$.
 The proofs have been checked by
 automated adversarial review and independent numerical computation (see
 \emph{Reproducibility} below) but have \emph{not} yet been reviewed by an
@@ -1287,108 +1296,99 @@ satisfying, in addition to the assumptions of Theorem~1,
  \label{eq:rate-cap}
 \end{equation}
 In words, no reading can make the memory leave any state at a
-total rate above $\Gamma$.
+total rate above $\Gamma$. For small $\Gamma$ no memory may meet the loss
+constraint; then $H_\Gamma=+\infty$ and the lower bound below is trivial.
 
 \paragraph{Theorem 5 (square-root premium for a bounded exit rate).}
-For fixed $0<e<1/2$ and $0<D<1/2$ there are constants
-$0<c_1\le c_2<\infty$, depending only on $(e,D)$, such that for
-$\Gamma/r$ sufficiently large
-\begin{equation}
- \boxed{\displaystyle
- c_1\,r\sqrt{\frac r\Gamma}\le H_\Gamma(D)-H_{\rm fast}(D)
- \le c_2\,r\sqrt{\frac r\Gamma}.}
- \label{eq:rate-premium}
-\end{equation}
+For fixed $0<e<1/2$ and $0<D<1/2$ there are an increasing function
+$c_1(\cdot)>0$ and constants $c_2<\infty$ and $\Gamma_0>0$, all
+explicit functions of $(e,D)$ given in Appendix~\ref{app:thm5}, such that
+\begin{align}
+ &\boxed{\displaystyle
+ c_1\!\Bigl(\frac\Gamma r\Bigr)\,r\sqrt{\frac r\Gamma}\le H_\Gamma(D)-H_{\rm fast}(D)
+ \quad\text{for every }\Gamma>0,}
+ \label{eq:rate-premium}\\
+ &\boxed{\displaystyle
+ H_\Gamma(D)-H_{\rm fast}(D)\le c_2\,r\sqrt{\frac r\Gamma}
+ \quad\text{for }\frac\Gamma r\ge\Gamma_0.}
+ \label{eq:rate-upper}
+\end{align}
 The lower bound holds uniformly over memory size and topology,
-cycles included. The theorem is a scaling law, not a
-leading coefficient.
+cycles included, and $c_1(\Gamma/r)$ increases to a positive limit
+$c_1(\infty)$. The theorem is a scaling statement, not a leading
+coefficient.
 
-\subsection{Proof sketch}
+At the benchmark $(e,D)=(0.2,0.35)$, for $r=1$, the constants of
+Appendix~\ref{app:thm5} are, to the digits shown,
+$c_1(\infty)\approx1.417\times10^{-4}$
+(interval arithmetic: $c_1(\infty)\ge1.41753\times10^{-4}$),
+$c_1(1)\approx1.03\times10^{-5}$, $c_1(100)\approx6.2\times10^{-5}$ and
+$c_2\le9.14$ (interval arithmetic: $c_2\le9.13717$) for every $\Gamma\ge6.88$.
+Hence, at the benchmark, $\liminf_{\Gamma\to\infty}(H_\Gamma-H_{\rm fast})\sqrt\Gamma\ge1.417\times10^{-4}$,
+and $(H_\Gamma-H_{\rm fast})\sqrt\Gamma\le9.14$ for every $\Gamma\ge6.88$; at finite
+$\Gamma$ the proved lower coefficient is $c_1(\Gamma)<c_1(\infty)$ (for example
+$c_1(6.88)\approx2.4\times10^{-5}$). The numerical values below lie near
+$0.99$, so the proved lower coefficient is loose by a factor of about
+$7{,}000$ and the leading coefficient is not determined (Open
+Problem~4). For other $(e,D)$ the constants are explicit formulas;
+their extrema over a fixed interval were evaluated on a fine grid
+with a safety margin and have not been certified by interval
+arithmetic, and they degenerate as $D\to1/2$.
 
-Rescale time so that $r=1$. Constants depend on $(e,D)$ only.
-Write $\beta=\beta_+$, $\Delta=s_M-H_{\rm fast}(D)$ and
-$m_s=d_st_s$.
+\subsection{Outline of the proof}
+
+The complete proof is Appendix~\ref{app:thm5}; here is its route.
+Rescale time so that $r=1$. Write $\Delta=s_M-H_{\rm fast}(D)$
+for an admissible memory.
 
 \emph{Step 1 (two sources of excess).} Keeping the nonnegative
 remainders of \eqref{eq:edge-certificate} gives the exact identity
-$s_M=\sum_sP_sF(m_s)+\sum_aS_a$, where $a$ runs over
-reading-resolved unordered memory edges and $S_a\ge0$ is the
+$s_M=\sum_sP_sF(m_s)+\sum_ES_E$, where $E$ runs over
+reading-resolved unordered memory edges and $S_E\ge0$ is the
 integrated quadratic \eqref{eq:quadratic}. Strict convexity of $F$
-and $\mathbb Em_S\ge M_D$ give $\sum_aS_a\le\Delta$ and, for a
-fixed interval $I$ around $z=0$ on which the tangent remainder is
-uniformly positive, $\Pr(z_S\in I)\le C\Delta$.
+and $\mathbb Em_S\ge M_D$ give $\sum_ES_E\le\Delta$ and
+$\Pr(|z_S|\le\zeta)\le\Delta/\varrho$ on a fixed interval $I=[-\zeta,\zeta]$ around $z=0$ (the constants $\varrho$, $c_S$, $C_a$, $K_1,\dots$ of this outline are defined in Appendix~\ref{app:thm5}).
 
-\emph{Step 2 (single-edge slack).} Orient every edge by increasing
-posterior coordinate. Edges whose two endpoints have the same
-coordinate carry no current across any cut; they are dropped from
-the cut argument below and keep their nonnegative slack. For an edge
-from $z_0<z_1$ at
-reading $y$ with marginal traffics $f,g$, put $j=f-g$,
-$J=fu(z_0)-gu(z_1)$ with $u=\sigma(z+h_y)$, $s=\sqrt{u(1-u)}$,
-$a(z)=ju(z)-J$, which is positive on $(z_0,z_1)$ for $z_0<z_1$, and
-$v_y=u-\xi_ys/\sqrt\beta$, with $\xi_y=\pm1$
-for the high and low readings. For the binary symmetric channel
-the logistic inequality is an equality, and completing the square
-gives the exact identity
-\[
- S_a=\int_{z_0}^{z_1}\frac{\beta(z)}{a(z)}[J-jv_y(z)]^2\,dz.
-\]
-Let $\delta_a$ be the length of $[z_0,z_1]\cap I$ and $B_a=|j|+|J|$.
-We claim $S_a\ge cB_a\delta_a^3$. Since $a(z)\le CB_a$, the integrand
-is at least $c[J-jv_y(z)]^2/B_a$. If $|j|\le\kappa B_a$ for a small
-fixed $\kappa$, then $|J|\ge(1-\kappa)B_a$ and $|J-jv_y|\ge cB_a$
-on $I$. If $|j|>\kappa B_a$, then since $v_y'\ge c>0$ on $I$ the
-affine-in-$v_y$ quantity $J-jv_y$ has derivative of size at least
-$c|j|$, so its square integrates to at least $cj^2\delta_a^3\ge
-cB_a^2\delta_a^3$ over $[z_0,z_1]\cap I$. In both cases
-$S_a\ge cB_a\delta_a^3$.
+\emph{Step 2 (single-edge slack).} For the binary symmetric channel
+the logistic inequality is an equality, so $S_E$ is an exact
+weighted square, and $S_E\ge c_SB_E\delta_E^3$ in terms of the
+traffic scale $B_E$ and the length $\delta_E$ of the edge inside the
+interval.
 
 \emph{Step 3 (tracking needs current through uncertain states).}
 Summing hidden-state-$1$ balance over the states left of a cut at
-$z$ gives cut current $-\sum_{z_s\le z}P_st_s$. Since
-$\mathbb Et_S=0$ and $\mathbb E|t_S|\ge M_D$, this is at least
-$M_D/4$ for cuts near zero. Integrating over a smaller central
-interval $I_0$ gives $\sum_a|J_a|\,|[z_{0,a},z_{1,a}]\cap I_0|\ge c_0$.
-Only stationarity is used.
+$z$ gives cut current $-\sum_{z_s\le z}P_st_s$, at least
+$M_D/2-\tanh(|z|/2)\Delta/\varrho$ for cuts near zero. It uses stationarity,
+$\mathbb Et_S=0$, and the accuracy constraint through $\mathbb E|t_S|\ge M_D$ and Step~1.
 
-\emph{Step 4 (long jumps do not help).} Take $I_0$ strictly inside
-$I$. An edge that meets $I_0$ and has an endpoint outside $I$ meets
-$I$ in an interval of length at least
-$\operatorname{dist}(I_0,\partial I)>0$, so by Step~2 the total $B_a$
-of such edges is $O(\Delta)$. Edges that do not meet $I_0$ carry no
-current across cuts in $I_0$. Hence, for $\Delta$ below a fixed
-threshold (otherwise the lower bound is immediate), edges with both
-endpoints in $I$ must carry a fixed share of the current of Step~3.
+\emph{Step 4 (long jumps do not help).} An edge that meets the
+central interval but has an endpoint outside the larger interval
+has $\delta_E$ bounded below, so by Step~2 the total $B_E$ of such
+edges is $O(\Delta)$. The resulting inequality is linear in $\Delta$,
+which is why no threshold on $\Delta$ is needed and the lower bound
+holds for every $\Gamma>0$.
 
-\emph{Step 5 (the cap).} For these local edges with total traffic
-$T_a$, $U_a=\int a\,dz$ satisfies $U_a\le CT_a\delta_a^2$ and
-$U_a\le B_a\delta_a$, so $U_a^2\le CS_aT_a$, and Cauchy--Schwarz
-gives $\sum U_a\le C\sqrt{\Delta\sum T_a}$. Here \eqref{eq:rate-cap}
-enters: every local traffic leaves a state with posterior in $I$,
-so $\sum T_a\le\Gamma\Pr(z_S\in I)\le C\Gamma\Delta$. Since $|u-v_y|$
-is bounded below on $I$, $|J|\le C(a+|J-jv_y|)$, and integrating
-with Step~2 yields $c_0'\le C(\sqrt\Gamma\Delta+\Gamma^{1/4}\Delta)$.
-Hence $\Delta\ge c\,\Gamma^{-1/2}$.
+\emph{Step 5 (the cap).} Every local traffic leaves a state with
+posterior in the interval, so \eqref{eq:rate-cap} gives
+$\sum_{\rm local}T_E\le\Gamma\Pr(|z_S|\le\zeta)\le\Gamma\Delta/\varrho$. Two
+Cauchy--Schwarz steps then bound the current carried by local edges
+by $\Delta[C_aK_1\sqrt\Gamma+C_g\sqrt{K_1/\beta_0}\,\Gamma^{1/4}]$, and
+combining with Steps~3 and~4 gives $\Delta\ge c_1(\Gamma)/\sqrt\Gamma$.
 
-\emph{Step 6 (matching construction).} Use a symmetric ladder with
-$n$ edges, two end wells of mass $(1-\eta)/2$ each, interior mass
-$\eta=n^{-2}$, MAP actions and midpoint-evaluated traffics. Place the
-end wells not at $\pm\lambda_D$ but at signed accuracy $\pm a_n$ with
-$a_n=(M_D-\eta\,\overline{|t|}_{\rm int})/(1-\eta)=M_D+O(n^{-2})$,
-where $\overline{|t|}_{\rm int}$ is the mean of $|t|$ over the
-interior vertices. Then $\mathbb E|t_S|=M_D$ exactly, so the loss is
-exactly $D$ and the world stays balanced; with the wells at
-$\pm\lambda_D$ the loss would exceed $D$ at every finite $n$. The
-displacement changes the mesh and the rates by a relative $O(n^{-2})$.
-The edge slacks are $O(\delta^3)$ and the Jensen excess is $O(n^{-2})$,
-so $\Delta=O(n^{-2})$, while the required peak exit rate is $O(n^4)$.
-Choosing $n\asymp\Gamma^{1/4}$ gives $\Delta\le C\Gamma^{-1/2}$.
-Restoring $r$ by time rescaling proves \eqref{eq:rate-premium}.
-\hfill$\square$
+\emph{Step 6 (matching construction).} A symmetric ladder with $n$
+edges, two end wells, interior mass $\eta=c_\eta/n^2$ and the end wells
+displaced so that the loss is exactly $D$ has $\Delta_n\le B_c/n^2$
+and peak exit rate at most $A_4n^4$. Choosing $n\asymp\Gamma^{1/4}$
+gives $\Delta\le c_2/\sqrt\Gamma$.
 
-The constants in Steps 1--5 are existential, and Steps 3 and 5
-are written at the level of a detailed sketch; a complete write-up
-with explicit intervals is a remaining task.
+The appendix follows the sketch of version~3 step by step. No step
+of that sketch was false. Several lines were missing and are
+supplied: the point at which the tangent of $F$ is taken, the
+cubic slack bound (whose minimizer need not be a zero), the explicit cut-current
+bound, the weighted Cauchy--Schwarz step that produces the
+$\Gamma^{1/4}$ term, and the condition under which the end wells of
+the ladder exist. The explicit constants of Step~6 are proved for a
+per-edge variant of the ladder of Section~3.3 (the same orders).
 
 \paragraph{Why a square root.} The unrestricted optimum must spend
 almost all its time in confident states, yet move between them
@@ -1436,6 +1436,8 @@ $-1$. The product excess$\times\sqrt\Gamma$ levels off near
 $0.98$--$0.99$. The unoptimized ladders of Section~3.3 also obey
 the square-root law: their excess times the square root of their
 peak exit rate is $4.69$, $4.70$, $4.71$ at $n=16,64,256$.
+The explicit ladders of Appendix~\ref{app:thm5} reach about $1.197$
+(a numerical estimate for $n=64,\dots,4096$, not a proved limit).
 
 \paragraph{Scope.} The cap acts on the coefficients of the ideal
 fast-channel generator. Theorem~5 is not a statement about the
@@ -1656,7 +1658,8 @@ finite-speed XOR separation (Theorem~3), the convergence of the
 finite-speed XOR infimum to the fast-channel floor with an
 explicit $O(1/\nu)$ one-sided rate (Theorem~4), and the
 $\Theta(\Gamma^{-1/2})$ premium for a bounded per-state exit rate
-(Theorem~5, whose proof is a detailed sketch). Theorem~4 belongs to the learning-rate family of
+(Theorem~5, with a complete proof and explicit constants in
+Appendix~\ref{app:thm5}). Theorem~4 belongs to the learning-rate family of
 techniques of \cite{HorowitzEsposito2014,HartichBaratoSeifert2014};
 its new ingredients are reading-specific posterior coordinates and
 the favorable sign of the refresh term. For Theorem~5 the closest
@@ -1700,11 +1703,14 @@ small memories (not part of the verification script) reaches about $0.74$ at $\n
 the limit $1.7149\ldots$ at the benchmark.
 
 \item
-\emph{Addressed in version 3 for a per-state exit-rate cap
-(Theorem~5, proof sketch):} the finite-rate correction is
-$\Theta_{e,D}(r\sqrt{r/\Gamma})$. What remains is a complete
-proof with explicit intervals and constants, the leading
-coefficient (numerically about $0.99$ at the benchmark), the corresponding law under
+\emph{Resolved in version 4 for a per-state exit-rate cap
+(Theorem~5, complete proof with explicit constants):} the finite-rate correction is
+$\Theta_{e,D}(r\sqrt{r/\Gamma})$, with, at the benchmark,
+$\liminf(H_\Gamma-H_{\rm fast})\sqrt\Gamma\ge1.4\times10^{-4}$ and
+$(H_\Gamma-H_{\rm fast})\sqrt\Gamma\le9.14$ for $\Gamma\ge6.88$
+(interval-arithmetic certified). What remains is the leading
+coefficient (numerically about $0.99$ at the benchmark; the explicit
+ladders reach about $1.197$), certified constants at other $(e,D)$, the corresponding law under
 a cap on mean dynamical activity (conjecturally of order
 $r^2/\mathcal A$), finite-size corrections at fixed memory size,
 and restrictions on independently adjustable affinities.
@@ -1766,6 +1772,19 @@ Section~3.3 for Section~\ref{sec:rate}, and checks the fitted slope of the
 table in Section~\ref{sec:rate}. Part~E also re-evaluates the two explicit
 two-state XOR memories quoted in Section~\ref{sec:limit}.
 
+The complete proof of Theorem~5 (Appendix~\ref{app:thm5}) has its own
+scripts in the folder \texttt{theorem5/} of the repository.
+\texttt{verify\_thm5.py} (about two minutes, fixed seed; last line
+\texttt{TOTAL PASS 7480 FAIL 0}) checks the closed forms and facts (P1)--(P5),
+the single-edge slack by two routes, and the decomposition and every lemma inequality
+of Appendix~\ref{app:thm5} on 232 random finite memories (sizes 2 to 24, with cycles) and 80
+near-optimal ladders with added chords, the ladders $L_n$ against the analytic bounds
+for $n=8,\dots,4096$, the small-$\Gamma$ envelope, and the constants at 16 pairs $(e,D)$.
+\texttt{astra\_interval\_check.py} recomputes the benchmark constants by interval arithmetic.
+Random memories sit far from the infimum, so the lemma-level checks, not the
+optimization, are the meaningful ones there. These scripts check the stated
+inequalities and constants; they do not replace the proof.
+
 \paragraph{Remark (a weaker derivative-comparison bound).}
 A first version of Theorem~3 compared $R(q)$ with its value on the
 product set through the uniform estimate
@@ -1804,7 +1823,8 @@ In the finite-refresh model the infimum converges to the
 fast-channel floor as the refresh rate grows, with an explicit
 $O(1/\nu)$ one-sided correction, so the floor is the fast-refresh limit
 of a physical noise process. In the fast-channel model a bounded
-per-state exit rate costs a premium of order $r\sqrt{r/\Gamma}$.
+per-state exit rate costs a premium of order $r\sqrt{r/\Gamma}$,
+proved here with explicit constants; its leading coefficient is open.
 
 Neither result is a universal cost of imperfect
 information. The erasure example, the distinction
@@ -2174,4 +2194,311 @@ Y. Hasegawa, ``Thermodynamics of classifiers,'' arXiv:2605.24365 (2026).
 
 \end{thebibliography}
 \endgroup
+
+\section{Complete proof of Theorem 5}\label{app:thm5}
+
+This appendix proves Theorem~5 with explicit constants, following the six
+steps outlined in Section~\ref{sec:rate}. Everything is for the ideal fast
+channel with a binary symmetric channel of crossover $e$ and the symmetric
+telegraph world. Since all rates scale together,
+$H_\Gamma(D;r)=r\,H_{\Gamma/r}(D;1)$, so we set $r=1$ and restore $r$ at the
+end. Symbols $\varrho,\zeta,\vartheta,\omega,\Xi,E,\psi,\tilde u_y$ and the constants
+$c_S,C_a,C_g,K_1,a_3,\beta_0,\underline d$ are local to this appendix.
+
+\subsection{Notation and elementary facts}
+
+Let $\Lambda=\log\frac{1-e}{e}$, so $h_H=\Lambda$, $h_L=-\Lambda$, $h_*=0$, and
+$\mathcal S_0=\sinh(\Lambda/2)=b/\sqrt\rho$ with $b=1-2e$, $\rho=1-b^2$.
+Write $\beta=\beta_+$ of \eqref{eq:branches}, $B(z)=\int_0^z\beta$,
+$A(t)=B(2\operatorname{artanh}t)$ and $F(m)=|m|A(|m|)$ (even in $m\in(-1,1)$).
+Then $H_{\rm fast}(D)=M_DB(\lambda_D)=F(M_D)$ by \eqref{eq:symmetric-floor}.
+Put $\beta_0=\beta(0)=\coth^2(\Lambda/4)$ ($=9$ at $e=0.2$).
+
+For a reading $y\in\{H,L\}$ write $u_y(z)=\sigma(z+h_y)$,
+$s_y=\sqrt{u_y(1-u_y)}$, $\xi_H=+1$, $\xi_L=-1$, and
+\[
+ \tilde u_y=u_y-\xi_y\,s_y/\sqrt\beta .
+\]
+For a memory state $s$ write $z_s=\log(p_{1s}/p_{0s})$,
+$t_s=2q_s-1=\tanh(z_s/2)$, $m_s=d_st_s$ ($d_s=\pm1$ the action sign). The loss
+constraint is $\bar m:=\mathbb Em_S\ge M_D$, and world balance gives
+$\mathbb Et_S=0$. Reading-resolved traffic is
+$f=k^y_{st}\,p(y,s)$ with $p(y,s)=\sum_xp_{xs}w_{xy}$, so $\sum_yp(y,s)=P_s$.
+
+The following facts are used. They follow from direct computation and
+were also checked numerically (Section~\ref{sec:repro}).
+\begin{itemize}
+\item[(P1)] $\beta$ is even and increasing in $|z|$, and $\beta(0)=\beta_0>1$.
+\item[(P2)] $|(\log\beta)'|<1$, as used for \eqref{eq:convexity}.
+\item[(P3)] $F$ is smooth, strictly convex on $(-1,1)$ and increasing on $[0,1)$:
+$F''=2A'+mA''\ge2A'/(1+m)>0$ for $m\ge0$ by \eqref{eq:convexity}, and $F$ is even.
+\item[(P4)] For the binary symmetric channel the logistic inequality of
+Section~3.1 is an equality. With $q=\sigma(z)$,
+$(\beta-1)(q-u_y)=-2\xi_y\sqrt\beta\,s_y$. Hence $|\tilde u_y-u_y|=s_y/\sqrt\beta$ and
+$\tilde u_H-\tilde u_L>0$.
+\item[(P5)] $\tilde u_y'>0$ everywhere, for both readings and every $e$. In the
+variable $t=\tanh(z/2)$, with $w=\sqrt\rho$ and $Q=\sqrt{1-b^2t^2}$,
+$\tilde u_H'=w(1-t^2)(1-bt)/(4Q^3)>0$ because $|bt|<1$, and
+$\tilde u_L'(z)=\tilde u_H'(-z)$ by reflection. Hence $c_v:=\min_{y,|z|\le\zeta}\tilde u_y'>0$ on every compact interval.
+\end{itemize}
+
+\paragraph{Constants.}
+Fix $\tau\in(0,M_D)$, $\zeta=2\operatorname{artanh}\tau$, $I=[-\zeta,\zeta]$,
+$0<\zeta_0<\zeta$, $I_0=[-\zeta_0,\zeta_0]$, $\omega=\zeta-\zeta_0$. Define
+\begin{align*}
+ \varrho&=F(\tau)-F(M_D)-F'(M_D)(\tau-M_D)>0,\\
+ V&=\max_{y,z\in I}|\tilde u_y|,\quad
+ c_v=\min_{y,z\in I}\tilde u_y',\quad
+ \underline d=\min_{y,z\in I}s_y/\sqrt\beta,\quad \vartheta=\frac1{2(1+V)},\\
+ c_S&=\beta_0\min\Bigl\{\frac1{16\zeta^2},\frac{\vartheta^2c_v^2}{12}\Bigr\},\quad
+ C_a=1+\frac1{\underline d},\quad C_g=\frac1{\underline d},\quad
+ K_1=(8c_S\varrho)^{-1/2},\\
+ a_3&=\frac{4\log\cosh(\zeta_0/2)}{\varrho},\qquad
+ \Xi=\frac{2\zeta_0}{c_S\,\omega^3}.
+\end{align*}
+Let $\Delta=s_M-H_{\rm fast}(D)$ for an admissible memory with loss at most $D$ and
+exit-rate cap $\Gamma$.
+
+\subsection{Lower bound (Steps 1--5)}
+
+\paragraph{Lemma B1 (exact decomposition).}
+For every admissible finite memory, on any graph with cycles allowed,
+\[
+ s_M=\sum_sP_sF(m_s)+\sum_ES_E,
+\]
+where $E$ runs over reading-resolved unordered active edges and $S_E\ge0$ is the
+$\theta$-integral of \eqref{eq:quadratic} with $\beta=\beta_+$.
+
+\emph{Proof.} The derivation of \eqref{eq:edge-certificate} in Section~3.1 is an
+identity: subtracting $\sum_xJ_x\Delta V_x+j\Delta G$ from the adjusted-heat identity
+leaves exactly the integral of \eqref{eq:quadratic}, which we call $S_E$. For the
+binary symmetric channel with $\beta=\beta_+$ the discriminant of the quadratic in
+$(j,z')$ is zero (P4), so it is a perfect square and $S_E\ge0$. Summing over edges
+and readings, $\log P+G$ is a common memory-state potential and the marginal
+memory current is divergence-free, so that term vanishes. By joint stationarity
+the sum of the $\sum_xJ_x\Delta V_x$ equals $-\sum_sW_sB(z_s)=\sum_sP_st_sB(z_s)$,
+and $tB(2\operatorname{artanh}t)=F(t)=F(m)$ because $F$ is even. \hfill$\square$
+
+\paragraph{Lemma B2 (Jensen split).}
+With $\bar m=\mathbb Em_S\ge M_D$ and
+$R_{\bar m}(m)=F(m)-F(\bar m)-F'(\bar m)(m-\bar m)$,
+\[
+ \Delta=\sum_sP_sR_{\bar m}(m_s)+[F(\bar m)-F(M_D)]+\sum_ES_E,
+\]
+and all three terms are nonnegative. Hence (a) $\sum_ES_E\le\Delta$ and
+(b) $\Pr(z_S\in I)\le\Delta/\varrho$.
+
+\emph{Proof.} The split uses $\sum_sP_s(m_s-\bar m)=0$; nonnegativity is (P3)
+and $\bar m\ge M_D$. For (b): $z\in I$ if and only if $|m|\le\tau$. The function
+$R_{\bar m}$ is convex and decreasing for $m<\bar m$, so on $[-\tau,\tau]$ it is at
+least $R_{\bar m}(\tau)$. Also $\partial R_{\bar m}(m)/\partial\bar m=F''(\bar m)(\bar m-m)\ge0$
+for $m\le\bar m$, so $R_{\bar m}(\tau)\ge R_{M_D}(\tau)=\varrho$. \hfill$\square$
+
+\paragraph{Lemma B3 (single-edge slack).}
+Orient an edge with distinct posteriors so that $z_0<z_1$; fix its reading $y$, its
+marginal traffics $f,g>0$, and put $j=f-g$, $J=fu(z_0)-gu(z_1)$ and
+$\psi(z)=ju(z)-J$ ($u=u_y$). Then $\psi(z_0)=g(u(z_1)-u(z_0))>0$,
+$\psi(z_1)=f(u(z_1)-u(z_0))>0$, and $\psi$ is affine in $u$, hence $\psi>0$ on
+$[z_0,z_1]$, and
+\[
+ S_E=\int_{z_0}^{z_1}\beta(z)\,\frac{[J-j\tilde u_y(z)]^2}{\psi(z)}\,dz
+ \qquad\text{(exact).}
+\]
+\emph{Proof.} Along the mass interpolation, $e^{z(\theta)}=M_1/M_0$ is a ratio of
+affine functions, so $z$ is monotone, and $Tu(1-u)z'=\psi$. Changing variables
+from $\theta$ to $z$, the integrand of \eqref{eq:quadratic} becomes
+$[\beta\psi^2+(\beta-1)(q-u)j\psi+j^2s_y^2]/\psi$. By (P4),
+$(\beta-1)(q-u)=-2\xi_y\sqrt\beta s_y$, so the numerator is
+$(\sqrt\beta\psi-\xi_ys_yj)^2=\beta(\psi-\xi_ys_yj/\sqrt\beta)^2=\beta(J-j\tilde u_y)^2$.
+\hfill$\square$
+
+Edges whose endpoints have equal posterior have $S_E=\int j^2/T\,d\theta\ge0$ and cross
+no cut; they stay in $\sum S_E$ and are ignored below.
+
+\paragraph{Corollary B3$'$ (cubic slack).}
+Let $\delta_E=|[z_0,z_1]\cap I|$ and $B_E=|j|+|J|$. Then $S_E\ge c_SB_E\delta_E^3$.
+
+\emph{Proof.} If $\delta_E=0$ there is nothing to prove. Otherwise, since $0<\psi\le B_E$, $S_E\ge(\beta_0/B_E)\int_K\gamma^2$, with
+$\gamma=J-j\tilde u_y$ and $K=[z_0,z_1]\cap I$. If $|j|\le\vartheta B_E$ then
+$|J|\ge(1-\vartheta)B_E$ and $|\gamma|\ge(1-\vartheta)B_E-\vartheta VB_E=B_E/2$, so
+$\int_K\gamma^2\ge B_E^2\delta_E/4\ge B_E^2\delta_E^3/(16\zeta^2)$ (as $\delta_E\le2\zeta$).
+If $|j|>\vartheta B_E$ then $\gamma$ is monotone with $|\gamma'|=|j|\tilde u_y'\ge\vartheta c_vB_E$.
+Let $z_*$ minimize $|\gamma|$ on $K$ (an interior zero of $\gamma$ if one exists,
+otherwise an endpoint; $\gamma$ need not vanish anywhere). Then
+$|\gamma(z)|\ge\vartheta c_vB_E|z-z_*|$ on $K$ and
+$\int_K\gamma^2\ge\vartheta^2c_v^2B_E^2\delta_E^3/12$. \hfill$\square$
+
+\paragraph{Lemma B4 (cut current).}
+For $z\in I_0$ let $K(z)$ be the hidden-state-$1$ memory current from
+$\{z_s\le z\}$ to $\{z_s>z\}$. Then $K(z)=\sum_{E:\,z_{0,E}\le z<z_{1,E}}J_E=-\sum_{z_s\le z}P_st_s$ and,
+with $\ell_E=|[z_{0,E},z_{1,E}]\cap I_0|$,
+\[
+ \sum_EJ_E\ell_E=\int_{I_0}K\ \ge\ M_D\zeta_0-a_3\Delta.
+\]
+\emph{Proof.} Sum hidden-$1$ balance (memory inflow $=-W_s=P_st_s$) over the left set;
+internal edges cancel. Using $\mathbb Et_S=0$, for $z\ge0$:
+$K(z)=\mathbb E[t^+]-\sum_{0<z_s\le z}P_st_s\ge\mathbb E|t|/2-\tanh(z/2)\Pr(z_S\in I)
+\ge M_D/2-\tanh(|z|/2)\Delta/\varrho$, since $\mathbb E|t|\ge\bar m\ge M_D$ and by Lemma~B2(b);
+$z<0$ is symmetric. Integrate, using $\int_{-\zeta_0}^{\zeta_0}\tanh(|z|/2)\,dz=4\log\cosh(\zeta_0/2)$.
+\hfill$\square$
+
+\paragraph{Lemma B5 (long edges).}
+Call an edge with $\ell_E>0$ \emph{long} if an endpoint lies outside $I$. Then
+$\delta_E\ge\omega$, so by Corollary~B3$'$ and Lemma~B2(a),
+$\sum_{\rm long}B_E\le\Delta/(c_S\omega^3)$ and
+$\sum_{\rm long}|J_E|\ell_E\le\Xi\,\Delta$. \hfill$\square$
+
+\paragraph{Lemma B6 (local edges and the cap).}
+For \emph{local} edges ($\ell_E>0$, both endpoints in $I$) put $T_E=f+g$ and
+$U_E=\int_{z_0}^{z_1}\psi\,dz$.
+\begin{enumerate}
+\item $|J|\le C_a\psi(z)+C_g|J-j\tilde u_y(z)|$ on the edge. (Indeed $\psi+\gamma=j(u-\tilde u_y)$,
+$|u-\tilde u_y|=s_y/\sqrt\beta\ge\underline d$ and $J=ju-\psi$.)
+\item $\psi(z)=f(u(z)-u(z_0))+g(u(z_1)-u(z))\le(f(z-z_0)+g(z_1-z))/4$, so $U_E\le T_E\delta_E^2/8$;
+also $U_E\le B_E\delta_E$. With Corollary~B3$'$: $U_E^2\le T_EB_E\delta_E^3/8\le T_ES_E/(8c_S)$.
+\item $\int|J-j\tilde u_y|\le(\int\beta\gamma^2/\psi)^{1/2}(\int\psi/\beta)^{1/2}\le\sqrt{S_EU_E/\beta_0}$ (weighted Cauchy--Schwarz).
+\item \textbf{The cap enters here.} The traffic $f$ leaves $s$ and $g$ leaves $t$, both with posterior in $I$.
+For each state and reading the exit rates sum to at most $\Gamma$ by \eqref{eq:rate-cap}, and
+$\sum_yp(y,s)=P_s$, so $\sum_{\rm local}T_E\le\Gamma\Pr(z_S\in I)\le\Gamma\Delta/\varrho$.
+\end{enumerate}
+Summing with Cauchy--Schwarz twice,
+$\sum_{\rm local}U_E\le\sqrt{\sum T_E\sum S_E/(8c_S)}\le K_1\Delta\sqrt\Gamma$ and
+\[
+ \sum_{\rm local}|J_E|\ell_E\le C_a\sum U_E+C_g\sqrt{\textstyle\sum S_E\sum U_E/\beta_0}
+ \le\Delta\bigl[C_aK_1\sqrt\Gamma+C_g\sqrt{K_1/\beta_0}\,\Gamma^{1/4}\bigr].\qquad\square
+\]
+
+\paragraph{Lower half of Theorem 5.}
+Local plus long edges account for all of $\sum_E|J_E|\ell_E\ge\sum_EJ_E\ell_E$.
+Combining Lemmas~B4--B6, every term is linear in $\Delta$, so for \emph{every} $\Gamma>0$
+(not only for $\Gamma$ large)
+\[
+ \Delta\ \ge\ \frac{c_1(\Gamma)}{\sqrt\Gamma},\qquad
+ c_1(\Gamma)=\frac{M_D\zeta_0}{C_aK_1+C_g\sqrt{K_1/\beta_0}\,\Gamma^{-1/4}+(a_3+\Xi)\Gamma^{-1/2}},
+\]
+and $c_1(\Gamma)$ increases to $c_1(\infty)=M_D\zeta_0/(C_aK_1)$. No restriction on memory size or topology was used, so the bound holds
+uniformly over both, cycles included.
+
+\emph{Benchmark $e=0.2$, $D=0.35$.} The parameters $\zeta,\zeta_0$ (with $\tau=\tanh(\zeta/2)\approx0.2285$) were chosen by grid search
+to maximize $c_1(100)$: $\zeta=0.46516$, $\zeta_0=0.11427$; the constants below are rounded to the digits shown:
+$\varrho=0.12238$, $\beta_0=9$, $V=0.75258$, $c_v=0.16829$, $\underline d=0.11172$,
+$c_S=1.7290\times10^{-3}$, $K_1=24.306$, $C_a=9.9507$, $C_g=8.9507$, $a_3=0.05332$,
+$\Xi=3059.6$. Then $c_1(1)\approx1.03\times10^{-5}$, $c_1(100)\approx6.2\times10^{-5}$,
+$c_1(10^4)\approx1.25\times10^{-4}$, $c_1(\infty)\approx1.417\times10^{-4}$. This is explicit and
+very loose; the optimized numerics of Section~\ref{sec:rate} give about $0.99$.
+For general $(e,D)$ every constant is an explicit function of $(e,D)$ and
+$(\tau,\zeta_0)$, and (P5) gives $c_v>0$, so $c_1>0$ for all $0<e<1/2$, $0<D<1/2$; it is
+pointwise, not uniform, in $(e,D)$ and degenerates as $D\to1/2$ ($M_D\to0$, $I$ shrinks).
+
+\subsection{Upper bound (Step 6)}
+
+\paragraph{Construction $L_n$.}
+Let $n\ge2$ and $\eta=c_\eta/n^2$ (we use $c_\eta=1$). Take vertices
+$z_i=-Z+2Zi/n$, $i=0,\dots,n$; the two end wells have mass $(1-\eta)/2$ each and the $n-1$
+interior vertices mass $\eta/(n-1)$ each, with $p_{1i}=P_i\sigma(z_i)$ and MAP actions. The
+number $Z$ is the unique root of
+$(1-\eta)\tanh(Z/2)+\frac\eta{n-1}\sum_{\rm int}|\tanh(z_i/2)|=M_D$ (the left side is
+continuous and increasing in $Z$), so $\mathbb Em_S=M_D$ exactly and the loss is exactly $D$.
+A root exists when $1-\eta>M_D$ (as $Z\to\infty$ the left side tends to a value at least $1-\eta$).
+Put $a=\tanh(Z/2)\in(M_D,M_D/(1-\eta)]$. By symmetry $\mathbb Et_S=0$, and the cut
+currents $K_i=-\sum_{k\le i}P_kt_k$ lie in $(0,M_D/2]$.
+
+On edge $i$ ($z_0=z_i<z_1=z_{i+1}$, midpoint $z_*$) set $j=K_i/(\tilde u_H-\tilde u_L)(z_*)$,
+$j_H=j$, $j_L=-j$, and prescribe $J_y=j_y\tilde u_y(z_*)$. That is,
+\[
+ f_y=j_y\frac{u_y(z_1)-\tilde u_y(z_*)}{u_y(z_1)-u_y(z_0)},\quad g_y=f_y-j_y,\quad
+ k^y_{i,i+1}=\frac{f_y}{p(y,i)},\quad k^y_{i+1,i}=\frac{g_y}{p(y,i+1)}.
+\]
+Then $J_H+J_L=K_i$ and $j_H+j_L=0$, which are exactly the cut equations, so the prescribed
+distribution is the stationary distribution (unique, by irreducibility), and
+$f_y,g_y>0$ when $\delta/8<d_{\min}$ (below). \emph{Change from Section~3.3:} the per-edge
+hidden current is set directly by $J_y=j_y\tilde u_y(z_*)$ rather than by rescaling the Section~3.3 edge.
+Both give $O(n^{-2})$ slack; the explicit constants below are proved for this variant only.
+
+\paragraph{Lemma B7 (explicit bounds for $L_n$).}
+Fix $n_0$ and let $\eta_0=c_\eta/n_0^2$, $a_{\max}=M_D/(1-\eta_0)$,
+$Z_{\max}=2\operatorname{artanh}a_{\max}$, $Z_{\min}=2\operatorname{artanh}M_D$. On
+$[-Z_{\max},Z_{\max}]$ let $\beta_{\max}=\beta(Z_{\max})$, $\Upsilon_1=\max_y|\tilde u_y'|$,
+$d_{\min}$ and $d_{\max}$ the minimum and maximum over $y$ of $s_y/\sqrt\beta$,
+$D_v=\min(\tilde u_H-\tilde u_L)$ and $u'_{\min}=\min_yu_y(1-u_y)$. Write $\delta=z_{i+1}-z_i=2Z/n\le2Z_{\max}/n$ for the edge length and
+$j_{\max}=M_D/(2D_v)$ for the bound on $j$. Assume
+$Z_{\max}/(4n_0)<d_{\min}$, $\eta_0<1-M_D$ and $2c_\eta/(1-\eta_0)\le n_0^3$. Then for
+$n\ge n_0$:
+\begin{enumerate}
+\item \emph{Slack.} On an edge $|J_y-j_y\tilde u_y(z)|\le j\Upsilon_1|z-z_*|$ and $\psi_y(z)\ge j(d_{\min}-\delta/8)$, so
+$S_y\le j\beta_{\max}\Upsilon_1^2\delta^3/(12(d_{\min}-\delta/8))$. With $j\le M_D/(2D_v)$,
+$\delta\le2Z_{\max}/n$, and $n$ edges times two readings,
+$\sum S\le\mathrm{slack}/n^2$ with
+$\mathrm{slack}=\dfrac{M_D\beta_{\max}\Upsilon_1^2\,8Z_{\max}^3}{12D_v\,(d_{\min}-Z_{\max}/(4n_0))}$.
+\item \emph{Jensen.} By Lemma~B1 with $\bar m=M_D$, $\Delta_n=\sum_sP_sR_{M_D}(m_s)+\sum S$. For interior
+$m\in[0,a]$, $R\le\max(R(0),R(a_{\max}))$; for the wells, $R(a)\le(a-M_D)(F'(a_{\max})-F'(M_D))$ with
+$a-M_D\le M_D\eta/(1-\eta_0)$. So the Jensen term is at most $\mathrm{jens}/n^2$ with
+$\mathrm{jens}=c_\eta\max(R(0),R(a_{\max}))+M_Dc_\eta(F'(a_{\max})-F'(M_D))/(1-\eta_0)$.
+\item \emph{Exit rate.} $f_y(\text{edge }i)+g_y(\text{edge }i-1)\le j_{\max}(2d_{\max}+\delta/8)/(u'_{\min}\delta)$,
+$p(y,i)\ge eP_i$, $\delta\ge2Z_{\min}/n$ and $P_{\rm int}=\eta/(n-1)$. The peak exit rate is at most $A_4n^4$ with
+$A_4=\dfrac{M_D(2d_{\max}+Z_{\max}/(4n_0))}{4D_vZ_{\min}u'_{\min}\,e\,c_\eta}$. The end wells give at most $A_wn$ with
+$A_w=2c_\eta A_4/(1-\eta_0)$ (the same estimate with $p(y,0)\ge e(1-\eta)/2$), and
+$A_wn\le A_4n^4$ by the third assumption.
+\end{enumerate}
+So $\Delta_n\le B_c/n^2$ with $B_c=\mathrm{slack}+\mathrm{jens}$, and the peak exit rate of $L_n$ is at most $A_4n^4$. \hfill$\square$
+
+\paragraph{Upper half of Theorem 5.}
+\begin{sloppypar}
+$H_\Gamma$ is nonincreasing in $\Gamma$. For $\Gamma\ge\Gamma_0=A_4n_0^4$ take
+$n=\lfloor(\Gamma/A_4)^{1/4}\rfloor\ge n_0$. Then $L_n$ is admissible, because its exit rate is at most
+$A_4n^4\le\Gamma$, and
+\end{sloppypar}
+\[
+ \frac1{n^2}<\Bigl(\frac{n+1}{n}\Bigr)^2\frac{\sqrt{A_4}}{\sqrt\Gamma}
+ \le\Bigl(\frac{n_0+1}{n_0}\Bigr)^2\frac{\sqrt{A_4}}{\sqrt\Gamma},
+\]
+so
+\[
+ H_\Gamma(D)-H_{\rm fast}(D)\le\frac{c_2}{\sqrt\Gamma},\qquad
+ c_2=B_c\sqrt{A_4}\Bigl(\frac{n_0+1}{n_0}\Bigr)^2 .
+\]
+\emph{Benchmark} ($c_\eta=1$, $n_0=8$): $\mathrm{slack}=0.9552$, $\mathrm{jens}=1.9944$, $B_c=2.9496$,
+$A_4=5.9911$, hence $c_2=9.138$ for $\Gamma\ge\Gamma_0=A_4n_0^4\le24{,}540$.
+\emph{Extension to small $\Gamma$.} On the finite list $n=2,\dots,14$ the peak exit rate $\Pi_n$ of $L_n$ is strictly
+increasing ($\Pi_2=6.87990\ldots$, $\Pi_{14}=45{,}556.4\ldots>\Gamma_0$), and for $\Gamma\in[\Pi_n,\Pi_{n+1}]$,
+$H_\Gamma-H_{\rm fast}\le\Delta_n\le\Delta_n\sqrt{\Pi_{n+1}}/\sqrt\Gamma$ (a ladder gives an upper bound on the
+infimum). Positivity of every $f_y,g_y$ (hence admissibility of $L_n$)
+holds for $n\ge3$ by the positivity condition of Lemma~B7 with $n_0=3$
+($Z_{\max}/12\approx0.059<d_{\min}\approx0.099$, evaluated on a grid); for $n=2$ it is checked directly
+(floating point, \texttt{verify\_thm5.py}; not interval-certified), and the stationary law of $L_2$
+then follows from the cut equations. The largest product is $8.0137$ (at $n=2$) and all others are below $2.4$. Hence at the benchmark
+\[
+ H_\Gamma-H_{\rm fast}\le9.14/\sqrt\Gamma\quad\text{for every }\Gamma\ge6.88 .
+\]
+For general $(e,D)$ Lemma~B7 is explicit (choose $n_0$ with $Z_{\max}/(4n_0)<d_{\min}$), but with $c_\eta=1$ fixed the
+constant is poor for small $D$ (for example $1.7\times10^4$ at $e=0.2$, $D=0.1$); optimizing $c_\eta$ was not pursued.
+The ladders themselves have excess times $\sqrt{\text{peak exit}}$ near $1.197$ for $n=64,\dots,4096$ (numerical).
+
+\paragraph{Restoring $r$.}
+Measuring rates in units of $r$,
+$c_1(\Gamma/r)\,r\sqrt{r/\Gamma}\le H_\Gamma(D)-H_{\rm fast}(D)$ for all $\Gamma>0$ and
+$H_\Gamma(D)-H_{\rm fast}(D)\le c_2\,r\sqrt{r/\Gamma}$ for $\Gamma/r\ge\Gamma_0$
+($\ge6.88$ at the benchmark with the extension above). This is \eqref{eq:rate-premium} and \eqref{eq:rate-upper}. \hfill$\blacksquare$
+
+\subsection{What is certified and what is not}
+
+The extrema $V,c_v,\underline d,d_{\min},d_{\max},\Upsilon_1,D_v,u'_{\min}$ enter the constants. In the folder
+\texttt{theorem5/}, the script \texttt{verify\_thm5.py} evaluates them on a 40{,}001-point grid with a heuristic margin; that is not by itself
+a proof. At the benchmark they have closed forms in $t=\tanh(z/2)$ (with $w=\sqrt\rho$, $Q=\sqrt{1-b^2t^2}$):
+$\tilde u_H'=w(1-t^2)(1-bt)/(4Q^3)$, $s_H/\sqrt\beta=w(Q-w)/(2b(1+bt))$, $\tilde u_H-\tilde u_L=(Q-w)/(bQ)$, and
+$u_H(1-u_H)=w^2(1-t^2)/(4(1+bt)^2)$, with the $L$ reading by reflection. The first two have $t$-derivatives of the
+signs of $bt^2-2\rho t-b$ and $wQ-1-bt$, both negative on the benchmark intervals, so their extrema sit at interval endpoints;
+the gap has derivative $-wbt/Q^3$, so its maximum is at $t=0$ and its minimum at the endpoints; the last is minimized at an
+endpoint. The script \texttt{astra\_interval\_check.py} there evaluates these in interval arithmetic and gives
+$c_1(\infty)=1.417533\ldots\times10^{-4}$, $c_2=9.137166\ldots$, $\Pi_2=6.879902\ldots$ and first envelope product
+$8.013654\ldots$ (interval widths below $10^{-30}$), in agreement with the grid values (which are slightly more conservative). For general $(e,D)$ only the grid
+route has been run. The proof has been reviewed line by line by a second automated reviewer; it has not been reviewed by a
+human expert.
+
+\subsection{What remains open}
+
+The leading coefficient of $(H_\Gamma-H_{\rm fast})\sqrt\Gamma$ (at the benchmark, $\liminf\ge1.4\times10^{-4}$ and $\limsup\le9.14$ are proved;
+numerics about $0.99$; the ladders of Lemma~B7 about $1.197$); the premium under a cap on mean dynamical activity (conjecturally
+of order $r^2/\mathcal A$); finite-size corrections at fixed memory size; and restrictions on independently adjustable affinities.
+
 \end{document}

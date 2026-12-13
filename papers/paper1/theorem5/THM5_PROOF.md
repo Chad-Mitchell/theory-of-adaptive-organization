@@ -150,7 +150,7 @@ On edge i (z0 = z_i < z1 = z_{i+1}, midpoint z_*): j = K_i/(v_H − v_L)(z_*), j
   f_y = j_y (u_y(z1) − v_y(z_*))/(u_y(z1) − u_y(z0)),  g_y = f_y − j_y,  k^y_{i,i+1} = f_y/p(y,i),  k^y_{i+1,i} = g_y/p(y,i+1).
 
 Existence of Z is ensured by 1 − η > M_D (as Z → ∞ the left side tends to 1 for odd n and to 1 − η/(n−1) for even n, both
-> 1 − η); Lemma 7 assumes η0 < 1 − M_D.
+≥ 1 − η, with equality only for n = 2); Lemma 7 assumes η0 < 1 − M_D.
 Then J_H + J_L = K_i and j_H + j_L = 0, which are exactly the cut equations, so the prescribed distribution is the (unique, by
 irreducibility) stationary distribution. f_y, g_y > 0 whenever δ/8 < d_min (below). *Change from the paper:* the sketch rescales the
 Section 3.3 edge by K_i/k; here the per-edge hidden current is set directly by J_y = j_y v_y(z_*), which matches the cut current

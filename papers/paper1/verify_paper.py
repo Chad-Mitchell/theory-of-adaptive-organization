@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Verification script for "The sharp dissipation floor for Markov jump memories tracking a binary world
-through a noisy sensor" (NOISY_SENSOR_PAPER.tex, version 3).
+through a noisy sensor" (NOISY_SENSOR_PAPER.tex, version 4; the checks are unchanged from version 3, Theorem 5 is checked in theorem5/verify_thm5.py).
 
 Self-contained: needs only Python 3, NumPy, SciPy and mpmath.  Run:  python3 verify_paper.py
 Exit status is 0 if and only if every check passes; the last line prints the PASS count.
