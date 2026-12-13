@@ -205,11 +205,29 @@ def test_run3_scores():
     base = os.path.join(os.path.dirname(HERE), "theory", "acceptance-2026-12-10", "two_readers", "run3")
     a, b = (json.load(open(os.path.join(base, f))) for f in ("reader_a.json", "reader_b.json"))
     out = ct.diff(a, b)
-    assert out["score"] == {"raw": "5/9", "normalized": "6/9"}
-    assert set(out["normalized"]["disagree"]) == {"information", "outside", "units"}
+    # Archived CONTRACT.md records normalized 6/9 from the comparator that ignored content-word
+    # containment. The same raw files, under containment, score 5/9: controls no longer agree.
+    assert out["score"] == {"raw": "5/9", "normalized": "5/9"}
+    assert set(out["normalized"]["disagree"]) == {"controls", "information", "outside", "units"}
+    assert out["normalized"]["disagree"]["controls"]["only_a"] == ["written_instruction", "price_per_request"]
+    assert out["normalized"]["disagree"]["controls"]["only_b"] == ["rate_limit_instruction", "charge_per_request"]
     assert ct.rule_check(a) == [] and ct.rule_check(b) == []      # no R1/R3 flag; R2 is not checkable here
     assert set(out["normalized"]["disagree"]["outside"]) == {"team"}
     assert out["normalized"]["disagree"]["units"] == {"charge": ("dollars", "dollars per api call")}
+
+
+def test_normalized_comparison_rejects_opposite_and_unrelated_strings():
+    assert ct._similar("always on", "always off") is False
+    assert ct._similar("truck availability", "email address") is False
+    a = dict(merge_contract(), controls=["always on"], comparator={"kind": "named_baseline", "identity": "truck availability"})
+    b = dict(merge_contract(), controls=["always off"], comparator={"kind": "named_baseline", "identity": "email address"})
+    out = ct.diff(a, b)
+    assert "controls" in out["normalized"]["disagree"]
+    assert "comparator" in out["normalized"]["disagree"]
+    # containment of an extra word, and a declared equivalence, still agree; a rate still does not
+    assert ct._similar("reviewer assignment", "the reviewer assignment") is True
+    assert ct._similar("written instruction", "rate limit guidance") is True
+    assert ct._similar("dollars", "dollars per API call") is False
 
 
 def test_units_rates_and_deadline_numbers_are_not_merged():

@@ -99,6 +99,10 @@ class Reversal(unittest.TestCase):
             self.assertLess(abs(math.log(floated.odds()) - (math.log(4) - beta)), 1e-12)
             # log(odds) = log(M_B/M_A) - beta * (J*_B - J*_A) = log 4 - beta.
             self.assertLess(abs(math.log(float(got)) - (math.log(4) - beta)), 1e-12)
+        # At k = 2, log(M_B/M_A) = beta * Delta. Minimum free energy permits the tie.
+        tied = S.solve(factors, ("ln2", 2))
+        self.assertEqual(tied.odds(), F(1))
+        self.assertAlmostEqual(tied.free_energy("A"), tied.free_energy("B"), delta=1e-12)
 
     def test_mu_scale_cancels_in_the_ratio(self):
         scaled = S.Factor(("a", "s"), {
@@ -198,6 +202,36 @@ class AuditFixes(unittest.TestCase):
         self.assertEqual(base.band(), 3)
         self.assertEqual(moved.band(), base.band())
         self.assertEqual(moved.mean_cost() - base.mean_cost(), 5)
+
+    def test_float_band_matches_exact_at_full_coverage_and_cost_shift(self):
+        # Same beta = ln 2. Exact band(1) is the whole support, 60. Float used to
+        # report 0: the tail 2^{-60} is positive but smaller than an ulp of the sum.
+        def gap(shift):
+            return [S.Factor(("a",), {("A",): (shift, 1), ("B",): (shift + 60, 1)})]
+
+        exact = S.solve(gap(0), "ln2")
+        floated = S.solve(gap(0), math.log(2))
+        self.assertEqual(exact.band(1), 60)
+        self.assertEqual(floated.band(1), 60)
+        self.assertEqual(S.solve(gap(1000), math.log(2)).band(1), 60)
+        # Sixty pairs at the same beta: float full coverage used to stop at 51.
+        pairs_e = S.solve(S.matching(60), "ln2")
+        pairs_f = S.solve(S.matching(60), math.log(2))
+        self.assertEqual(pairs_e.band(1), 60)
+        self.assertEqual(pairs_f.band(1), 60)
+
+    def test_float_gibbs_is_shift_invariant(self):
+        beta = 1.0
+        base = S.accessibility_gibbs({0: 1, 1: 1}, {0: 0, 1: 1}, beta)
+        shifted = S.accessibility_gibbs({0: 1, 1: 1}, {0: 1000, 1: 1001}, beta)
+        self.assertAlmostEqual(base[0], shifted[0], delta=1e-12)
+        self.assertAlmostEqual(base[1], shifted[1], delta=1e-12)
+        self.assertAlmostEqual(base[0], 1.0 / (1.0 + math.exp(-1.0)), delta=1e-12)
+        # A representable tail stays put under +1000 as well.
+        tail = S.accessibility_gibbs({"A": 1, "B": 1}, {"A": 0, "B": 60}, math.log(2))
+        tail_shift = S.accessibility_gibbs({"A": 1, "B": 1}, {"A": 1000, "B": 1060}, math.log(2))
+        self.assertAlmostEqual(tail["B"], tail_shift["B"], delta=1e-18)
+        self.assertGreater(tail["B"], 0.0)
 
     def test_float_large_costs_do_not_underflow(self):
         result = S.solve([S.Factor(("a",), {("A",): (1200, 1), ("B",): (1201, 1)})], beta=1.0)
