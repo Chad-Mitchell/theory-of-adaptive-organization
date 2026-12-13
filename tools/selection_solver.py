@@ -510,14 +510,21 @@ class Result:
     def band(self, c=0.99):
         """Excess over J*: smallest t >= 0 with P(J <= J* + t) >= c. Default c = 0.99.
 
-        A common shift of every cost leaves the value unchanged.
+        A common shift of every cost leaves the value unchanged. Coverage 1 is the
+        whole positive support. A float running sum reaches 1 while a positive tail
+        is still smaller than an ulp of the partial sum, and that comparison would
+        stop early (0, or 51, where the exact band on the same beta is 60).
         """
         if self.log:
             level = float(c)
         else:
             level = c if isinstance(c, Fraction) else Fraction(c).limit_denominator(10**6)
-        weights = self._positive_weights()
+        weights = {cost: weight for cost, weight in self._positive_weights().items() if weight > 0}
+        if not weights:
+            raise ValueError("empty population")
         j_star = min(weights)
+        if level >= 1:
+            return max(weights) - j_star
         z = sum(weights.values())
         acc = 0
         last = None
@@ -876,18 +883,36 @@ def accessibility_gibbs(mu, cost, beta):
     proposal kernel. A non-reversible proposal has no such mu from detailed
     balance, and reweighting the neutral stationary distribution by exp(-beta J)
     is a different, generally false, formula. Use stationary_tree for that case.
+
+    Float mode is log-sum-exp, shifted by the largest log-weight (equivalently,
+    a min-cost shift when the neutral weights agree). Adding the same constant
+    to every cost leaves the probabilities unchanged, including a shift of
+    +1000 that would otherwise underflow every Boltzmann factor to zero.
     """
     exact_k, beta_f = _mode(beta)
-    weights = {}
-    for i in mu:
-        if exact_k is not None:
-            weights[i] = ExactWeight(_as_fraction(mu[i]), -exact_k * _as_cost(cost[i]))
-        else:
-            weights[i] = float(mu[i]) * math.exp(-beta_f * float(cost[i]))
     if exact_k is not None:
+        weights = {}
+        for i in mu:
+            weights[i] = ExactWeight(_as_fraction(mu[i]), -exact_k * _as_cost(cost[i]))
         emin = min(weight.exp for weight in weights.values())
         rel = {i: ExactWeight(weight.coeff, weight.exp - emin).as_fraction() for i, weight in weights.items()}
         z = sum(rel.values())
+        if z == 0:
+            raise ValueError("empty population")
         return {i: rel[i] / z for i in rel}
-    z = sum(weights.values())
-    return {i: weights[i] / z for i in weights}
+    logs = {}
+    for i in mu:
+        m = float(mu[i])
+        if m < 0 or not math.isfinite(m):
+            raise ValueError("neutral weight must be nonnegative and finite")
+        c = float(cost[i])
+        if not math.isfinite(c):
+            raise ValueError("cost must be finite")
+        logs[i] = float("-inf") if m == 0 else math.log(m) - beta_f * c
+    finite = [lw for lw in logs.values() if lw != float("-inf")]
+    if not finite:
+        raise ValueError("empty population")
+    pivot = max(finite)
+    rel = {i: (0.0 if logs[i] == float("-inf") else math.exp(logs[i] - pivot)) for i in logs}
+    z = sum(rel.values())
+    return {i: rel[i] / z for i in rel}

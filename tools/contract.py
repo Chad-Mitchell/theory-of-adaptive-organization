@@ -39,8 +39,9 @@ Scores. diff() reports two agreement scores over the nine fields:
   normalized  wording-tolerant: two free-text values agree when one reader's set of content words contains
               the other's (after a fixed list of synonyms and stop words), or when they belong to one declared
               equivalence class (EQUIV, fixed in this file before reader run 3 but AFTER seeing runs 1 and 2: its members are
-      "written instruction", "rate limit guidance" (run 2's wording pair) and "written instruction on the rate
-      limit"). Content-word containment, which lets one text carry extra words, is also a post-hoc rule: it
+              "written instruction", "rate limit guidance" (run 2's wording pair) and "written instruction on the rate
+      limit"). Opposite polarity does not agree ("on" against "off"), and neither do unrelated phrases.
+      Content-word containment, which lets one text carry extra words, is also a post-hoc rule: it
       was written after runs 1 and 2 and tightened after the reviews of #382, which found that it merged a
       total with a rate. Listed comparisons of
               "outside" options are compared by party after singular/plural key normalization.
@@ -72,8 +73,8 @@ def exact(x):
     return F(x)
 
 
-STOP = frozenset("a an the of to for in on at by with and or its their is are be that which this each "
-                 "from as it they them where".split())   # "per" is kept: it marks a rate
+STOP = frozenset("a an the of to for in at by with and or its their is are be that which this each "
+                 "from as it they them where".split())   # "per" is kept: it marks a rate; "on" is kept: it marks polarity against "off"
 SYNONYM = {"pr": "pull request", "dollars": "dollar", "usd": "dollar", "hours": "hour", "minutes": "minute", "hrs": "hour",
            "prs": "pr", "agents": "agent", "teams": "team", "requests": "request", "reads": "read",
            "fixes": "fix", "quotas": "quota", "instructions": "instruction", "simulated": "simulated"}
@@ -111,7 +112,14 @@ def _canon(t):
 
 
 def _similar(x, y):
-    """Wording-tolerant equality of two free-text strings."""
+    """Wording-tolerant equality of two free-text strings.
+
+    Agreement is exact text, one declared equivalence class, or content-word
+    containment (one reader's content words contain the other's). A shared word
+    is not enough, so opposite strings ("always on", "always off") and unrelated
+    strings ("truck availability", "email address") do not agree. The word "per"
+    among the extra words still separates a total from a rate.
+    """
     if _norm(x) == _norm(y):
         return True
     ex, ey = _equiv_class(x), _equiv_class(y)
@@ -121,8 +129,31 @@ def _similar(x, y):
     tx, ty = _tokens(x), _tokens(y)
     if not tx or not ty:
         return False
+    if _polarity_conflict(x, y):
+        return False
+    if not (tx <= ty or ty <= tx):
+        return False
     extra = (tx | ty) - (tx & ty)
     return "per" not in extra          # "dollars" vs "dollars per API call": a total and a rate differ
+
+
+def _raw_words(t):
+    import re
+    return set(re.findall(r"[a-z0-9]+", " ".join(str(t).lower().replace("_", " ").replace("-", " ").split())))
+
+
+# Opposite policy words. Checked on the raw words so a stop list cannot hide "on" inside "always on".
+_POLARITY = (("on", "off"),)
+
+
+def _polarity_conflict(x, y):
+    wx, wy = _raw_words(x), _raw_words(y)
+    for a, b in _POLARITY:
+        left = (a in wx) and (b in wy) and (b not in wx) and (a not in wy)
+        right = (b in wx) and (a in wy) and (a not in wx) and (b not in wy)
+        if left or right:
+            return True
+    return False
 
 
 def _norm(x):
