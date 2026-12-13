@@ -1,0 +1,176 @@
+memories analyzed: random=232 (with a listed D >= loss: 174), ladder-family=80; time 117s
+PASS   120/120   T1 B(z): closed form == quadrature
+PASS    40/40    T1 H_fast: F(M_D) == closed form eq:bsc-floor
+PASS     1/1     T1 benchmark H_fast = 1.714907135254740
+PASS     8/8     T2 E1 beta(0) = coth^2(Lam/4)
+PASS     8/8     T2 E4 gap v_H - v_L = (s_H+s_L)(beta+1)/(sqrt(beta)(beta-1))
+PASS     8/8     T2 E4 logistic equality (beta-1)(q-u_y) = -2 xi sqrt(beta) s_y (pointwise relative, |z|<=6)
+PASS     8/8     T2 E5 closed form v_H' = w(1-t^2)(1-bt)/(4R^3) > 0, v_L'(z)=v_H'(-z)
+PASS     8/8     T2 F convex on [0,1)
+PASS     8/8     T2 F even
+PASS     8/8     T2 F increasing on [0,1)
+PASS     8/8     T2 beta even, >=beta(0)>1
+PASS     8/8     T2 beta symmetric
+PASS     8/8     T2 |(log beta)'| < 1
+PASS    72/72    T3 edge slack two ways inside memories
+PASS   300/300   T3 edge slack: z-form (completed square) == theta-form (eq:quadratic)
+PASS    24/24    T4 Step1 identity s_M = sum P F(m) + sum S_a [ladder/chords+perturb]
+PASS    24/24    T4 Step1 identity s_M = sum P F(m) + sum S_a [ladder/chords]
+PASS     8/8     T4 Step1 identity s_M = sum P F(m) + sum S_a [ladder/exact]
+PASS    24/24    T4 Step1 identity s_M = sum P F(m) + sum S_a [ladder/perturb]
+PASS    64/64    T4 Step1 identity s_M = sum P F(m) + sum S_a [random/dense]
+PASS    56/56    T4 Step1 identity s_M = sum P F(m) + sum S_a [random/er]
+PASS    56/56    T4 Step1 identity s_M = sum P F(m) + sum S_a [random/ring]
+PASS    56/56    T4 Step1 identity s_M = sum P F(m) + sum S_a [random/tree]
+PASS    24/24    T4 every S_a >= 0 [ladder/chords+perturb]
+PASS    24/24    T4 every S_a >= 0 [ladder/chords]
+PASS     8/8     T4 every S_a >= 0 [ladder/exact]
+PASS    24/24    T4 every S_a >= 0 [ladder/perturb]
+PASS    64/64    T4 every S_a >= 0 [random/dense]
+PASS    56/56    T4 every S_a >= 0 [random/er]
+PASS    56/56    T4 every S_a >= 0 [random/ring]
+PASS    56/56    T4 every S_a >= 0 [random/tree]
+PASS    23/23    T5a Step1: sum S_a <= Delta [ladder/chords+perturb]
+PASS    24/24    T5a Step1: sum S_a <= Delta [ladder/chords]
+PASS     8/8     T5a Step1: sum S_a <= Delta [ladder/exact]
+PASS    24/24    T5a Step1: sum S_a <= Delta [ladder/perturb]
+PASS    46/46    T5a Step1: sum S_a <= Delta [random/dense]
+PASS    41/41    T5a Step1: sum S_a <= Delta [random/er]
+PASS    43/43    T5a Step1: sum S_a <= Delta [random/ring]
+PASS    44/44    T5a Step1: sum S_a <= Delta [random/tree]
+PASS    23/23    T5b Step1: Pr(z in I) <= Delta/rho_I [ladder/chords+perturb]
+PASS    24/24    T5b Step1: Pr(z in I) <= Delta/rho_I [ladder/chords]
+PASS     8/8     T5b Step1: Pr(z in I) <= Delta/rho_I [ladder/exact]
+PASS    24/24    T5b Step1: Pr(z in I) <= Delta/rho_I [ladder/perturb]
+PASS    46/46    T5b Step1: Pr(z in I) <= Delta/rho_I [random/dense]
+PASS    41/41    T5b Step1: Pr(z in I) <= Delta/rho_I [random/er]
+PASS    43/43    T5b Step1: Pr(z in I) <= Delta/rho_I [random/ring]
+PASS    44/44    T5b Step1: Pr(z in I) <= Delta/rho_I [random/tree]
+PASS    23/23    T5c Step2: S_a >= c2 B_a delta_a^3 on every edge [ladder/chords+perturb]
+PASS    24/24    T5c Step2: S_a >= c2 B_a delta_a^3 on every edge [ladder/chords]
+PASS     8/8     T5c Step2: S_a >= c2 B_a delta_a^3 on every edge [ladder/exact]
+PASS    24/24    T5c Step2: S_a >= c2 B_a delta_a^3 on every edge [ladder/perturb]
+PASS    46/46    T5c Step2: S_a >= c2 B_a delta_a^3 on every edge [random/dense]
+PASS    41/41    T5c Step2: S_a >= c2 B_a delta_a^3 on every edge [random/er]
+PASS    43/43    T5c Step2: S_a >= c2 B_a delta_a^3 on every edge [random/ring]
+PASS    44/44    T5c Step2: S_a >= c2 B_a delta_a^3 on every edge [random/tree]
+PASS    23/23    T5d Step3: cut integral from edges == from masses [ladder/chords+perturb]
+PASS    24/24    T5d Step3: cut integral from edges == from masses [ladder/chords]
+PASS     8/8     T5d Step3: cut integral from edges == from masses [ladder/exact]
+PASS    24/24    T5d Step3: cut integral from edges == from masses [ladder/perturb]
+PASS    46/46    T5d Step3: cut integral from edges == from masses [random/dense]
+PASS    41/41    T5d Step3: cut integral from edges == from masses [random/er]
+PASS    43/43    T5d Step3: cut integral from edges == from masses [random/ring]
+PASS    44/44    T5d Step3: cut integral from edges == from masses [random/tree]
+PASS    23/23    T5d Step3: int_I0 K >= M zeta0 - a3 Delta [ladder/chords+perturb]
+PASS    24/24    T5d Step3: int_I0 K >= M zeta0 - a3 Delta [ladder/chords]
+PASS     8/8     T5d Step3: int_I0 K >= M zeta0 - a3 Delta [ladder/exact]
+PASS    24/24    T5d Step3: int_I0 K >= M zeta0 - a3 Delta [ladder/perturb]
+PASS    46/46    T5d Step3: int_I0 K >= M zeta0 - a3 Delta [random/dense]
+PASS    41/41    T5d Step3: int_I0 K >= M zeta0 - a3 Delta [random/er]
+PASS    43/43    T5d Step3: int_I0 K >= M zeta0 - a3 Delta [random/ring]
+PASS    44/44    T5d Step3: int_I0 K >= M zeta0 - a3 Delta [random/tree]
+PASS    23/23    T5e Step4: sum_long B_a <= Delta/(c2 g0^3) [ladder/chords+perturb]
+PASS    24/24    T5e Step4: sum_long B_a <= Delta/(c2 g0^3) [ladder/chords]
+PASS     8/8     T5e Step4: sum_long B_a <= Delta/(c2 g0^3) [ladder/exact]
+PASS    24/24    T5e Step4: sum_long B_a <= Delta/(c2 g0^3) [ladder/perturb]
+PASS    46/46    T5e Step4: sum_long B_a <= Delta/(c2 g0^3) [random/dense]
+PASS    41/41    T5e Step4: sum_long B_a <= Delta/(c2 g0^3) [random/er]
+PASS    43/43    T5e Step4: sum_long B_a <= Delta/(c2 g0^3) [random/ring]
+PASS    44/44    T5e Step4: sum_long B_a <= Delta/(c2 g0^3) [random/tree]
+PASS   142/142   T5f Step5: U_a <= T_a delta^2/8 and U_a <= B_a delta [ladder/chords+perturb]
+PASS   148/148   T5f Step5: U_a <= T_a delta^2/8 and U_a <= B_a delta [ladder/chords]
+PASS    56/56    T5f Step5: U_a <= T_a delta^2/8 and U_a <= B_a delta [ladder/exact]
+PASS   142/142   T5f Step5: U_a <= T_a delta^2/8 and U_a <= B_a delta [ladder/perturb]
+PASS   292/292   T5f Step5: U_a <= T_a delta^2/8 and U_a <= B_a delta [random/dense]
+PASS   152/152   T5f Step5: U_a <= T_a delta^2/8 and U_a <= B_a delta [random/er]
+PASS    58/58    T5f Step5: U_a <= T_a delta^2/8 and U_a <= B_a delta [random/ring]
+PASS    12/12    T5f Step5: U_a <= T_a delta^2/8 and U_a <= B_a delta [random/tree]
+PASS    23/23    T5f Step5: sum T_local <= Gamma Pr(z in I) [ladder/chords+perturb]
+PASS    24/24    T5f Step5: sum T_local <= Gamma Pr(z in I) [ladder/chords]
+PASS     8/8     T5f Step5: sum T_local <= Gamma Pr(z in I) [ladder/exact]
+PASS    24/24    T5f Step5: sum T_local <= Gamma Pr(z in I) [ladder/perturb]
+PASS    46/46    T5f Step5: sum T_local <= Gamma Pr(z in I) [random/dense]
+PASS    41/41    T5f Step5: sum T_local <= Gamma Pr(z in I) [random/er]
+PASS    43/43    T5f Step5: sum T_local <= Gamma Pr(z in I) [random/ring]
+PASS    44/44    T5f Step5: sum T_local <= Gamma Pr(z in I) [random/tree]
+PASS    23/23    T5f Step5: sum U <= sqrt(sum T sum S/(8 c2)) [ladder/chords+perturb]
+PASS    24/24    T5f Step5: sum U <= sqrt(sum T sum S/(8 c2)) [ladder/chords]
+PASS     8/8     T5f Step5: sum U <= sqrt(sum T sum S/(8 c2)) [ladder/exact]
+PASS    24/24    T5f Step5: sum U <= sqrt(sum T sum S/(8 c2)) [ladder/perturb]
+PASS    46/46    T5f Step5: sum U <= sqrt(sum T sum S/(8 c2)) [random/dense]
+PASS    41/41    T5f Step5: sum U <= sqrt(sum T sum S/(8 c2)) [random/er]
+PASS    43/43    T5f Step5: sum U <= sqrt(sum T sum S/(8 c2)) [random/ring]
+PASS    44/44    T5f Step5: sum U <= sqrt(sum T sum S/(8 c2)) [random/tree]
+PASS    23/23    T5f Step5: sum_loc |J| l <= Ca sumU + Cg sqrt(sumS sumU/bmin) [ladder/chords+perturb]
+PASS    24/24    T5f Step5: sum_loc |J| l <= Ca sumU + Cg sqrt(sumS sumU/bmin) [ladder/chords]
+PASS     8/8     T5f Step5: sum_loc |J| l <= Ca sumU + Cg sqrt(sumS sumU/bmin) [ladder/exact]
+PASS    24/24    T5f Step5: sum_loc |J| l <= Ca sumU + Cg sqrt(sumS sumU/bmin) [ladder/perturb]
+PASS    46/46    T5f Step5: sum_loc |J| l <= Ca sumU + Cg sqrt(sumS sumU/bmin) [random/dense]
+PASS    41/41    T5f Step5: sum_loc |J| l <= Ca sumU + Cg sqrt(sumS sumU/bmin) [random/er]
+PASS    43/43    T5f Step5: sum_loc |J| l <= Ca sumU + Cg sqrt(sumS sumU/bmin) [random/ring]
+PASS    44/44    T5f Step5: sum_loc |J| l <= Ca sumU + Cg sqrt(sumS sumU/bmin) [random/tree]
+PASS   142/142   T5f Step5: weighted C-S int|J-jv| <= sqrt(S_a U_a/beta(0)) per edge [ladder/chords+perturb]
+PASS   148/148   T5f Step5: weighted C-S int|J-jv| <= sqrt(S_a U_a/beta(0)) per edge [ladder/chords]
+PASS    56/56    T5f Step5: weighted C-S int|J-jv| <= sqrt(S_a U_a/beta(0)) per edge [ladder/exact]
+PASS   142/142   T5f Step5: weighted C-S int|J-jv| <= sqrt(S_a U_a/beta(0)) per edge [ladder/perturb]
+PASS   292/292   T5f Step5: weighted C-S int|J-jv| <= sqrt(S_a U_a/beta(0)) per edge [random/dense]
+PASS   152/152   T5f Step5: weighted C-S int|J-jv| <= sqrt(S_a U_a/beta(0)) per edge [random/er]
+PASS    58/58    T5f Step5: weighted C-S int|J-jv| <= sqrt(S_a U_a/beta(0)) per edge [random/ring]
+PASS    12/12    T5f Step5: weighted C-S int|J-jv| <= sqrt(S_a U_a/beta(0)) per edge [random/tree]
+PASS   142/142   T5f Step5: |J| <= Ca a + Cg |J - j v| pointwise [ladder/chords+perturb]
+PASS   148/148   T5f Step5: |J| <= Ca a + Cg |J - j v| pointwise [ladder/chords]
+PASS    56/56    T5f Step5: |J| <= Ca a + Cg |J - j v| pointwise [ladder/exact]
+PASS   142/142   T5f Step5: |J| <= Ca a + Cg |J - j v| pointwise [ladder/perturb]
+PASS   292/292   T5f Step5: |J| <= Ca a + Cg |J - j v| pointwise [random/dense]
+PASS   152/152   T5f Step5: |J| <= Ca a + Cg |J - j v| pointwise [random/er]
+PASS    58/58    T5f Step5: |J| <= Ca a + Cg |J - j v| pointwise [random/ring]
+PASS    12/12    T5f Step5: |J| <= Ca a + Cg |J - j v| pointwise [random/tree]
+PASS    23/23    T5g Theorem: Delta >= c1(Gamma)/sqrt(Gamma) [ladder/chords+perturb]
+PASS    24/24    T5g Theorem: Delta >= c1(Gamma)/sqrt(Gamma) [ladder/chords]
+PASS     8/8     T5g Theorem: Delta >= c1(Gamma)/sqrt(Gamma) [ladder/exact]
+PASS    24/24    T5g Theorem: Delta >= c1(Gamma)/sqrt(Gamma) [ladder/perturb]
+PASS    46/46    T5g Theorem: Delta >= c1(Gamma)/sqrt(Gamma) [random/dense]
+PASS    41/41    T5g Theorem: Delta >= c1(Gamma)/sqrt(Gamma) [random/er]
+PASS    43/43    T5g Theorem: Delta >= c1(Gamma)/sqrt(Gamma) [random/ring]
+PASS    44/44    T5g Theorem: Delta >= c1(Gamma)/sqrt(Gamma) [random/tree]
+PASS     1/1     T7 envelope constant <= 8.014 and R_2 <= 6.88
+PASS     1/1     T7 envelope overlaps analytic range (R_256 >= Gamma0)
+PASS     1/1     T7 envelope up to first n with R_n >= Gamma0 also <= 8.014
+PASS     1/1     T7 envelope: peak exit strictly increasing in n (intervals tile)
+PASS    14/14    T7 ladder excess <= Bc/n^2 (analytic, n>=n0)
+PASS    14/14    T7 ladder excess > 0
+PASS    14/14    T7 ladder peak exit <= A n^4 (analytic, n>=n0)
+PASS     7/7     T7 ladder: generator solve reproduces masses, loss=D, heat, exit
+PASS   244/244   T8 ladder excess <= c2_analytic/sqrt(G) for G>=Gamma0
+PASS     6/6     T8 paper's recorded optimized excesses (table) <= best constructed ladder with exit <= G
+PASS     6/6     T8 paper's recorded optimized excesses (table) >= c1(G)/sqrt(G)
+PASS   255/255   T8 sandwich c1/sqrt(G) <= ladder excess
+PASS    16/16    T9 constants exist: analytic c2 finite
+PASS    16/16    T9 constants exist: c1>0
+PASS    48/48    T9 ladder excess >= c1/sqrt(exit)
+PASS    15/15    T9 ladder generator check loss=D
+PASS    48/48    T9 ladder within analytic bounds
+TOTAL PASS 7480  FAIL 0
+benchmark lower-bound constants: {"zeta": 0.46515951857053217, "zeta0": 0.11426744695319593, "tau": 0.22847488272023495, "rhoI": 0.122379997060027, "bmin": 8.999999999999998, "V": 0.7525790000887711, "cv": 0.16829396075808728, "dmin": 0.11172268617976466, "kap": 0.2852938440861577, "c2": 0.0017289527633780417, "g0": 0.35089207161733627, "a3": 0.05331734073471737, "Long": 3059.487796949005, "Ca": 9.950733590409511, "Cg": 8.950733590409511, "K1": 24.305705039315978, "c0": 0.03428023408595879, "c1_inf": 0.00014173609281327237}
+benchmark c1(Gamma): G=1: 1.034e-05, G=100: 6.205e-05, G=10000: 1.251e-04, G=1e+06: 1.397e-04, G=1e+12: 1.417e-04
+benchmark analytic upper constants: {"c_eta": 1.0, "n0": 8.0, "Bc": 2.949638534164644, "slack": 0.9552277985442694, "jens": 1.9944107356203744, "A": 5.991134617884777, "c2": 9.137520876686576, "Gamma0": 24539.687394856046, "Zmax": 0.6295214846797339, "bmax": 9.736509871216608, "V1": 0.22583240400951296, "dmin": 0.10321707121858319, "dmax": 0.149416151252428, "Dv": 0.3104649255667241, "upm": 0.10373075470628268}
+computed envelope (ladders n=2..256, c_eta=1): excess <= 8.0137/sqrt(Gamma) for Gamma in [6.88, 5.596e+09]
+ladder excess*sqrt(exit): n=8: 1.2325, n=12: 1.2110, n=16: 1.2040, n=24: 1.1995, n=32: 1.1980, n=48: 1.1972, n=64: 1.1969, n=96: 1.1968, n=128: 1.1968, n=256: 1.1969, n=512: 1.1969, n=1024: 1.1969, n=2048: 1.1970, n=4096: 1.1970
+general (e,D):
+  {"e": 0.1, "D": 0.1, "c1_inf": 0.001059, "c1_100": 0.000391, "c2": 29697.125813, "Gamma0": 8079542.566065, "ladder_prod": 33.52054}
+  {"e": 0.1, "D": 0.2, "c1_inf": 0.000357, "c1_100": 0.000149, "c2": 304.925926, "Gamma0": 197104.791156, "ladder_prod": 5.047746}
+  {"e": 0.1, "D": 0.35, "c1_inf": 3.7e-05, "c1_100": 1.7e-05, "c2": 5.657616, "Gamma0": 76249.380548, "ladder_prod": 0.447406}
+  {"e": 0.1, "D": 0.45, "c1_inf": 1e-06, "c1_100": 0.0, "c2": 0.353911, "Gamma0": 44456.888495, "ladder_prod": 0.035982}
+  {"e": 0.2, "D": 0.1, "c1_inf": 0.004162, "c1_100": 0.00151, "c2": 16917.086531, "Gamma0": 39516456.008096, "ladder_prod": 147.665975}
+  {"e": 0.2, "D": 0.2, "c1_inf": 0.001128, "c1_100": 0.000566, "c2": 905.111235, "Gamma0": 60457.109356, "ladder_prod": 19.341577}
+  {"e": 0.2, "D": 0.35, "c1_inf": 0.000139, "c1_100": 6.2e-05, "c2": 9.137521, "Gamma0": 24539.687395, "ladder_prod": 1.196855}
+  {"e": 0.2, "D": 0.45, "c1_inf": 4e-06, "c1_100": 2e-06, "c2": 0.484683, "Gamma0": 15772.019808, "ladder_prod": 0.073592}
+  {"e": 0.3, "D": 0.1, "c1_inf": 0.010652, "c1_100": 0.004847, "c2": 119192.810524, "Gamma0": 19681379.645943, "ladder_prod": 867.155578}
+  {"e": 0.3, "D": 0.2, "c1_inf": 0.003546, "c1_100": 0.001772, "c2": 12237.335149, "Gamma0": 30785.425209, "ladder_prod": 107.418224}
+  {"e": 0.3, "D": 0.35, "c1_inf": 0.000398, "c1_100": 0.000186, "c2": 25.789704, "Gamma0": 12538.485916, "ladder_prod": 4.974485}
+  {"e": 0.3, "D": 0.45, "c1_inf": 1.1e-05, "c1_100": 5e-06, "c2": 0.970815, "Gamma0": 8733.180077, "ladder_prod": 0.198139}
+  {"e": 0.4, "D": 0.1, "c1_inf": 0.046203, "c1_100": 0.020191, "c2": 1225440.026271, "Gamma0": 174475750.215873, "ladder_prod": 14814.574413}
+  {"e": 0.4, "D": 0.2, "c1_inf": 0.014179, "c1_100": 0.006962, "c2": 55751.710042, "Gamma0": 272371.547552, "ladder_prod": 1792.374402}
+  {"e": 0.4, "D": 0.35, "c1_inf": 0.001306, "c1_100": 0.000707, "c2": 325.705288, "Gamma0": 8353.662053, "ladder_prod": 67.390546}
+  {"e": 0.4, "D": 0.45, "c1_inf": 3.7e-05, "c1_100": 1.8e-05, "c2": 4.403821, "Gamma0": 5947.134034, "ladder_prod": 1.320828}

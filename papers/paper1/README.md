@@ -10,6 +10,7 @@
 | `NOISY_SENSOR_PAPER.pdf` | Compiled paper, 28 pages |
 | `verify_paper.py` | Verification script; exits 0 only if every check passes |
 | `verify_output.txt` | Captured output of one full run |
+| `theorem5/` | Supplement: complete proof of Theorem 5 with explicit constants (proof, status, verification scripts) |
 
 ## Reproduce
 
