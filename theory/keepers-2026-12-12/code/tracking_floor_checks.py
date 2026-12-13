@@ -6,11 +6,10 @@ Recomputes, from the closed forms in the note:
   * the one-bit escape-budget value E0(z) = r z ln((1 + z) / (1 - (1 + a) z));
   * the finite qubit example (s = t = 1/2, omega = Gamma): z = sqrt(103)/54, Q = 5 ln 3 / 54, by solving the
     stationary Bloch equations as a linear system;
-  * the best qubit at free frequency under the decay budget (Q_R) and the escape budget (Q_E);
-  * the information floor L(z) = 2 r z atanh(z), which bounds classical and quantum memories alike;
+  * the narrow-class qubit envelopes Q_R (longitudinal damping at most Gamma) and Q_E (population-escape cap);
+  * the information floor L(z) = 2 r z atanh(z);
   * the rigorous finite classical-rotor certificate: contrast and heat bounds for (b, M, V) = (0.20, 16, 10^4) and
-    (0.1907, 512, 10^5), both beating the best decay-budget qubit at z*
-    and the second also beating the best escape-budget qubit.
+    (0.1907, 512, 10^5), both below Q_R at z* and the second also below Q_E at z*.
 Exit 0 and "ALL TRACKING CHECKS PASS" when every check holds.
 """
 import math
@@ -98,7 +97,7 @@ for zz, (j0, e0, qr0, qe0, l0) in expected.items():
 
 # Rigorous finite rotor certificate (note section 3): contrast >= t - e, heat <= 2 r b (t + e),
 # e = (2r/Gamma) (t/M + exp(2 lambda / V) - 1), lambda = Gamma + r, t = tanh b.
-# The first device beats the best qubit under the decay budget only; the second beats it under both budgets.
+# The first certificate is below Q_R(z*) only; the second is below Q_R(z*) and Q_E(z*).
 for b, M, V, tv_lo, q_hi, beats_e in ((0.20, 16, 10000, 0.19070709, 0.08161743, False),
                                       (0.1907, 512, 100000, 0.18818743, 0.07195319, True)):
     t = math.tanh(b)
@@ -106,7 +105,7 @@ for b, M, V, tv_lo, q_hi, beats_e in ((0.20, 16, 10000, 0.19070709, 0.08161743, 
     lo, hi = t - e, 2 * r * b * (t + e)
     check("rotor certificate b=%g M=%d V=%d" % (b, M, V),
           lo >= tv_lo - 1e-8 and hi <= q_hi + 1e-8 and lo > zs and hi < envelope(zs, "R") and (hi < envelope(zs, "E")) == beats_e,
-          "contrast >= %.8f heat <= %.8f (best qubit: decay budget %.8f, escape budget %.8f)"
+          "contrast >= %.8f heat <= %.8f (Q_R %.8f, Q_E %.8f)"
           % (lo, hi, envelope(zs, "R"), envelope(zs, "E")))
 
 print("FAILS %d" % len(FAILS))

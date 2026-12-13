@@ -58,3 +58,16 @@ At \(B = B_{\mathrm{slack}}\) the constraint is active at equality with \(\mu_s 
 ## 8. CT40 states its stressor loosely (`THEORY.md:587`)
 
 The CT40 row's stressor is the variance (power) scale, not \(\sigma\). The result is Taleb–Douady convexity in that variable, not their full fragility definition, which also needs a severity or tail-sensitivity constraint. The matching live edits are in `theory/ROBUSTNESS.md` §6 and R2-a (R2-a's \(B \ge z_\varepsilon\sigma\sqrt\tau\) is a terminal-value tail; the first-passage tail is \(2\bar\Phi(z)\), Lemma B8). `THEORY.md` is not edited.
+
+## 9. Classical versus quantum tracking (13 December 2026)
+
+`theory/keepers-2026-12-12/CLASSICAL_VS_QUANTUM_TRACKING.md` labeled its envelopes **PROVED** and attached confidence 98–99%. The note contains no derivations. `theory/keepers-2026-12-12/code/tracking_floor_checks.py` recomputes stored closed forms. It does not prove that a minimum is global. The same note said quantum memory adds no edge over classical memory, and that the decay-budget envelope \(Q_R\) is the best qubit over all qubit memories. `theory/README.md` repeated the quantum-edge sentence. `THEORY.md` is not edited.
+
+Corrected reading, now in the note:
+
+- Those envelopes are a proof sketch, numerically checked. The confidence percentages are removed.
+- The information floor, heat at least \(2rz\operatorname{atanh}z\), binds finite-dimensional Gibbs-preserving quantum memories too. A reversible classical rotor with Gibbs resets approaches it at a bounded bath rate (heat 0.0719 at contrast 0.1886, \(M=512\), \(V=10^5\), matching the certificates). A single qubit does not reach it. The comparison at matched resources, such as a quantum rotor or oscillator, is open.
+- \(Q_R\) holds as that sketch for the narrow Bloch class with longitudinal damping \(g\le\Gamma\), a cap that is automatic for a phase-covariant or Davies generator. \(Q_E\) is the sketch under a population-escape cap. "Best qubit over all qubit memories" is false as stated.
+- An anisotropic non-Davies example is checked in `theory/keepers-2026-12-12/code/anisotropic_qubit_check.py`: axis \(n=e_3\), \(A/\Gamma\) with entries \(0.84, 1.14, 1.001\) and off-diagonal \(0.1\) in the \(xz\) block, \(\omega=-\Gamma\), plus its \(\pi\) rotation about \(x\). It is Gibbs-stationary and completely positive. Its fastest relaxation mode decays at \(0.999563\Gamma\). At Gibbs bias \(t=0.885208186\) the contrast is \(0.589106\), the heat \(\operatorname{Tr}[(L\rho)\log\tau]\) is \(1.648346\), and the Kossakowski minimum eigenvalue is \(0.015816\) per unit \(\Gamma\). That heat is below \(Q_R(0.59)=1.649947\) and above \(Q_R\) at the contrast reached, so this example does not beat \(Q_R\) at matched contrast. Whether any qubit under the spectral cap alone beats \(Q_R\) at \(z_*\) is open. A sketched bound for that broader class is heat at least \(0.0810927\) at \(z_*\); the derivation was not fully re-verified.
+- A three-state driven jump memory beats \(J\) by about 0.0203%, not about 0.01%. The exact infimum stays open.
+- The event-driven heats 0.0800 and 0.0747 are not reproduced by any script in the repo and are unverified.

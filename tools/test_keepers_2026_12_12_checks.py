@@ -15,6 +15,7 @@ SCRIPTS = [
     ("t43_certificate.py", ["T43 check passed"]),
     ("market_cascade_checks.py", ["trade check passed through 20", "Yule check passed"]),
     ("tracking_floor_checks.py", ["FAILS 0", "ALL TRACKING CHECKS PASS"]),
+    ("anisotropic_qubit_check.py", ["FAILS 0", "ALL ANISOTROPIC QUBIT CHECKS PASS"]),
 ]
 
 
