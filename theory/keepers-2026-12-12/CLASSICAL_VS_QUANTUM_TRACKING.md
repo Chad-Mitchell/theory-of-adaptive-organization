@@ -22,15 +22,15 @@ A fair sign flips at rate \(r\). A memory tracks it at a common bath-rate cap \(
 | Classical rotor, finite certificate (\(b=0.1907\), \(M=512\), \(V=10^5\)) | \(\le\)0.071953 at contrast \(\ge\)0.188187 | — | numerically checked |
 | Information floor \(2rz\operatorname{atanh}z\) | 0.071495 | 0.100237 | proof sketch / numerically checked |
 
-\(Q_R(z)=2r\min_{0<l\le z}l\operatorname{atanh}(z^2/l+al)\) is the decay-budget envelope under a longitudinal damping cap \(g\le\Gamma\). That cap is automatic for a phase-covariant or Davies generator. \(Q_E(z)=2r\min_l l\operatorname{atanh}\frac{z^2/l+cl}{1-cl}\), \(c=r/\Gamma\), is the escape-budget envelope under a population-escape cap. Calling either the best qubit over all qubit memories is false as stated. At \(z_*\) the information floor is \(0.656\) of the reset-only floor, and \(Q_R\) is \(0.771\) of it.
+\(Q_R(z)=2r\min_{0<l\le z}l\operatorname{atanh}(z^2/l+al)\) is the decay-budget envelope under a longitudinal damping cap \(g\le\Gamma\). That cap is automatic for a phase-covariant or Davies generator. \(Q_E(z)=2r\min_l l\operatorname{atanh}\frac{z^2/l+cl}{1-cl}\), \(c=r/\Gamma\), is the escape-budget envelope under a population-escape cap. \(Q_R\) and \(Q_E\) are proof sketches for those narrow classes. Whether they are the best over all qubit memories, under the spectral cap alone, is **OPEN**, and no counterexample is known. An earlier audit claimed a counterexample; at matched contrast it does not beat \(Q_R\) (heat \(1.648346\) vs \(Q_R(0.589106)=1.640105\)). At \(z_*\) the information floor is \(0.656\) of the reset-only floor, and \(Q_R\) is \(0.771\) of it.
 
-For the broader class limited only by the spectral cap (every relaxation mode decays at rate \(\le\Gamma\)), the only stated lower bound is heat at least \(0.0810927\) at \(z_*\). That derivation is sketched and not fully re-verified. Whether any qubit in that class beats \(Q_R\) at \(z_*\) is **OPEN**.
+For the broader class limited only by the spectral cap (every relaxation mode decays at rate \(\le\Gamma\)), the only stated lower bound is heat at least \(0.0810927\) at \(z_*\). That derivation is sketched and not fully re-verified.
 
-One qubit outside the narrow class is an anisotropic bath, axis \(n=e_3\),
+The audit's candidate, recorded and not a counterexample, is an anisotropic bath, axis \(n=e_3\),
 \[
 A/\Gamma=\begin{pmatrix}0.84&0&0.1\\0&1.14&0\\0.1&0&1.001\end{pmatrix},
 \]
-\(\omega=-\Gamma\), together with the device given by a \(\pi\) rotation about \(x\). It is Gibbs-stationary and completely positive. The bath is non-covariant (non-Davies). The heat convention is \(\operatorname{Tr}[(L\rho)\log\tau]\). At Gibbs bias \(t=0.885208186\), the stationary contrast is \(0.589106\), the heat is \(1.648346\), the Kossakowski minimum eigenvalue is \(0.015816\) per unit \(\Gamma\), and the fastest relaxation mode decays at \(0.999563\Gamma\). This heat is below \(Q_R(0.59)=1.649947\) and above \(Q_R\) at the contrast actually reached, so the example does not beat \(Q_R\) at matched contrast.
+\(\omega=-\Gamma\), together with the device given by a \(\pi\) rotation about \(x\). It is Gibbs-stationary and completely positive. The bath is non-covariant (non-Davies). The heat convention is \(\operatorname{Tr}[(L\rho)\log\tau]\). At Gibbs bias \(t=0.885208186\), the stationary contrast is \(0.589106\), the heat is \(1.648346\), the Kossakowski minimum eigenvalue is \(0.015816\) per unit \(\Gamma\), and the fastest relaxation mode decays at \(0.999563\Gamma\). The heat is above \(Q_R(0.589106)=1.640105\). A comparison with the rounded value \(Q_R(0.59)=1.649947\) is lower only because \(0.59\) is above the contrast reached.
 
 **Finite devices.** A smaller certificate (\(b=0.20\), \(M=16\), \(V=10^4\)) reaches contrast \(\ge0.190707>z_*\) at heat \(\le0.081617\): below \(Q_R(z_*)\) and above \(Q_E(z_*)\). The larger certificate beats both envelopes. The event-driven figures heat 0.0800 (\(M=4\), \(V=10\)) and 0.0747 (\(M=10\), \(V=10\)) are not reproduced by any script in the repo and are unverified.
 
@@ -51,6 +51,6 @@ A/\Gamma=\begin{pmatrix}0.84&0&0.1\\0&1.14&0\\0.1&0&1.001\end{pmatrix},
 
 `python3 theory/keepers-2026-12-12/code/tracking_floor_checks.py` recomputes the closed forms in the table to \(2\times10^{-10}\) (the qubit example by solving the stationary Bloch equations, both envelopes by scalar minimization, and both rotor certificates from their closed-form bounds) and prints `ALL TRACKING CHECKS PASS`.
 
-`python3 theory/keepers-2026-12-12/code/anisotropic_qubit_check.py` builds the \(2\times2\) GKSL generator for the anisotropic example, checks complete positivity, Gibbs stationarity, decay rates, contrast and heat, and prints `ALL ANISOTROPIC QUBIT CHECKS PASS`.
+`python3 theory/keepers-2026-12-12/code/anisotropic_qubit_check.py` builds the \(2\times2\) GKSL generator for that recorded non-counterexample, checks complete positivity, Gibbs stationarity, decay rates, contrast and heat, asserts that the heat is above \(Q_R\) at the achieved contrast, and prints `ALL ANISOTROPIC QUBIT CHECKS PASS`.
 
 Related: [noisy-sensor and heat floors](../universal-floor-2026-12-05/NOTE.md), [heat and tracking](../unified-2026-12-05/COMPANION.md#heat-and-tracking).

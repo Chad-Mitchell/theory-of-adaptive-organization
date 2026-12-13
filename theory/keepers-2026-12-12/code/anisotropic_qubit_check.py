@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Anisotropic-bath qubit for CLASSICAL_VS_QUANTUM_TRACKING.md.
+"""Recorded non-counterexample for CLASSICAL_VS_QUANTUM_TRACKING.md.
 
-Q_R in tracking_floor_checks.py is a scalar minimum for a narrow Bloch class
-(longitudinal damping at most Gamma). It is not a minimum over every qubit.
-This script builds one qubit outside that class and records its heat at the
-contrast it actually reaches.
+An audit offered this anisotropic qubit as beating the decay-budget envelope
+Q_R. At the contrast it reaches, the heat is above Q_R. This script builds
+that device and asserts the comparison. Q_R remains a sketch for the narrow
+Bloch class (longitudinal damping at most Gamma). Whether it is best over
+every qubit under the spectral cap alone is open.
 
   axis n = e3
   A/Gamma = [[0.84, 0, 0.1], [0, 1.14, 0], [0.1, 0, 1.001]]
@@ -256,14 +257,14 @@ check(
 q59 = envelope_R(0.59)
 qz = envelope_R(z)
 check(
-    "Q_R(0.59) = 1.649947 and the heat is below that rounded-contrast value",
+    "Q_R(0.59) = 1.649947; the heat is below it only at that rounded contrast",
     abs(q59 - 1.64994685) < 2e-8 and heat < q59,
     "Q_R(0.59)=%.9f" % q59,
 )
 check(
-    "at the achieved contrast the heat is above Q_R",
-    heat > qz and abs(qz - 1.64010455) < 2e-8,
-    "Q_R(z)=%.9f" % qz,
+    "non-counterexample: heat 1.648346 is above Q_R(0.589106) = 1.640105",
+    heat > qz and abs(qz - 1.64010455) < 2e-8 and abs(z - 0.589106) < 5e-7,
+    "heat=%.9f Q_R(z)=%.9f" % (heat, qz),
 )
 
 print("FAILS %d" % len(FAILS))
