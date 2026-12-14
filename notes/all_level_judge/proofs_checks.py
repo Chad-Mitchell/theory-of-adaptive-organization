@@ -388,6 +388,62 @@ def check_tie_mixtures_and_bridge():
     assert_eq(F(3) + F(1, 4) + F(1, 5), F(69, 20), "safest tie at price 4")
 
 
+def check_between_ties_numerical():
+    """NUMERICAL float. On the example menu the zero-price root sits below the
+    tie, with p fixed at 1/2 and lifetime risk above 2/3. Widening the band
+    brings that risk down to 2/3; mixtures at the tie fill [0, 2/3]."""
+    b_star = math.log(2.0)
+    w = 1.0 / (b_star * (b_star - 2.0 / 3.0))
+    rho, sig2, z = 1.0, 2.0, 1.0
+
+    def band_of(K):
+        lo, hi = 1e-8, 20.0
+        for _ in range(80):
+            mid = 0.5 * (lo + hi)
+            Fb = (w / rho) * (mid * mid - (2.0 * mid / z) * math.tanh(z * mid / 2.0))
+            if Fb < K:
+                lo = mid
+            else:
+                hi = mid
+        return 0.5 * (lo + hi)
+
+    def H0(bb):
+        return (w / rho) * (sig2 / rho - 2.0 * bb / (z * math.sinh(z * bb)))
+
+    def life(bb, p):
+        s = 1.0 / math.cosh(bb)
+        return s * p / (1.0 - s * (1.0 - p))
+
+    lo, hi = -0.99, 0.99
+    for _ in range(60):
+        mid = 0.5 * (lo + hi)
+        lam = mid + H0(band_of(0.5 * (1.0 + mid)))
+        if lam < 0.0:
+            lo = mid
+        else:
+            hi = mid
+    d0 = 0.5 * (lo + hi)
+    if not d0 < 1.0:
+        raise AssertionError("float d0 should sit below the tie, got %s" % d0)
+    b0 = band_of(0.5 * (1.0 + d0))
+    b_tie = band_of(1.0)
+    if not b0 < b_tie - 1e-4:
+        raise AssertionError("float band at d0 should be narrower than the tie")
+    R0 = life(b0, 0.5)
+    if not R0 > 2.0 / 3.0 + 1e-3:
+        raise AssertionError("float R0 should exceed 2/3, got %s" % R0)
+    previous = R0
+    for i in range(1, 21):
+        d = d0 + (1.0 - d0) * i / 20.0
+        rr = life(band_of(0.5 * (1.0 + min(d, 1.0 - 1e-6))), 0.5)
+        if rr > previous + 1e-7:
+            raise AssertionError("float risk rose on the fixed-p path")
+        previous = rr
+    if abs(previous - 2.0 / 3.0) > 1e-3:
+        raise AssertionError("float path should approach 2/3, got %s" % previous)
+    return d0, R0
+
+
 def main():
     check_theorem_a()
     check_shared_coin()
@@ -398,7 +454,8 @@ def main():
     check_tie_mixtures_and_bridge()
     check_band_numerical()
     open_risk, tail_risk = check_coverage_numerical()
-    print("proofs_checks: 9 blocks passed")
+    d0, R0 = check_between_ties_numerical()
+    print("proofs_checks: 10 blocks passed")
     print("tie-break: price 0 allows both risks; one block mixes to 3/4")
     print("shared coin: private square >= 2; product CS optimal; crossed risk 3/4")
     print("renewal: sech=4/5; risks 2/3, 1/2, 1/2, 3/5; weights 1/8, 1/2, 3/4")
@@ -407,6 +464,7 @@ def main():
         "NUMERICAL float: example opens near risk %.4f and the risky-only tail is %.4e"
         % (open_risk, tail_risk)
     )
+    print("NUMERICAL float: zero-price root d0=%.4f has risk %.4f above 2/3" % (d0, R0))
 
 
 if __name__ == "__main__":

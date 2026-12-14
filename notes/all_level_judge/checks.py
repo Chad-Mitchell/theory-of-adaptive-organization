@@ -564,6 +564,10 @@ def check_ce3_token():
     assert F(2) > F(1)
     # Composed: J=1, r=1/5, token=1. Meets both constraints.
     assert F(1) == V and F(1, 5) <= eps
+    # Expected-token limit: equal mix of both-skip and both-work.
+    assert (both_skip[0] + both_work[0]) / 2 == F(1)
+    assert (both_skip[1] + both_work[1]) / 2 == F(1, 5)
+    assert (both_skip[2] + both_work[2]) / 2 == F(1)
 
 
 # ---------------------------------------------------------------------------

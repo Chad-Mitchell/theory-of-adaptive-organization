@@ -115,7 +115,7 @@ A shared coin is necessary exactly when no product distribution is optimal (Prop
 In CE3 a quota suffices (Proposition~\ref{prop:quota}).
 A parity task needs its own messages (Proposition~\ref{prop:parity}).
 The smallest deterministic alphabet, in one scoped protocol, has the cardinality of a minimum hitting set (Proposition~\ref{prop:hit}).
-Continual judgment need not mean continual instructions: $n$ distinct hidden caps can require $n$ symbols once, not a fresh transmission at every stop.
+If each of $n$ distinct hidden caps accepts only its own fresh weight, the hitting set has $n$ symbols (Proposition~\ref{prop:hit}).
 \item At a reset, the same report $(C,L,U)$ taken for $k+dp$ implements a lifetime cap when $0\le\eps<1$ and the needed conditional failure lies in $[L,U]$ (Proposition~\ref{prop:bridge}).
 \item A gap that is driftless Brownian motion, with a finite lump reset and quadratic flow, is left alone until a band and then jumped to zero.
 That band is known after Dixit and Chalkley, and the verification function is proved here (Proposition~\ref{prop:band}).
@@ -411,7 +411,7 @@ If it closes, must someone act, and must the change be abrupt?
 Things can snap back.
 That a gap resolves by a jump is a hypothesis under test here, not a quotation of the question.
 The undiscounted band below is one model with a recurring jump of finite mean wait.
-The two-state row with a cheap reset is another: immediate reset recurs at mean interval $1/\alpha$ when $k<1/(\alpha+\beta)$.
+The two-state row with a cheap reset is another: when $\alpha>0$ and $k<1/(\alpha+\beta)$, immediate reset is optimal and resets recur at mean interval $1/\alpha$.
 Above the discounted threshold the lump is paid at once.
 With the reset removed, the gap hits zero with probability $1$ and the mean time is infinite.
 A mean-reverting gap can return with no design jump when its return rate is positive.
@@ -484,7 +484,7 @@ Caps above the ruin probability of a zero-price minimizer are met with slack.
 If every reset has failure probability at least some positive number, cap $0$ has no finite supporting price.
 \end{theorem}
 \status \textbf{Proved} (Section~\ref{sec:proofs}), including the obstacle inequality $H'\ge 0$ on $[0,b]$.
-\textbf{Numerical}, with one float block marked in \texttt{proofs\_checks.py} and \texttt{referee\_checks.py}.
+\textbf{Numerical}, with float blocks marked in \texttt{proofs\_checks.py} and \texttt{referee\_checks.py}.
 Take $\rho=1$, $\sigma^2=2$, $b=\log 2$, so $\cosh b=5/4$, $\sinh b=3/4$, $\operatorname{sech} b=4/5$, and $\tanh(b/2)=1/3$.
 Normalize $w$ so that $F(b)=1$.
 Safe $(k,p)=(1,0)$ and cheap $(1/2,1/2)$ tie at $d=1$.
@@ -541,7 +541,7 @@ That is not a prediction of a synchronized jump.
 
 \subsection{How the rows differ}
 \label{sec:fail}
-\begin{proposition}[failures]
+\begin{proposition}[how the rows differ]
 \label{prop:fail}
 Assume one designer in each row other than the coordination row, which has two players, and the dynamics named in that row.
 The static price $\lambda^*$ and the reset price $d$ are not identified with each other in any row.
@@ -555,7 +555,7 @@ At equality the two choices tie.
 \item In the two-state balance $(\alpha+\beta)m+u=\alpha$, with misaligned flow equal to $1$, leaving the gap to the world is optimal when $k>1/(\alpha+\beta)$, including $\beta=0$.
 If $\beta>0$ the gap can return with no design jump, in mean time $1/\beta$.
 If $\beta=0$ it does not return.
-When $k$ is smaller, immediate reset is optimal and resets recur at mean interval $1/\alpha$.
+When $\alpha>0$ and $k$ is smaller, immediate reset is optimal and resets recur at mean interval $1/\alpha$.
 \item With cost rate $w x^2+\kappa \dot x^2$ and no lump, the decaying path is $x(0)\,e^{-t/T}$ with $T=\sqrt{\kappa/w}$.
 For $x(0)\ne 0$ it is never exactly zero at a finite time.
 \item Two players share the team cost on the coordination menu.
@@ -611,8 +611,8 @@ No field system was tested, and nothing here says which coalitions form.
 The antifragility companion remains a separate paper.
 Reading it as one case of this question does not turn its theorems into corollaries.
 
-A gap from the target can persist under an optimal policy.
-A gap from the team optimum can also persist when neither player gains by changing alone (Proposition~\ref{prop:fail}(ii) and (v), different reasons).
+A gap from the target can persist under an optimal policy (Proposition~\ref{prop:fail}(ii)).
+A gap from the team optimum can also persist when neither player gains by changing alone (Proposition~\ref{prop:fail}(v)).
 
 \section{Proofs}
 \label{sec:proofs}
@@ -673,7 +673,14 @@ Differentiating again, $h''(x)=2w(b^2-3x^2)/(3\sigma^2)$, and
 \end{align*}
 Outside, $h$ is constant, so the same operator equals $wx^2\ge wb^2\ge wb^2/3$.
 Resetting inside costs $k+h(0)$ and does not beat $h$.
-The inequality is the standard verification for average cost on this menu of jumps to zero.
+A reset policy does not accumulate when only finitely many resets fall in any finite time interval.
+The lower limit of expected cost per unit time is $\liminf_{T\to\infty}(1/T)\E[\text{cost on }[0,T]]$.
+For such a policy the generator inequality, together with $h(x)\le k+h(0)$ at each reset and $0\le h\le k$, gives
+\[
+ \E[\text{cost up to }T]+\E[h(X_T)]\ge \frac{wb^2}{3}\,T+h(X_0).
+\]
+Dividing by $T$ yields a lower limit of at least $wb^2/3$.
+The renewal rate of the band equals $wb^2/3$, so the band meets that value.
 
 The long-run mean square is an occupation identity, not a consequence of that rate bound.
 Let $\tau$ be the time to hit $\pm b$ from $0$.
@@ -714,7 +721,13 @@ For $u>0$, $e^u>1>e^{-u}$, so $\sinh u>0$ and $q(u)>0$.
 Thus $u>\tanh u$, so $\varphi(u)>0$, and $\varphi(u)<u^2$, so $F(b)\to 0$ as $b\to 0$.
 As $b\to\infty$, $F(b)\to\infty$.
 The derivative test is $\varphi'(u)\cosh^2 u=N(u)$ with $N(u)=2u\cosh^2 u-\sinh u\cosh u-u$.
-Then $N(0)=0$ and $N'(u)=2u\sinh(2u)$ after the double-angle cancellation.
+Then $N(0)=0$ and
+\begin{align*}
+ N'(u)
+ &=2\cosh^2 u+4u\cosh u\sinh u-(\cosh^2 u+\sinh^2 u)-1\\
+ &=2\cosh^2 u+2u\sinh(2u)-\cosh(2u)-1.
+\end{align*}
+The identity $\cosh(2u)=2\cosh^2 u-1$ makes $2\cosh^2 u-\cosh(2u)-1=0$, so $N'(u)=2u\sinh(2u)$.
 For $u>0$, $N'(u)>0$, so $\varphi'(u)>0$.
 
 \paragraph{Risk.}
@@ -757,18 +770,21 @@ The upper limit is the expected discounted flow of never resetting.
 Thus $\lambda(d)=d+H(0)$ is continuous and strictly increasing from a negative value, just to the right of $d_-$, to infinity.
 Exactly one root $d_0$ has $\lambda(d_0)=0$.
 
-The lowest minimizing slope can jump down at a tie, so a path that follows only that slope need not be continuous in lifetime risk.
-On the example menu, $K(d)=\min(1,1/2+d/2)$.
-For $d<1$ the minimizer has conditional failure $1/2$.
-For $d>1$ it has conditional failure $0$.
-At $d=1$ the two actions tie, the band is fixed, and a fresh mixture has conditional failure $p\in[0,1/2]$.
-With $s=4/5$, $R=sp/(1-s(1-p))$ is continuous and strictly increasing in $p$, from $0$ to $2/3$.
-Every cap in $(0,2/3]$ is met by a mixture at that tie.
-In general, mixtures at a tie keep $K$ fixed and fill an interval of conditional failure probabilities, hence an interval of lifetime risks.
+Between ties of $K$, the minimizing conditional failure probability $p$ stays fixed, because $K$ is linear there.
+If $p>0$, then $K$ increases with $d$, so the band width increases continuously and the hitting chance $s$ decreases continuously.
+Lifetime risk $R=sp/(1-s(1-p))$ then moves continuously, and it falls as $s$ falls.
+At a tie, $K$ is the same for every mixture of the tied actions, so the band and $s$ stay fixed while the mixtures fill the interval of conditional failure probabilities between the slopes on either side.
+$R$ is continuous and strictly increasing in that probability, so the mixtures fill the lifetime risks between the value approached from the left and the value approached from the right.
 Write $R_0$ for the smallest lifetime risk among priced minimizers at $d_0$.
 Every $\eps\ge R_0$ is met by a zero-price minimizer.
-The infimum of attainable lifetime risk as $d\to\infty$ is $0$: either some reset has failure probability $0$, and then $R=0$ for all large $d$, or every reset is risky, and then $b\to\infty$ and $s\to 0$.
-Every $\eps\in(0,R_0]$ equals the lifetime risk of some admissible mixture.
+Moving $d$ upward from $d_0$, each between-tie path with fixed $p>0$ carries $R$ continuously downward, and each tie's mixture interval joins the arriving risk to the departing risk.
+The paths meet $0$: either some reset has failure probability $0$, and then $R=0$ for all large $d$, or every reset is risky, $b\to\infty$, and $s\to 0$.
+The image is $(0,R_0]$, or $[0,R_0]$ when a zero-failure reset is reached at a finite $d$.
+On the example menu, $K(d)=\min(1,1/2+d/2)$ and the zero-price root has $d_0<1$, so the minimizing failure probability there is $1/2$ on a band strictly narrower than the band at $d=1$, and $R_0>2/3$.
+For $d\in[d_0,1)$, that failure probability stays $1/2$ while $R$ falls continuously from $R_0$ to $2/3$.
+At $d=1$ a fresh mixture has $p\in[0,1/2]$ and, with $s=4/5$, $R$ fills $[0,2/3]$.
+Those two pieces cover $(0,R_0]$.
+Every $\eps\in(0,R_0]$ equals the lifetime risk of some admissible mixture on such a path.
 A policy that meets the cap and minimizes $J+\lambda(R-\eps)$ with complementary slackness attains the constrained minimum, because any competitor with risk $R'\le\eps$ has charge at least $H(0)-\lambda R'\ge H(0)-\lambda\eps$, once the band attains the priced cost $H$.
 
 If every $p_a\ge p_{\min}>0$, then $R(d)>0$ at every finite $d$.
@@ -802,7 +818,7 @@ It is negative exactly when $k>1/(\alpha+\beta)$, and the designer then maximize
 If $\beta>0$ the mean time of a natural return is $1/\beta$.
 If $\beta=0$ the world does not return.
 When the coefficient is positive, the designer resets at every shock.
-Shocks while aligned arrive at rate $\alpha$, so the mean time between those resets is $1/\alpha$.
+Shocks while aligned arrive at rate $\alpha>0$, so the mean time between those resets is $1/\alpha$.
 At equality every policy on the line has the same cost.
 
 For the smooth cost in (iv), the integrand is $\kappa \dot x^2+w x^2$.
@@ -850,7 +866,7 @@ python3 -B notes/all_level_judge/paper/run_checks.py
 \end{verbatim}
 The script runs \texttt{checks.py}, \texttt{snap\_checks.py}, \texttt{proofs\_checks.py}, and \texttt{referee\_checks.py}, and it rejects the banned words in the manuscript.
 Rational checks use exact fractions.
-The float blocks are the smooth-path quadrature in \texttt{snap\_checks.py}, and the band sweep and the differential-equation residual in \texttt{proofs\_checks.py} and \texttt{referee\_checks.py}.
+The float blocks are the smooth-path quadrature in \texttt{snap\_checks.py}, the band sweep and the differential-equation residual in \texttt{proofs\_checks.py} and \texttt{referee\_checks.py}, and the between-ties path in \texttt{proofs\_checks.py}.
 Each script labels its float block.
 This draft was compiled with \texttt{pdflatex}, \texttt{bibtex}, \texttt{pdflatex}, \texttt{pdflatex}.
 
