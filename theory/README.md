@@ -2,6 +2,18 @@
 
 Start with [Designing an adaptive organization](final-form-2026-12-07/NOTE.md) for the two design theorems and their cases, [CORE](../CORE.md) for the argument and the [claim ledger](../measurement/CLAIM_MAP_v2.md) for status. The design question is what one can build from the available parts. Whether selection brings a population to that design is a different question.
 
+<a id="neighbors"></a>
+
+**Neighbors.** What this comparison adds beside each one. The wording is the claim already stated in [CORE](../CORE.md).
+
+| Neighbor | What this comparison adds | Stated in |
+|---|---|---|
+| Rational inattention. Sims, C. A. 2003. Implications of rational inattention. *J. Monet. Econ.* 50:665–690. doi 10.1016/S0304-3932(03)00029-1. | Derives information prices from the charges of available mechanisms: a lower bound on what the bits cost, which need not be one price per bit. | [The technology's price](../CORE.md#3-the-floor-class-by-class) |
+| Bayesian decision theory. Berger, J. O. 1985. *Statistical Decision Theory and Bayesian Analysis*. Springer. doi 10.1007/978-1-4757-4286-2. | Builds the distributed implementation from the actual parts and deadlines, or shows that none meets the ruin cap. | [Finite design](../CORE.md#theorem-d) |
+| Information thermodynamics. Landauer, R. 1961. Irreversibility and Heat Generation in the Computing Process. *IBM J. Res. Dev.* 5:183–191. doi 10.1147/rd.53.0183. Still, S., Sivak, D. A., Bell, A. J. and Crooks, G. E. 2012. Thermodynamics of Prediction. *Phys. Rev. Lett.* 109:120604. doi 10.1103/PhysRevLett.109.120604. | Connects physical information cost to the task's design and the stake on a mistake. The reversible one-bath reset prices an erased unbiased bit with no side information. | [Thermal cost](../CORE.md#1-the-cost), [reset bound](../CORE.md#3-the-floor-class-by-class) |
+| Free energy principle. Friston, K. 2010. The free-energy principle: a unified brain theory? *Nat. Rev. Neurosci.* 11:127–138. doi 10.1038/nrn2787. | States an independently metered design benchmark and the conditions for a miss. No field result qualifies as a test yet. | [How a miss is read](../CORE.md#6-the-hypothesis-and-how-a-miss-is-read) |
+| Kelly and ruin. Kelly, J. L., Jr. 1956. A New Interpretation of Information Rate. *Bell Syst. Tech. J.* 35:917–926. doi 10.1002/j.1538-7305.1956.tb03809.x. | Separates the acceptable ruin limit from ranking the designs that meet it, and from the Kelly growth map. | [Cap](../CORE.md#terms-and-cap), [ranking](../CORE.md#1-the-cost), [growth map](../CORE.md#5-the-evolutionary-route) |
+
 ## Design from legal parts
 
 | Question | Reviewed result and limit |
