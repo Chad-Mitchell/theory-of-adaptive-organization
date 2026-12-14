@@ -33,13 +33,13 @@ the cheapest complete plan whose chance of ruin is at most $\eps$.
 Theorem~\ref{thm:cert} is an exact finite test for the whole to save while
 each named part's own expected cost rises. It shows that one old shadow price
 can overstate the saving. The same accounting then answers four design
-questions on one small apparatus in which a failing part can send one short
-report: what to report, when to delete a part on purpose, how many backups to
+questions on one small apparatus, and a variant of it, in which a failing part
+can send one short report: what to report, when to delete a part on purpose, how many backups to
 install and how hard to push each, and where the gain stops moving up the
-levels. In that apparatus raising the stress is a spread of load, and, with
-audit cheaper than deletion, it helps the whole while every part's own cost
-rises exactly when the decision saving the report buys exceeds the extra
-forced damage; one slope at zero says whether any stress helps. With the
+levels. In that apparatus raising the common pulse rate is a mean-preserving spread of
+the signed hit count, and, when audit is cheaper than deletion, the whole gains
+while every named part's own cost rises exactly when the decision saving the
+report buys exceeds the extra forced damage; one slope at zero says whether any stress helps. With the
 stress rate free, one bank beats any number of backups, so backups pay only
 when exposure per bank is set from outside. The lead example has two one-bit reports about which of four parts
 failed. Both are right half the time before any check. Under the survival
@@ -50,9 +50,10 @@ It helps because a certain answer needs no costly check. The thresholds
 quoted ($12/37$, a surcharge of $3$) hold for the calibrations stated, not
 in general. Every result is in-model and is labeled proved, numerical (an
 exact rational check) or known (cited), and every number is reproduced by the
-included scripts. No field system was tested. We found no prior work that
-states these results together; the report code, the reject rule and the
-sign pattern across levels are known and credited.
+included scripts. No field system was tested. We found no prior work, among the sources we read in
+full, that states these results together. The report code and the reject rule
+are known and credited; the cell-down, group-up pattern has a published relative
+in Michod's division of labor, which is not this certificate.
 \end{abstract}
 
 \paragraph{Status words.}
@@ -70,8 +71,8 @@ a real organization.
 When a part of a team fails, the team can shrug or it can learn. Whether the
 learning is worth the loss depends on what the failure says and on how much
 risk of ruin the team can accept. Taleb stated the layered idea in words: the
-failure of each restaurant, he argued, can be part of what keeps the economy
-as a whole strong \cite{Taleb2012}. That sentence is his, and it is the
+failure of each restaurant, he argued, is part of what keeps the collective of
+local restaurants antifragile \cite{Taleb2012}. That sentence is his, and it is the
 starting point of this paper. Taleb and Douady define fragility for one
 exposure, as the sensitivity of a tail functional to dispersion
 \cite{TalebDouady2013}. We do not use that definition. Our accounts are
@@ -117,9 +118,12 @@ not. Without a binding limit the two tie, both saving $1/4$ against a quiet
 cost of $9/2$. The winning report carries \emph{less} information
 ($H_2(1/4)<1$ bit). It wins because a certain answer needs no audit and uses
 none of the limited allowance for mistakes. The report that merely counts
-failures loses. (A label scrambled by a fresh uniform permutation does the same
-with the public lottery; with deterministic decoding its random symbol works as
-a private coin and costs $87/16$.) Against quiet, the stressed singleton design
+failures loses. (A label scrambled by a fresh uniform permutation costs the same as the count
+with the public lottery, $65/12$. The deterministic column uses no coin anywhere.
+If only the encoder may flip a coin and the receiver may not, the scrambled symbol
+takes four values of unconditional mass $1/8$; guessing on one has unconditional
+error $\tfrac18\cdot\tfrac34=3/32\le1/8$, guessing on two has $3/16>1/8$, and the
+cost is $87/16$, between the singleton's $39/8$ and the count's $11/2$; \texttt{ref1\_checks}.) Against quiet, the stressed singleton design
 breaks even at a fee of $11/24$ per stress event. The numbers are exact fractions, and they belong
 to one calibration (Section~\ref{sec:lead}).
 
@@ -130,7 +134,8 @@ to one calibration (Section~\ref{sec:lead}).
  pass. Zero and the high world's crossing prices suffice to read off the
  saving; one old price can overstate it.
 \item A stress-to-design test (Lemma~\ref{lem:spread}, Theorem~\ref{thm:design}):
- in the apparatus, raising compulsory stress is a mean-preserving spread, and
+ in the apparatus, raising the compulsory pulse rate is a mean-preserving spread of
+ the signed hit count (the sign is unused, and the mean hit count rises), and
  it yields cross-level success exactly when the coverage value gained exceeds
  the extra forced damage; whether any stress helps is one slope at zero.
 \item On one apparatus, one accounting decides four things:
@@ -268,7 +273,7 @@ $(5,\tfrac12),(10,0)$ with cap $\tfrac12$, new plans $(0,1),(4,0)$. The old
 price $10$ suggests a saving of $6$; the crossing minimum is $3=V_{\eps,0}-V_{\eps,1}$.
 On $2191$ random finite menus the formula (i) agrees with the two linear
 programs, and the low world's supporting price overstated the saving on
-$981$ of them (script \texttt{paper\_checks}).
+$981$ of them. The menus come from the generator \texttt{t1\_random} in \texttt{paper\_checks} (seed $20261214$, $\eps$ in $\{0.1,\dots,0.9\}$, two to five plans per world with integer costs $0$--$12$ and risks in $\{0,0.1,\dots,1\}$); the counts are those of that generator, not a theorem.
 \end{remark}
 
 \begin{remark}[ties, folds and attribution]
@@ -301,7 +306,7 @@ which \emph{falls} with $v$.
 \end{proposition}
 \status \textbf{Proved} (elementary), \textbf{Numerical} at the stated $v,\gamma$
 (\texttt{paper\_checks}). Neither example is a two-account comparison, and
-raising $v$ is a mean-preserving spread of $Z$. The statement we
+raising $v$ is a mean-preserving spread of this three-point $Z$. The statement we
 make is that closing a single judge's loop guarantees neither sign. We do not
 claim that a single judge cannot gain.
 
@@ -386,9 +391,9 @@ $45{,}216$ priced comparisons over small integer priors, $n\le6$, in exact
 fractions (\texttt{code\_search}), and on $400$ random priors against the closed
 form (\texttt{paper\_checks}). The code itself is \textbf{Known}: Kontoyiannis
 and Verd\'u state that the optimal fixed-to-fixed almost-lossless compressor
-gives a unique word to each of the most likely outcomes and sends all others to
-one word that signals failure \cite{KontoyiannisVerdu2014}, and the same
-construction is restated in \cite{Gao2026}. The rule that decides, cell by cell,
+gives a unique binary word to each of the $2^k-1$ most likely outcomes and sends all others to
+the remaining word \cite{KontoyiannisVerdu2014}, and the same
+construction is restated in \cite{Gao2026}. The arbitrary number $M$ of symbols is proved here. The rule that decides, cell by cell,
 whether to guess or to pay for the exact answer is Chow's reject rule
 \cite{Chow1957,Chow1970}, whose equivalence with constrained selective-risk
 formulations is in \cite{Franc2023}. What Theorem~\ref{thm:code} adds is
@@ -443,7 +448,7 @@ Proposition~\ref{prop:coverage} reduces the apparatus to one concave function, t
 
 \begin{lemma}[stress is a spread of load]
 \label{lem:spread}
-Fix $r\ge1$ and $0\le v_0<v_1\le1$. Let $K_t$ be the number of banks hit at rate $v_t$ and $Z_t=\sigma_tK_t$, with a fair sign $\sigma_t$ independent of the pulses and of $X$. There is a coupling of the two worlds with $\mathbb E[Z_1\mid Z_0]=Z_0$ and $\mathbb E Z_1^2>\mathbb E Z_0^2$, so $Z_1$ is a mean-preserving spread of $Z_0$. Both worlds are generated from their load by one fixed kernel: given $|Z_t|=k$, the hit banks are a uniform $k$-subset, independent of $X$, and the sign is unused.
+Fix $r\ge1$ and $0\le v_0<v_1\le1$. Let $K_t$ be the number of banks hit at rate $v_t$ and $Z_t=\sigma_tK_t$, with a fair sign $\sigma_t$ independent of the pulses and of $X$. There is a coupling of the two worlds with $\mathbb E[Z_1\mid Z_0]=Z_0$ and $\mathbb E Z_1^2>\mathbb E Z_0^2$, so $Z_1$ is a mean-preserving spread of $Z_0$. The spread is of the signed count: the sign plays no role in any cost, and the mean of the hit count $K$, and with it the forced damage, rises with the rate. Both worlds are generated from their load by one fixed kernel: given $|Z_t|=k$, the hit banks are a uniform $k$-subset, independent of $X$, and the sign is unused.
 \end{lemma}
 \status \textbf{Proved} (Appendix~\ref{app:design}); \textbf{Numerical}: marginals, conditional means and second moments of the coupling for $r\le3$ at four rate pairs (\texttt{a6\_checks}).
 
@@ -586,14 +591,14 @@ Let $F=F_e$ be concave, nondecreasing and piecewise affine with $F(0)=0$, and $d
 \item[\textnormal{(a)}] \emph{Add rule.} At fixed $0<v<1$ and a deterministic size, install bank $r+1$ if and only if the margin
 $F(p_{r+1})-F(p_r)-(k+dv)$ is positive. The margins are nonincreasing in $r$, so stopping at the earliest nonpositive margin is exact.
 \item[\textnormal{(b)}] \emph{Adjacent sizes.} Allow a public lottery over sizes $r\ge1$ at a charge linear in size ($k+dv$ per bank). Some optimal lottery is supported on two adjacent integers, and a pure optimal size exists
-unless every optimal mean coverage lies strictly between some $p_r$ and $p_{r+1}$ (it is then a kink of $F$). Size $0$ may join the lottery only when an exact answer needs no live original ($a=a_0$).
+unless every optimal mean coverage lies strictly between some $p_r$ and $p_{r+1}$ (it is then a kink of $F$).
 \item[\textnormal{(c)}] \emph{More compulsory replicas lower the rate.} For $r\ge1$, if $\nu_r$ is the largest maximizer of $\Phi_r$ on $[0,1]$ and $\nu_r>0$, every maximizer of $\Phi_{r+1}$ is strictly less than $\nu_r$.
 \end{enumerate}
 \end{theorem}
 \status \textbf{Proved} (Appendix~\ref{app:rate}). The statement in (c) is about banks that cannot be idled. If extra replicas are optional, the designer can keep the best
 rate on two pairs and leave the third unused, so no fall in the rate is forced. Total hits need not fall either:
-the number of expected pulses $rv$ can rise with $r$ (below). Size zero needs care, because with no bank there is no original to delete and the menu changes.
-Example: $n=M=2$, fair prior, $e=0$, $v=1/2$, $d=1$, $s=0$, $a_0=5$, $k=1/4$. Positive sizes cost $3r/4+2^{-r}$, least $5/4$ at $r=1$; treating size zero as if it could delete predicts $1$, but its audit-only cost is $5$ (\texttt{a6\_checks}).
+the number of expected pulses $rv$ can rise with $r$ (below). Size zero is a different menu, because with no bank there is no original to delete;
+Example: $n=M=2$, fair prior, $e=0$, $v=1/2$, $d=1$, $s=0$, $a_0=5$, $k=1/4$. Positive sizes cost $3r/4+2^{-r}$, least $5/4$ at $r=1$; treating size zero as if it could delete predicts $1$, but its audit-only cost is $5$ (\texttt{a6\_checks}). Size zero can even be optimal while deletion is cheaper than audit ($d+s<a_0$): with $k=10$ in the same example, positive sizes cost $10r+r/2+2^{-r}$, least $11$ at $r=1$, while size zero costs $5$ (\texttt{ref1\_checks}).
 
 \begin{proposition}[with a free rate, one bank suffices]
 \label{prop:onebank}
@@ -635,8 +640,7 @@ two-bank example that shows exactly when it stops.
 \begin{proposition}[the spine]
 \label{prop:spine}
 Two banks have pulse rates $v_1<v_2$ driven by one shared rank (bank $j$ is stressed when a common uniform $U<v_j$). A stressed bank sends the root a warning with probability $\rho=\tfrac12$,
-independently. Let $W(v)$ be the probability that at least one warning arrives. Each bank's own task has the lead form: an indexed report cuts its bill from $5$ by $5$
-per unit of exposure while damage adds $2$, so its local slope is $-3$. The root tolerates warned mass $\eps=1/8$; warned mass above it needs a shared bridge at price $b$ per unit,
+independently. Let $W(v)$ be the probability that at least one warning arrives. Each bank is given a stipulated bill that falls by $5$ per unit of exposure while damage adds $2$, so its local slope is $-3$. These coefficients are not the lead calibration. The root tolerates warned mass $\eps=1/8$; warned mass above it needs a shared bridge at price $b$ per unit,
 \emph{bought after the union of warnings is seen}, at expected cost $b\,[W-\eps]_+$. The root bill is $B(v)=\sum_j(5-3v_j)+b\,[W(v)-\eps]_+$. At $v=(1/4,1/2)$: $W=5/16$, with
 right derivatives $\partial_1W=1/4$ and $\partial_2W=1/2$, so $\partial_jB=-3+b\,\partial_jW$ and
 \begin{center}\small
@@ -684,7 +688,7 @@ give a stress--strain framework driven by an information stream; they say a rigo
 part-versus-whole account). Quantitative work on antifragility across layers in specific models: Kim, Pineda and Gershenson \cite{Kim2019} (Boolean networks), Eraso-Hernandez and Riascos
 \cite{Eraso2024} (damage that improves transport), and Wickman et al.\ \cite{Wickman2026} (ecology). Measurement and scoring: Johnson and Gheorghe \cite{JohnsonGheorghe2013}, Ramezani et al.\ \cite{Ramezani2025}.
 Design principles: Jones \cite{Jones2014}, Hole \cite{Hole2016}, de Bruijn et al.\ \cite{deBruijn2020}, Monperrus \cite{Monperrus2017}. Single-level design optimization for upside variability:
-Coppitters et al.\ \cite{Coppitters2023}. Chaos engineering is itself optimized, for coverage of invariants, in \cite{Ikeuchi2023}. An earlier note in this repository gives a different mechanism for cross-scale gain, through
+Coppitters and Contino \cite{Coppitters2023}. Chaos engineering is itself optimized, for coverage of invariants, in \cite{Ikeuchi2023}. An earlier note in this repository gives a different mechanism for cross-scale gain, through
 a capture channel with exact gates \cite{MitchellKeepers2026}; the channel here is a diagnostic report.
 
 \paragraph{The sign pattern across levels.} Michod \cite{Michod2007}: when cells specialize, the fitness of the cells declines while the fitness of the group increases, from a convex viability--fecundity tradeoff.
@@ -696,14 +700,14 @@ Caballero and Hammour \cite{CaballeroHammour1994} (cleansing recessions), Rob \c
 failed would not remove it; our scrambled-label control is built to separate a report from sorting. Drent et al.\ \cite{Drent2020,Drent2024} study learning from censored and pooled failure data in maintenance.
 
 \paragraph{Reports, rejection and quantizers.} Kontoyiannis and Verd\'u \cite{KontoyiannisVerdu2014} and Gao et al.\ \cite{Gao2026}: the code in Theorem~\ref{thm:code}. Chow \cite{Chow1957,Chow1970}: Bayes rejection, minimum error at a given rejection rate,
-and $E=\int t(R)\,dR$ with the threshold $t$ the normalized reject cost; Franc, Pr\r{u}\v{s}a and Vor\'a\v{c}ek \cite{Franc2023}: the cost model and the constrained selective-risk models share one strategy; Traub et al.\ \cite{Traub2024}:
+and $E=\int_R^1 t(x)\,dx$, where $t$ is the rejection threshold, the marginal error--reject ratio $-dE/dR$; Franc, Pr\r{u}\v{s}a and Vor\'a\v{c}ek \cite{Franc2023}: the cost model and the constrained selective-risk models share one strategy; Traub et al.\ \cite{Traub2024}:
 a risk that counts error and acceptance jointly, which is the form of our unconditional error allowance; Kiyani et al.\ \cite{Kiyani2026}: a two-threshold rule for calling a costly exact check. Likelihood-ratio quantizers
 \cite{Tsitsiklis1988,Tsitsiklis1993}, and censoring sensors \cite{Rago1996,Appadwedula2008}, quantize an observation; they are the wrong credit for the label code. Blackwell \cite{Blackwell1953}: a count is a garbling of the index.
 Blau \cite{Blau1974} and LaValle \cite{LaValle1986}: information under a chance constraint (Remark~\ref{rem:lavalle}).
 
 \paragraph{Teams, parallel effort and duality.} Marschak and Radner \cite{MarschakRadner1972} and Radner \cite{Radner1961}: the value of an information structure for one team payoff, with no cap. Nelson \cite{Nelson1961,Nelson1959}:
 parallel research paths; Loch, Terwiesch and Thomke \cite{Loch2001}: how many tests to run at once against delay. The identity that $N$ redundant units, each failing with probability $F$, fail together with probability $F^N$
-is standard reliability arithmetic (see \cite{Jones2024,Cruz2016}); there, more units allow a weaker unit, whereas here the optimal pulse falls as compulsory replicas rise, because the pulse is suffered to buy a report.
+is standard reliability arithmetic (see \cite{Jones2024}); there, more units allow a weaker unit, whereas here the optimal pulse falls as compulsory replicas rise, because the pulse is suffered to buy a report.
 Duality with one constraint: \cite{Altman1999,BertsimasTsitsiklis1997}.
 
 \section{Limits}
@@ -727,7 +731,7 @@ that a lone judge cannot be antifragile (Proposition~\ref{prop:judge}); that mor
 
 \paragraph{Prior work we did not find.} We found no prior work that states these results together: an exact certificate for the whole saving while each named part's own cost rises under one ex ante cap, two equal-accuracy reports on opposite sides of
 quiet, a window in which deletion beats audit and forced damage still pays, an optimal pulse that falls as compulsory replicas rise, and a bridge price at which a local saving stops reaching the root. Each ingredient is known and credited above.
-Our confidence, after two search passes, that the combination has not been stated elsewhere is about $86\%$, not higher. Not read in full: the 2020 article of de Bruijn et al.\ \cite{deBruijn2020} (abstract only), chapters 7--9 of
+This rests on two search passes, not a systematic review. Not read in full: the 2020 article of de Bruijn et al.\ \cite{deBruijn2020} (abstract only), chapters 7--9 of
 Marschak and Radner \cite{MarschakRadner1972}, the typeset versions of several older papers (we read working-paper or report versions), the abstracts only of \cite{Blau1974,LaValle1986,Ikeuchi2023,Appadwedula2008}, and the non-English literature.
 The lead example is a short exercise and could appear in a paper outside our list.
 
@@ -799,7 +803,7 @@ $e=(3/8-q)/((1-q)/2)$ gives $q=(3/8-e/2)/(1-e/2)$, so $e=3/20$ is $q=12/37$. \qe
 \label{app:repro}
 From this directory, \texttt{python3 run\_checks.py} runs the check scripts in \texttt{code/} and a banned-word lint, and exits with the number of failures; \texttt{make\_figure.py} is run separately. All comparisons are in \texttt{fractions.Fraction}; no floating point enters an assertion.
 \texttt{lead\_reports.py}, \texttt{parent\_prune.py}, \texttt{exposure\_stop.py}, \texttt{code\_search.py} and \texttt{t1\_referee.py} were written in an independent pass that recomputed each number from the bill, without
-using any earlier script as an oracle; \texttt{paper\_checks.py} adds the statements the text makes beyond them; \texttt{make\_figure.py} draws Figure~\ref{fig:allow} from exact values; \texttt{a6\_checks.py} checks the statements added after a verification pass, and includes that pass's whole-face enumeration of the deletion window.
+using any earlier script as an oracle; \texttt{paper\_checks.py} adds the statements the text makes beyond them; \texttt{make\_figure.py} draws Figure~\ref{fig:allow} from exact values; \texttt{ref1\_checks.py} checks the deterministic scrambled-label cost ($87/16$ against $11/2$) and the size-zero counterexample; \texttt{a6\_checks.py} checks the statements added after a verification pass, and includes that pass's whole-face enumeration of the deletion window.
 
 \begin{center}\small
 \begin{tabular}{@{}p{0.52\textwidth}p{0.4\textwidth}@{}}
@@ -813,7 +817,7 @@ $v^*$ values, $\ln$ enclosure, sizing table, adjacent sizes, spine slopes, bundl
 canonical code optimality, kinks, second message, displacement example & \texttt{code\_search}, \texttt{paper\_checks}\\
 crossing prices, one-price overstatement, folds, old menus & \texttt{t1\_referee}, \texttt{paper\_checks}\\
 two one-judge examples & \texttt{paper\_checks}\\
-spread coupling, design screen $5/3$, one bank suffices, size zero, blind derivatives, $87/16$, whole-face deletion window & \texttt{a6\_checks}\\
+spread coupling, design screen $5/3$, one bank suffices, size zero, blind derivatives, whole-face deletion window & \texttt{a6\_checks}\\
 \bottomrule
 \end{tabular}
 \end{center}

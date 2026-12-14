@@ -9,7 +9,7 @@ import os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 CODE = os.path.join(HERE, "code")
 SCRIPTS = ["lead_reports.py", "parent_prune.py", "exposure_stop.py",
-           "code_search.py", "t1_referee.py", "paper_checks.py", "a6_checks.py"]
+           "code_search.py", "t1_referee.py", "paper_checks.py", "a6_checks.py", "ref1_checks.py"]
 BANNED = ["law", "first", "novel", "revolutionary", "quantum", "brain"]
 
 failures = 0
