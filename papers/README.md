@@ -6,7 +6,7 @@
 | 2. The heat cost of inertial memories tracking a binary world through a noisy sensor | paper2/paper2.pdf (35 pp.) | 1 (Dec 2026) | cd papers/paper2 && python3 -B verify_paper2.py (402 checks; exit 0 = all pass) |
 | 3. The Six-Slot Price of Avoiding the Last Loss | paper3/paper3.pdf (22 pp.) | 1 (14 Dec 2026; Zenodo record 25187395) | python3 code/paper3/verify_paper3.py (exit 0 = pass) |
 | 4. When Separate Agents Share a Judgment | main/main.pdf (18 pp.) | 1 (14 Dec 2026; Zenodo record 25190148) | python3 code/main/verify_main.py (exit 0 = pass) |
-| 5. The Architect: What a Judge Across All Levels Must Know | architect/paper.pdf (16 pp.) | 1 (December 2026; Zenodo DOI pending) | python3 papers/architect/run_checks.py (exit 0 = pass) |
+| 5. The Architect: What a Judge Across All Levels Must Know | architect/paper.pdf (17 pp.) | 1 (December 2026; Zenodo DOI pending) | python3 papers/architect/run_checks.py (exit 0 = pass) |
 
 Each folder has the LaTeX source and the PDF. Paper 1 typesets with pdflatex alone (three runs). Paper 2 needs pdflatex, then bibtex, then pdflatex twice. Paper 2 builds on Paper 1, Theorem 1. Paper 3 typesets with pdflatex twice. Its script imports sympy, pinned in the repository requirements.txt, enumerates the sign pairs, checks the budget identities, and enumerates the six-slot moment vertices in exact arithmetic. It does not call the scripts under theory/keepers-2026-12-12/. Paper 4 typesets with pdflatex twice. Its standard-library script checks rational examples and uses numerical quadrature for the heat table. Paper 5 typesets with pdflatex, then bibtex, then pdflatex twice. Its checks use the standard library.
 
