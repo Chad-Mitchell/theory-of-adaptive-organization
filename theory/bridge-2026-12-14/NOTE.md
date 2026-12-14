@@ -26,7 +26,7 @@ Let \(N\) be a finite set of users, each with stake \(w_i>0\). A shared technolo
 C(W)=\min_u\bigl(c_u+W d_u\bigr).
 \]
 
-Then \(C\) is concave and nondecreasing, and the menu is assumed to contain a zero-charge row, so \(C(0)=0\). A user alone can self-supply at \(b_i=C(w_i)\). A club pays a due \(h_i\ge 0\) for each member and a toll \(\ell_e\ge 0\) for each delivery link \(e\) whose descendant set \(D_e\) meets the club:
+Then \(C\) is concave and nondecreasing, and the menu is assumed to contain a row with fixed charge 0, so \(C(0)=0\). A user alone can self-supply at \(b_i=C(w_i)\). A club pays a due \(h_i\ge 0\) for each member and a toll \(\ell_e\ge 0\) for each delivery link \(e\) whose descendant set \(D_e\) meets the club:
 
 \[
 L(S)=\sum_e \ell_e\,1\{S\cap D_e\neq\varnothing\},\qquad
@@ -53,7 +53,7 @@ Assume the menu, dues and tolls above. Then \(F\) is supermodular, the maximizer
 r_*=\max_{S\subsetneq O}\ \min\bigl\{\,|B|:\varnothing\neq B\subseteq O\setminus S,\ F(S\cup B)>F(S)\,\bigr\}.
 \]
 
-The minimum is attained and is at least 1. Then \(R_r=O\) if and only if \(r\ge r_*\). Below that width the terminal club is a proper subset of \(O\), so a strictly positive saving remains unused. At \(O\) the same payments withstand every coalition, of any size.
+The minimum is attained and is at least 1. Then \(R_r=O\) if and only if \(r\ge r_*\). Below that width the terminal club is a proper subset of \(O\), so a strictly positive saving remains unused. At \(O\) the same payments withstand every coalition, of any size. Extending them by zero savings outside \(O\), the total is \(F(O)\). That extension lies in the core of \((N,F)\) only when \(F(N)=F(O)\).
 
 The strict inequality in the offer is necessary for landing on \(O\). The supermodularity of \(F\) is necessary for a single terminal club.
 
@@ -101,7 +101,9 @@ F(R\cup B)-F(R)\ge F(S\cup B)-F\bigl(S\cup(B\cap R)\bigr).
 
 Here \(B\cap R\) is a proper subset of \(B\), so legality yields \(F(S\cup(B\cap R))\le F(S)<F(S\cup B)\). Thus \(F(R\cup(B\setminus R))>F(R)\) with \(|B\setminus R|\le|B|\le r\), contradicting that \(R\) is terminal at a width of at least \(r\). Every width-\(r\) path therefore stays inside \(R\). Taking \(R=O\) shows that every reached club is contained in \(O\). Taking \(R\) to be any other width-\(r\) terminal club shows the two terminals contain each other. So the terminal club \(R_r\) is unique. Applying the same comparison to a terminal club at width \(r+1\) shows \(R_r\subseteq R_{r+1}\).
 
-**Outsiders at termination.** If some outsider set \(D\) with \(|D|\le r\) had \(F(R_r\cup D)>F(R_r)\), a cardinality-minimal subset of \(D\) with that property would be a legal offer. So no such \(D\) exists. For members \(T\subseteq R_r\) and outsiders \(D\) of size at most \(r\), supermodularity gives \(F(T\cup D)\le F(T)+F(R_r\cup D)-F(R_r)\le F(T)\le y(T)\). The coalition cannot raise every member’s savings. When the club is the maximizer \(O\), the same comparison holds for an outsider set of any size, which is the core of \(F\) on the whole user set (Shapley 1971 gives nonemptiness for any convex game; the vector here is an explicit core vector of the club the protocol actually reached).
+**Outsiders at termination.** If some outsider set \(D\) with \(|D|\le r\) had \(F(R_r\cup D)>F(R_r)\), a cardinality-minimal subset of \(D\) with that property would be a legal offer. So no such \(D\) exists. For members \(T\subseteq R_r\) and outsiders \(D\) of size at most \(r\), supermodularity gives \(F(T\cup D)\le F(T)+F(R_r\cup D)-F(R_r)\le F(T)\le y(T)\). The coalition cannot raise every member’s savings. When the club is the maximizer \(O\), the same comparison holds for an outsider set of any size. Extending those payments by zero savings outside \(O\), every coalition’s savings total at least \(F\) of that coalition, so none can give every member a strict gain. The extension sums to \(F(O)\). It lies in the core of \((N,F)\) only when \(F(N)=F(O)\). Shapley (1971) is the nonempty-core theorem for an arbitrary convex game. The vector written here is an explicit core vector of the club the protocol reached.
+
+Three unit stakes, \(C(W)=\min(W,1)\), dues \(0,0,10\) and no tolls give the gap. Then \(O\) is the pair with zero dues, \(F(O)=1\) and \(F(N)=-8\). The protocol pays \(1/2\) to each member of that pair and \(0\) to the third user. The zero extension sums to \(1\), not to \(F(N)\).
 
 **The cut width.** For \(S\subsetneq O\), \(F(S)<F(O)\): equality would make \(S\) a smaller maximizer. So \(B=O\setminus S\) improves \(S\), and \(r_*(S)\), the minimum size of an improving block inside \(O\setminus S\), is a well-defined integer at least 1. Set \(r_*=\max r_*(S)\).
 
@@ -127,7 +129,7 @@ An insider block and a cheaper crossing of a cut were checked inside the hypothe
 
 The proof is for one service and the links it uses. It does not produce a hierarchy of separate designers, and it does not say what happens when reorganization itself has a charge, when users can wait for a better split, or when several clubs interact through a shared reserve.
 
-A convex game can need a wider block later than the opening block. Take the unanimity game on \(\{1\}\) plus twice the unanimity game on \(\{1,2,3\}\): \(F\) is 1 on every set that contains 1, plus 2 on the full set. This is a nonnegative combination of unanimity games, hence supermodular. From the empty set the block \(\{1\}\) gains. From \(\{1\}\) only the pair \(\{2,3\}\) gains. So \(r_*=2\), while the opening block has size 1. In the cost model of this section the sample did not show a later cut wider than the opening block (count below). That sample is not a proof that the cost model forbids it.
+A convex game can need a wider block later than the opening block. Take the unanimity game on \(\{1\}\) plus twice the unanimity game on \(\{1,2,3\}\): \(F\) is 1 on every set that contains 1, plus 2 on the full set. This is a nonnegative combination of unanimity games, hence supermodular. From the empty set the block \(\{1\}\) gains. From \(\{1\}\) only the pair \(\{2,3\}\) gains. So \(r_*=2\), while the opening block has size 1. The cost model can do the same. Five unit stakes, \(C(W)=\min(W,3/2)\), no dues, and toll \(5/2\) on one triple: the only legal opening block is the pair outside that triple, of size 2, and from that pair the only improving block inside the complement has size 3, so \(r_*=3\). The zero count in the 2400 draws below is a sample fact. It is not a structural claim that a later cut is never wider than the opening block.
 
 ### Four users, exact
 
@@ -161,7 +163,7 @@ For a coefficient \(C>0\) and a loss \(D\in(0,1/2]\), with \(x=1-2D\),
 H_C(D)=x\int_0^{2\operatorname{atanh} x}\exp\bigl(2\operatorname{asinh}(\sqrt{C}\cosh(z/2))\bigr)\,dz.
 \]
 
-The technology cost at stake \(W\) is \(\inf_{0<D\le 1/2}\bigl(H_C(D)+WD\bigr)\). Gross saving per user of an equal club of size \(m\), before any fan-out, is that cost at stake 4 minus its value at stake \(4m\), divided by \(m\). The three coefficients are the fast-jump value \(16/9\), the nonmagnetic value \(8/9\) (the \(\alpha=1\) case of \((16/9)\cdot 2/4\)), and the capped value \((16/9)\cdot 2/580\) (\(\alpha=1\), \(B_{\max}=24\)). Quadrature and a grid-plus-local minimization give, to six digits:
+The technology cost at stake \(W\) is \(\inf_{0<D\le 1/2}\bigl(H_C(D)+WD\bigr)\). Gross saving per user of an equal club of size \(m\), before any fan-out, is \(C(4)-C(4m)/m\). The three coefficients are the fast-jump value \(16/9\), the nonmagnetic value \(8/9\) (the \(\alpha=1\) case of \((16/9)\cdot 2/4\)), and the capped value \((16/9)\cdot 2/580\) (\(\alpha=1\), \(B_{\max}=24\)). Quadrature and a grid-plus-local minimization give, to six digits:
 
 | Frontier | Pair | Triple | Four | Least size whose gross saving exceeds \(0.13\) |
 |---|---:|---:|---:|---:|
@@ -169,7 +171,7 @@ The technology cost at stake \(W\) is \(\inf_{0<D\le 1/2}\bigl(H_C(D)+WD\bigr)\)
 | Nonmagnetic, \(\alpha=1\) | 0.090106 | 0.175615 | 0.255293 | 3 |
 | Capped field, \(\alpha=1\), \(B_{\max}=24\) | 0.304537 | 0.516026 | 0.666045 | 2 |
 
-These digits match the unverified note’s printed row. They are not proved rationals. The tolerance in the checker is \(5\times 10^{-5}\). The integrand at loss \(0.35\) and coefficient \(16/9\) reproduces the value \(1.714907\) quoted beside that formula.
+These digits match the unverified note’s printed row. They are not proved rationals. The tolerance in the checker is \(5\times 10^{-5}\). The integral \(H_{16/9}(0.35)\) equals \(1.714907\). The integrand at \(z=0\) is 9.
 
 The fan-out \(0.13\) per member was chosen for the illustration. Any per-member charge strictly between the jump triple and the jump quadruple, hence also above the nonmagnetic pair and below both the nonmagnetic triple and the capped pair, sorts the three frontiers into widths 4, 3 and 2. The number \(0.13\) is one point in that interval. It was not fit to an observation. For equal users the gross saving per user rises with club size on these three frontiers, so once a club of that least size pays, one-at-a-time growth still pays. These optima are limits of the named heat models, not a finite machine menu.
 
@@ -177,13 +179,14 @@ The fan-out \(0.13\) per member was chosen for the illustration. Any per-member 
 
 Exact rational checks, all inside the hypotheses unless noted:
 
-- the four-user menu, both tolls, the per-draw cap, the wider-later unanimity game, and the tie
+- the four-user menu, both tolls, the per-draw cap, the wider-later unanimity game, the tie, the three-user dues gap \(F(O)=1\), \(F(N)=-8\), and the five-user cost menu with opening width 2 and \(r_*=3\)
 - 2400 cost-model draws on 4, 5 and 6 users (positive stakes, a flat menu, a perfect row, zero dues, dues large enough that no club pays, equal users, zero tolls, and non-laminar coverage tolls)
 - 800 convex games on 3 to 6 users, as nonnegative combinations of unanimity games on sets of size at least 2, plus an arbitrary modular part
-- on every such game: one terminal club at each width, nested, inside the smallest maximizer, equal to it exactly for widths at and above \(r_*\); core inequalities and strict entrant gains on every order, up to a cap of 8000 paths (the cap was not hit); nonnegative prices on the cost-model draws; no cut crossed by a smaller outsider piece than \(r_*\) of that cut
+- on all 3200 of those draws: one terminal club at each width, nested, inside the smallest maximizer, and equal to it exactly for widths at and above \(r_*\)
+- the core inequalities, the strict entrant gains, the nonnegative prices on the cost-model draws, and the crossing test: every draw with at most 5 users, and the 160 six-user cost draws whose seed is divisible by 5. They were not run on the other 640 six-user cost draws or on the 200 six-user convex games. On the walks that ran, the cap of 8000 paths was not hit
 - 800 comparisons of a subtree headcount recursion against exhaustive search of the least improving block
 
-Of the 2400 cost-model draws, 250 had a nonempty smallest maximizer. Their widths were 2 (166), 3 (61), 4 (15), 5 (5) and 6 (3). None had a later cut wider than its opening block.
+Of the 2400 cost-model draws, 250 had a nonempty smallest maximizer. Their widths were 2 (166), 3 (61), 4 (15), 5 (5) and 6 (3). None of those 2400 had a later cut wider than its opening block. That zero is a sample fact. The five-user menu above is a cost-model case in which the later cut is wider.
 
 The network counterexample, outside supermodularity, ends at two clubs, as proved above. No inside-hypothesis draw produced another terminal set, an insider block, or a cheaper crossing.
 

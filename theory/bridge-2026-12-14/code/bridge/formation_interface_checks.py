@@ -984,9 +984,73 @@ def check_physical(bad):
 # Drivers
 # ---------------------------------------------------------------------------
 
+def check_core_extension(bad):
+    """Zero extension sums to F(O). It is a core vector of (N, F) only if F(N)=F(O).
+
+    Three unit stakes, C(W)=min(W,1), dues 0, 0, 10, no tolls: O is the unpaid pair.
+    """
+    n = 3
+    w = [F(1)] * n
+    h = [F(0), F(0), F(10)]
+    rows = [(F(0), F(1)), (F(1), F(0))]
+    Fv, b = savings_from_cost(n, w, h, rows, lambda S: F(0))
+    O, _, _ = smallest_maximizer(Fv, n)
+    if O != 0b011 or Fv[O] != 1 or Fv[(1 << n) - 1] != -8:
+        bad.append(("core extension values", O, Fv[O], Fv[(1 << n) - 1], Fv))
+        return
+    rep = audit(Fv, n, prices=b, full_paths=True)
+    if any(rep.values()):
+        bad.append(("core extension audit", rep))
+    # Equal split of the opening pair is 1/2, 1/2, and the third user stays at 0.
+    y = [F(0), F(0), F(0)]
+    B = minimal_blocks(Fv, 0, n, n)
+    if B != [0b011]:
+        bad.append(("core extension opening", B))
+        return
+    y2, share = split_block(y, B[0], Fv[B[0]] - Fv[0], n)
+    if share != F(1, 2) or y2 != [F(1, 2), F(1, 2), F(0)]:
+        bad.append(("core extension payments", y2, share))
+    if sum(y2, F(0)) != Fv[O] or sum(y2, F(0)) == Fv[(1 << n) - 1]:
+        bad.append(("core extension sum", sum(y2, F(0)), Fv[O], Fv[(1 << n) - 1]))
+
+
+def check_later_wider_cost(bad):
+    """Five unit stakes, C(W)=min(W, 3/2), toll 5/2 on one triple.
+
+    The only legal opening block has size 2. From that pair the complement
+    needs a block of size 3, so r_*=3.
+    """
+    n = 5
+    w = [F(1)] * n
+    h = [F(0)] * n
+    rows = [(F(0), F(1)), (F(3, 2), F(0))]
+    triple = 0b11100
+
+    def L_of(S, triple=triple):
+        return F(5, 2) if S & triple else F(0)
+
+    Fv, b = savings_from_cost(n, w, h, rows, L_of)
+    if not supermodular(Fv, n):
+        bad.append("later-wider cost menu is not supermodular")
+        return
+    O, _, _ = smallest_maximizer(Fv, n)
+    opening = minimal_blocks(Fv, 0, n, n)
+    outside = 0b00011
+    if O != (1 << n) - 1 or r_star(Fv, O, n) != 3 or opening != [outside]:
+        bad.append(("later-wider cost", O, r_star(Fv, O, n), opening, [Fv[s] for s in range(1 << n)]))
+        return
+    if exhaustive_min_width(Fv, outside, n) != 3:
+        bad.append(("later-wider cut", exhaustive_min_width(Fv, outside, n)))
+    rep = audit(Fv, n, prices=b, full_paths=True)
+    if any(rep.values()):
+        bad.append(("later-wider cost audit", rep))
+
+
 def main():
     bad = []
     check_four_agent(bad)
+    check_core_extension(bad)
+    check_later_wider_cost(bad)
     check_wider_later(bad)
     check_tie_and_weak_gain(bad)
     check_network_counterexample(bad)
