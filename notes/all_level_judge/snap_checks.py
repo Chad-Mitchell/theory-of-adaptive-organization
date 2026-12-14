@@ -42,8 +42,27 @@ def check_band_identities():
     # exit time from x: (b^2 - x^2) / sig2
     x2 = F(1, 4)
     assert_eq((b2 - x2) / sig2, F(3, 4), "exit from 1/2")
-    # long-run mean square on the band: b^2/6
-    assert_eq(b2 / 6, F(1, 6), "E[x^2]")
+    # long-run mean square on the band: occupation u(0)/E[tau] = b^2/6.
+    # u(x)=(b^4-x^4)/(6 sig2) solves (sig2/2) u''=-x^2 with u(±b)=0,
+    # and E[tau]=b^2/sig2. Checked at several widths, not only b=1.
+    assert_eq(b2 / 6, F(1, 6), "E[x^2] at b=1")
+    for b_ms, sig_ms in (
+        (F(1), F(1)),
+        (F(2), F(1)),
+        (F(3), F(1)),
+        (F(1, 2), F(1)),
+        (F(2), F(4)),
+    ):
+        b2_ms = b_ms * b_ms
+        b4_ms = b2_ms * b2_ms
+        occ = b4_ms / (6 * sig_ms)
+        tau = b2_ms / sig_ms
+        assert_eq(occ / tau, b2_ms / 6, "mean square at b=%s" % b_ms)
+        x_ms = b_ms / 2
+        u_second = -2 * x_ms * x_ms / sig_ms
+        assert_eq((sig_ms / 2) * u_second, -(x_ms * x_ms), "occupation ODE")
+        # u(b)=0 by b^4-b^4, and u(0)=b^4/(6 sig2).
+        assert_eq((b4_ms - b4_ms) / (6 * sig_ms), F(0), "u at the barrier")
     # Verification function h = w (b^2 x^2 - x^4/2) / (3 sig2) inside,
     # and k outside. Generator equals w b^2/3 inside and is at least that outside.
     def h_of(x):

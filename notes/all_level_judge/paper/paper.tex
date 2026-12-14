@@ -34,10 +34,11 @@ Who or what the Architect is --- a person, a process, God or not --- is an open 
 The mathematics describes continual, imperfect judgment.
 It is not a final reckoning, and it is not a Judgment Day.
 The answer has two halves.
-What must pass down, on a cooperative team with one ex ante cap, is a priced report $(C,L,U)$, a shared coin only when no product distribution is optimal, a quota when a second constraint binds, and the task's own messages.
-When a gap from the best design snaps back, it does so by a jump only inside a stated band.
-The price that then crosses levels is the continuation price $d=\lambda-H(0)$, not the static cap price $\lambda^*$.
-Nothing stays out of alignment forever only under the conditions named below.
+What must pass down, on a cooperative team with additive ruin, free ex ante lotteries, and one ex ante cap, is a priced report $(C,L,U)$, a shared coin only when no product distribution is optimal, a quota when a second constraint binds, and the task's own messages.
+A jump back to alignment is the optimum only inside one undiscounted band with a finite lump reset.
+The failure list is part of the result: a missing reset has infinite mean wait, a small discounted gap is left in place, mean reversion can return with no design jump, a smooth cost decays and does not hit zero in finite time, a best reply can rest above the team minimum, a lottery over exposure can meet a cap with no realignment, and a lump larger than the reserve ends in collapse.
+The price that crosses levels in the reset problem is the continuation price $d=\lambda-H(0)$, not the static cap price $\lambda^*$.
+``Nothing stays out of alignment forever'' holds only under the conditions named for that one band.
 Every result is labeled proved, numerical, or known, and the rational checks are in the scripts named in Section~\ref{sec:repro}.
 No field system was tested.
 \end{abstract}
@@ -197,7 +198,10 @@ Let $\lambda^*$ be a supporting price.
 Each block reports the priced minimum $C_v$ and the least and greatest risks $L_v,U_v$ on that minimizing face.
 These three numbers add over blocks.
 Write $(C,L,U)$ for the sums.
-Then $C$ is the joint priced minimum, the risks of joint minimizers fill $[L,U]$, and the lottery value is $V_\eps=C-\lambda^*\eps$.
+Then $C$ is the joint priced minimum.
+A pure tuple of local minimizers has risk in $[L,U]$, and both endpoints are attained.
+Mixtures of those minimizers fill $[L,U]$.
+The lottery value is $V_\eps=C-\lambda^*\eps$.
 Every selection of minimizers attains $V_\eps$ if and only if $U\le\eps$ when $\lambda^*=0$, or $L=U=\eps$ when $\lambda^*>0$.
 If the test fails and a feasible minimizer exists, the designer attains $V_\eps$ by randomizing in at most one block, between that block's lowest-risk and highest-risk minimizing actions.
 The static signal is $\lambda^*$, together with that selection when the test fails.
@@ -246,6 +250,7 @@ They are not the cap price $\lambda^*$, and they are not the reset price $d$.
 \end{proposition}
 \status \textbf{Numerical} on both menus (\texttt{checks.py}).
 The general row-class statement is \textbf{Known} in the repository (G2).
+The deterministic one-way credit for those row classes is \cite{KushilevitzNisan1997}.
 Person-by-person optimality is necessary for a team optimum \cite{MarschakRadner1972}.
 Radner \cite{Radner1962} proves a sufficiency theorem for a different payoff: if the team payoff is concave and differentiable in the joint action, and the expected payoff is bounded above and locally finite at the rule, a stationary person-by-person rule is team-optimal.
 The quadratic-Gaussian case later in that paper is the one in which the optimal rules are linear.
@@ -351,7 +356,8 @@ The designer leaves the gap until $|x|$ hits
 \]
 then resets.
 The expected time between resets is $T^*=b^{*2}/\sigma^2$, so lifetimes scale as $\sqrt{k}$.
-Between resets the gap is typically not zero: the long-run mean square is $b^{*2}/6$.
+Between resets the gap is typically not zero.
+Section~\ref{sec:proofs} derives the long-run mean square $b^{*2}/6$ from the occupation time of one excursion.
 
 \begin{proposition}[band]
 \label{prop:band}
@@ -441,19 +447,24 @@ Assume one designer in each row, and the dynamics named in that row.
 The static price $\lambda^*$ and the reset price $d$ are not identified with each other in any row.
 \begin{enumerate}
 \item If the reset is absent and the gap is one-dimensional driftless Brownian motion with $\sigma^2>0$, the gap hits $0$ with probability $1$ and the expected time is infinite.
-\item A constant gap $x$, discounted at rate $r>0$, is worth a lump $k$ if and only if $w x^2/r>k$.
-Below that threshold the optimum never moves.
+\item A constant gap $x$, discounted at rate $r>0$, has present value $w x^2/r$ if it is left in place.
+It is worth a lump $k$ if and only if that present value exceeds $k$.
+Below the threshold the optimum never moves.
 \item In the two-state balance $(\alpha+\beta)m+u=\alpha$, with misaligned flow equal to $1$, never resetting is optimal when $k>1/(\alpha+\beta)$, including $\beta=0$, and immediate reset is optimal when $k$ is smaller.
-\item With cost rate $w x^2+\kappa \dot x^2$ and no lump, the decaying path is exponential and is never exactly zero at a finite time.
+\item With cost rate $w x^2+\kappa \dot x^2$ and no lump, the decaying path is $x(0)\,e^{-t/T}$ with $T=\sqrt{\kappa/w}$.
+For $x(0)\ne 0$ it is never exactly zero at a finite time.
 \item A best-reply rest point above the team minimum need not move.
-On the coordination menu the pure-equilibrium ratio is $2$, and the mixed equilibrium at probability $1/3$ costs $7/3$.
+On the coordination menu, both playing $1$ costs $1$, both playing $0$ costs $2$, and a mismatch costs $3$.
+Both agreement profiles are strict best replies.
+The pure-equilibrium ratio is $2$.
+The mixture in which each plays $1$ with probability $1/3$ costs $7/3$.
 \item An equal lottery between perpetual exposure, which ruins with probability $1$, and zero exposure, which ruins with probability $0$, has ruin probability $1/2$.
 At cap $1/2$ it meets the cap with no realignment and no end to the horizon.
-\item If the lump exceeds the reserve and the reserve drains while the gap is open, the reserve hits zero.
+\item Reserve $1$, lump $2$, and drain $1/2$ per unit time while the gap is open: the reserve hits zero at time $2$, and the lump cannot be paid from the reserve.
 That snap is collapse, not a reorganization.
 \end{enumerate}
 \end{proposition}
-\status Each row is \textbf{Proved} for the model named (Section~\ref{sec:proofs} for the hitting argument and the balance; the smooth path is the Euler equation already recorded as CL19(c) in the repository, checked numerically there).
+\status Each row is \textbf{Proved} in Section~\ref{sec:proofs} for the model named in that row.
 \textbf{Numerical.}
 From $x=1$ against a barrier at $16$, with $\sigma^2=1$, the exit mean is $15$ and the probability of hitting $0$ before the barrier is $15/16$.
 At $\alpha=\beta=1$ and $k=1$, the never-reset rate is $1/2$, the immediate rate is $1$, and the intermediate fraction $m=1/4$ costs $3/4$.
@@ -506,7 +517,8 @@ In particular, $\lambda^*$ is the static cap price and $d=\lambda-H(0)$ is the r
 Additive charge and additive ruin write $J+\lambda r$ as a sum of functions of single blocks.
 The joint minimum is the sum of the local minima, and a joint minimizer is a tuple of local minimizers.
 The least joint risk on that product is the sum of the local least risks, and the greatest is the sum of the local greatest risks.
-Mixtures inside the faces fill the interval $[L,U]$.
+A pure tuple therefore lands in $[L,U]$, and both endpoints are attained by pure tuples.
+Mixtures inside the faces fill the interval.
 Theorem~P$\eps$ gives $V_\eps=C-\lambda^*\eps$ as a lottery value, with support on the minimizing face, feasibility, and complementary slackness.
 
 At $\lambda^*=0$, slackness is free, so every selection works if and only if $U\le\eps$.
@@ -535,7 +547,8 @@ One coin with the edge weight selects between them.
 Each symbol is decoded to one response, so the responses the decoder produces must hit every $D_c$.
 Conversely, the designer assigns each member of a hitting set its own symbol, decodes that symbol to that response, and on context $c$ sends a symbol whose response lies in $D_c$.
 The alphabet and the hitting set are equinumerous.
-One-way distinctions of this kind are the setting of \cite{KushilevitzNisan1997}, used here only for the scoped protocol, not as a universal bound.
+The argument is that equinumerosity.
+It does not use a communication-complexity theorem.
 
 \subsection{The band verification}
 Let $b^4=6k\sigma^2/w$, and let $h$ be as in Proposition~\ref{prop:band}.
@@ -553,6 +566,20 @@ Differentiating again, $h''(x)=2w(b^2-3x^2)/(3\sigma^2)$, and
 Outside, $h$ is constant, so the same operator equals $wx^2\ge wb^2\ge wb^2/3$.
 Resetting inside costs $k+h(0)$ and does not beat $h$.
 The inequality is the standard verification for average cost on this menu of jumps to zero.
+
+The long-run mean square is an occupation identity, not a consequence of that rate bound.
+Let $\tau$ be the time to hit $\pm b$ from $0$.
+Then $\E_0[\tau]=b^2/\sigma^2$.
+Let $u(x)$ be the expected integral of $X_s^2$ up to $\tau$, starting from $x$.
+It solves $(\sigma^2/2)u''=-x^2$ with $u(\pm b)=0$.
+The even solution is $u(x)=(b^4-x^4)/(6\sigma^2)$, so $u(0)=b^4/(6\sigma^2)$.
+Check: $u''(x)=-2x^2/\sigma^2$, and $(\sigma^2/2)u''=-x^2$.
+The long-run mean of $x^2$, the occupation integral divided by the mean cycle length, is
+\[
+ \frac{u(0)}{\E_0[\tau]}=\frac{b^2}{6}.
+\]
+At the optimal band this is $b^{*2}/6$.
+The identity is the ratio of those two expectations at every $b>0$, which \texttt{snap\_checks.py} checks at several band widths.
 
 \subsection{Proof of Theorem~\ref{thm:B}}
 \paragraph{The interface.}
@@ -643,14 +670,44 @@ The mean exit time is $x(a-x)/\sigma^2$, which is unbounded in $a$, so the expec
 The gap is one-dimensional.
 That is the scalar exit formula.
 
+For the discounted threshold in (ii), leaving a constant gap $x$ in place pays flow $w x^2$ at every time.
+The discounted present value is $\int_0^\infty e^{-rt} w x^2\,dt=w x^2/r$.
+Paying the lump $k$ and then holding the gap at zero costs $k$.
+The designer pays the lump if and only if $w x^2/r>k$.
+Below that threshold the present value of staying is smaller than $k$, so the optimum never moves, and the time until closure is infinite.
+
 For the balance in (iii), substitute $u=\alpha-(\alpha+\beta)m$ into the cost $m+ku$.
 The coefficient of $m$ is $1-k(\alpha+\beta)$.
 It is negative exactly when $k>1/(\alpha+\beta)$, and the designer then maximizes $m$, which is the policy that never resets.
 When the coefficient is positive, the designer resets at every shock.
 At equality every policy on the line has the same cost.
 
+For the smooth cost in (iv), the integrand is $\kappa \dot x^2+w x^2$.
+The Euler equation is $\kappa \ddot x=w x$.
+Set $T=\sqrt{\kappa/w}$.
+Then $\ddot x=x/T^2$.
+The path $x(t)=x(0)\,e^{-t/T}$ satisfies $\dot x=-x/T$ and the Euler equation, and it decays.
+If $x(0)\ne 0$, then $x(t)\ne 0$ at every finite $t$.
+
+For the coordination menu in (v), both playing $1$ costs $1$, both playing $0$ costs $2$, and a mismatch costs $3$.
+A unilateral deviation from either agreement profile lands on a mismatch, which costs $3$.
+That is strictly worse than $1$ and strictly worse than $2$, so both agreements are strict best replies.
+Best-reply dynamics started at both playing $0$ stay there.
+The team minimum is $1$, so the ratio of that pure rest point to the minimum is $2$.
+If each player chooses $1$ with probability $q$, the expected cost of choosing $1$ is $3-2q$ and the expected cost of choosing $0$ is $2+q$.
+They agree at $q=1/3$, and the common value is $7/3$.
+That mixture is an equilibrium, and $7/3>2$.
+The rest point above the minimum does not move because a deviation is costly.
+This menu's costs are not $\lambda^*$ and not $d$.
+
 For the exposure lottery in (vi), the two pure risks are $1$ and $0$, so the equal mixture has risk $1/2$.
 It is feasible at cap $1/2$, and it neither realigns nor stops.
+
+For the reserve in (vii), the drain is $1/2$ per unit time and the reserve starts at $1$, so the reserve hits zero at time $1/(1/2)=2$.
+The lump is $2$, which exceeds the reserve $1$, so the lump cannot be paid out of the reserve.
+Ruin at time $2$ is certain.
+The end of the reserve is collapse, not a reorganization.
+This comparison does not identify $\lambda^*$ with $d$.
 
 For Proposition~\ref{prop:scale}, $b^4$ is proportional to $k$ and $T=b^2/\sigma^2$, with $(w,\sigma^2)$ held fixed.
 A factor $g$ in the lump is a factor $g^{1/4}$ in the band and $g^{1/2}$ in the wait.
