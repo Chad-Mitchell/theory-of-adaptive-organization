@@ -116,4 +116,4 @@ Which file governs what:
 
 </details>
 
-**Papers:** two standalone papers on the heat cost of tracking a binary world through a noisy sensor ([papers/](papers/README.md)): [Paper 1](https://doi.org/10.5281/zenodo.25168574) (the sharp floor for Markov jump memories) and [Paper 2](https://doi.org/10.5281/zenodo.25132855) (inertial memories), both on Zenodo. A third draft, on the price of avoiding the last loss, is in this repository only.
+**Papers:** two standalone papers on the heat cost of tracking a binary world through a noisy sensor ([papers/](papers/README.md)): [Paper 1](https://doi.org/10.5281/zenodo.25168574) (the sharp floor for Markov jump memories) and [Paper 2](https://doi.org/10.5281/zenodo.25132855) (inertial memories), both on Zenodo. A third paper, [Paper 3](https://doi.org/10.5281/zenodo.25187395) (The Six-Slot Price of Avoiding the Last Loss), is version 1 on Zenodo (14 Dec 2026; record 25187395).
