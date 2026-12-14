@@ -22,27 +22,31 @@
 \end{center}
 
 \begin{abstract}
-How long should a team live with a gap from its target when trying to close it could put the whole team at risk?
-Whoever or whatever judges the whole is called the Architect.
-That may be a person, a process, or something else, and the mathematics is silent on which.
-Picture that judge moving from level to level.
-In the proofs the solving role is called the designer.
+What would it mean for one judge to be at every level of an organization, moving between them, and what would that judge have to know?
+Call that judge the Architect.
+It may be a person, a process, or something else.
+The mathematics is silent on which.
+In the proofs the same role is called the designer.
 The two names are not two agents.
+
+Less than one might expect.
+The conditions are a finite tree of cooperating parts, finite local menus, free lotteries before play, costs and ruin probabilities that add, and one ruin limit set before play.
+Once a supporting price is found, it goes down every branch.
+Each part reports back its minimum priced cost and the least and greatest risk among the choices that attain that minimum (Theorem~\ref{thm:A}).
+A tie choice goes down only when the tie test fails.
+That pass fails when the lotteries are not free, when ruin is a union rather than a sum, when a token limit is separate from the cap, or when the task is a parity (CE1, CE2a, CE3, and CE4).
+
+Imperfect judgment lets gaps build up.
+Must they close, must someone act, and must the change be abrupt?
+There is no general rule across these models.
+In the repair model, failure ends play and success restarts at zero before an independent exponential deadline, and the judge must also price what it costs to carry on after a successful repair.
+That price is $d=\lambda-H(0)$, distinct from the static price $\lambda^*$ (Theorem~\ref{thm:B}).
+For a driftless Brownian gap with quadratic running cost, no discount, and a fixed fee to reset to zero, it pays to wait inside a band and then jump (Proposition~\ref{prop:band}).
+A constant gap is left alone when its discounted cost is below the fee (Proposition~\ref{prop:fail}(ii)).
+
 This paper is a companion to \emph{A Theory of Adaptive Organization} \cite{Mitchell2026Repo}
 and to \emph{Antifragility by Design: When Fragile Parts Make the Whole Stronger}
 \cite{MitchellAntifragility2026}, which can be read as one case of the same question, not as a corollary.
-One limit is set before play on the team's chance of ruin.
-Suppose a finite tree of cooperating parts has finite local menus, free lotteries before play, and no coupling except that limit.
-Costs and ruin probabilities add across parts.
-Once a supporting price has been found, the same price can go down every branch.
-Each part reports back its minimum priced cost and the least and greatest risks among the choices that attain it.
-A tie selection goes down only when the tie test fails.
-In the repair model of Theorem~\ref{thm:B}, failure ends play and success restarts at zero before an independent exponential deadline.
-The price of failure at repair is the lifetime ruin price less the priced cost of carrying on after success.
-That difference is $d=\lambda-H(0)$, distinct from the static price $\lambda^*$.
-For an observed driftless Brownian gap with quadratic running cost, no discount, and a fixed fee to reset to zero, it pays to wait inside a band and reset at its edge (Proposition~\ref{prop:band}).
-A constant gap can instead be worth leaving when its discounted cost is below the repair fee (Proposition~\ref{prop:fail}(ii)).
-We ask about continual, imperfect judgment, not a final reckoning.
 Every result is labeled proved, numerical, or known, and the rational checks are in the scripts named in Section~\ref{sec:repro}.
 No field system was tested.
 \end{abstract}
@@ -57,53 +61,54 @@ Nothing here is a measurement of a real organization.
 \section{Who answers for the whole?}
 \label{sec:why}
 
-What would it mean to be present at every level, moving between them, but not at all of them at once?
-What would you have to know at each stop?
-An organization is nested.
-A team sits inside a team, a shop inside a firm, a routine inside a life.
-Each level acts before it knows how the level above, and the level below, will turn out.
-Judgment at one level is a comparison of complete plans: what to install, what to remember, what to spend, and whether the plan meets the supplied cap.
-The same comparison can be asked at the next level.
-The hard part is not the comparison at one level.
-It is what has to travel between levels, and what happens when the levels drift apart.
+What would it mean for one judge to be at every level of an organization, moving between them, and what would that judge have to know?
+An organization is nested: a team inside a team, a shop inside a firm, a routine inside a life.
+The judge moves from level to level and is not stationed at all of them at once.
 
-Whoever or whatever judges the whole is called the Architect.
-Picture that judge moving from level to level.
-The picture asks the question.
-It does not put another node above the root, and it does not say who fills the role.
-A person could do it, or a process, or something else, and the mathematics does not say.
+Less than one might expect.
+Under a finite tree of cooperating parts, finite local menus, free lotteries before play, costs and ruin probabilities that add, and one ruin limit set before play, a supporting price goes down every branch (Theorem~\ref{thm:A}).
+Each part reports its minimum priced cost and the least and greatest risk among the choices that attain it.
+A tie choice goes down only when that theorem's test fails.
+On the chain in Section~\ref{sec:down}, with cap $1/2$, price $3$ goes down and the grandchild's face is one action, so no tie instruction follows.
+The priced minimum is $5/2$.
+The parent adds $1/4$ and the root adds the sibling's $1/5$, giving $59/20$.
+Subtract $3\cdot(1/2)$ and the value is $29/20$.
+At price $4$ the face ties risk $0$ with risk $1/2$, and the safest tie costs $69/20$.
+The same pass fails when the lotteries are not free (CE1), when ruin is a union (CE2a), when a token limit is separate from the cap (CE3), or when the task is a parity (CE4).
+
+Call the judge the Architect.
+That may be a person, a process, or something else, and the mathematics is silent on which.
 Three roles stay separate.
-A participant acts on the records available at that stop.
+A participant acts on the records at that stop.
 A problem-setter specifies the feasible plans, whose loss counts, the ruin event, and the tolerance.
 A designer solves that supplied problem.
 Participation across levels does not confer authority to set the cap.
-From here on, when a proof says what is chosen, the chooser is the designer.
-The Architect is the human name of that role in the question.
+In the proofs the chooser is the designer.
+The Architect is the name of that role in the question.
 The two names are not two agents.
 Finding the price, installing a policy, and executing it stay separate.
 A failed tie test rules out unrestricted choice among the tied actions.
 It does not rule out a rule that was installed in advance.
 
-What is enough to carry out a whole-team optimum, and when does less fail?
-When should the judge let a gap persist?
-The walk through one chain, below, illustrates the question.
-Theorem~\ref{thm:A} says what information suffices.
-It does not prescribe an observer's itinerary.
-After a supporting price has been found, one round remains: the price goes down, the reports come up, and a tie selection goes down only when the tie test fails.
-Call that two-way coordination.
-It is not a sweep, and it is not a convergence result.
+Theorem~\ref{thm:A} says which messages suffice.
+It does not prescribe an itinerary.
+Call the round two-way coordination.
+It is one pass after the price is found, not a sweep and not a convergence result.
 Continual judgment need not mean continual instructions.
-Judgment happens at every level, and it is imperfect.
-Gaps build up.
-The undiscounted band in Section~\ref{sec:snap} is one model with a recurring jump of finite mean wait.
-The two-state row with a cheap reset is another.
-With the reset removed, the gap returns with probability $1$ and the mean time is infinite, and a mean-reverting gap can return with no design jump when its return rate is positive.
+
+Imperfect judgment lets gaps build up.
+Must a gap close?
+If it closes, must someone act, and must the change be abrupt?
+The models do not share one answer.
+The undiscounted band is one model with a recurring jump of finite mean wait (Proposition~\ref{prop:band}).
+When $\alpha>0$ and $k<1/(\alpha+\beta)$, the two-state row with a cheap reset is another: immediate reset is optimal and the resets recur at mean interval $1/\alpha$.
+With the reset removed, the gap returns with probability $1$ and the mean time is infinite.
+A mean-reverting gap can return with no design jump when its return rate is positive.
 A small discounted gap is left in place, and a smooth path has no finite-time hit of zero, so a gap from the target can persist under an optimal policy.
 
 The antifragility companion asks when a whole gains because its parts can break \cite{MitchellAntifragility2026}.
-That is one case of the question here: a cap on ruin, a price on the chance of crossing it, and a report that has to move from one level to the next.
+That is one case of the question here: a cap on ruin, a price on the chance of crossing it, and a report from one level to the next.
 This paper does not re-derive that companion.
-It asks the prior question, for a nested team: what the report is, and when a gap snaps back.
 
 \paragraph{What is claimed.}
 \begin{enumerate}
