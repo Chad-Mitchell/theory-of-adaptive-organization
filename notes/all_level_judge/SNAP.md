@@ -149,7 +149,7 @@ If the variance rates are not common, the time ratio picks up \(\sigma_0/\sigma_
 
 ### What a jump must pass down
 
-Part 1 (`NOTE.md`, Theorem AL): with additive ruin contributions and one cap, the downward cap signal is \(\lambda^*\), plus a selection when the tie-break test fails, plus a shared bit when no product distribution attains the optimum.
+Part 1 (`NOTE.md`, Theorem AL): with additive ruin contributions and one cap, the downward cap signal is \(\lambda^*\), plus a selection when the tie-break test fails, plus a shared bit when no product distribution attains the optimum. This \(\lambda^*\) is the static cap price. It is not the continuation price \(d=\lambda-H(0)\) of the reset problem in `PROOFS.md`. At that example the safe and cheap resets tie at \(d=1\), and the raw price \(\lambda=1+H(0)>1\) selects safe.
 
 Reuse a protocol while the actions it installs are still optimal for the cap in force. A jump changes the packet when that stops being true.
 

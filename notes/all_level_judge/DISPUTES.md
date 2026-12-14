@@ -23,4 +23,10 @@ The infinite-mean initial delay is real mathematics and is not a correction of `
 
 The coverage sketch says that \(K\) vanishes at a negative \(d\) where \(H(0)\to 0\), and that this puts price zero in range. At that endpoint \(\lambda\to d<0\). Price zero is the later root of \(d+H(0)=0\). Every positive cap is still met; the repaired argument is `PROOFS.md`. This was a missing proof, not one of the twelve fixes.
 
-Radner 1962 is left as `NOTE.md` already had it: sufficiency in the quadratic-Gaussian class. The broader concavity reading was not checked against the paper, and it is not adopted. The Piunovskiy–Zhang preprint was not read, and it is not added as a credit.
+## Referee fixes of 14 December 2026
+
+None of the seven required fixes is rejected.
+
+The earlier decision to leave Radner 1962 as the quadratic-Gaussian class is withdrawn. The sufficiency theorem is the concave differentiable case, with a bounded expected payoff and local finiteness. The quadratic-Gaussian case later in the same paper is the one in which the optimal rules are linear. Neither is this finite cap. The credit in `NOTE.md` and claim 14 now say so.
+
+The earlier decision to leave Piunovskiy and Zhang unread is withdrawn. arXiv:2504.18387 is an occupation-measure primal and a Lagrange dual for discounted impulse control of a deterministic semiflow, with \((J+1)\)-mixed strategies. It is cited on the continuation price and on cap coverage. It is not used as a proof of the Brownian band, of \(d=\lambda-H(0)\), or of the cap-0 failure.

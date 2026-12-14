@@ -302,6 +302,13 @@ def check_ce2a_union():
     assert F(3, 2) > F(1)
     # Contradiction template: J≤1 and uv≥1/2 ⇒ (u+v)^2 ≤ 1 and (u+v)^2 ≥ 2.
     assert F(1) < F(2)
+    # One block randomized, the other held pure. Partner safe: u≥1/2, cost ≥ 3/2,
+    # square 9/4 > 2. Partner cheap: union risk 1, which misses the cap.
+    # So one-block mixing does not attain the public value. Additivity is what
+    # lets a single block hit the cap at the separated optimum.
+    assert (F(1) + F(1, 2)) ** 2 == F(9, 4)
+    assert F(9, 4) > 2
+    assert 1 - F(0) * F(1) == F(1)
 
     # Case split on separable prices. Argmin depends only on sign of (π - 1).
     # Every case misses V=1. Coded as the three preferences per block.
