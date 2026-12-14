@@ -35,10 +35,11 @@ The mathematics describes continual, imperfect judgment.
 It is not a final reckoning, and it is not a Judgment Day.
 The answer has two halves.
 What must pass down, on a cooperative team with additive ruin, free ex ante lotteries, and one ex ante cap, is a priced report $(C,L,U)$, a shared coin only when no product distribution is optimal, a quota when a second constraint binds, and the task's own messages.
-A jump back to alignment is the optimum only inside one undiscounted band with a finite lump reset.
+Finite expected time to a jump, a recurring realignment by jump, holds only inside one undiscounted band with a finite lump reset.
 The failure list is part of the result: a missing reset has infinite mean wait, a small discounted gap is left in place, mean reversion can return with no design jump, a smooth cost decays and does not hit zero in finite time, a best reply can rest above the team minimum, a lottery over exposure can meet a cap with no realignment, and a lump larger than the reserve ends in collapse.
+Return to zero can occur in those other rows without a jump, or with infinite mean time.
 The price that crosses levels in the reset problem is the continuation price $d=\lambda-H(0)$, not the static cap price $\lambda^*$.
-``Nothing stays out of alignment forever'' holds only under the conditions named for that one band.
+``Nothing stays out of alignment forever'' is not a band-only claim: without a reset the gap still hits zero with probability $1$, and a mean-reverting gap can return with no design jump.
 Every result is labeled proved, numerical, or known, and the rational checks are in the scripts named in Section~\ref{sec:repro}.
 No field system was tested.
 \end{abstract}
@@ -75,9 +76,9 @@ The Architect would have to pass down enough, and not more than enough, for each
 And a gap between a level's design and the best design would have to close, or the Architect would have to know when it does not.
 Judgment happens at every level, and it is imperfect.
 Gaps build up.
-They close in jumps only under the conditions of Sections~\ref{sec:down} and~\ref{sec:snap}.
-The sentence ``nothing stays out of alignment forever'' is not a general fact.
-It is true for some models in Section~\ref{sec:snap} and false for others.
+A recurring realignment by jump, with finite expected time, holds only under the band conditions in Section~\ref{sec:snap}: zero discount, driftless scalar Brownian motion, quadratic flow, and a finite lump reset.
+Return to zero can still occur in other rows of that section without a design jump, or with infinite mean time.
+The sentence ``nothing stays out of alignment forever'' is not the band claim, and it is not a general fact.
 
 The antifragility companion asks when a whole gains because its parts can break \cite{MitchellAntifragility2026}.
 That is one case of the question here: a cap on ruin, a price on the chance of crossing it, and a report that has to move from one level to the next.
@@ -96,7 +97,7 @@ The smallest deterministic alphabet, in one scoped protocol, has the cardinality
 That band is known after Dixit and Chalkley, and the verification function is proved here (Proposition~\ref{prop:band}).
 When the same gap is reset by a nested team before an exponential deadline, the price that crosses levels is $d=\lambda-H(0)$, not $\lambda^*$ (Theorem~\ref{thm:B}).
 Under an assumed geometric schedule of lumps, bands and waits scale as stated (Proposition~\ref{prop:scale}).
-The snap fails, in the senses listed, when the reset is missing, when a discounted gap is small, when the world mean-reverts, when the cost is smooth, and when ruin is collapse rather than a reorganization (Proposition~\ref{prop:fail}).
+Finite expected time to that jump fails in the rows of Proposition~\ref{prop:fail}: a missing reset still hits zero with probability $1$ and infinite mean time, a small discounted gap is left in place, mean reversion returns with no design jump, a smooth cost does not hit zero in finite time, and ruin can be collapse rather than a reorganization.
 \end{enumerate}
 \noindent
 \textbf{Not claimed:} that the Architect is a person, a process, or divine; that a multiplier is a universal communication bound; that self-interested parts carry the plan out; that every gap closes; that the factor $6$ in the band was read off Dixit's or Chalkley's displays; or anything about a field system.
@@ -115,7 +116,7 @@ Prop.~\ref{prop:hit} & alphabet cardinality equals a minimum hitting set & Prove
 Prop.~\ref{prop:band} & fourth-root band and the function $h$ & Known; Proved verification\\
 Thm.~\ref{thm:B} & continuation price $d=\lambda-H(0)$; caps it meets & Proved; Numerical example\\
 Prop.~\ref{prop:scale} & bands $g^{\ell/4}$, waits $g^{\ell/2}$ & Proved under the schedule; Numerical\\
-Prop.~\ref{prop:fail} & where a snap does not happen & Proved; Numerical\\
+Prop.~\ref{prop:fail} & where a finite-mean jump does not happen & Proved; Numerical\\
 \bottomrule
 \end{tabular}
 \caption{The results and their status words.
@@ -344,8 +345,11 @@ At the endpoint $4$, least risk picks cost $3$ and the composed cost is $69/20$.
 \label{sec:snap}
 
 The hypothesis under test, not assumed, is that misalignment cannot persist indefinitely, and that it resolves by discrete jumps.
-It is false as an unconditional claim.
-It is true for one band, as a statement about hitting times, not about the design staying aligned.
+The two clauses are different.
+Finite expected time to a recurring jump holds for the one undiscounted band below.
+Return to zero can hold without that jump: with the reset removed, the gap hits zero with probability $1$ and the mean time is infinite, and a mean-reverting gap can return with no design jump.
+The conjunction, a jump with finite expected time, is not a general fact.
+On the band it is a statement about hitting times, not about the design staying aligned.
 
 \subsection{The conditional band}
 A gap $x$ drifts as observed Brownian motion with variance rate $\sigma^2$, costs $w x^2$ per unit time, and can be reset to zero at lump cost $k$.
@@ -439,7 +443,7 @@ The scaled band is not the price $d$, and it is not $\lambda^*$.
 \textbf{Numerical.}
 At $g=16$, $k_0=1/6$, $w=\sigma^2=1$, one has $b_\ell=2^\ell$ and $T_\ell=4^\ell$.
 
-\subsection{Where the snap fails}
+\subsection{Where a finite-mean jump fails}
 \label{sec:fail}
 \begin{proposition}[failures]
 \label{prop:fail}
