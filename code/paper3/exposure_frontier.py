@@ -268,6 +268,16 @@ def run():
         )
         assert red <= 0
     assert sum(z_fee[r] * moment_rhs(6, 3, p)[r] for r in range(4)) == 0
+    # lambda_5 + 3 lambda_6 <= 1/72, hence P(K=5) <= 1/2304.
+    z_five = [F(0), F(0), F(0), F(3, 20)]
+    for m in range(7):
+        target = (F(1) if m == 5 else F(0)) + (F(3) if m == 6 else F(0))
+        red = target - sum(z_five[r] * F(C(m, r)) for r in range(4))
+        assert red <= 0
+        if m in (0, 1, 2, 6):
+            assert red == 0
+    assert sum(z_five[r] * moment_rhs(6, 3, p)[r] for r in range(4)) == F(1, 72)
+    assert best(free, lambda lam: gain_of(lam) - 42 * exact_loss(lam, 5))[0] == F(37, 2304)
 
     # Supporting line on the safe polytope.
     # saving <= 120 * P(K>=5) - 13/576.
@@ -302,10 +312,16 @@ def run():
         gs, _lams = best(vertices(6, order, p, banned=(6,)), gain_of)
         order_gain[order] = (g, gs)
     assert order_gain[1] == (F(1, 4), F(1, 4))
-    assert order_gain[2][0] == F(1, 8)
+    assert order_gain[2] == (F(1, 8), F(1, 8))
     assert order_gain[3] == (F(79, 2304), F(7, 576))
     assert order_gain[4] == (F(-61, 1152), F(-61, 1152))
-    assert order_gain[5][0] == F(-4541, 82944)
+    assert order_gain[5] == (F(-4541, 82944), F(-127, 2304))
+    _, lam5s = best(vertices(6, 5, p, banned=(6,)), gain_of)
+    assert lam5s == [
+        F(217, 648), F(521, 1296), F(65, 324), F(35, 648),
+        F(5, 648), F(1, 1296), F(0),
+    ]
+    assert gain_of(lam5s) == F(-127, 2304)
     assert order_gain[4][0] - ind_gain == F(1049, 497664)
     gap_share = (F(1, 8) - ind_gain) / (F(1, 4) - ind_gain)
     assert gap_share == F(89609, 151817)

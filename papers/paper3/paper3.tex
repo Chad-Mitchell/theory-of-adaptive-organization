@@ -13,7 +13,7 @@
 \widowpenalty=8000
 \begin{document}
 \begin{center}
-{\LARGE\bfseries The Price of Avoiding the Last Loss\par}
+{\LARGE\bfseries The Six-Slot Price of Avoiding the Last Loss\par}
 \par\medskip {\large Working draft}\par {\small December 2026}
 \end{center}
 
@@ -42,6 +42,10 @@ and four-wise negative, already appears at five slots: three-wise saving is
 $1/400$ and four-wise saving is $-59/1000$. Six is the smallest number of
 slots at which a three-wise plan can profit and still never lose every slot.
 At five slots that safe saving is $-11/400$.
+That price does not survive the next slot. At seven, eight, nine and twelve
+slots, a three-wise plan can profit and never lose every slot, and a
+different plan, supported on sizes $0$, $1$, $2$ and $n-2$, saves a positive
+amount with adjacent tail zero. The threshold $13/69120$ is a six-slot fact.
 
 A surcharge of $42$ rebuilds on a five-loss wipes out every profitable plan
 that never loses all six, and it is attained. If total loss is allowed, the
@@ -556,9 +560,21 @@ budget. This section fixes them. There are six slots. Each is exposed with
 probability $1/6$, and every set of size at most three is exposed with the
 product probability $6^{-|T|}$. Conditional on the exposed set, the signs are
 still independent and fair. Write $\lambda_m$ for the probability that the
-exposed set has size $m$, and write $K$ for the number of destructions. The
-saving and the distribution of $K$ depend on the plan only through
-$(\lambda_m)$. The moment constraints are
+exposed set has size $m$, and write $K$ for the number of destructions.
+Any plan whose exposure indicators match the independent product on every
+set of size at most three has count weights satisfying the moments below:
+the identity $\mathbb E[\binom{M}{r}]=\binom{6}{r}6^{-r}$ is the sum of the
+set indicators. Conversely, every nonnegative $(\lambda_m)$ with those
+moments is realized by a plan that draws the size from $\lambda$ and then
+draws a uniform subset of that size. For a fixed set $T$ of size $r\le 3$,
+that plan exposes $T$ with probability
+$\sum_m\lambda_m\binom{m}{r}/\binom{6}{r}=6^{-r}$.
+Those inclusion probabilities determine the joint of every triple, so the
+plan matches independent exposure on signed shocks as well as on sets.
+The saving and the distribution of $K$ depend on the plan only through
+$(\lambda_m)$. The maximum over the set constraints is therefore the
+maximum of $\sum\lambda_m b_m$ over the moment polytope.
+The moment constraints are
 \[
 \sum_m \lambda_m \binom{m}{r}=\binom{6}{r}6^{-r},
 \qquad r=0,1,2,3.
@@ -605,8 +621,8 @@ with or without $\lambda_6=0$.
 \end{theorem}
 
 \status \textbf{Proved.} The arithmetic is the dual identity below. The
-script checks every reduced cost in exact arithmetic, the signed atoms on a
-triple, and the two ratios.
+script checks every reduced cost in exact arithmetic, the seven-point
+distribution of $K$ for the displayed plan, and the two ratios.
 
 \begin{proof}
 Write $b_m$ for the conditional saving of an exposed set of size $m$, in
@@ -707,10 +723,17 @@ $1$ & $1/4$ & $1/4$\\
 $2$ & $1/8$ & $1/8$\\
 $3$ & $79/2304$ & $7/576$\\
 $4$ & $-61/1152$ & $-61/1152$\\
-$5$ & $-4541/82944$ & $-4541/82944$\\
+$5$ & $-4541/82944$ & $-127/2304$\\
 \hline
 \end{tabular}
 \end{center}
+At order $5$ the columns differ. The unrestricted optimizer puts weight
+$1/7776$ on size $6$. Forcing $\lambda_6=0$ leaves one count distribution,
+\[
+\Bigl(\frac{217}{648},\frac{521}{1296},\frac{65}{324},\frac{35}{648},
+\frac{5}{648},\frac{1}{1296},0\Bigr),
+\]
+and its saving is $-127/2304$.
 The order-$1$ value $1/4$ is the coordinated budget value
 $z(A/2-k)$ at $z=1/2$. Pairwise matching cuts it to exactly half. The
 share of the gap from the independent value $-27401/497664$ up to $1/4$
@@ -815,9 +838,20 @@ b_m-79\,P(K=5\mid M=m)
 \le \sum_{r=0}^{3} z_r\binom{m}{r}
 \]
 for every size $m$, and the dual value is $0$. Thus
-$\text{saving}-79\,P(K=5)\le 0$. The plan that saves $79/2304$ has
-$P(K=5)=1/2304$, so the ratio is exactly $79$, and at surcharge $42$ its
-value is $37/2304>0$. The script checks the reduced costs.
+$\text{saving}-79\,P(K=5)\le 0$. The multipliers $(0,0,0,3/20)$ bound
+$\lambda_5+3\lambda_6$ by $e_3\cdot 3/20=1/72$, with reduced cost $0$ on
+$\{0,1,2,6\}$ and negative elsewhere. Because
+$P(K=5\mid M=5)=1/32$ and $P(K=5\mid M=6)=3/32$,
+\[
+P(K=5)=\frac{\lambda_5+3\lambda_6}{32}\le\frac{1/72}{32}=\frac{1}{2304}.
+\]
+Combined with $\text{saving}\le 79\,P(K=5)$,
+\[
+\text{saving}-42\,P(K=5)\le 37\,P(K=5)\le\frac{37}{2304}.
+\]
+The plan that saves $79/2304$ has $P(K=5)=1/2304$, so the ratio is exactly
+$79$, and at surcharge $42$ its value is $37/2304$. That value is therefore
+the maximum, not only an attainment. The script checks the reduced costs.
 
 \section{What the citations do and do not give}
 \label{sec:prior}
@@ -894,6 +928,13 @@ every slot. It is not the smallest $n$ for a profitable three-wise plan.
 Five slots already separate pairwise gain, three-wise gain, and four-wise
 loss, and the three-wise plan at five slots loses every slot with
 probability $1/4000$.
+
+At $n=7,8,9,12$ a profit does not require an adjacent loss either.
+Theorem~\ref{thm:small}(5) gives positive savings $29/1568$, $2011/40960$,
+$157/2160$ and $210677/1769472$ on sizes $0,1,2,n-2$, with
+$P(K\ge n-1)=0$. The best safe plan at those $n$ still uses size $n-1$.
+That use is not the price of a profit. Those best safe savings are
+$269/6272$, $1373/20480$, $199/2304$ and $55807/442368$.
 
 The surcharge $42$ is sharp only for plans that never expose all six. If
 exposure of all six is allowed, the critical surcharge on a five-loss is
