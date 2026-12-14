@@ -187,8 +187,20 @@ def check_four_user(bad):
         return F(2, 5) * ((1 if S & left else 0) + (1 if S & right else 0))
 
     Ft, bt = savings_table(n, w, h, rows, L_toll)
+    inside = 0b0011
+    cross = 0b0101  # one user from each branch
+    if Ft[inside] != F(-9, 10) or Ft[cross] != F(-13, 10):
+        bad.append(("pair tolls", Ft[inside], Ft[cross]))
     if Ft[0b0111] != F(-3, 10) or Ft[(1 << n) - 1] != F(7, 10):
         bad.append(("toll savings", Ft[0b0111], Ft[(1 << n) - 1]))
+    if Ft[0] != 0:
+        bad.append("empty toll saving")
+    # Cash once the club of four uses (5/2, 1/4): staked loss 6/4 = 3/2.
+    # All-in 17/6 and 2; cash 4/3 and 1/2; total cash 9/2.
+    if F(17, 6) - F(3, 2) != F(4, 3) or F(2) - F(3, 2) != F(1, 2):
+        bad.append("cash shares")
+    if 3 * F(4, 3) + F(1, 2) != F(9, 2):
+        bad.append("cash total")
     Ot, _ = smallest_maximizer(Ft)
     if Ot != (1 << n) - 1 or r_star(Ft, Ot) != 4:
         bad.append(("toll width", Ot, r_star(Ft, Ot)))
@@ -286,6 +298,48 @@ def check_breaks(bad):
         bad.append(("unanimity", opening, O, r_star(U, O)))
 
 
+def check_not_necessary(bad):
+    """Supermodularity is not necessary for a single terminal club."""
+    n = 3
+    G = [F(0)] * 8
+    G[0b011] = F(1)       # {1,2}
+    G[0b111] = F(-1)      # {1,2,3}
+    if G[0b011] + G[0b100] <= G[0b111] + G[0]:
+        bad.append("counterexample unexpectedly supermodular")
+    for r in range(0, n + 1):
+        ends, _ = walk(G, n, r)
+        if len(ends) != 1:
+            bad.append(("necessity counterexample", r, ends))
+    if walk(G, n, 2)[0] != {0b011}:
+        bad.append(("width-2 terminal", walk(G, n, 2)[0]))
+
+
+def check_dual(bad):
+    """Rows (2, 0) and (0, 1), cap 1/2. Primal value is 1, not 2."""
+    rows = [(F(2), F(0)), (F(0), F(1))]
+    eps = F(1, 2)
+    # Weight p on the risky row. Cost 2(1-p), risk p <= 1/2. Minimum cost is 1.
+    primal = min(F(2) * (1 - p) for p in (F(0), eps))
+    if primal != 1:
+        bad.append(("primal", primal))
+
+    def dual_at(lam):
+        return min(J + lam * r for J, r in rows) - lam * eps
+
+    # The maximum of the correct dual is 1, attained at lambda = 2.
+    best = max(dual_at(lam) for lam in (F(0), F(1), F(2), F(4)))
+    if best != 1 or dual_at(F(2)) != 1:
+        bad.append(("correct dual", best, dual_at(F(2))))
+
+    def wrong_at(lam):
+        return max(J + lam * (eps - r) for J, r in rows)
+
+    # Minimizing the maximization dual does not recover the primal.
+    wrong = min(wrong_at(lam) for lam in (F(0), F(2), F(4)))
+    if wrong == primal:
+        bad.append(("wrong dual accidentally agrees", wrong))
+
+
 def check_interface(bad):
     # Stake mismatch.
     def cost(plans, slope):
@@ -330,17 +384,29 @@ def check_interface(bad):
 def check_antifragility(bad):
     # Informed quadratic tracker. a = X/(1+gamma), cost = gamma X^2 / (1+gamma).
     gamma = F(3)
-    # Symbolic check at a realized X, then the centered expectation.
+    # Realized cost, then the general expectation gamma E[X^2] / (1+gamma).
     X = F(5)
     a = X / (1 + gamma)
     cost = gamma * a * a + (X - a) * (X - a)
     if cost != gamma * X * X / (1 + gamma):
         bad.append(("quadratic identity", cost))
-    # Blind action a=0 costs X^2. Saving is X^2/(1+gamma), and the informed cost still rises in X^2.
+    # X constant at 1, gamma 1: variance 0, but the cost is 1/2, not 0.
+    a1 = F(1) / (1 + 1)
+    cost1 = F(1) * a1 * a1 + (F(1) - a1) * (F(1) - a1)
+    if cost1 != F(1, 2):
+        bad.append(("uncentered", cost1))
+    # Saving against the blind action a = EX/(1+gamma) is Var/(1+gamma).
+    # Centered case: blind cost X^2, informed cost gamma X^2/(1+gamma).
     if X * X - cost != X * X / (1 + gamma):
         bad.append("saving versus blind")
-    if not (gamma / (1 + gamma) > 0):
-        bad.append("cost rises with variance")
+    mean = F(2)
+    var = F(3)
+    second = var + mean * mean
+    informed = gamma * second / (1 + gamma)
+    blind_a = mean / (1 + gamma)
+    blind = gamma * blind_a * blind_a + var + (mean - blind_a) * (mean - blind_a)
+    if blind - informed != var / (1 + gamma):
+        bad.append(("general saving", blind, informed))
 
     # Variance is not convex order.
     # Fair ±1: Var 1, E|X| 1.
@@ -514,19 +580,35 @@ def check_source(tex, rows, bad):
         "-8",
         "1/2",
         "3/2",
+        "-13/10",
+        "-9/10",
+        "4/3",
+        "9/2",
+        "nonempty proper subset",
         "0.13",
         "1.714907",
         "9",
         "1/4",
         "8/5",
         "2/5",
+        "printed decimal places",
     ]
+    forbidden = (
+        "tighter than the last",
+        "necessary for a single terminal",
+        "a pair meets one",
+        "Supermodular width",
+        "unless every block has size",
+    )
+    for s in forbidden:
+        if s in tex:
+            bad.append(("forbidden sentence", s))
     for s in required:
         if s not in tex:
             bad.append(("missing from source", s))
     # Table digits must match a fresh rounding of the recomputed rows.
     for name, (gross, least) in rows.items():
-        pattern = rf"{re.escape(name)} & ([0-9.]+) & ([0-9.]+) & ([0-9.]+) & ([0-9]+)"
+        pattern = rf"{re.escape(name)}[^&\n]*& ([0-9.]+) & ([0-9.]+) & ([0-9.]+) & ([0-9]+)"
         m = re.search(pattern, tex)
         if not m:
             bad.append(("table row missing", name))
@@ -551,6 +633,8 @@ def main():
     tex = open(TEX, encoding="utf-8").read()
     check_four_user(bad)
     check_breaks(bad)
+    check_not_necessary(bad)
+    check_dual(bad)
     check_interface(bad)
     check_antifragility(bad)
     rows = check_heat(bad)
