@@ -12,7 +12,7 @@ Each folder has the LaTeX source and the PDF. Paper 1 typesets with pdflatex alo
 
 | Paper | Version | Record | DOI | Concept DOI (all versions) |
 |---|---|---|---|---|
-| 1 | 3 | [zenodo.org/records/25132791](https://zenodo.org/records/25132791) | [10.5281/zenodo.25132791](https://doi.org/10.5281/zenodo.25132791) | [10.5281/zenodo.25132790](https://doi.org/10.5281/zenodo.25132790) |
+| 1 | 4 | [zenodo.org/records/25168574](https://zenodo.org/records/25168574) | [10.5281/zenodo.25168574](https://doi.org/10.5281/zenodo.25168574) | [10.5281/zenodo.25132790](https://doi.org/10.5281/zenodo.25132790) |
 | 2 | 1 | [zenodo.org/records/25132855](https://zenodo.org/records/25132855) | [10.5281/zenodo.25132855](https://doi.org/10.5281/zenodo.25132855) | [10.5281/zenodo.25132854](https://doi.org/10.5281/zenodo.25132854) |
 
-Status: papers 1 and 2 have had independent automated referee passes and numerical verification. Neither has had a human expert review. Paper 3 is a draft in this repository only; it has no Zenodo record and has not had that referee pass. Paper 1's Theorem 5 (bounded exit rate) has a complete proof with explicit constants in version 4 (Appendix B); the published version 3 on Zenodo has only a detailed proof sketch. The constants are certified by interval arithmetic at the benchmark (e = 0.2, D = 0.35) only; the leading coefficient is open.
+Status: papers 1 and 2 have had independent automated referee passes and numerical verification. Neither has had a human expert review. Paper 3 is a draft in this repository only; it has no Zenodo record and has not had that referee pass. Paper 1's Theorem 5 (bounded exit rate) has a complete proof with explicit constants in version 4 (Appendix B), published on Zenodo on 13 Dec 2026; version 3 (record 25132791) has only a detailed proof sketch. The constants are certified by interval arithmetic at the benchmark (e = 0.2, D = 0.35) only; the leading coefficient is open.

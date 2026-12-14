@@ -1,7 +1,7 @@
 # Theorem 5 proof supplement: status
 
 Paper 1 (papers/paper1/NOISY_SENSOR_PAPER.tex, version 3), Theorem 5, finite response rate. Based on repo main d5ede8a1.
-Update (13 Dec 2026): Paper 1 version 4 (branch paper1/v4-theorem5-complete) folds the proof into the paper as Appendix B and rewrites Section 6; the statements below describe the proof, which is unchanged. Until version 4 is published, the Zenodo version 3 still carries only the sketch.
+Update (13 Dec 2026): Paper 1 version 4 (Zenodo record 25168574, DOI 10.5281/zenodo.25168574) folds the proof into the paper as Appendix B and rewrites Section 6; the statements below describe the proof, which is unchanged.
 
 ## Bottom line
 
