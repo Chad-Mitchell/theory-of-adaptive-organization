@@ -107,3 +107,35 @@ Checked, and consistent.
 ## What the arithmetic does support
 
 Under the hypotheses named in the proofs, the menus, the tie-break test, the product-versus-public-coin distinction, the continuation price, the lifetime-risk formula, the fourth-root verification function, the two-state balance, the exposure lottery, and the level scaling are correct as labeled. The block is the claim sheet and the credit paragraph, not the fractions.
+
+## Round 2
+
+*Head reviewed: `6b1bc99e`. The seven required fixes and the four wording tightenings were checked against the section above. `referee_checks.py`, `checks.py`, `proofs_checks.py`, and `snap_checks.py` were re-run on this head. All four pass. The float sweep is unchanged: opening risk 0.945249, surely-failing tail \(2.628805\times 10^{-4}\), ODE residual \(1.24\times 10^{-14}\), smooth fit 0.*
+
+### Overall verdict
+
+**SAFE** to draft a paper from, as labeled.
+
+The claim lines now carry the hypotheses that change the answer. The Radner credit matches the concave-differentiable sufficiency theorem, with the quadratic-Gaussian linear rules named as the later case. Dantzig–Wolfe is on the separated dual and off the two-row line. The obstacle inequality is on the page and the derivative it uses is the right one. No new false statement turned up in the changed text.
+
+### Fix-by-fix
+
+| Fix | Status |
+|---|---|
+| 1. Lottery value, and CE1's pure gap of 3 against dual 2 | **Fixed.** Claim 1 and Theorem AL both say \(V_\epsilon\) is the free-ex-ante-lottery value, and both record pure 3 against dual 2 on the repaired menu. |
+| 2. One-block mixing only under additive ruin; CE2a otherwise | **Fixed.** Claim 3, the tie-break paragraph in `NOTE.md`, and the proof in `PROOFS.md` all state the hypothesis and the counterexample. `checks.py` records the one-block boundary: partner safe forces charge at least \(3/2\) (square \(9/4>2\)); partner cheap has union risk 1. |
+| 3. Radner 1962 is concave differentiable sufficiency; quadratic-Gaussian linear rules are the later case; neither is this cap | **Fixed.** Claim 14 and the `NOTE.md` credit say so, and they add the published side conditions (expected payoff bounded above, and locally finite at the rule). Person-by-person necessity and the G2 credit are unchanged. CE4 is still described as a non-concave score. |
+| 4. Dantzig–Wolfe off the two-row line; two-row fact is CORE and paper 4 | **Fixed.** Claim 41 is the erratum's statement: finite menu, free shared draw, one feasible ex ante ruin cap, one row or two rows straddling the cap. Claim 1 and the `NOTE.md` credit put Dantzig and Wolfe 1960 on the block prices of the separated dual, and say that credit is not the two-row geometry. |
+| 5. Cite Piunovskiy and Zhang, arXiv:2504.18387, as the deterministic-semiflow dual, not as a proof of the Brownian identities | **Fixed.** Claims 16 and 19 and the related-prior paragraph in `PROOFS.md` give occupation-measure primals, a Lagrange dual, no gap under their conditions, and \((J+1)\)-mixed strategies. They exclude the Brownian band, \(d=\lambda-H(0)\), and the cap-0 failure. The paper does name a Slater condition for the duality gap, so "Slater-type" is fair. |
+| 6. Obstacle inequality from \(\sinh u/u\) increasing | **Fixed.** `PROOFS.md` derives \(\sinh(zx)/\sinh(zb)\le x/b\), hence \(H'(x)\ge 0\) on \([0,b]\) and \(H(x)\le H(b)\), and it uses that line in the verification. The closed form of \(H'\) matches the ODE solution. \(H''(b)<0\) for \(b>0\) is the strict form of the comparison \(u\coth u>1\). |
+| 7. Standing hypotheses, and \(\lambda^*\) is not \(d\) | **Fixed.** `CLAIMS.md` lists them, and says a line uses one only for the result that names it. The scaling bullet names the zero-discount scalar band, slack ruin, and the assumed schedule. Claim 16, the standing list, `SNAP.md`, and the close of `NOTE.md` all separate \(\lambda^*\) from \(d=\lambda-H(0)\), including the example in which \(d=1\) ties the resets and \(\lambda=1+H(0)>1\) selects safe. |
+
+Wording tightenings, all four present: the two-leaf fee \(1/4\) is separated from the four-bit widths 6 and 8; the hitting-set claim says equal cardinality and that the construction uses that set as the alphabet; the factor 6 is re-derived and not read off Dixit's or Chalkley's displays; the no-reset claim says one-dimensional.
+
+### Scan of the changed text
+
+No new false identity and no new overclaim that a draft would have to retract. The ratio \(\sinh(zx)/(zx)\) in the obstacle paragraph is the limit at \(x=0\); the closed form gives \(H'(0)=0\), and the inequality as written is for \(x>0\). That endpoint does not affect \(H'\ge 0\).
+
+### Remaining required fixes
+
+None.
