@@ -99,6 +99,7 @@ When $\alpha>0$ and $k<1/(\alpha+\beta)$, the two-state row with a cheap reset i
 With the reset removed, the gap returns with probability $1$ and the mean time is infinite.
 A mean-reverting gap can return with no design jump when its return rate is positive.
 A small discounted gap is left in place, and a smooth path has no finite-time hit of zero, so a gap from the target can persist under an optimal policy.
+Counting more future loss can make a constant gap worth closing at once, while under the band rule the judge waits for the gap to reach the edge (Remark~\ref{rem:longer-view}).
 
 The antifragility companion asks when a whole gains because its parts can break \cite{MitchellAntifragility2026}.
 That is one case of the question here: a cap on ruin, a price on the chance of crossing it, and a report from one level to the next.
@@ -580,6 +581,43 @@ The all-leave and all-follow window $w\Phi_0\le \lambda sc<w(\Phi_0+\Phi_1)$ is 
 The example $\lambda sc=3/2$, with $w\Phi_0=1$ and $w(\Phi_0+\Phi_1)=2$, sits strictly inside that window.
 The symbol $\lambda$ in that window is a signal rate, not the cap price $\lambda^*$ and not the continuation price $d$.
 
+\begin{remark}[What a longer view changes]
+\label{rem:longer-view}
+In Proposition~\ref{prop:fail}(ii) let $w,k>0$ and $x\ne0$.
+One payment of $k$ closes the constant gap for good.
+Count total cost to $T>0$, with no terminal charge.
+Discount the flow and the fee at rate $r\ge0$.
+Put $c=wx^2$.
+Leaving costs
+\[
+ L_r(T)=\int_0^T c e^{-rt}\,dt
+ =\begin{cases}
+ cT, & r=0,\\
+ c(1-e^{-rT})/r, & r>0.
+ \end{cases}
+\]
+Paying at once is strictly best exactly when $L_r(T)>k$.
+At equality the two choices tie.
+Without discount the test is $T>k/c$.
+At fixed $r>0$ the cost of leaving rises to $c/r$ as $T$ grows, and if $c\le rk$ leaving costs less at every finite horizon.
+On the infinite horizon the judge strictly prefers to pay at once whenever $0<r<c/k$.
+A longer view can change the choice now.
+It does not set a date to pay later.
+
+Compare the same gap and stake across levels on the infinite horizon, with positive rates $r_\ell$ and fees $k_\ell>0$.
+Leaving is optimal at level $\ell$ exactly for $|x|\le\sqrt{r_\ell k_\ell/w}$.
+For $j<\ell$, leaving is optimal at $j$ and payment is strictly better at $\ell$ exactly when $r_\ell k_\ell<wx^2\le r_jk_j$.
+A lower rate does not shrink the interval if the fee rises with it.
+Nesting supplies neither schedule.
+
+Under the band rule of Proposition~\ref{prop:band} the judge does wait.
+From $0<|x|<b^*$ the mean time to the next reset is $(b^{*2}-x^2)/\sigma^2$, so a reset occurs with probability $1$.
+In Proposition~\ref{prop:fail}(iii), with $\alpha>0$, $\beta=0$ and $k>1/\alpha$, leaving the gap open is optimal for the average cost, and the world does not close it.
+\end{remark}
+\status \textbf{Proved} for the models named, and conditional on the assumed schedules $r_\ell$ and $k_\ell$ in the level comparison.
+Paying at time $t\le T$ costs $L_r(t)+ke^{-rt}$, whose derivative is $(c-rk)e^{-rt}$, so the better choice is to pay at $0$ or not at all.
+For the mean wait, translate the exit interval of the proof of Proposition~\ref{prop:fail}(i) to $(-b^*,b^*)$.
+
 \section{What can the Architect leave unseen?}
 \label{sec:objection}
 
@@ -863,9 +901,9 @@ From the repository root:
 \begin{verbatim}
 python3 -B notes/all_level_judge/paper/run_checks.py
 \end{verbatim}
-The script runs \texttt{checks.py}, \texttt{snap\_checks.py}, \texttt{proofs\_checks.py}, and \texttt{referee\_checks.py}, and it rejects the banned words in the manuscript.
+The script runs \texttt{checks.py}, \texttt{snap\_checks.py}, \texttt{proofs\_checks.py}, and \texttt{referee\_checks.py}, checks the longer-view identities of Remark~\ref{rem:longer-view}, and rejects the banned words in the manuscript.
 Rational checks use exact fractions.
-The float blocks are the smooth-path quadrature in \texttt{snap\_checks.py}, the band sweep and the differential-equation residual in \texttt{proofs\_checks.py} and \texttt{referee\_checks.py}, and the between-ties path in \texttt{proofs\_checks.py}.
+The float blocks are the smooth-path quadrature in \texttt{snap\_checks.py}, the band sweep and the differential-equation residual in \texttt{proofs\_checks.py} and \texttt{referee\_checks.py}, the between-ties path in \texttt{proofs\_checks.py}, and the longer-view integral in \texttt{run\_checks.py}.
 Each script labels its float block.
 This draft was compiled with \texttt{pdflatex}, \texttt{bibtex}, \texttt{pdflatex}, \texttt{pdflatex}.
 
