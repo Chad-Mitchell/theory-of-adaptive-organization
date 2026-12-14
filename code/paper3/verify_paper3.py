@@ -65,10 +65,12 @@ def enumerate_two_slots():
     def summarize(dist, A, k):
         assert sum(dist.values()) == 1
         rebuild = capture_v = both = F(0)
-        ex = ey = exy = F(0)
+        ex = ey = exy = ed = ed2 = F(0)
         p_dest = p_disc = p_prot = F(0)
         for (a, b), p in dist.items():
             deaths = (a == -1) + (b == -1)
+            ed += p * deaths
+            ed2 += p * deaths * deaths
             rebuild += p * k * deaths
             if (a == -1 or b == -1) and (a == 1 or b == 1):
                 capture_v += p * A
@@ -91,6 +93,7 @@ def enumerate_two_slots():
             "p_dest": p_dest,
             "p_disc": p_disc,
             "p_prot": p_prot,
+            "death_var": ed2 - ed * ed,
         }
 
     A, k = F(3), F(1)
@@ -106,6 +109,8 @@ def enumerate_two_slots():
     assert ind["cov"] == sha["cov"] == 0
     assert ind["both"] == F(1, 16)
     assert sha["both"] == F(1, 8)
+    assert ind["death_var"] == F(3, 8)
+    assert sha["death_var"] == F(1, 2)
     report("always-on saving / k", "1/2", always / k)
     report("independent half-exposure saving / k", "-1/8", ind["saving"] / k)
     report("shared-coin saving / k", "1/4", sha["saving"] / k)

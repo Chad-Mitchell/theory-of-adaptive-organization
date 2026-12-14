@@ -19,30 +19,18 @@
 \end{center}
 
 \begin{abstract}
-Three slots, one permanently protected. An active slot is destroyed or makes
-a transferable discovery, each with probability $1/2$. A discovery is worth
-$A$ and a rebuild costs $k$. At $A=3k$, exposing both of the other slots on
-every batch saves $k/2$. Exposing each independently with probability $1/2$
-saves $-k/8$. A shared coin that exposes both or neither saves $+k/4$. In
-the last two plans each of those slots is destroyed with probability $1/4$,
-discovers with probability $1/4$ and is protected with probability $1/2$, and
-the expected rebuild cost is $k/2$. The signed shocks have covariance $0$ in
-both plans. The shared coin raises the probability that both are destroyed
-from $1/16$ to $1/8$. At a common marginal $t$ the coordination premium is
-$\Delta(t)=(A/2)\,t(1-t)$.
-
-Under a blackout cap alone, and with the marginals otherwise free, that
-premium is worth nothing for every $n\ge 3$: the best public mixture and the
-best independent coins attain the same value. On a pair they do not. The
-main result puts the ruin probability at zero and adds an expected rebuild
-budget $kz$, with $0<z\le 1/2$. For every $n\ge 3$ the coordinated optimum
-is $z(A/2-k)_+$ and the independent optimum is
-$[A f_{n-1}(z/(n-1))-kz]_+$. At $A=3k$ and $z=1/2$ the first is $k/4$ and
-the second is $0$ at every finite scale.
-
-The contribution is this comparison. It is an exact mechanism in the vacancy
-model. It is not a new bound on interior probabilities, and it is not offered
-as a quantification of antifragility beyond the model.
+In a one-batch vacancy model, active slots independently suffer destruction
+or discovery with equal probability. A discovery earns $A$ once if a
+destruction also occurs; each rebuild costs $k$. With two eligible slots and
+one protected reserve, coordinating exposure at common marginal $t$ increases
+expected saving by $At(1-t)/2$, despite identical signed-shock covariance
+matrices. With free marginals and only a blackout cap, coordination adds no
+optimal value for $n\ge 3$, although it can on a pair. Under zero blackout
+and expected destructions bounded by $0<z\le 1/2$, the coordinated and
+independent optima are respectively $z(A/2-k)_+$ and
+$[A f_m(z/m)-kz]_+$, where $m=n-1$ and
+$f_m(\alpha)=1-2(1-\alpha)^m+(1-2\alpha)^m$. At $A=3k$, $z=1/2$, these are
+$k/4$ and zero at every finite scale.
 \end{abstract}
 
 \paragraph{Status of this draft.}
@@ -236,10 +224,11 @@ already an independent plan, with value $S$ and ruin probability $0$.
 Every independent plan is a public mixture, the product measure on sets, so
 none can exceed the public optimum. The two optima agree.
 
-The plan that always exposes $n-1$ slots and randomizes one more is the
-attaining plan only in the case $b_n>S$. When $b_n\le S$, a smaller
+The plan that always exposes $n-1$ slots and randomizes one more is
+guaranteed by this construction when $b_n>S$. When $b_n<S$, a smaller
 deterministic set can be strictly better, because the sequence $(b_m)$ need
-not peak at $n-1$.
+not peak at $n-1$. A tie is not that case: at $n=3$ and $A=2k$,
+$b_2=b_3=S=0$, and both constructions attain the value.
 \end{proof}
 
 For $n=2$ the same formula for the public mixture is true, but independent
@@ -322,11 +311,12 @@ G_C^*=z\Bigl(\frac{A}{2}-k\Bigr)_+,
 \qquad
 G_I^*=\bigl[A f_m(z/m)-kz\bigr]_+.
 \]
-A public mixture that exposes one fixed pair with probability $z$, and
-exposes nothing otherwise, attains $G_C^*$. An independent plan that holds
-one slot out and gives the other $m$ slots destruction probability $z/m$
-attains the expression inside $G_I^*$ before the positive part; the positive
-part is the optimum because abstention is feasible.
+If $A\ge 2k$, a public mixture that exposes one fixed pair with probability
+$z$, and exposes nothing otherwise, attains $G_C^*$. If $A<2k$, that mixture
+saves a negative amount, and abstention attains $G_C^*=0$. An independent
+plan that holds one slot out and gives the other $m$ slots destruction
+probability $z/m$ attains the expression inside $G_I^*$ before the positive
+part; the positive part is the optimum because abstention is feasible.
 \end{theorem}
 
 \status \textbf{PROVED-IN-CLASS.} The inequality
@@ -349,8 +339,11 @@ If $A\le 2k$, every $b_j\le 0$, so $G_C^*=0$. If $A>2k$, the saving of a
 mixture is at most $(A/2-k)$ times the expected number of destructions, hence
 at most $z(A/2-k)$. The pair plan in the statement has expected destructions
 $z\cdot 1=z$, ruin probability $0$ because $n\ge 3$, and saving
-$z(A/2-k)$. A triple run with probability $2z/3$ attains the same value,
-because $g_3=3/4$ and $2z/3\le 1$. The pair is an optimum, not the only one.
+$z(A/2-k)$. For $n\ge 4$, a triple run with probability $2z/3$ attains the
+same value, because $g_3=3/4$ and $2z/3\le 1$, and one slot stays inactive.
+At $n=3$ that triple activates every slot, so the ruin probability is
+positive. When $A\ge 2k$ the pair is an optimum, and for $n\ge 4$ it is not
+the only one.
 
 For independent coins, some coordinate $q_i$ is $0$. At most $m$ slots are
 ever exposed. Write $p_i=q_i/2$ for their destruction probabilities, and let
@@ -529,11 +522,13 @@ For the ratio of the two instruments as the budget shrinks, expand
 f_m(z/m)=(1-1/m)z^{2}+O(z^{3}).
 \]
 The pair plan captures with probability $z/2$. The ratio of these gross
-captures tends to infinity as $z\to 0$. The net comparison is sharper. For
+captures is unbounded as $z\to 0$. The net comparison is sharper. For
 each fixed $m$ and each $A$, the independent net saving at load $z$ is
 negative for all sufficiently small $z$, so $G_I^*=0$ on a neighborhood of
-$0$. If $A>2k$, then $G_C^*=z(A/2-k)$ is positive there. The ratio of the
-optimal savings is infinite on that neighborhood.
+$0$. If $A>2k$, then $G_C^*=z(A/2-k)$ is positive there. In the extended
+reals, a positive number divided by zero is $+\infty$, and under that
+convention the ratio of the optimal savings is $+\infty$ on that
+neighborhood.
 
 \status The expansion and the divergence are \textbf{PROVED-IN-CLASS}. The
 script checks the quadratic term in \texttt{sympy}.
@@ -545,14 +540,18 @@ The price of the shared coin, against abstention, is $k/4$ in the half-budget
 example at $A=3k$, not the premium $3k/8$ over the losing independent plan.
 The figure $0.40726438\ldots$ is the note's homogeneous independent cutoff,
 not a coordinate of Theorem~\ref{thm:budget}.
-The opposite signs in Lemma~\ref{lem:coin} are not a variance effect: the
-covariances agree, and the probability that both are destroyed does not.
+The opposite signs in Lemma~\ref{lem:coin} are not identifiable from the
+signed-shock covariance matrix. Those covariances agree, and the probability
+that both are destroyed does not. The variance of the destruction count is
+a different quantity: it equals $3/8$ under the independent plan and $1/2$
+under the shared coin.
 The ruin event is one batch in which every slot is destroyed. It is not a
 lifetime survival probability, and it is not a claim about organisms.
 A public mixture adds nothing in Theorem~\ref{thm:blackout} only inside the
 class stated there: a blackout cap, free marginals, and $n\ge 3$. On a pair,
-and under the budget of Theorem~\ref{thm:budget}, the public mixture is the
-better instrument.
+the public mixture is the better instrument when $A>2k$ and
+$0<\varepsilon<1/4$. Under the budget of Theorem~\ref{thm:budget}, it is the
+better instrument when $A>2k$.
 
 \section{The shape of an independent plan}
 \label{sec:multi}
@@ -755,8 +754,10 @@ them different from $0$ and $1$.
 
 Mattner \cite{Mattner2022}, Theorem 1.1, as read in the preprint: $r$
 prescribed cumulants of the active count, equivalently $r$ moments of
-positive order, imply that some maximizer has at most $r$ coordinates in
-$(0,1)$. The case $r=1$ is Hoeffding's corollary. The moments are fixed in
+positive order, imply that some maximizer has at most $r$ distinct values
+in $(0,1)$. A value may be shared by any number of slots, which is the count
+in Corollary~\ref{cor:d1}. The case $r=1$ is Hoeffding's corollary. The
+moments are fixed in
 advance, as equalities. The preprint does not treat an arbitrary list of
 inequality caps.
 
@@ -772,13 +773,13 @@ Timofte \cite{Timofte2003}, Corollary 2.1, is a different statement: a
 symmetric polynomial inequality of degree $d\ge 2$ on the positive orthant
 holds everywhere once it holds on points with at most $\lfloor d/2\rfloor$
 distinct nonzero coordinates. As a polynomial in the coordinates, the map
-$q\mapsto E[b_M]$ has degree $n$, so that test does not see the caps.
+$q\mapsto E[b_M]$ has degree at most $n$, so that test does not see the caps.
 
 Taleb and Douady \cite{TalebDouady2013} define fragility as the sensitivity
 of a left-tail shortfall to a dispersion semi-measure, and they relate it to
 concavity on the left. The abstract and the opening of that paper were read.
-Lemma~\ref{lem:coin} is not that sensitivity: the covariances of the two
-plans agree. The in-model correction in the repository note stays in that
+Lemma~\ref{lem:coin} is not that sensitivity. The sign reversal is not
+identifiable from the signed-shock covariance matrix: those matrices agree. The in-model correction in the repository note stays in that
 note. The 2012 book was not re-read for this draft.
 
 Agrawal, Ding, Saberi and Ye \cite{Agrawal2012} define a price of
