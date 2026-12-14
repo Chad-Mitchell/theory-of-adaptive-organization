@@ -271,6 +271,113 @@ def check_coverage_numerical():
     return risks[0], rrisk[-1]
 
 
+def solve_linear(rows):
+    """rows are augmented [a_i0, ..., a_i,n-1, rhs]. Returns the solution."""
+    n = len(rows)
+    M = [row[:] for row in rows]
+    for col in range(n):
+        pivot = None
+        for r in range(col, n):
+            if M[r][col] != 0:
+                pivot = r
+                break
+        if pivot is None:
+            raise AssertionError("singular schedule system")
+        M[col], M[pivot] = M[pivot], M[col]
+        scale = M[col][col]
+        for c in range(col, n + 1):
+            M[col][c] /= scale
+        for r in range(n):
+            if r == col or M[r][col] == 0:
+                continue
+            factor = M[r][col]
+            for c in range(col, n + 1):
+                M[r][c] -= factor * M[col][c]
+    return [M[i][n] for i in range(n)]
+
+
+def periodic_risk(seq, s):
+    length = len(seq)
+    rows = []
+    for i, p in enumerate(seq):
+        row = [F(0) for _ in range(length + 1)]
+        row[i] = F(1)
+        row[(i + 1) % length] -= s * (1 - p)
+        row[length] = s * p
+        rows.append(row)
+    return solve_linear(rows)[0]
+
+
+def check_tie_mixtures_and_bridge():
+    s = F(4, 5)
+
+    def lifetime(p):
+        return s * p / (1 - s * (1 - p))
+
+    # At the safe/cheap tie, fresh mixtures span p in [0, 1/2] and R rises to 2/3.
+    previous = F(-1)
+    for i in range(0, 17):
+        p = F(i, 32)
+        got = lifetime(p)
+        if not got >= previous:
+            raise AssertionError("mixture risk fell")
+        previous = got
+    assert_eq(lifetime(F(0)), F(0), "p=0 risk")
+    assert_eq(lifetime(F(1, 2)), F(2, 3), "p=1/2 risk")
+    # Every cap in (0, 2/3] is a mixture risk: the map is continuous on a grid
+    # and the endpoints are 0 and 2/3, so a cap between two grid values is bracketed.
+    for i in range(0, 16):
+        lo = lifetime(F(i, 32))
+        hi = lifetime(F(i + 1, 32))
+        assert lo <= hi
+
+    # Chain faces at supporting prices 2, 3, 4.
+    actions = [(F(0), F(1)), (F(1), F(1, 2)), (F(3), F(0))]
+
+    def face(lam):
+        scores = [J + lam * r for J, r in actions]
+        best = min(scores)
+        return sorted(r for (J, r), sc in zip(actions, scores) if sc == best)
+
+    assert face(F(2)) == [F(1, 2), F(1)]
+    assert face(F(3)) == [F(1, 2)]
+    assert face(F(4)) == [F(0), F(1, 2)]
+    assert face(F(5, 2)) == [F(1, 2)]
+    assert face(F(7, 2)) == [F(1, 2)]
+
+    # Alternating both-safe (p=0) and both-cheap (p=1/2).
+    r_alt = periodic_risk([F(0), F(1, 2)], s)
+    assert_eq(r_alt, F(8, 17), "alternating risk")
+    n_alt = s * (1 - r_alt) / (1 - s)
+    assert_eq(n_alt, F(36, 17), "alternating attempt count")
+
+    # One block safe, the other cheap with probability 8/9: p=(8/9)*(1/4)=2/9.
+    p_fresh = F(8, 9) * F(1, 4)
+    assert_eq(p_fresh, F(2, 9), "fresh conditional failure")
+    assert_eq(lifetime(p_fresh), F(8, 17), "fresh risk")
+    k_fresh = F(1, 2) + F(8, 9) * F(1, 4) + F(1, 9) * F(1, 2)
+    assert_eq(k_fresh, F(7, 9), "fresh reset charge per attempt")
+    charge = s * k_fresh / (1 - s * (1 - p_fresh))
+    assert_eq(charge, F(28, 17), "expected reset charge")
+    # Same charge from C n - d R with C=d=1.
+    assert_eq(F(1) * n_alt - F(1) * r_alt, F(28, 17), "charge from risk")
+
+    # All periodic schedules of length 1 through 5 on the four tied joint actions.
+    opts = []
+    for a in (F(0), F(1, 4)):
+        for b in (F(0), F(1, 4)):
+            opts.append(a + b)
+    count = 0
+    from itertools import product
+    for length in range(1, 6):
+        for seq in product(opts, repeat=length):
+            got = periodic_risk(seq, s)
+            if got < 0 or got > F(2, 3):
+                raise AssertionError("schedule risk %s" % got)
+            count += 1
+    assert_eq(count, 1364, "schedule count")
+
+
 def main():
     check_theorem_a()
     check_shared_coin()
@@ -278,9 +385,10 @@ def main():
     check_positive_width()
     check_renewal_risks()
     check_generator_algebra()
+    check_tie_mixtures_and_bridge()
     check_band_numerical()
     open_risk, tail_risk = check_coverage_numerical()
-    print("proofs_checks: 8 blocks passed")
+    print("proofs_checks: 9 blocks passed")
     print("tie-break: price 0 allows both risks; one block mixes to 3/4")
     print("shared coin: private square >= 2; product CS optimal; crossed risk 3/4")
     print("renewal: sech=4/5; risks 2/3, 1/2, 1/2, 3/5; weights 1/8, 1/2, 3/4")

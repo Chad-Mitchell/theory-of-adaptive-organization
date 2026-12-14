@@ -34,13 +34,17 @@ Who or what the Architect is --- a person, a process, God or not --- is an open 
 The mathematics describes continual, imperfect judgment.
 It is not a final reckoning, and it is not a Judgment Day.
 The answer has two halves.
-What must pass down, on a cooperative team with additive ruin, free ex ante lotteries, and one ex ante cap, is a priced report $(C,L,U)$, a shared coin only when no product distribution is optimal, a quota when a second constraint binds, and the task's own messages.
+On a cooperative team with additive ruin, free ex ante lotteries, and one ex ante cap, a price is sent down and a priced report $(C,L,U)$ is sent up.
+A selection is sent down only when the tie test fails.
+A shared coin is needed when no product distribution is optimal.
+In the menu of Section~\ref{sec:menus} called CE3, a quota suffices.
+The task's own messages still have to move.
 The undiscounted Brownian band is one model with a recurring jump of finite mean wait.
 The two-state row with a cheap reset is another: when $k<1/(\alpha+\beta)$, immediate reset is optimal and resets recur at mean interval $1/\alpha$.
 Above the discounted threshold the lump is paid at once.
 With the reset removed, the gap returns with probability $1$ and the mean time is infinite.
 A small discounted gap is left in place.
-A mean-reverting gap can return with no design jump.
+A mean-reverting gap can return with no design jump when its return rate is positive.
 A smooth cost has no finite-time hit of zero.
 A reserve too small for the lump ends in collapse.
 The price that crosses levels in the reset problem is the continuation price $d=\lambda-H(0)$, not the static cap price $\lambda^*$.
@@ -61,7 +65,7 @@ Nothing here is a measurement of a real organization.
 An organization is nested.
 A team sits inside a team, a shop inside a firm, a routine inside a life.
 Each level acts before it knows how the level above, and the level below, will turn out.
-Judgment at one level is a comparison of complete plans: what to install, what to remember, what to spend, and how much chance of ruin is still acceptable.
+Judgment at one level is a comparison of complete plans: what to install, what to remember, what to spend, and whether the plan meets the supplied cap.
 The same comparison can be asked at the next level.
 The hard part is not the comparison at one level.
 It is what has to travel between levels, and what happens when the levels drift apart.
@@ -76,13 +80,13 @@ The Architect is the human name of that role in the question.
 The two names are not two agents.
 
 Two things would have to be true before the picture is useful.
-The Architect would have to pass down enough, and not more than enough, for each level to carry out a plan that is best for the whole.
+The Architect would have to pass down enough for each level to carry out a plan that is best for the whole.
 And a gap between a level's design and the best design would have to close, or the Architect would have to know when it does not.
 Judgment happens at every level, and it is imperfect.
 Gaps build up.
 The undiscounted band in Section~\ref{sec:snap} is one model with a recurring jump of finite mean wait.
 The two-state row with a cheap reset is another.
-With the reset removed, the gap returns with probability $1$ and the mean time is infinite, and a mean-reverting gap can return with no design jump.
+With the reset removed, the gap returns with probability $1$ and the mean time is infinite, and a mean-reverting gap can return with no design jump when its return rate is positive.
 A small discounted gap is left in place, and a smooth path has no finite-time hit of zero, so ``nothing stays out of alignment forever'' does not hold in every row.
 
 The antifragility companion asks when a whole gains because its parts can break \cite{MitchellAntifragility2026}.
@@ -92,17 +96,19 @@ It asks the prior question, for a nested team: what the report is, and when a ga
 
 \paragraph{What is claimed.}
 \begin{enumerate}
-\item On a cooperative team with additive charge, additive ruin, one ex ante cap, and free lotteries, the designer passes down one static price $\lambda^*$ together with the report $(C,L,U)$ of Theorem~\ref{thm:A}.
+\item On a cooperative team with additive charge, additive ruin, one ex ante cap, and free lotteries, the designer sends the static price $\lambda^*$ down.
+Each block sends the report $(C,L,U)$ of Theorem~\ref{thm:A} up.
+A selection is sent down only when the tie test fails.
 Every tie resolution works only under the test in that theorem.
 A shared coin is necessary exactly when no product distribution is optimal (Proposition~\ref{prop:coin}).
-A second constraint needs a quota (Proposition~\ref{prop:quota}).
+In CE3 a quota suffices (Proposition~\ref{prop:quota}).
 A parity task needs its own messages (Proposition~\ref{prop:parity}).
 The smallest deterministic alphabet, in one scoped protocol, has the cardinality of a minimum hitting set (Proposition~\ref{prop:hit}).
 \item A gap that is driftless Brownian motion, with a finite lump reset and quadratic flow, is left alone until a band and then jumped to zero.
 That band is known after Dixit and Chalkley, and the verification function is proved here (Proposition~\ref{prop:band}).
 When the same gap is reset by a nested team before an exponential deadline, the price that crosses levels is $d=\lambda-H(0)$, not $\lambda^*$ (Theorem~\ref{thm:B}).
 Under an assumed geometric schedule of lumps, bands and waits scale as stated (Proposition~\ref{prop:scale}).
-With the reset removed the gap returns with probability $1$ and the mean time is infinite; a small discounted gap is left in place and a large one pays the lump at once; mean reversion can return with no design jump; a smooth cost has no finite-time hit of zero; and a reserve too small for the lump ends in collapse (Proposition~\ref{prop:fail}).
+With the reset removed the gap returns with probability $1$ and the mean time is infinite; a small discounted gap is left in place and a large one pays the lump at once; mean reversion can return with no design jump when its return rate is positive; a smooth cost has no finite-time hit of zero; and a reserve too small for the lump ends in collapse (Proposition~\ref{prop:fail}).
 \end{enumerate}
 \noindent
 \textbf{Not claimed:} that the Architect is a person, a process, or divine; that a multiplier is a universal communication bound; that self-interested parts carry the plan out; that every gap closes; that the factor $6$ in the band was read off Dixit's or Chalkley's displays; or anything about a field system.
@@ -115,7 +121,7 @@ With the reset removed the gap returns with probability $1$ and the mean time is
 \midrule
 Thm.~\ref{thm:A} & tie-break report $(C,L,U)$; at most one block mixes & Proved; Numerical examples\\
 Prop.~\ref{prop:coin} & shared coin iff no product is optimal & Proved; Numerical\\
-Prop.~\ref{prop:quota} & a token limit needs a quota & Proved on the menu; Numerical\\
+Prop.~\ref{prop:quota} & in CE3 a quota suffices & Proved on the menu; Numerical\\
 Prop.~\ref{prop:parity} & parity messages; person-by-person gap & Numerical; Known (G2, Radner)\\
 Prop.~\ref{prop:hit} & alphabet cardinality equals a minimum hitting set & Proved; Numerical weights\\
 Prop.~\ref{prop:band} & fourth-root band and the function $h$ & Known; Proved verification\\
@@ -184,13 +190,19 @@ A hitting probability quoted for that gap is the scalar one.
 \item \textbf{Two scalars, not one.}
 In the static additive problem the cap signal is $\lambda^*$.
 In the reset problem the block price is $d=\lambda-H(0)$.
-They are not the same number.
+They price different decisions.
 At the example of Theorem~\ref{thm:B} the actions tie at $d=1$, while $\lambda=1+H(0)>1$ selects the safe reset.
 \end{enumerate}
 
-\section{What must pass down}
+\section{What crosses a level}
 \label{sec:down}
 
+The price is sent down.
+In the static problem that price is $\lambda^*$.
+In the reset problem it is $d=\lambda-H(0)$.
+They price different decisions.
+The report $(C,L,U)$ is sent up.
+A selection is sent down only when the tie test fails.
 A nested team is a finite rooted tree.
 Node $v$ has a finite menu.
 A pure design is a tuple of one action from each menu.
@@ -210,8 +222,11 @@ Mixtures of those minimizers fill $[L,U]$.
 The lottery value is $V_\eps=C-\lambda^*\eps$.
 Every selection of minimizers attains $V_\eps$ if and only if $U\le\eps$ when $\lambda^*=0$, or $L=U=\eps$ when $\lambda^*>0$.
 If the test fails and a feasible minimizer exists, the designer attains $V_\eps$ by randomizing in at most one block, between that block's lowest-risk and highest-risk minimizing actions.
-The static signal is $\lambda^*$, together with that selection when the test fails.
-It is not the continuation price $d$ of Theorem~\ref{thm:B}.
+The price $\lambda^*$ is sent down.
+The report $(C,L,U)$ is sent up.
+A selection is sent down only when the tie test fails.
+This price is not the continuation price $d$ of Theorem~\ref{thm:B}.
+They price different decisions.
 \end{theorem}
 \status \textbf{Proved} (Section~\ref{sec:proofs}).
 \textbf{Numerical.}
@@ -270,11 +285,13 @@ The parent sees a hidden context $c$ from a finite set, and context $c$ accepts 
 The smallest message alphabet has the same cardinality as a minimum hitting set of the family $\{D_c\}$, and the construction uses that hitting set as the alphabet.
 This is not a bound on an arbitrary encoding of a plan into one unrestricted real number.
 It says nothing about a self-interested part.
-The static price $\lambda^*$ and the reset price $d$ are different scalars, and neither is this alphabet.
+The static price $\lambda^*$ and the reset price $d$ price different decisions, and neither is this alphabet.
 \end{proposition}
 \status \textbf{Proved} (Section~\ref{sec:proofs}).
 \textbf{Numerical.}
-In the renewal example of Theorem~\ref{thm:B}, with hitting chance $4/5$, the fresh cheap weights at caps $1/5$, $1/2$, and $3/5$ are $1/8$, $1/2$, and $3/4$.
+In the renewal example of Theorem~\ref{thm:B}, with hitting chance $4/5$, the fresh weight $\eps/(2(1-\eps))$ is strictly increasing.
+Caps $1/5$, $1/2$, and $3/5$ give weights $1/8$, $1/2$, and $3/4$.
+If each of $n$ distinct caps in $(0,2/3)$ accepts only its own weight, the hitting set has $n$ symbols.
 
 \subsection{Menus}
 \label{sec:menus}
@@ -331,9 +348,13 @@ The token sum is at most $1$.
 Cap $1/2$.
 Both skip meets the cap and breaks the token limit.
 The cap price is $0$.
+A quota suffices.
+Naming one block to skip and the other to work, as an installed rule, also attains cost $1$.
+An expected-token limit admits an equal mixture of both-skip and both-work: expected tokens $1$, cost $1$, risk $1/5$.
 
 \textbf{CE4.}
-Two fair bits, and the parent must output their parity.
+Independent fair bits, and the parent must output their parity.
+A leaf sends its bit or a free constant.
 Sending a bit costs $1/8$.
 Cap $0$.
 Both sending costs $1/4$ at risk $0$.
@@ -345,6 +366,10 @@ Grandchild actions $(0,1)$, $(1,1/2)$, $(3,0)$, a middle charge $1/4$, a sibling
 At $\lambda^*=3$ the unique minimizer has cost $1$ and risk $1/2$, and the composed cost is $29/20$.
 The supporting prices fill $[2,4]$.
 At the endpoint $4$, least risk picks cost $3$ and the composed cost is $69/20$.
+At price $2$ the minimizing risks are $\{1/2,1\}$.
+At price $3$ they are $\{1/2\}$.
+At price $4$ they are $\{0,1/2\}$.
+Any price strictly between $2$ and $4$ has that singleton face of risk $1/2$, so it needs no tie instruction.
 
 \section{When a gap snaps back}
 \label{sec:snap}
@@ -354,7 +379,7 @@ The undiscounted band below is one model with a recurring jump of finite mean wa
 The two-state row with a cheap reset is another: immediate reset recurs at mean interval $1/\alpha$ when $k<1/(\alpha+\beta)$.
 Above the discounted threshold the lump is paid at once.
 With the reset removed, the gap hits zero with probability $1$ and the mean time is infinite.
-A mean-reverting gap can return with no design jump.
+A mean-reverting gap can return with no design jump when its return rate is positive.
 On the band the jump is a statement about hitting times, not about the design staying aligned.
 
 \subsection{The conditional band}
@@ -382,7 +407,7 @@ for $|x|\le b$, and $h(x)=k$ outside, satisfies $h(b)-h(0)=k$ and
  wx^2+\frac{\sigma^2}{2}h''(x)=\frac{wb^2}{3}
 \]
 inside the band, and is at least that large outside.
-Any policy that pays $k$ to jump back to zero has long-run rate at least $wb^2/3$, and the band meets it.
+Over admissible resets to zero that do not accumulate, the lower limit of expected cost per unit time is at least $wb^2/3$, and the band meets that value.
 This $b^*$ is not the continuation price $d$, and it is not $\lambda^*$.
 \end{proposition}
 \status \textbf{Known} as the policy, after Dixit \cite{Dixit1991RES,Dixit1991JEDC} and Chalkley \cite{Chalkley1997}, and re-derived as CL19 in the repository.
@@ -396,21 +421,22 @@ An average of many units can look smooth \cite{CaballeroEngel1999}.
 
 \subsection{The continuation price}
 Now put an exponential deadline of rate $\rho>0$ on the same gap, and let a nested team implement the reset.
-Action $a$ costs $k_a>0$ and fails with conditional probability $p_a\in[0,1]$.
-On a success the gap restarts at $0$.
 Ruin occurs only at a failed reset.
-Menus are finite products, mixtures are free, and conditional failure probabilities add and stay in $[0,1]$.
+On a success the gap restarts at $0$.
 
 \begin{theorem}[continuation price]
 \label{thm:B}
-Assume a cooperative team, one ex ante cap, finite reset menus, free mixtures, and the reset hypotheses of Section~\ref{sec:stand}.
+Assume a cooperative team, one ex ante cap, and the reset hypotheses of Section~\ref{sec:stand}.
+Menus are finite products.
+Reset costs and conditional failure probabilities add over blocks, the probabilities stay in $[0,1]$, and the total reset cost is positive.
+Mixtures are free and are drawn fresh at each reset.
 Price lifetime ruin at $\lambda\ge 0$, and write $H$ for minimized priced cost.
 The comparison at a reset is
 \[
  k_a+p_a\lambda+(1-p_a)H(0)=H(0)+(k_a+d\,p_a),\qquad d=\lambda-H(0).
 \]
 The separated minimum $K(d)=\min_a(k_a+d\,p_a)$ is the sum of block minima.
-The scalar passed down is $d$.
+The price sent down is $d$.
 It is not $\lambda$, and it is not the static cap price $\lambda^*$ of Theorem~\ref{thm:A}.
 With $z=\sqrt{2\rho}/\sigma$, there is a unique band $b>0$ for each $K>0$, given by
 \[
@@ -433,6 +459,29 @@ A single weight $3/4$, drawn once for the whole policy, also gives risk $1/2$.
 Reusing $3/4$ at every reset gives risk $3/5$.
 The timing of the coin is part of the signal.
 
+\begin{proposition}[the same report at a reset]
+\label{prop:bridge}
+Assume the hypotheses of Theorem~\ref{thm:B}, and a fixed band with hitting chance $s\in(0,1)$.
+On the minimizing face of $k+dp$, write $C$ for the common priced score, so $k=C-dp$ for every tied reset.
+Let $q_1=s$ and $q_{i+1}=s(1-p_i)q_i$ be the probability of attempting reset $i$ under any sequence of conditional failure probabilities $p_i$ on that face.
+The lifetime risk is $R=\sum_i q_i p_i$ and the expected number of attempts is $n=\sum_i q_i$, so $n=s(1-R)/(1-s)$.
+The expected reset charge is $Cn-dR$, which depends on the sequence only through $R$.
+A fresh mixture with conditional failure
+\[
+ p_\eps=\frac{\eps(1-s)}{s(1-\eps)}
+\]
+has lifetime risk $\eps$, and therefore the same expected reset charge as any history-dependent tie selection with that same lifetime risk.
+The report $(C,L,U)$ for $k+dp$ says whether $p_\eps$ lies in $[L,U]$.
+When it does, that report implements the lifetime cap.
+This $d$ is not the static price $\lambda^*$.
+\end{proposition}
+\status \textbf{Proved} (Section~\ref{sec:proofs}).
+\textbf{Numerical} in \texttt{proofs\_checks.py}.
+At $s=4/5$ and $d=1$, two blocks each have safe $(1/2,0)$ and cheap $(1/4,1/4)$.
+Alternating both-safe and both-cheap gives $n=36/17$ and $R=8/17$.
+A fresh mixture that keeps one block safe and plays the other cheap with probability $8/9$ has conditional failure $2/9$, the same risk $8/17$, and expected reset charge $28/17$.
+All $1364$ periodic schedules of length $1$ through $5$ have risk in $[0,2/3]$.
+
 Piunovskiy and Zhang \cite{PiunovskiyZhang2025} give occupation-measure primal programs, a Lagrange dual, no duality gap under their conditions, and optimal $(J+1)$-mixed strategies, for discounted impulse control of a deterministic semiflow.
 That is the prior for one extra mixture weight and for a positive cap on that class of dynamics.
 It does not contain this Brownian band, the identity $d=\lambda-H(0)$, or the cap-$0$ failure.
@@ -453,26 +502,30 @@ At $g=16$, $k_0=1/6$, $w=\sigma^2=1$, one has $b_\ell=2^\ell$ and $T_\ell=4^\ell
 \label{sec:fail}
 \begin{proposition}[failures]
 \label{prop:fail}
-Assume one designer in each row, and the dynamics named in that row.
+Assume one designer in each row other than the coordination row, which has two players, and the dynamics named in that row.
 The static price $\lambda^*$ and the reset price $d$ are not identified with each other in any row.
 \begin{enumerate}
 \item If the reset is absent and the gap is one-dimensional driftless Brownian motion with $\sigma^2>0$, the gap hits $0$ with probability $1$ and the expected time is infinite.
 \item A constant gap $x$, discounted at rate $r>0$, has present value $w x^2/r$ if it is left in place.
-It is worth a lump $k$ if and only if that present value exceeds $k$.
+The designer strictly prefers immediate payment of the lump if and only if $w x^2/r>k$.
 Below the threshold the gap is left in place.
 Above the threshold the lump is paid at once.
-\item In the two-state balance $(\alpha+\beta)m+u=\alpha$, with misaligned flow equal to $1$, leaving the gap to the world is optimal when $k>1/(\alpha+\beta)$, including $\beta=0$, and a mean-reverting gap can then return with no design jump.
+At equality the two choices tie.
+\item In the two-state balance $(\alpha+\beta)m+u=\alpha$, with misaligned flow equal to $1$, leaving the gap to the world is optimal when $k>1/(\alpha+\beta)$, including $\beta=0$.
+If $\beta>0$ the gap can return with no design jump, in mean time $1/\beta$.
+If $\beta=0$ it does not return.
 When $k$ is smaller, immediate reset is optimal and resets recur at mean interval $1/\alpha$.
 \item With cost rate $w x^2+\kappa \dot x^2$ and no lump, the decaying path is $x(0)\,e^{-t/T}$ with $T=\sqrt{\kappa/w}$.
 For $x(0)\ne 0$ it is never exactly zero at a finite time.
-\item A best-reply rest point above the team minimum need not move.
-On the coordination menu, both playing $1$ costs $1$, both playing $0$ costs $2$, and a mismatch costs $3$.
+\item Two players share the team cost on the coordination menu.
+A best-reply rest point above the team minimum need not move.
+Both playing $1$ costs $1$, both playing $0$ costs $2$, and a mismatch costs $3$.
 Both agreement profiles are strict best replies.
 The pure-equilibrium ratio is $2$.
 The mixture in which each plays $1$ with probability $1/3$ costs $7/3$.
 \item An equal lottery between perpetual exposure, which ruins with probability $1$, and zero exposure, which ruins with probability $0$, has ruin probability $1/2$.
 At cap $1/2$ it meets the cap with no realignment and no end to the horizon.
-\item Reserve $1$, lump $2$, and drain $1/2$ per unit time while the gap is open: the reserve hits zero at time $2$, and the lump cannot be paid from the reserve.
+\item Reserve $1$, lump $2$, a continued drain of $1/2$ per unit time, and no replenishment: the reserve hits zero at time $2$, and the lump cannot be paid from the reserve.
 That snap is collapse, not a reorganization.
 \end{enumerate}
 \end{proposition}
@@ -510,7 +563,7 @@ One ex ante cap is not several caps.
 Free lotteries are part of the dual equality: without them, the repaired CE1 menu has pure value $3$ and dual value $2$.
 Additive ruin is part of separation and of one-block mixing: without it, CE2a needs a shared coin.
 The continuation price is proved for one Brownian gap, an exponential deadline, and resets that fail or restart at zero.
-Cap $0$, when every reset is risky, has no finite price because the policy set is infinite.
+Cap $0$, when every reset is risky, has no finite supporting price: at every finite price the band is strictly cheaper in priced terms than never resetting, and that band still has positive risk.
 That is the curved-frontier caveat, not a failure of Theorem~P$\eps$ on a finite menu.
 The fourth-root scaling assumes the lump schedule.
 The factor $6$ was not checked against the displays in \cite{Dixit1991RES,Dixit1991JEDC,Chalkley1997}.
@@ -550,10 +603,10 @@ On a union it can fail, as CE2a records: the public value is $1$, and every sing
 \subsection{Proof of Proposition~\ref{prop:coin}}
 Private coins are the product distributions, so they attain $V_\eps$ exactly when some product is optimal.
 For the coin, the designer minimizes a linear function on the simplex cut by one linear inequality.
-A minimum on that cut is a vertex or a point of an edge \cite{Mitchell2026Repo,MitchellPaper4Erratum2026}.
-A vertex is one pure profile.
-An edge is a mixture of two.
-One coin with the edge weight selects between them.
+A minimum on that cut is a feasible vertex of the cut hull or a point of an edge \cite{Mitchell2026Repo,MitchellPaper4Erratum2026}.
+A vertex of the uncut hull can be one pure profile inside the cap.
+An optimal vertex of the cut set can instead be the point where an edge meets the cap.
+Either way the optimum is one pure profile, or one coin over two profiles.
 
 \subsection{Proof of Proposition~\ref{prop:hit}}
 Each symbol is decoded to one response, so the responses the decoder produces must hit every $D_c$.
@@ -641,12 +694,15 @@ Therefore
 on $[0,b]$, and $H'(0)=0$ by evenness.
 Thus $H(x)\le H(b)$ inside the band.
 The intervention value equals $H(b)$ and does not depend on the current gap, so resetting inside the band does not improve on continuing.
-Also $H''(b)=(2w/\rho)(1-zb\coth(zb))<0$ for $b>0$.
-Outside, the priced generator is $wx^2-\rho H(b)$, which at $x=b$ equals $-(\sigma^2/2)H''(b)>0$ and is larger for $|x|>b$.
+Also the left derivative $H''(b-)=(2w/\rho)(1-zb\coth(zb))<0$ for $b>0$.
+Outside the band, $H$ is constant, so the right second derivative is $0$.
+The priced generator for $|x|>b$ is $wx^2-\rho H(b)$.
+Its value approached from inside at $x=b$ equals $-(\sigma^2/2)H''(b-)>0$, and the outside value is larger for $|x|>b$.
 
 \paragraph{Which caps are met.}
 $K(d)$ is continuous, concave, and nondecreasing, and its slopes are conditional failure probabilities, weakly falling as $d$ rises.
-Mixtures at a tie fill the interval between tied slopes.
+If every conditional failure probability is $0$, then $K(d)$ equals the cheapest reset cost for every $d$, the band has that one width, and $R=0$.
+Every cap, including cap $0$, is then met at a finite price.
 If some $p_a>0$, there is a finite $d_-<0$ with $K(d_-)=0$ and $K(d)>0$ for $d>d_-$.
 For $d>d_-$, set $b$ by $F(b)=K(d)$.
 Then
@@ -658,11 +714,18 @@ The upper limit is the expected discounted flow of never resetting.
 Thus $\lambda(d)=d+H(0)$ is continuous and strictly increasing from a negative value, just to the right of $d_-$, to infinity.
 Exactly one root $d_0$ has $\lambda(d_0)=0$.
 
-Along $d\ge d_0$, a continuous selection of the conditional failure probability is nonincreasing, and $s(d)$ is nonincreasing, so lifetime risk $R(d)$ is continuous and nonincreasing.
+The lowest minimizing slope can jump down at a tie, so a path that follows only that slope need not be continuous in lifetime risk.
+On the example menu, $K(d)=\min(1,1/2+d/2)$.
+For $d<1$ the minimizer has conditional failure $1/2$.
+For $d>1$ it has conditional failure $0$.
+At $d=1$ the two actions tie, the band is fixed, and a fresh mixture has conditional failure $p\in[0,1/2]$.
+With $s=4/5$, $R=sp/(1-s(1-p))$ is continuous and strictly increasing in $p$, from $0$ to $2/3$.
+Every cap in $(0,2/3]$ is met by a mixture at that tie.
+In general, mixtures at a tie keep $K$ fixed and fill an interval of conditional failure probabilities, hence an interval of lifetime risks.
 Write $R_0$ for the smallest lifetime risk among priced minimizers at $d_0$.
 Every $\eps\ge R_0$ is met by a zero-price minimizer.
-The infimum of $R(d)$ as $d\to\infty$ is $0$: either the safest reset has failure probability $0$, and then $R=0$ for all large $d$, or every reset is risky, and then $b\to\infty$ and $s\to 0$.
-Every $\eps\in(0,R_0]$ equals $R(d)$ for some admissible $d$.
+The infimum of attainable lifetime risk as $d\to\infty$ is $0$: either some reset has failure probability $0$, and then $R=0$ for all large $d$, or every reset is risky, and then $b\to\infty$ and $s\to 0$.
+Every $\eps\in(0,R_0]$ equals the lifetime risk of some admissible mixture.
 A policy that meets the cap and minimizes $J+\lambda(R-\eps)$ with complementary slackness attains the constrained minimum, because any competitor with risk $R'\le\eps$ has charge at least $H(0)-\lambda R'\ge H(0)-\lambda\eps$, once the band attains the priced cost $H$.
 
 If every $p_a\ge p_{\min}>0$, then $R(d)>0$ at every finite $d$.
@@ -685,13 +748,16 @@ That is the scalar exit formula.
 For the discounted threshold in (ii), leaving a constant gap $x$ in place pays flow $w x^2$ at every time.
 The discounted present value is $\int_0^\infty e^{-rt} w x^2\,dt=w x^2/r$.
 Paying the lump $k$ and then holding the gap at zero costs $k$.
-The designer pays the lump if and only if $w x^2/r>k$.
+The designer strictly prefers immediate payment if and only if $w x^2/r>k$.
+At equality the present value equals $k$, so the two choices tie.
 Below that threshold the present value of staying is smaller than $k$, so the gap is left in place, and the time until a lump is paid is infinite.
 Above the threshold the designer pays the lump at once.
 
 For the balance in (iii), substitute $u=\alpha-(\alpha+\beta)m$ into the cost $m+ku$.
 The coefficient of $m$ is $1-k(\alpha+\beta)$.
-It is negative exactly when $k>1/(\alpha+\beta)$, and the designer then maximizes $m$, which is the policy that never resets.
+It is negative exactly when $k>1/(\alpha+\beta)$, and the designer then maximizes $m$, which is the policy that leaves the gap to the world.
+If $\beta>0$ the mean time of a natural return is $1/\beta$.
+If $\beta=0$ the world does not return.
 When the coefficient is positive, the designer resets at every shock.
 Shocks while aligned arrive at rate $\alpha$, so the mean time between those resets is $1/\alpha$.
 At equality every policy on the line has the same cost.
@@ -717,11 +783,18 @@ This menu's costs are not $\lambda^*$ and not $d$.
 For the exposure lottery in (vi), the two pure risks are $1$ and $0$, so the equal mixture has risk $1/2$.
 It is feasible at cap $1/2$, and it neither realigns nor stops.
 
-For the reserve in (vii), the drain is $1/2$ per unit time and the reserve starts at $1$, so the reserve hits zero at time $1/(1/2)=2$.
+For the reserve in (vii), the drain continues at $1/2$ per unit time, nothing replenishes the reserve, and the reserve starts at $1$, so the reserve hits zero at time $1/(1/2)=2$.
 The lump is $2$, which exceeds the reserve $1$, so the lump cannot be paid out of the reserve.
 Ruin at time $2$ is certain.
 The end of the reserve is collapse, not a reorganization.
 This comparison does not identify $\lambda^*$ with $d$.
+
+\subsection{Proof of Proposition~\ref{prop:bridge}}
+From $q_i p_i=q_i-q_{i+1}/s$ and $q_1=s$, summing gives $R=n-(n-s)/s$, hence $n=s(1-R)/(1-s)$.
+On the face, $k_i=C-d p_i$, so the expected reset charge is $Cn-dR$.
+Solving $sp/(1-s(1-p))=\eps$ gives $p_\eps$.
+A fresh draw of that conditional failure has lifetime risk $\eps$ and the charge $Cn-dR$ of every history-dependent selection with the same risk.
+The alternating and fresh numbers in the statement are the same identities at $s=4/5$, checked in \texttt{proofs\_checks.py}, as is the range of the $1364$ periodic schedules.
 
 For Proposition~\ref{prop:scale}, $b^4$ is proportional to $k$ and $T=b^2/\sigma^2$, with $(w,\sigma^2)$ held fixed.
 A factor $g$ in the lump is a factor $g^{1/4}$ in the band and $g^{1/2}$ in the wait.
@@ -734,7 +807,8 @@ python3 -B notes/all_level_judge/paper/run_checks.py
 \end{verbatim}
 The script runs \texttt{checks.py}, \texttt{snap\_checks.py}, \texttt{proofs\_checks.py}, and \texttt{referee\_checks.py}, and it rejects the banned words in the manuscript.
 Rational checks use exact fractions.
-The band sweep and the differential-equation residual are the float blocks, and both scripts label them.
+The float blocks are the smooth-path quadrature in \texttt{snap\_checks.py}, and the band sweep and the differential-equation residual in \texttt{proofs\_checks.py} and \texttt{referee\_checks.py}.
+Each script labels its float block.
 This draft was compiled with \texttt{pdflatex}, \texttt{bibtex}, \texttt{pdflatex}, \texttt{pdflatex}.
 
 \bibliographystyle{plain}
