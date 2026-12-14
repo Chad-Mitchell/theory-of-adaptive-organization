@@ -1,13 +1,10 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage{booktabs}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
-\theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \newcommand{\status}{\par\smallskip\noindent\textbf{Status.}\enspace}
@@ -21,203 +18,118 @@
 \end{center}
 
 \begin{abstract}
-A system that caps its chance of ruin, and that can copy a success into a
-place a failure opened, gains from volatility only inside explicit gates.
-In the vacancy model a captured success must be worth more than two
-rebuilds, the shocks cannot all be the same shock, and on a large platform
-the rebuild must cost less than $0.40726438\ldots$ of the decorrelated
-capture value. Under one collective ruin cap, an optimal independent
-exposure plan fully exposes some slots, protects some, and gives the rest
-one common probability. This paper proves the extension: under $d$ collective
-caps of that form, some optimal plan uses at most $d$ distinct probabilities
-strictly between $0$ and $1$. The one-cap case is already proved in the
-repository. The comparison with the hyperbolic-slice theorems of Riener and
-Schabert, and with Timofte's half-degree principle, is stated after those
-sources were read. A separate lemma records the boundary at three slots:
-at a zero cap a gain exists only for three or more slots, and for a pair a
-public mixture strictly beats every independent plan on every cap in
-$(0,1/4)$.
+Three slots, one protected and two exposed independently with probability
+$t$. In the vacancy model each exposed slot, when it is selected, is
+destroyed with probability $1/2$. The protected slot is never destroyed, so
+the ruin probability is $0$. The expected saving against full protection is
+\[
+G(t)=\frac{A}{2}t^{2}-kt.
+\]
+A small increase in $t$ raises $G$ if and only if $t>k/A$, and $G(t)$ beats
+full protection if and only if $t>2k/A$. At $A=3k$ and $t=1$ the saving is
+$k/2$, half a rebuild per batch.
+Under $d$ collective caps on the number of active slots, some optimal
+independent plan uses at most $d$ distinct probabilities in $(0,1)$.
+The same count, when the constraints are moment equalities, is Hoeffding's
+for one moment and Mattner's for $r$ moments. The use here is the exposure
+design.
 \end{abstract}
 
 \paragraph{Status of this draft.}
-This is a working draft. It has not had an independent human referee.
-Theorem~\ref{thm:multicap} and Lemma~\ref{lem:mix} are proved in this file.
-Theorem~X1, the blackout gate, the factor-of-two gate, the platform cutoff,
-the three-level example and the T43 bound are not re-proved here; they are
-cited from the note that already contains their proofs and from the scripts
-that check them. Numerical statements are exactly the checks in
-\texttt{code/paper3/verify\_paper3.py}. Nothing here is a measurement of a
-firm, an organism or a machine.
+Review of the previous draft judged the multi-cap proof correct. This
+version answers the fixes from that reading. It has not had a journal
+referee. Lemma~\ref{lem:three}, Theorem~\ref{thm:multicap},
+Theorem~\ref{thm:sharp} and Lemma~\ref{lem:mix} are proved in this file.
+The one-cap shape, the factor-of-two gate, the blackout gate and the
+platform cutoff are cited from the note
+\texttt{CROSS\_SCALE\_ANTIFRAGILITY.md}
+in \texttt{theory/keepers-2026-12-12/}.
+That note also records a three-level price example and a bound for a frozen
+turnover arm; neither is used below.
+Nothing here is a measurement of a firm, an organism or a machine.
 
-\section{The takeaway}
-\label{sec:take}
+\section{Three slots}
+\label{sec:three}
 
-Put a hard cap on the chance that the whole is ruined. Let each part take a
-small exposure. A failure costs a rebuild. A success is worth copying, but
-only into a vacancy, and only if the copy arrives before the success goes
-stale. Then extra volatility helps if and only if the copied success is worth
-more than the rebuilds it consumes, and the shocks are not perfectly shared.
+One batch has three slots. Slots $1$ and $2$ are exposed independently with
+probability $t\in[0,1]$: if a slot is selected it receives a fair sign in
+$\{\pm 1\}$, and the two signs are independent. Slot $3$ is protected and
+receives no shock. A sign $-1$ destroys that slot and costs $k>0$ to rebuild.
+A sign $+1$ is a discovery. If at least one slot is destroyed and at least
+one discovers, the discovery is copied into a vacancy and is worth $A>0$.
+The whole is ruined only if every slot is destroyed. These are the vacancy
+rules in the note \S2--\S3, specialized to this plan. The all-protected plan
+saves nothing and rebuilds nothing.
 
-The quantitative gates, already proved for this model, are these.
-\begin{itemize}
-\item If a captured success is worth at most two rebuilds, no exposure plan
-pays, at any cap and any number of slots.
-\item If it is worth more than two rebuilds and there are at least three
-slots, exposing two and protecting the rest pays even at a zero cap.
-\item On a large platform the same comparison becomes a single cutoff: the
-rebuild must cost less than $C_*=0.40726438\ldots$ of the decorrelated
-capture value, and the optimal failure rate per part is of order $1/n$.
-\item Under one ruin cap the optimal independent plan has a fixed shape:
-fully expose $a$ parts, give $j$ parts one common probability $t$, protect
-the rest.
-\end{itemize}
-The new theorem is the last bullet with $d$ caps instead of one: at most $d$
-different probabilities strictly between protection and full exposure.
+\begin{lemma}[three slots, zero ruin]
+\label{lem:three}
+The protected slot is never destroyed, so the ruin probability is $0$.
+Conditional on being selected, an exposed slot is destroyed with probability
+$1/2$, and its unconditional destruction probability is $t/2$.
+The expected saving against full protection is $G(t)=At^{2}/2-kt$.
+For $t\in(0,1)$, the derivative $G'(t)$ is positive if and only if $t>k/A$.
+For $t\in(0,1]$, one has $G(t)>0$ if and only if $t>2k/A$.
+At $A=3k$ and $t=1$, $G(1)=k/2$.
+\end{lemma}
 
-A whole can gain from fragile parts in this model. That is one priced
-example, not a theorem about every nested organization. The general claim
-that closing a loop produces a gain from disorder remains open.
+\status Proved here, inside the vacancy rules just stated.
+\texttt{code/paper3/verify\_paper3.py} checks the same identities in exact
+arithmetic.
 
-\section{Exposure plans already proved}
+\begin{proof}
+Slot $3$ contributes neither a destruction nor a discovery, so it is
+impossible for every slot to be destroyed. The ruin probability is $0$.
+
+Slot $i\in\{1,2\}$ is selected with probability $t$. Conditional on
+selection, its sign is $-1$ with probability $1/2$. The unconditional
+destruction probability is therefore $t/2$, and the expected rebuild cost of
+the two exposed slots is $k\cdot t/2\cdot 2=kt$.
+
+A capture needs both a $-1$ and a $+1$. One selected slot supplies only one
+sign, and the protected slot supplies none. Both exposed slots must be
+selected, which has probability $t^{2}$, and their signs must differ, which
+has conditional probability
+$\tfrac12\cdot\tfrac12+\tfrac12\cdot\tfrac12=\tfrac12$.
+The expected capture value is $At^{2}/2$. Subtracting the expected rebuild
+cost gives $G(t)$. Full protection is the value $G(0)=0$.
+
+Now $G'(t)=At-k$, so $G'(t)>0$ if and only if $t>k/A$.
+And $G(t)=t(At/2-k)$, so for $t\in(0,1]$ one has $G(t)>0$ if and only if
+$t>2k/A$. Substituting $A=3k$ and $t=1$ gives
+$G(1)=3k/2-k=k/2$.
+\end{proof}
+
+If $A\le 2k$, then $2k/A\ge 1$, so $G(t)\le 0$ for every $t\in[0,1]$.
+That is the factor-of-two gate of the note, in this plan: a captured success
+worth at most two rebuilds does not pay for the exposure.
+The note \S3 proves the same gate for every number of slots.
+If $A>2k$ and one protects any one of three or more slots, exposing two of
+the others and protecting the rest saves $A/2-k>0$ at ruin $0$, which is
+$G(1)$. The comparison between a public mixture and independent coins on a
+pair is Lemma~\ref{lem:mix}.
+
+\section{What the note already contains}
 \label{sec:known}
 
-\begin{sloppypar}
-The note and its checks live under \texttt{theory/keepers-2026-12-12/}:
-\texttt{CROSS\_SCALE\_ANTIFRAGILITY.md},
-\texttt{code/exposure\_plan\_checks.py},
-\texttt{code/layers\_checks.py} and
-\texttt{code/t43\_certificate.py}.
-This section states those results so the paper can be read alone.
-The proofs stay in the note.
-\end{sloppypar}
+\status Already proved in
+\texttt{theory/keepers-2026-12-12/CROSS\_SCALE\_ANTIFRAGILITY.md}.
+Not re-proved here.
 
-\paragraph{Vacancy model.}
-One batch has $n\ge 2$ slots. Slot $i$ is hit by a signed shock in
-$\{-1,0,+1\}$, with $P(\pm 1)=p$. A $-1$ destroys the slot and costs $k>0$ to
-rebuild. A $+1$ is a verified discovery that can be copied only into a
-vacancy: if at least one slot was destroyed and at least one discovered, the
-replacement is upgraded. The upgrade is worth $A=w\eta\tau$ when it arrives
-before the next invalidating shock, where $\tau=\mu/(\mu+\lambda)$ for
-independent exponential clocks. With probability $\rho$ every slot sees one
-common draw; otherwise the draws are independent. Write $B=A(1-\rho)$. The
-whole is ruined when every original slot is destroyed. The note records
-\[
-f_n(p)=1-2(1-p)^n+(1-2p)^n,\qquad
-G(p)=Bf_n(p)-nkp,
-\]
-and $V_\varepsilon=w-\max\{G(p):0\le p\le x,\; R(p)\le\varepsilon\}$ on the
-stated risk. Each part's own loss rises with $p$.
-
-\status Already proved, in that note, \S2. Not re-derived here.
-
-\begin{theorem}[X1, one cap]
-\label{thm:x1}
-Each of $n$ slots is active independently with probability $q_i\in[0,1]$.
-Given an active set of size $m$, let $b_m$ be the expected net saving against
-the all-protected cost and let $r_m$ be the ruin probability, with $b_0=0$
-and $r_0\le\varepsilon$. Only the size of the active set matters. Then, with
-$Y\sim\mathrm{Binomial}(j,t)$,
-\[
-J_0-V_\varepsilon
-=\max\;\mathbb E[b_{a+Y}],
-\]
-the maximum running over integers $a,j\ge 0$ with $a+j\le n$ and over
-$t\in[0,1]$ with $\mathbb E[r_{a+Y}]\le\varepsilon$. Some optimizer fully
-activates $a$ slots, gives $j$ slots one common probability $t$, and protects
-the rest. No monotonicity or concavity of $(b_m)$ or $(r_m)$ is used.
-\end{theorem}
-
-\status Already proved, note \S3, and checked by
-\texttt{exposure\_plan\_checks.py} against random tables. The case $d=1$ of
-Theorem~\ref{thm:multicap} has the same conclusion; the argument there is the
-extension, not a replacement of the note's proof.
-
-\begin{corollary}[X2, blackout gate]
-\label{cor:x2}
-Suppose $r_m=0$ for $m<n$ and $r_n>0$. If some proper subset has $b_m>0$, the
-whole gains at a zero cap by activating that subset. Otherwise, if $b_n>0$
-and $U=\min(1,\varepsilon/r_n)>0$, there is a strict gain if and only if for
-some $1\le j\le n$
-\[
-b_n>\sum_{\ell=1}^{j}\binom{j}{\ell}(-b_{n-\ell})\,(U^{-1/j}-1)^{\ell}.
-\]
-\end{corollary}
-
-\status Already proved, note \S3.
-
-\paragraph{Factor of two.}
-With independent fair signs, $r_n=2^{-n}$ and $b_m=Ag_m-km/2$, where
-$g_m=1-2^{1-m}$ for $m\ge 1$ and $g_0=0$ is the probability of mixed signs.
-The note proves $g_m\le m/4$, with equality at $m=2$ and $m=3$. Hence
-$b_m\le m(A/4-k/2)$. If $A\le 2k$, every exposure plan has nonpositive saving,
-at every cap and every $n$. If $A>2k$ and $n\ge 3$, exposing two slots and
-protecting the rest saves $A/2-k>0$ at ruin $0$.
-
-\status Already proved, note \S3. Lemma~\ref{lem:mix} uses this gate and adds
-the comparison between public mixing and independent exposure.
-
-\paragraph{Platform cutoff.}
-For fixed load $z=np$ and $B>0$, large $n$ can profit if and only if
-\[
-\frac{k}{B}<C_*=\frac{(1-e^{-z_0})^2}{z_0},\qquad e^{z_0}=1+2z_0,
-\]
-with $z_0=1.25643121\ldots$ and $C_*=0.40726438\ldots$. In the profitable
-regime the optimal load stays bounded, so the optimal per-part failure
-probability is of order $1/n$. At equality the limiting profit is zero and
-the finite-$n$ profit is positive of order $1/n$.
-
-\status Already proved, note \S4, and checked by
-\texttt{exposure\_plan\_checks.py}. The same critical point appears in
-Molloy's formula for the $2$-core threshold of random $3$-uniform hypergraphs,
-$c_{3,2}=\min_{\lambda>0}\lambda/(3(1-e^{-\lambda})^2)=1/(3C_*)$
-\cite{Molloy2005}. This draft did not retrieve the journal PDF. The identity
-of the two critical-point equations is the note's, and the script on main
-checks the printed digits. The interpretation under the capped cost is the
-note's contribution; the constant is older.
-
-\paragraph{No free noise.}
-If the capture channel is absent, $B=0$, then $G(p)=-nkp\le 0$. Raising
-exposure cannot lower the cost. The note's linear feedback example has cost
-$\gamma\mathrm{Var}(X)/(1+\gamma)$, which rises with the variance. A loop
-does not by itself produce a gain.
-
-\status Already proved, note \S5. The universal single-loop claim is false
-there. The conditional convex-payoff statement in the closed-loop note is a
-different model and is not used here.
-
-\paragraph{Three levels.}
-Two independent middle groups of two slots, with the prices in the note \S6,
-give at $p=q=1/4$
-\[
-\partial_p J_M=-\frac{89}{80},\qquad
-\partial_q J_M=+\frac{23}{32},\qquad
-\partial_q J_T=-\frac{319}{32}.
-\]
-The middle cost falls as its parts' exposure rises, rises with its own shock,
-and the top cost falls with that same shock. This is one priced example. It
-is not a recursion theorem, and it does not produce a universal spacing
-between levels.
-
-\status Already proved by the enumerations in \texttt{layers\_checks.py},
-note \S6. Not re-computed here.
-
-\paragraph{T43.}
-For the frozen informative arm of the turnover test, the note proves that the
-expected cost at every positive turnover rate is strictly above
-$13.11265\ldots$, against $13$ at zero turnover. There is no discovery prize
-to capture, so turnover has nothing to buy. The bound does not change any
-locked score.
-
-\status Already proved, note \S6 and \texttt{t43\_certificate.py}.
+With one collective cap, and with saving and ruin depending on a plan only
+through the number of active slots, some optimal independent plan fully
+exposes $a$ slots, gives $j$ slots one common probability, and protects the
+rest (Theorem~X1). The blackout gate, the inequality $g_m\le m/4$ that yields
+the factor of two, and the large-platform cutoff
+$k/B<C_*=0.40726438\ldots$ are in the same note, \S3--\S4.
+The three-level example and the turnover bound are in \S6 of that note and
+are not used here.
 
 \section{Several collective caps}
 \label{sec:multi}
 
-Theorem~X1 uses one cap. The design problem in the repository also allows
-several caps: one per task, or one per horizon, or a cap on more than one
-functional of the same plan. Independent exposure is still a vector
-$q\in[0,1]^n$. The question is how many distinct entries in $(0,1)$ an
-optimum needs.
+Theorem~X1 uses one cap. Several caps still constrain only the distribution
+of the active count $M$. The question is how many distinct entries in $(0,1)$
+an optimum needs.
 
 \begin{theorem}[multi-cap exposure]
 \label{thm:multicap}
@@ -238,15 +150,15 @@ In particular $\rho\le d$. The coordinates equal to $0$ or $1$ are unrestricted
 in number. No monotonicity or concavity of $b$ or of the $r^{(k)}$ is used.
 \end{theorem}
 
-\status Proved in this paper. The case $d=1$ is the shape in
-Theorem~\ref{thm:x1}. The rank refinement is part of the same proof.
+\status Proved in this paper. The case $d=1$ is the shape in Theorem~X1.
+Section~\ref{sec:related} records the older theorems for moment equalities
+and the coefficient geometry this argument follows.
 
 The hypotheses are exactly the displayed ones. Scores and caps must be
-functions of the active count alone. A slot-specific payoff, even if it is an
-expectation of a function of the independent Bernoulli vector, is not this
+functions of the active count alone. A slot-specific payoff is not this
 theorem. Caps are non-strict, so the feasible set is closed. The claim is
-that some maximizer has the shape, not that every maximizer does: if $b$ and
-every $r^{(k)}$ are constant, every $q$ is optimal.
+that some maximizer has the shape. If $b$ and every $r^{(k)}$ are constant,
+every $q$ is optimal.
 
 \begin{proof}
 Write $e_k(q)$ for the $k$th elementary symmetric polynomial in
@@ -323,76 +235,104 @@ Thus $m\le\rho\le d$. The displayed maximizer is $q^*$.
 \begin{corollary}
 \label{cor:d1}
 Under the hypotheses of Theorem~\ref{thm:multicap} with $d\le 1$, some
-maximizer has all but at most one coordinate in $\{0,1\}$, and that one
-coordinate, if it is interior, may be shared by several slots. This is the
-shape in Theorem~\ref{thm:x1}.
+maximizer uses at most one distinct value in $(0,1)$. That value may be
+shared by any number of slots. Every other coordinate lies in $\{0,1\}$.
+This is the shape in Theorem~X1.
 \end{corollary}
 
 \status Proved, as the case $d\le 1$ of Theorem~\ref{thm:multicap}.
+The plan $(1/2,1/2)$ maximizes $q_1q_2$ subject to $q_1+q_2\le 1$: both
+coordinates lie in $(0,1)$, and they are equal, so there is one distinct
+interior value. A count of interior coordinates would exclude this plan.
+The corollary counts values.
 
-\begin{remark}[what the bound does not say]
-\label{rem:sharp}
-The integer $d$ cannot be replaced by $d-1$. For $d=1$, $n=2$, maximize
-$q_1q_2$ subject to $q_1+q_2\le 1$. Then
-$4q_1q_2=(q_1+q_2)^2-(q_1-q_2)^2\le 1$, so the product is at most $1/4$, with
-equality only at $(1/2,1/2)$. Every point with both coordinates in $\{0,1\}$
-has product $0$. One cap forces one interior probability.
+\begin{theorem}[the bound $d$ is tight]
+\label{thm:sharp}
+For every integer $d\ge 1$ there is an instance with $n=d$ slots and $d$ caps
+in which every maximizer has exactly $d$ distinct coordinates in $(0,1)$.
+\end{theorem}
 
-For $d=2$ the same strictness is numerical, not a second closed form. On four
-slots, with the objective and two cap tables archived in
-\texttt{code/paper3/verify\_paper3.py}, the feasible plan
-$(1,1,1/5,11/20)$ scores more than $1/20$ above every plan that uses at most
-one interior probability, after a Lipschitz remainder on a grid of $4001$
-nodes and a $10^{-6}$ float margin. The gap is checked in that script.
-\status The $d=1$ example is proved. The $d=2$ gap is numerical, certified by
-the script. No matching closed form is claimed for $d>2$. The search in
-Section~\ref{sec:num} did not find an instance whose optimum needs more than
-$d$ interior values.
+\status Proved here. The script checks the tail arithmetic for $d=2$ and
+$d=3$.
+
+\begin{proof}
+Fix distinct targets $t_i=i/(d+1)\in(0,1)$ for $i=1,\ldots,d$, and write
+$q^*=(t_1,\ldots,t_d)$. Let $M^*$ be the active count under $q^*$, and let
+$M$ be the active count under a generic $q\in[0,1]^d$. Maximize $\mathbb E[M]$
+subject to
+\[
+P(M\ge j)\le P(M^*\ge j),\qquad j=1,\ldots,d.
+\]
+Each constraint is the expectation of the function $m\mapsto 1_{m\ge j}$, so
+the instance is inside Theorem~\ref{thm:multicap}. The point $q^*$ is
+feasible, and the caps hold with equality there.
+
+For any nonnegative integer-valued random variable bounded by $d$,
+\[
+\mathbb E[M]=\sum_{j=1}^{d}P(M\ge j).
+\]
+Every feasible plan therefore satisfies
+$\mathbb E[M]\le\sum_{j=1}^{d}P(M^*\ge j)=\mathbb E[M^*]$,
+and equality holds if and only if $P(M\ge j)=P(M^*\ge j)$ for every
+$j=1,\ldots,d$. Those $d$ tails determine the distribution of $M$:
+$P(M=d)=P(M\ge d)$ and
+$P(M=j)=P(M\ge j)-P(M\ge j+1)$ for $j=0,\ldots,d-1$,
+with $P(M\ge 0)=1$. Every maximizer therefore has the same distribution of
+$M$ as $q^*$.
+
+The probability generating function is then
+\[
+\prod_{i=1}^{d}(1-q_i+q_i z)
+=\prod_{i=1}^{d}(1-t_i+t_i z).
+\]
+In the variable $w=z-1$ this is $\prod_i(1+q_i w)=\prod_i(1+t_i w)$.
+The right-hand side has degree $d$, because every $t_i$ is positive, and its
+roots are $w=-1/t_i$, which are finite, nonzero and pairwise distinct.
+A coordinate $q_i=0$ would drop the degree, and a coordinate $q_i=1$ would
+make the constant term in $z$ vanish, hence $P(M=0)=0$, while
+$P(M^*=0)=\prod_i(1-t_i)>0$. So every coordinate of a maximizer lies in
+$(0,1)$, and the multiset of roots forces the multiset of coordinates to be
+$\{t_1,\ldots,t_d\}$. Every maximizer therefore has exactly these $d$ distinct
+interior values.
+\end{proof}
+
+\begin{remark}
+If the objective is not an expectation of a function of $M$, a minimizer need
+not be extreme in the coefficient body. The squared distance
+$(q_1-1/5)^2+(q_2-4/5)^2$ on $[0,1]^2$, with no cap, is minimized at two
+distinct interior coordinates. That objective is outside
+Theorem~\ref{thm:multicap}.
+A payoff that depends on which slots are active, rather than only on how
+many, is outside the theorem for the same reason.
 \end{remark}
 
-\begin{remark}[two assumptions that the proof uses]
-\label{rem:assumptions}
-If the objective is not affine in $e(q)$, a maximizer need not be extreme.
-Minimizing $(q_1-1/5)^2+(q_2-4/5)^2$ on $[0,1]^2$ with no cap has a unique
-minimizer with two distinct interior coordinates. That objective is not an
-expectation of a function of $M$.
-
-If the payoff depends on which slots are active, and not only on how many,
-the elementary-symmetric reduction does not apply. The script searches small
-bilinear examples and does not claim a theorem for them. Theorem~\ref{thm:multicap}
-is not stated for that class.
-\end{remark}
-
-\section{Public mixing at three slots}
+\section{Public mixing on a pair}
 \label{sec:mix}
 
-An independent exposure plan draws each slot's activity from its own coin.
-A public mixture draws one deterministic activation set from a shared lottery
-and then exposes exactly those slots. When the saving and the ruin probability
-depend on the set only through its size, a public mixture is a probability
-distribution on the size. One cap makes that distribution a linear program.
-The repository already records that one cap is solved by one plan or by one
-pair of plans (\texttt{theory/final-form-2026-12-07/ITEM\_02\_design.md}).
-The calculation below is the vacancy model with fair signs and blackout ruin:
-$b_m=Ag_m-km/2$ and $r_m=0$ for $m<n$, $r_n=2^{-n}$.
+An independent plan draws each slot from its own coin. A public mixture draws
+one deterministic set from a shared lottery. When the score depends on the set
+only through its size, one cap is a linear program on that size, solved by one
+plan or by one pair of plans
+(\texttt{theory/final-form-2026-12-07/ITEM\_02\_design.md}).
+The calculation below is the fair-sign blackout model of the note:
+$b_m=Ag_m-km/2$ with $g_m=1-2^{1-m}$ for $m\ge 1$, $g_0=0$, and
+$r_m=0$ for $m<n$, $r_n=2^{-n}$.
 
 \begin{lemma}[boundary at three slots]
 \label{lem:mix}
-Assume $A>0$, $k>0$ and the blackout vacancy payoffs just stated.
+Assume $A>0$, $k>0$ and those payoffs.
 \begin{enumerate}
 \item If $A\le 2k$, then every public mixture and every independent plan has
 nonpositive saving, at every cap. \textbf{Already proved} (factor of two,
 note \S3).
 \item If $A>2k$ and $n\ge 3$, the pure plan that exposes two slots and
-protects the rest saves $A/2-k>0$ at ruin $0$. It is feasible at a zero cap.
-No mixing is required. \textbf{Already proved} (note \S3); the one-line
-reason is $g_2=1/2$ and $r_2=0$ when $n>2$.
+protects the rest saves $A/2-k>0$ at ruin $0$.
+\textbf{Already proved} (note \S3). Lemma~\ref{lem:three} is the case $t=1$
+of that plan.
 \item If $n=2$ and the cap is $0$, every feasible public mixture and every
 feasible independent plan has nonpositive saving.
 \item If $n=2$, $A>2k$ and $0<\varepsilon<1/4$, the optimal public mixture
-saves $4\varepsilon(A/2-k)$. Every independent plan saves strictly less. The
-gap at the best independent plan, when that plan has positive saving, equals
-$2k\sqrt{\varepsilon}\,(1-2\sqrt{\varepsilon})$.
+saves $4\varepsilon(A/2-k)$. Every independent plan saves strictly less.
 \item If $n=2$, $A>2k$ and $\varepsilon\ge 1/4$, both instruments attain
 $A/2-k$ by exposing both slots.
 \end{enumerate}
@@ -408,171 +348,129 @@ Then $b_0=0$, $b_1=-k/2$, $b_2=A/2-k$ and $r_2=1/4$.
 A public mixture is a probability $(p_0,p_1,p_2)$ on the size. The saving is
 $p_1 b_1+p_2 b_2$ and the risk is $p_2/4$. Since $b_1<0$, moving any mass from
 size $1$ onto size $0$ raises the saving and does not raise the risk. An
-optimum therefore has $p_1=0$, saving $p_2(A/2-k)$ and risk $p_2/4\le\varepsilon$.
+optimum therefore has $p_1=0$, saving $p_2(A/2-k)$ and risk
+$p_2/4\le\varepsilon$.
 If $A\le 2k$ the saving is nonpositive. If $A>2k$ the best weight is
 $p_2=\min(1,4\varepsilon)$, which is item 5 when $\varepsilon\ge 1/4$ and the
 public half of item 4 when $\varepsilon<1/4$. At $\varepsilon=0$ one must take
-$p_2=0$, so the saving is $0$. That is the public half of item 3.
+$p_2=0$, so the saving is $0$.
 
-For an independent plan, write $\pi=q_1q_2$. Each active slot is destroyed
+For an independent plan, write $\pi=q_1q_2$. Each selected slot is destroyed
 with probability $1/2$, so the risk is $\pi/4$. The saving expands to
 \[
-\mathbb E[b_M]=\frac A2\,\pi-\frac k2(q_1+q_2),
+\mathbb E[b_M]=\frac A2\,\pi-\frac k2(q_1+q_2).
 \]
-because the terms in $k\pi$ cancel. Since $q_1+q_2\ge 2\sqrt{\pi}$, with
-equality exactly when $q_1=q_2$,
+Since $q_1+q_2\ge 2\sqrt{\pi}$, with equality exactly when $q_1=q_2$,
 \[
 \mathbb E[b_M]\le h(u),\qquad h(u)=\frac A2 u^2-ku,\qquad u=\sqrt{\pi},
 \]
-and $u$ cannot exceed $\min(1,2\sqrt{\varepsilon})$. Now
-$h(u)=u(Au/2-k)$ is positive only for $u>2k/A$, and $h'$ vanishes at
-$u=k/A<2k/A$. Thus on $[0,2k/A]$ one has $h\le 0$. If
-$2\sqrt{\varepsilon}\le 2k/A$, the best independent saving is $0$, attained
-by exposing nothing. If the cap is zero, $\sqrt{\varepsilon}=0$, which is
-item 3 for independent plans. If $0<\varepsilon<1/4$ and
-$2\sqrt{\varepsilon}>2k/A$, the best independent saving is
-$h(2\sqrt{\varepsilon})=2A\varepsilon-2k\sqrt{\varepsilon}$, and the public
-saving $2A\varepsilon-4k\varepsilon$ exceeds it by
-$2k\sqrt{\varepsilon}\,(1-2\sqrt{\varepsilon})>0$. If instead
-$2\sqrt{\varepsilon}\le 2k/A$, the independent saving is at most $0$ while the
-public saving is positive. In both sub-cases the public value is strictly
-larger. If $\varepsilon\ge 1/4$, the independent plan $q_1=q_2=1$ has risk
-$1/4$ and saving $A/2-k$, which matches the public value.
+and $u$ cannot exceed $\min(1,2\sqrt{\varepsilon})$.
+The function $h$ is positive only for $u>2k/A$. If
+$2\sqrt{\varepsilon}\le 2k/A$, the best independent saving is $0$.
+If the cap is zero, that is the independent half of item 3.
+If $0<\varepsilon<1/4$ and $2\sqrt{\varepsilon}>2k/A$, the best independent
+saving is $h(2\sqrt{\varepsilon})=2A\varepsilon-2k\sqrt{\varepsilon}$, and the
+public saving $2A\varepsilon-4k\varepsilon$ exceeds it by
+$2k\sqrt{\varepsilon}\,(1-2\sqrt{\varepsilon})>0$.
+If instead $2\sqrt{\varepsilon}\le 2k/A$, the independent saving is at most $0$
+while the public saving is positive.
+If $\varepsilon\ge 1/4$, the independent plan $q_1=q_2=1$ has risk $1/4$ and
+saving $A/2-k$.
 \end{proof}
 
-At a zero cap, items 1--3 together say that a strict gain exists if and only
-if $A>2k$ and $n\ge 3$. For a pair and a cap strictly below $1/4$, the gain
-that does exist is produced by the shared lottery, and no independent coins
-match it.
+At a zero cap, a strict gain exists if and only if $A>2k$ and $n\ge 3$.
+On a pair, a cap in $(0,1/4)$ is where the shared lottery pays more than any
+independent coins.
 
-\section{Symmetric optimization}
+\section{Where the count comes from}
 \label{sec:related}
 
-The coefficient vector $e(q)$ is the coefficient vector of a monic polynomial
-with all roots real and in $[0,1]$. A linear condition on $e(q)$ is a linear
-condition on those coefficients. That is the geometry in Riener and Schabert
-\cite{RienerSchabert2024}.
+The bound on the number of interior probabilities, for an objective that
+depends on the slots only through $M$, was already available when the
+constraints are equalities on moments of $M$.
 
-Their Theorem~2.8, read in the arXiv text and in the journal version
-(\emph{J.\ Pure Appl.\ Algebra} 228 (2024), 107552), says that a local extreme
-point of a hyperbolic slice cut by $k$ linear conditions on the coefficients
-is a polynomial with at most $k$ distinct real roots. Their Corollary~2.10
-says that on a nonempty compact slice of that kind, a linear objective attains
-its minimum on that $k$-boundary. The proof moves a square-free factor by a
-kernel polynomial of lower degree, exactly as in the perturbation step of
-Theorem~\ref{thm:multicap}.
+Hoeffding \cite{Hoeffding1956}, page 717, Corollary 2.1, as read in the
+journal PDF: with the mean of $M$ fixed, the maximum and the minimum of
+$\mathbb E[g(M)]$ on the cube are attained at a point whose coordinates take
+at most three values, only one of them different from $0$ and $1$. That is one
+distinct interior value. The fixed mean is one linear equality. The abstract
+of the paper states the same corollary.
 
-The exposure theorem is not a special case of that statement.
-\begin{itemize}
-\item Their ambient set is every real-rooted monic polynomial. Ours requires
-every root to lie in $[0,1]$. Roots pinned at $0$ or at $1$ are part of the
-answer, and they do not consume the budget of $d$ interior values. The
-one-cap plan with values $\{0,t,1\}$ has three distinct roots. A $k=1$ slice
-in their theorem allows only one distinct root in total.
-\item Their slice is cut by equalities. A cap is an inequality. The proof
-here takes an extreme point of the convex hull of the feasible set, then
-perturbs only inside the caps that bind. Slack caps are kept by continuity,
-not by putting them in the kernel.
-\item Their conclusion bounds every distinct root. Ours bounds only the roots
-that lie in $(0,1)$.
-\end{itemize}
-What is new is that passage: from an equality slice of the unrestricted
-hyperbolic set to inequality caps on the cube, read as exposure probabilities
-under collective caps. The algebraic step is the one in their Theorem~2.8.
-This paper does not claim a new technique in that sense. Their results on
-$k$-complete symmetric functions (their Definition~3.1 and Theorem~3.8) say
-when the value set of a symmetric polynomial is already attained on points
-with few coordinates. That is a different conclusion.
+Mattner \cite{Mattner2022}, Theorem 1.1, as read in the preprint: with any
+$r$ prescribed cumulants of $M$, equivalently its $r$ moments of positive
+order, the maximum of $\mathbb E[g(M)]$ is attained at a vector with at most
+$r$ coordinates in $(0,1)$. The case $r=1$ is Hoeffding's corollary. This is
+the closest prior theorem. It fixes the moments in advance, as equalities. It
+does not take an arbitrary list of inequality caps, and it does not select
+which of those caps bind.
 
-Timofte's half-degree principle \cite{Timofte2003}, Corollary~2.1, as read in
-the journal PDF, says that a symmetric polynomial inequality of degree
-$d\ge 2$ holds on the positive orthant if and only if it holds on points with
-at most $\lfloor d/2\rfloor$ distinct nonzero coordinates. As a polynomial in
-the coordinates $q_i$, the map $q\mapsto\mathbb E[b_M]$ has degree $n$. The
-half-degree principle therefore cuts the test set down to about $n/2$ distinct
-coordinates, and it does not see the caps. It does not imply
-Theorem~\ref{thm:multicap}.
+Riener and Schabert \cite{RienerSchabert2024}, Theorem 2.8, as read in the
+journal text and the arXiv text: a local extreme point of a hyperbolic slice
+cut by $k$ linear equalities on the coefficients has at most $k$ distinct real
+roots. Their Remark 3.11 translates that statement to polynomials with
+nonnegative roots, so a root at $0$ is set aside and at most $k$ roots are
+positive. Factoring the coordinates at $0$ and at $1$ out of
+$\prod(T-q_i)$, and keeping only the caps that bind, puts the interior roots
+in the setting of Theorem 2.8. Their local theorem then supplies the same
+count. Remark 3.11 carries the translation when the only endpoint in use is
+$0$.
 
-\section{Numerical search}
-\label{sec:num}
+Theorem~\ref{thm:multicap} is the inequality form used for exposure design:
+the caps are an arbitrary list of expectations of functions of $M$, only the
+binding ones are counted, and the count is the rank of those linear parts.
+The argument is written out so that both endpoints and the inequalities are
+on the page. The count is not offered as a new extremal principle. Hoeffding,
+Mattner, and Riener--Schabert already give it for the equality problems named
+above.
 
-\status Numerical, except the $d=1$ closed form in Remark~\ref{rem:sharp},
-which is proved. The script is \texttt{code/paper3/verify\_paper3.py}. It
-exits $0$ only if every check below passes, and it reruns
-\texttt{exposure\_plan\_checks.py} and \texttt{t43\_certificate.py} rather
-than copying their arithmetic.
-
-The script certifies the product example, the archived two-cap gap of
-Remark~\ref{rem:sharp}, and the strict public-mixing inequality of
-Lemma~\ref{lem:mix} on five rational caps. Starred plans and the gap algebra
-are exact rational arithmetic. One-value plans in the two-cap example are
-scanned on a grid of $4001$ nodes; the reported gap is what remains after the
-Lipschitz remainder and a $10^{-6}$ float margin.
-
-It also checks that the coefficient perturbation in the proof of
-Theorem~\ref{thm:multicap} keeps all roots real and inside $[0,1]$ on random
-draws with a number of caps between $1$ and $7$.
-
-For the bound, a product grid on $[0,1]^n$ is compared with a Lipschitz upper
-bound on multiplicity patterns that use at most $d$ distinct interior values.
-The certified cells are one cap on three, four and five slots, two caps on
-four and five slots, three caps on five slots, and four caps on five slots.
-The run with this draft made 23 such comparisons; the smallest slack between
-the grid value and the Lipschitz upper bound was $0.055$. A separate polished
-search, using \texttt{SLSQP} from random starts on the full cube, covered
-$20$ instances with every $d$ from $1$ to $8$. A polished point with more than $d$ well-separated interior
-probabilities is compared with plans that collapse it onto at most $d$
-values. The script rejects a gap above $5\cdot 10^{-3}$. No such gap is
-accepted. This is a search, not a second proof. A counterexample outside
-these sizes is not ruled out by the script. Inside the hypotheses of
-Theorem~\ref{thm:multicap}, the proof is the argument.
+Timofte's half-degree principle \cite{Timofte2003}, Corollary 2.1, is a
+different statement. A symmetric polynomial inequality of degree $d\ge 2$ on
+the positive orthant holds everywhere once it holds on points with at most
+$\lfloor d/2\rfloor$ distinct nonzero coordinates. As a polynomial in the
+coordinates, $q\mapsto\mathbb E[b_M]$ has degree $n$, so that test does not
+see the caps.
 
 \section{Scope}
-\label{sec:scope}
 
-The cross-scale picture is the one in the note. A middle layer can gain from
-the variance of its parts while being hurt by its own shocks, and the layer
-above can gain from those shocks. That sentence is the three-level example,
-already proved for those prices, and nothing wider. Scale enters only as the
-number of independent units that share a shock. A shared destroying event
-puts a floor under the top-level ruin probability. There is no theorem here
-that every nested organization has this sign pattern, and the open joining
-claim for a single closed loop is untouched.
-
-Taleb and Douady \cite{TalebDouady2013} define fragility as a negative
-sensitivity of a left-tail shortfall to a dispersion semi-measure, and they
-prove that inherited fragility of that kind is left-side concavity of the
-exposure. The abstract and the opening of the paper were read for this draft.
-The layered story in Taleb's 2012 book is cited from the repository note,
-which records an in-model correction: if a protected slot can be rewritten
-without waiting for a vacancy, the whole can gain with no casualties. That
-correction is the note's \S5 and \S7, already proved there. This draft did
-not re-read the book. The 2013 paper's ``transfer'' is a transformation of one
-random variable, not a copy from one slot into another.
-
-Deliberate deletion of weak units was scored in the turnover check. At that
-cap it did not lower the cost. Names for that schedule taken from biology are
-not premises and are not conclusions here.
-
-No system has been measured. Participation is exogenous. Repeated nesting
-beyond the one three-level example is open. The script does not search
-asymmetric scores hard enough to support a theorem, and
-Theorem~\ref{thm:multicap} does not cover them.
+No system has been measured. The three-slot saving is one plan in the vacancy
+model. It does not by itself describe a nested organization, and the open
+joining claim for a single closed loop is untouched.
+Taleb and Douady \cite{TalebDouady2013} define fragility through the
+sensitivity of a left-tail shortfall to a dispersion semi-measure. The
+abstract and the opening of that paper were read. The in-model correction in
+the repository note, that a protected slot can be rewritten with no casualty,
+stays in that note. The 2012 book was not re-read for this draft.
+Molloy's journal PDF was not retrieved. The note identifies the platform
+cutoff with the critical point of his $2$-core formula
+\cite{Molloy2005}; that identification is the note's.
 
 \section{Reproducibility}
 
-From the repository root:
+From the repository root,
 \begin{verbatim}
 python3 code/paper3/verify_paper3.py
-python3 theory/keepers-2026-12-12/code/exposure_plan_checks.py
-python3 theory/keepers-2026-12-12/code/t43_certificate.py
 \end{verbatim}
-The first command reruns the second and the third. Exit code $0$ is the pass
-line \texttt{paper3 checks passed}. The note's other script,
-\texttt{layers\_checks.py}, is the check for the three-level example cited
-above. Typeset this file with \texttt{pdflatex paper3.tex}, twice.
+The script uses only the standard library. It checks the identities in
+Lemma~\ref{lem:three}, the tail arithmetic in the proof of
+Theorem~\ref{thm:sharp} for $d=2$ and $d=3$, and the rational gap in
+Lemma~\ref{lem:mix}. It does not call the note's scripts, and it does not
+treat a grid as a certificate. Exit code $0$ prints
+\texttt{paper3 checks passed}.
+Typeset this file with \texttt{pdflatex paper3.tex}, twice.
 
 \begin{thebibliography}{9}
+\bibitem{Hoeffding1956}
+W.~Hoeffding,
+On the distribution of the number of successes in independent trials,
+\emph{Annals of Mathematical Statistics} \textbf{27} (1956), 713--721.
+\texttt{doi:10.1214/aoms/1177728178}.
+Corollary 2.1 is on page 717. The journal PDF was read.
+\bibitem{Mattner2022}
+L.~Mattner,
+Extreme expectations of Bernoulli convolutions given their first few moments
+are attained at shifted convolutions of as few binomials,
+arXiv:2204.06040, 2022.
+Theorem 1.1 was read in the preprint. No journal version was retrieved.
 \bibitem{RienerSchabert2024}
 C.~Riener and R.~Schabert,
 Linear slices of hyperbolic polynomials and positivity of symmetric
@@ -580,6 +478,7 @@ polynomial functions,
 \emph{Journal of Pure and Applied Algebra} \textbf{228} (2024), 107552.
 \texttt{doi:10.1016/j.jpaa.2023.107552}.
 arXiv:2203.08727.
+Theorem 2.8 and Remark 3.11 were read.
 \bibitem{Timofte2003}
 V.~Timofte,
 On the positivity of symmetric polynomial functions. {P}art {I}: General
@@ -597,8 +496,7 @@ M.~Molloy,
 Cores in random hypergraphs and {B}oolean formulas,
 \emph{Random Structures \& Algorithms} \textbf{27} (2005), 124--135.
 \texttt{doi:10.1002/rsa.20061}.
-The journal PDF was not retrieved for this draft. The formula used in
-Section~\ref{sec:known} is the one identified in the repository note and
-checked numerically by the script already on main.
+The journal PDF was not retrieved. The formula used above is the one
+identified in the repository note.
 \end{thebibliography}
 \end{document}
