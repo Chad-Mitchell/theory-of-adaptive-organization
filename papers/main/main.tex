@@ -1,0 +1,1048 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\status}{\par\smallskip\noindent\textbf{Status.}\enspace}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{3em}
+\clubpenalty=8000
+\widowpenalty=8000
+\begin{document}
+\begin{center}
+{\LARGE\bfseries When Separate Agents Share a Judgment\par}
+\par\medskip {\large Public working draft}\par {\small December 2026}
+\end{center}
+
+\begin{abstract}
+A group can save by learning one answer together, and still stay separate
+if too few people can commit at once. On a four-user menu the shared
+answer is the cheapest plan, and there are payments no subgroup can
+undercut, yet every pair loses money: the saving appears only when three
+commit together. A delivery toll can push that number from three to four.
+Requiring the safety limit on every draw, rather than on average, removes
+the accurate answer, and then no club pays.
+
+The cost being compared is a stake-weighted sum of charges and expected
+loss, among plans that keep the chance of ruin within a stated cap.
+What one part must pass to another is not its minimized number. It is the
+set of outcome probabilities and internal charges it can actually produce.
+One number, a marginal outage, or a product of separate menus can each
+send the parent to the wrong plan.
+
+The same cost does not say that every optimized system gains from
+variation. A quadratic tracker that sees the shock and responds has
+expected cost $\gamma\operatorname{Var} X/(1+\gamma)$, which rises with
+the variance. On a finite menu, a gain from every mean-preserving spread
+at every cap is a slope test on the priced payoffs of the plans that can
+win. That test is decision theory already in the literature. It is not a
+prediction of which designs appear. A prospective test of that prediction,
+locked before the design is observed, has not been run. That missing test
+is the largest gap.
+\end{abstract}
+
+\paragraph{How to read a label.}
+\textbf{PROVED} means proved in this file, under the assumptions stated
+with the result. \textbf{NUMERICAL} means a computation, not a proof.
+\textbf{KNOWN} means a published result, cited where it is used.
+\textbf{OPEN} means not derived here and not measured.
+Nothing in this file is a measurement of a firm, an organism, or a
+machine. This is a design paper. It prices stated menus and a stated
+offer. It does not say what a system becomes, and it does not say that
+the comparison repairs an institution.
+The formation and interface statements agree with the note
+\texttt{theory/bridge-2026-12-14/NOTE.md} on the repository's main
+branch; the proofs below are written out so the paper stands alone.
+A companion draft on coordinated exposure is being revised under the
+title \emph{The Price of Avoiding the Last Loss}. This paper does not use
+that draft's unmerged calculations.
+
+\section{A group that will not start}
+\label{sec:start}
+
+Four people each face the same question. Each can answer alone, cheaply
+and inaccurately, or they can pay once for a better answer and share it.
+Sharing is cheaper for the four together than four separate answers.
+There is a way to split the charge for the shared answer so that no subgroup
+would rather go off on its own. The difficulty is getting started.
+If only two people can bind themselves at a time, every pair loses money
+relative to answering alone, and the group that would have saved the money
+never forms.
+
+The menu that makes this concrete is exact, and it is proved in
+Section~\ref{sec:formation}. Each person has stake $6$. Answering blind
+costs nothing and loses $1/2$ in expectation. An accurate service costs
+$5$, loses nothing, and on a given draw crosses a ruin line with
+probability $1/4$. If the chance of ruin has to stay at most $1/8$ on
+average, the accurate service can be used on at most half the draws.
+A due of $1/2$ per member, with no delivery toll, makes a pair lose $1/2$
+and a triple gain $1/2$. All four gain $3/2$. The number of outsiders who
+must be able to enter together is $r_*=3$. Add a toll of $2/5$ on each of
+two branches that serve disjoint pairs, and that number becomes $r_*=4$.
+The cheapest membership is still all four. Require the cap on every draw,
+and the accurate service is not allowed. Then $r_*=0$: no club pays.
+
+Two things would refute this story on its own menu. A legal order that
+admits at most two people at a time and nevertheless reaches all four, on
+the menu with no toll. Or an order that admits three and stops short of
+the four. Section~\ref{sec:formation} checks both by enumerating the legal
+orders. A third change does not refute the arithmetic; it changes the
+menu. If the cap binds on every draw, the accurate row is gone before
+anyone negotiates.
+
+The story is about one excludable record, public savings, and a stated
+limit on how many outsiders may enter at once. It is not a claim that a
+firm, a laboratory, or a public agency will organize this way. If the
+savings of the blocks on offer are not public, the offers below are not
+even defined.
+
+\section{What a judgment costs}
+\label{sec:cost}
+
+A plan says what is installed and what each part does at every history it
+can tell apart. Score the paths that plan produces. Let $c_u$ be its
+expected charge, $d_u$ its expected decision loss, and $r_u$ its
+probability of ever crossing a stated ruin boundary by the horizon. With
+stake $w\ge 0$ and cap $\eps\ge 0$,
+\begin{equation}
+\label{eq:V}
+V_\eps=\inf_{u:\,r_u\le\eps}(c_u+w\,d_u).
+\end{equation}
+This is the design problem in \texttt{CORE.md}. Write \emph{minimum} only
+when a plan the parts can carry out attains the infimum. The cap decides
+which plans are allowed. It does not rank the plans that survive it.
+
+\begin{theorem}[replacement]
+\label{thm:U}
+Among plans the parts can carry out that meet the same cap, one plan is
+better than another exactly when the stake times the loss it saves exceeds
+its extra charge.
+\end{theorem}
+\status \textbf{PROVED.} The same comparison is Theorem~U of
+\texttt{CORE.md}.
+\begin{proof}
+Subtract the two totals. The difference of charges is the extra charge,
+and the difference of staked losses is $w$ times the loss saved.
+\end{proof}
+
+Restricting the menu cannot lower the infimum. Adding an option the parts
+are free to ignore cannot raise it. Both are immediate from~\eqref{eq:V}.
+
+On a fixed menu the stake does change which row wins, and it moves the
+loss and the charge in one direction.
+
+\begin{theorem}[stake on a fixed menu]
+\label{thm:stake}
+Let the feasible rows $(c_i,d_i,r_i)$ be finite and independent of the
+stake, and let the cap be feasible. Every row that attains $V_\eps$ at
+stake $w'>w\ge 0$ has loss no larger, and charge no smaller, than every
+row that attains $V_\eps$ at stake $w$.
+\end{theorem}
+\status \textbf{PROVED.}
+\begin{proof}
+Let $(c,d)$ attain the minimum at $w$ and $(c',d')$ attain it at $w'$.
+Optimality gives $c'+w'd'\le c+w'd$ and $c+wd\le c'+wd'$. Adding these
+inequalities yields $(w'-w)(d'-d)\le 0$, so $d'\le d$. The second
+inequality then gives $c'-c\ge w(d-d')\ge 0$.
+\end{proof}
+
+A mixture is allowed when one shared draw, made before play, can pick the
+whole plan. Independent private coins are a different menu: they produce
+products of probabilities, not an average of complete plans. For one cap
+on expected cost, an optimum of a finite menu uses one row or a mixture of
+two rows that sit on either side of the cap. The supporting price is finite.
+
+\begin{lemma}[a price for the cap]
+\label{lem:cap}
+Let $(J_i,r_i)$ be finitely many rows, and suppose some row has risk at
+most $\eps$. With a free shared draw,
+\[
+V=\min\Bigl\{\sum_i\pi_i J_i:\pi_i\ge 0,\ \sum_i\pi_i=1,\ \sum_i\pi_i r_i\le\eps\Bigr\}
+\]
+equals $\max_{\lambda\ge 0}\min_i\bigl(J_i+\lambda(r_i-\eps)\bigr)$.
+An optimal mixture meets the cap, uses only rows that attain the inner
+minimum at the supporting $\lambda$, and satisfies $\lambda(r-\eps)=0$ in
+total. A row can tie at that price and still be unsafe on its own.
+\end{lemma}
+\status \textbf{PROVED} for a finite menu. The identity is Theorem~P$\eps$
+of \texttt{CORE.md}. Strong duality for a feasible, bounded, finite linear
+program is \textbf{KNOWN}.
+\begin{proof}
+The program is feasible and bounded, so the primal value equals the dual
+value. The dual minimizes $\lambda\eps+\mu$ subject to $\lambda\ge 0$ and
+$\mu\ge J_i-\lambda r_i$ for every $i$. The best $\mu$ at a fixed $\lambda$
+is $\max_i(J_i-\lambda r_i)$, and rearranging gives the displayed maximin.
+Complementary slackness is the last sentence. A tied row with risk above
+the cap is feasible for the inner minimum and need not be used; if it is
+used alone it misses the cap.
+\end{proof}
+
+The technology that produces the bits is a separate question. For a loss
+in $[0,1]$ below the best blind loss, the information that crosses the
+paid ports is at least a binary divergence between those two losses. That
+bound is proved on main (\texttt{CORE.md}, the bit floor). It does not
+set a single price per bit, and this paper does not use its numerical
+value. What the paper uses is the scalar cost $C(W)$ of serving a combined
+stake $W$ at one common loss, built in Section~\ref{sec:formation} from a
+finite menu and, as an illustration only, from the heat curves of
+Section~\ref{sec:price}.
+
+\section{What can be shared}
+\label{sec:share}
+
+A parent that scores a child by one number is assuming that the number
+still answers the parent's question when the price, the cap, or the
+correlation with a sibling changes. This section says what the child has
+to pass up instead.
+
+A component has a finite menu of plans. Plan $i$ induces a probability
+vector $p_i$ on a finite set of outcomes the parent can score, and an
+expected internal charge $c_i$ that is not charged again downstream. One
+shared draw at the start may mix the plans. The component may also waste
+charge. The convex upper set is
+\begin{equation}
+\label{eq:E}
+\mathcal E=\operatorname{conv}\{(p_i,c_i)\}+\{(0,t):t\ge 0\}.
+\end{equation}
+A continuation is a bounded charge vector $v$ on the same outcomes. The
+component's minimized cost is $\min_i(c_i+p_i\cdot v)$, which equals
+$\min_{(p,c)\in\mathcal E}(c+p\cdot v)$.
+
+\begin{theorem}[one-shot interface]
+\label{thm:interface}
+Two components have the same minimized cost for every continuation $v$ if
+and only if their upper sets agree. The same sets then have the same
+minimum under any common linear constraint on $p$, including a cap on one
+coordinate, and the cheapest charge at a target $p$ is the lowest $c$ with
+$(p,c)$ in the set.
+\end{theorem}
+\status \textbf{PROVED.} The separating step is \textbf{KNOWN}
+\cite{rockafellar1970}.
+\begin{proof}
+If the sets agree, the minimum is a function of the set, and so is the
+minimum over any subset cut out by a linear constraint. For the converse,
+suppose a point $x=(p_x,c_x)$ lies in one set and not in the other. The
+other set is closed and convex in a finite-dimensional space, so a nonzero
+linear functional $(v,\mu)$ strictly separates $x$ from it. Upward closure
+in the charge forces $\mu\ge 0$: a negative coefficient would send the
+functional to $-\infty$ along the ray of wasted charge. If $\mu>0$, divide
+by $\mu$. The normalized functional is a continuation, and the two minima
+differ. If $\mu=0$, the separation is a separation of $p_x$ from the
+compact convex hull of the other menu's probability vectors. A large
+multiple of that direction, used as a continuation, makes the gap dominate
+the bounded charges, so the minima differ again. Adding a constant to every
+coordinate of $v$ adds that constant to every probability-weighted cost and
+does not change which component is cheaper. A large enough constant makes
+the continuation nonnegative.
+\end{proof}
+
+Mixing in~\eqref{eq:E} is the shared draw over the legal menu. Independent
+private coins can add product distributions that were not legal. Those are
+a different menu. If the parent acts during play and the component sees
+those actions, the object to export is a controlled kernel that is
+consistent across histories, not one unconditional upper set. That dynamic
+case is \textbf{OPEN} here.
+
+The upper set is not a message in a tree. On an exact task and a finite
+one-way tree, two subtree inputs can share a message if and only if every
+exterior completion gives the same answer. That cut is proved on main
+(\texttt{CORE.md}, the hierarchy paragraph). It says which distinctions
+the message must keep. Theorem~\ref{thm:interface} says which charges and
+joint probabilities a cost-minimizing component must report. Neither
+statement chooses the menu of tasks.
+
+\begin{proposition}[three failures of one number]
+\label{prop:failures}
+A minimized cost, a marginal outage probability, and a product of
+coordinate menus can each agree while the parent's problem does not.
+\end{proposition}
+\status \textbf{PROVED}, by the three examples.
+\begin{proof}
+\emph{Stake mismatch.} One component has a noisy plan $(q,c)=(1/2,0)$ and
+an accurate plan $(0,3)$, where $q$ is the probability of a high loss. At
+continuation slope $2$ the noisy plan costs $1$ and the accurate plan costs
+$3$, so the minimized number is $1$. At slope $10$ the accurate plan costs
+$3$ and the noisy plan costs $5$. A second component has only the noisy
+plan. Both report the number $1$ at slope $2$. At slope $10$ their minima
+are $3$ and $5$. Passing the slope-$2$ winner into the slope-$10$ parent
+costs $5$, not $3$.
+
+\emph{Common versus exclusive.} Two parts each have an outage with
+probability $1/2$, at total charge $2$. If the outages are the same draw,
+the joint blackout has probability $1/2$. If they are mutually exclusive,
+the joint blackout has probability $0$. A parent cap of $1/4$ on joint
+blackout leaves the common design with no feasible plan and leaves the
+exclusive design feasible at charge $2$. The summary ``each outage has
+probability $1/2$, charge $2$'' agrees. A positive price on blackout
+separates the upper sets.
+
+\emph{A menu that is not a product.} Legal plans produce $(1,1)$ at charge
+$1$ or $(0,0)$ at charge $0$. The parent pays $0$ for the outcome $(1,0)$
+and $10$ otherwise. The legal minimum is $10$, from $(0,0)$. A product of
+the separate bit menus offers the bit $1$ at charge $1$ and the bit $0$ at
+charge $0$, and prices $(1,0)$ at $1$. That outcome is not on the menu.
+The witness recovered from the upper set is a legal plan. It does not read
+a sibling bit the component was not given.
+\end{proof}
+
+Two smaller checks keep the accounting honest. On a plan that copies a bit,
+the internal charge is $1$ and the decision loss is $0$, so the parent
+total is $1$. Adding the internal charge a second time yields $2$, which
+does not match a ledger that counted the charge once. A child may stay
+quiet, with error probability $1/2$ and charge $0$, or copy the bit, with
+error $0$ and charge $1$. At stake $4$ the minimum is the copy plan, total
+$1$. At stake $1$ it is the quiet plan, total $1/2$. Minimizing $c+4q$ over
+the exported pairs returns the same $1$, and the witness is the copy plan.
+Exporting only the stake-$1$ winner into the stake-$4$ parent returns the
+quiet plan and total $2$.
+
+\section{When parts can act together}
+\label{sec:formation}
+
+The interface says what a shared service has to deliver. It does not say
+whether separate users will assemble the service when only a few of them
+can commit at once. This section gives a protocol that does, and the least
+width at which it reaches the cheapest club.
+
+\subsection{The savings of one excludable record}
+
+Let $N$ be a finite set of users, each with stake $w_i>0$. A shared
+technology has a finite menu of safe rows $(c_u,d_u)$ with $c_u\ge 0$ and
+$d_u\ge 0$, independent of who joins. The menu contains a row with fixed
+charge $0$, and
+\begin{equation}
+\label{eq:C}
+C(W)=\min_u(c_u+W d_u).
+\end{equation}
+Then $C$ is concave and nondecreasing, and $C(0)=0$. A user alone can
+self-supply at $b_i=C(w_i)$. A club pays a due $h_i\ge 0$ for each member
+and a toll $\ell_e\ge 0$ for each delivery link $e$ whose descendant set
+$D_e$ meets the club:
+\begin{equation}
+\label{eq:F}
+L(S)=\sum_e \ell_e\,1\{S\cap D_e\neq\varnothing\},\qquad
+F(S)=\sum_{i\in S}(b_i-h_i)-C\Bigl(\sum_{i\in S}w_i\Bigr)-L(S)
+\end{equation}
+for $S\neq\varnothing$, and $F(\varnothing)=0$. The links need not form a
+tree. Savings are measured against universal self-supply. The team cost of
+serving $S$ and leaving everyone else to self-supply is $\sum_i b_i-F(S)$.
+
+\begin{definition}[the offer]
+\label{def:offer}
+Start at $S=\varnothing$. A legal offer at width $r$ is a nonempty block
+$B$ of at most $r$ outsiders such that $F(S\cup B)>F(S)$ and no nonempty
+proper subset of $B$ already satisfies that strict inequality. Incumbents
+keep the savings they already have. The increase is split equally among
+the entrants, so each entrant's saving against self-supply is strictly
+positive. An entrant accepts a strict gain. An incumbent does not veto a
+revision that leaves that incumbent's savings unchanged. Offers continue
+until none remains. The savings numbers used in an offer are public.
+There is no charge for proposing, and one accepted block does not change
+the technology menu.
+\end{definition}
+
+An \emph{order} is any sequence of legal offers. Different orders may pick
+different blocks when several are legal. Let $O$ be the smallest maximizer
+of $F$, if the maximizers have one.
+
+\begin{theorem}[formation width]
+\label{thm:formation}
+Under the menu, dues, and tolls above, $F$ is supermodular, the maximizers
+are closed under union and intersection, and $O$ exists.
+\begin{enumerate}
+\item One club, together with self-supply outside it, attains the greatest
+total savings. At every club the protocol reaches, the savings vector sums
+to $F(S)$, and every subset of members gets at least its stand-alone $F$.
+Each member's payment $b_i-y_i$ is nonnegative, and the payments sum to the
+club's technology, due, and toll cost.
+\item At each width $r$ every order ends at the same club $R_r$. These
+clubs are nested, $R_r\subseteq R_{r+1}$, and $R_r\subseteq O$. At $R_r$,
+no coalition that brings in at most $r$ outsiders can give every member a
+strict gain over the protocol's savings. Outsiders' savings outside the
+club are $0$.
+\item If $O=\varnothing$, set $r_*=0$. Otherwise
+\begin{equation}
+\label{eq:rstar}
+r_*=\max_{S\subsetneq O}\ \min\bigl\{\,|B|:\varnothing\neq B\subseteq O\setminus S,\ F(S\cup B)>F(S)\,\bigr\}.
+\end{equation}
+The minimum is attained and is at least $1$. Then $R_r=O$ if and only if
+$r\ge r_*$. Below that width the terminal club is a proper subset of $O$,
+so a strictly positive saving remains unused. At $O$ the same payments
+withstand every coalition, of any size. Extending them by zero savings
+outside $O$, the total is $F(O)$. That extension lies in the core of
+$(N,F)$ only when $F(N)=F(O)$.
+\end{enumerate}
+The strict inequality in the offer is necessary for landing on $O$.
+Supermodularity of $F$ is necessary for a single terminal club.
+\end{theorem}
+\status \textbf{PROVED.} The lattice of maximizers of a supermodular set
+function is \textbf{KNOWN} \cite{topkis1978}; the closure used here is
+proved below. A convex game has a nonempty core \textbf{(KNOWN,}
+\cite{shapley1971}\textbf{)}. A convex game has some population-monotonic
+allocation scheme \textbf{(KNOWN,} \cite{sprumont1990}\textbf{)}. The
+vector in this protocol is not that scheme unless every block has size $1$;
+the equal split is proved directly.
+\begin{proof}
+\emph{Supermodularity.} For a concave $g$ and $a,b,c\ge 0$,
+$g(c+a)-g(c)\ge g(c+a+b)-g(c+b)$, because the difference $g(x+a)-g(x)$
+falls as $x$ rises. With $c=W_{A\cap B}$, $a=W_{A\setminus B}$ and
+$b=W_{B\setminus A}$, the set function $S\mapsto C(W_S)$ is submodular.
+The case of an empty intersection uses $C(0)=0$. For one descendant set
+$D$, the indicator $1\{S\cap D\neq\varnothing\}$ is submodular: if the
+intersection of $A$ and $B$ already meets $D$, all four combinations do; if
+neither meets $D$, all four are zero; if one meets $D$, the union does and
+the intersection does not; if both meet $D$ but the intersection does not,
+the left side is $2$ and the right side is $1$. A nonnegative toll preserves
+the inequality, and a sum of such tolls is submodular. The sum
+$\sum_{i\in S}(b_i-h_i)$ is modular. Therefore $F$ is supermodular, and
+disjoint clubs satisfy $F(A\cup B)\ge F(A)+F(B)$.
+
+\emph{Smallest maximizer.} If $F(A)$ and $F(B)$ both equal the maximum,
+supermodularity forces $F(A\cup B)$ and $F(A\cap B)$ to equal it as well,
+because neither can exceed the maximum. The family of maximizers is closed
+under union and intersection, and the intersection of all of them is $O$.
+
+\emph{One club is enough.} The savings of a partition are the sum of $F$
+over its blocks. Merging two blocks does not lower that sum, so the maximum
+is $\max_S F(S)$, attained by $O$ with everyone else self-supplying. A
+singleton club has $F(\{i\})=-h_i-L(\{i\})\le 0$, so a lone user does not
+gain by opening an empty club under this technology.
+
+\emph{Invariant.} Every club $S$ the protocol reaches satisfies $F(S)>F(T)$
+for every proper subset $T\subset S$. The empty club has no proper subset.
+Suppose the claim holds for $S$, and $B$ is a legal block. For
+$T\subseteq S\cup B$ write $D=T\setminus S$. Supermodularity on $T$ and $S$
+gives $F(T)\le F(T\cap S)+F(S\cup D)-F(S)$. If $D$ is a proper subset of
+$B$, legality gives $F(S\cup D)\le F(S)$, so $F(T)\le F(T\cap S)$. When
+$T\cap S$ is a proper subset of $S$, the inductive hypothesis makes this
+strictly less than $F(S)$, hence strictly less than $F(S\cup B)$. When
+$T\cap S=S$, one has $T=S\cup D$ and $F(T)\le F(S)<F(S\cup B)$. If $D=B$,
+then $T\cap S$ is a proper subset of $S$, and the same display plus the
+inductive hypothesis gives $F(T)<F(S\cup B)$.
+
+\emph{Payments.} Let $y_i$ be savings against self-supply. On adding $B$,
+set each entrant's savings to $\Delta/|B|$ with $\Delta=F(S\cup B)-F(S)>0$,
+and leave incumbents unchanged. The new vector sums to $F(S\cup B)$. Any
+nonnegative split of $\Delta$ would do for the inequalities below; the
+equal split makes every entrant's gain strict. For $T\subseteq S\cup B$
+with $T\cap B$ a proper subset of $B$, the invariant's display gives
+$F(T)\le F(T\cap S)$. The inductive core inequality on $T\cap S$, plus
+nonnegative entrant savings, gives $y(T)\ge F(T)$. For $T$ that contains all
+of $B$, supermodularity gives $F(T)\le F(T\cap S)+\Delta$, and
+$y(T)=y(T\cap S)+\Delta\ge F(T)$.
+
+In the cost model the club's resource cost is
+$K(S)=C(W_S)+L(S)+\sum_{i\in S}h_i$, so $\sum_{i\in S}(b_i-y_i)=K(S)$.
+For $T=S\setminus\{i\}$, the core inequality $y(T)\ge F(T)$ rearranges to
+$y_i\le F(S)-F(T)$. The modular part of $F(S)-F(T)$ is $b_i-h_i$, so
+\[
+b_i-y_i\ge h_i+\bigl(C(W_S)-C(W_T)\bigr)+\bigl(L(S)-L(T)\bigr)\ge 0,
+\]
+because $C$ and $L$ are nondecreasing and $h_i\ge 0$.
+
+\emph{One terminal club.} A maximizer admits no strict offer, so $O$ is
+terminal at width $|N|$. Let $R$ be terminal at width at least $r$, and let
+$S$ be a club on a width-$r$ path with $S\subseteq R$. If a legal block $B$
+is not contained in $R$, supermodularity on $S\cup B$ and $R$ gives
+\[
+F(R\cup B)-F(R)\ge F(S\cup B)-F\bigl(S\cup(B\cap R)\bigr).
+\]
+Here $B\cap R$ is a proper subset of $B$, so legality yields
+$F(S\cup(B\cap R))\le F(S)<F(S\cup B)$. Thus
+$F(R\cup(B\setminus R))>F(R)$ with $|B\setminus R|\le |B|\le r$,
+contradicting that $R$ is terminal at a width of at least $r$. Every
+width-$r$ path therefore stays inside $R$. Taking $R=O$ shows that every
+reached club is contained in $O$. Taking $R$ to be any other width-$r$
+terminal club shows the two terminals contain each other, so $R_r$ is
+unique. The same comparison at width $r+1$ shows $R_r\subseteq R_{r+1}$.
+
+\emph{Outsiders.} If some outsider set $D$ with $|D|\le r$ had
+$F(R_r\cup D)>F(R_r)$, a cardinality-minimal subset of $D$ with that
+property would be a legal offer. For members $T\subseteq R_r$ and outsiders
+$D$ of size at most $r$, supermodularity gives
+$F(T\cup D)\le F(T)+F(R_r\cup D)-F(R_r)\le F(T)\le y(T)$. When the club is
+$O$, the same comparison holds for an outsider set of any size. Extending
+those payments by zero outside $O$, the extension sums to $F(O)$. It lies
+in the core of $(N,F)$ only when $F(N)=F(O)$.
+
+\emph{The cut.} For $S\subsetneq O$, $F(S)<F(O)$, because equality would
+make $S$ a smaller maximizer. So $B=O\setminus S$ improves $S$, and the
+minimum size $r_*(S)$ of an improving block inside $O\setminus S$ is a
+well-defined integer at least $1$. Set $r_*=\max r_*(S)$. If $r\ge r_*$ and
+$R_r$ were a proper subset of $O$, then $r_*(R_r)\le r$, so some
+$B\subseteq O\setminus R_r$ of size at most $r$ improves $R_r$, and a
+cardinality-minimal subset of that $B$ is a legal offer. If $r<r_*$, some
+cut $S\subsetneq O$ has $r_*(S)>r$. Suppose a width-$r$ path reached $O$.
+Let $U$ be the last club on that path still contained in $S$, and let $B$
+be the next legal block. Then $B\setminus S$ is nonempty and contained in
+$O\setminus S$, and $|B|\le r$. The terminal-club comparison, with $S$ in
+the role of $R$, gives
+\[
+F(S\cup B)-F(S)\ge F(U\cup B)-F\bigl(U\cup(B\cap S)\bigr)>0,
+\]
+because $B\cap S$ is a proper subset of the legal block $B$. Thus
+$B\setminus S$ improves $S$ at size at most $r$, contradicting $r_*(S)>r$.
+No width-$r$ path reaches $O$. The terminal club is a proper subset, and
+$F(O)>F(R_r)$.
+\end{proof}
+
+The protocol needs the savings of the current club and of the blocks under
+offer. If those numbers are not public, the offers are not defined, and
+Theorem~\ref{thm:formation} does not apply. The proof is for one service
+and the links it uses. It does not produce a hierarchy of separate
+designers. It does not say what happens when reorganization itself has a
+charge, when users can wait for a better split, or when several clubs
+share a reserve. Those cases are \textbf{OPEN}.
+
+\subsection{Where a single terminal club fails}
+\label{sec:breaks}
+
+\begin{proposition}[the strict gain, and supermodularity]
+\label{prop:breaks}
+Replacing the strict gain by a weak gain can add a neutral member and leave
+the smallest maximizer. Dropping supermodularity can leave two terminal
+clubs at the same width.
+\end{proposition}
+\status \textbf{PROVED}, by counterexample.
+\begin{proof}
+On $F(\varnothing)=0$, $F(\{1\})=1$, $F(\{2\})=0$, $F(\{1,2\})=1$, which is
+supermodular, the strict protocol stops at $\{1\}$, the smallest maximizer.
+A non-strict step adds user $2$ and ends at a larger maximizer.
+
+For the second claim, take three users, unit stakes, and self-supply cost
+$1$, with shared cost $C(W)=\min(W,1)$. The service must pick one of two
+networks: free on $\{1,2\}$ with toll $3$ on user $3$, or free on $\{2,3\}$
+with toll $3$ on user $1$. For each club the cheaper network is used. Then
+$F(\{1,2\})=F(\{2,3\})=1$, $F(\{1,2,3\})=-1$, the singletons save $0$, and
+$F(\{1,3\})=-2$. Both named pairs are legal opening blocks at width $2$,
+and each is terminal. A minimum over two submodular tolls need not be
+submodular.
+\end{proof}
+
+The zero extension in Theorem~\ref{thm:formation} can fail to be a core
+vector of the whole set. Three unit stakes, $C(W)=\min(W,1)$, dues
+$0,0,10$, and no tolls give $O$ equal to the pair with zero dues,
+$F(O)=1$, and $F(N)=-8$. The protocol pays $1/2$ to each member of that
+pair and $0$ to the third user. The extension sums to $1$, not to $F(N)$.
+
+A convex game can also need a wider block later than the opening block.
+Take the unanimity game on $\{1\}$, plus twice the unanimity game on
+$\{1,2,3\}$: $F$ is $1$ on every set that contains $1$, and $3$ on the full
+set. From the empty set the block $\{1\}$ gains. From $\{1\}$ only the pair
+$\{2,3\}$ gains. So $r_*=2$, while the opening block has size $1$. The cost
+model can do the same. Five unit stakes, $C(W)=\min(W,3/2)$, no dues, and
+toll $5/2$ on one triple: the only legal opening block is the pair outside
+that triple, of size $2$, with saving $1/2$, and from that pair the only
+improving block inside the complement has size $3$. The full set saves $1$,
+so $r_*=3$.
+
+\subsection{Four users}
+\label{sec:four}
+
+\begin{proposition}[the four-user menu]
+\label{prop:four}
+Stake $w_i=6$, due $h_i=1/2$. The blind row is $(c,d)=(0,1/2)$. The accurate
+service has charge $5$, loss $0$, and ruin flag $1/4$ on a draw. An ex ante
+cap of $1/8$ allows that service on at most half the draws, the row
+$(5/2,1/4)$. Then $C(W)=\min(W/2,\ 5/2+W/4)$ and $C(6)=3$, so a singleton
+stays blind. With no toll,
+\begin{equation}
+\label{eq:Fm}
+F_m=\tfrac12(3m-5)_+-m/2,
+\end{equation}
+so $F_1=F_2=-1/2$, $F_3=1/2$, and $F_4=3/2$. Thus $r_*=3$. Width $2$ ends
+at the empty club. Width $3$ admits a triple and then the remaining user.
+One such imputation pays $1/6$ to each of the three and $1$ to the last
+user. It sums to $3/2$, and each of the three pays $17/6>0$.
+
+A toll of $2/5$ on each of two branches that cover disjoint pairs charges
+every triple $4/5$, so the triple's saving falls to $1/2-4/5=-3/10$ and the
+four users' saving falls to $3/2-4/5=7/10$. Every proper subset has negative
+savings, so $r_*=4$. If the cap must hold on every draw, only the blind line
+remains and $F_m=-m/2<0$, so $r_*=0$.
+\end{proposition}
+\status \textbf{PROVED.} The due and the toll were chosen so the widths
+would differ. They are not measurements.
+\begin{proof}
+The cap $1/8$ and the ruin flag $1/4$ allow the accurate row with weight at
+most $1/2$, which is the stated mixture. Then $C(6)=\min(3,\ 5/2+3/2)=3$.
+For a club of size $m$ the credit is $m(3-1/2)$ and the technology cost is
+$C(6m)=\min(3m,\ 5/2+3m/2)$, which equals $3m$ for $m\le 1$ and
+$5/2+3m/2$ for $m\ge 2$. Subtracting produces~\eqref{eq:Fm}. The empty cut
+needs a block of size $3$, because pairs save $-1/2$, which is not a strict
+gain over $0$. Every nonempty proper cut inside the four needs a block of
+size at most $2$: a singleton is improved by the two users who complete a
+triple, and a pair or a triple is improved by one further user. Thus
+$r_*=3$. The imputation follows by splitting $1/2-0$ equally among the
+triple and then assigning $3/2-1/2$ to the last user. The payment
+$3-1/6=17/6$ is the self-supply cost minus the saving.
+
+With the toll, a triple meets both branches and a pair meets one. Direct
+substitution gives the two savings $-3/10$ and $7/10$, and every proper
+subset is negative, so the full set is a legal block and $r_*=4$. Under a
+per-draw cap the accurate row is absent, $C(W)=W/2$, and
+$F_m=m(3-1/2)-3m=-m/2$.
+\end{proof}
+
+\subsection{What the width is not}
+\label{sec:credit}
+
+The core of a convex game stabilizes a coalition once it exists
+\cite{shapley1971}. It does not give the least number of outsiders who must
+enter together, and it does not say that every order of size-capped strict
+offers ends at the same club. Topkis's theorem is about isotone optimizers
+of a parameterized submodular minimization, not about this protocol
+\cite{topkis1978}. Milgrom and Roberts bound equilibria of noncooperative
+games with strategic complements \cite{milgrom1990}. Those bounds are not
+$R_r$ and not $r_*$. Sprumont's population-monotonic scheme is an existence
+result for the whole lattice of coalitions \cite{sprumont1990}. The equal
+split here is one path. Moulin and Shenker study strategy-proof cost shares
+for a submodular cost, and show that budget balance and efficiency come
+apart \cite{moulin2001}. The protocol assumes public savings and acceptance
+of a strict gain. It does not claim that users report stakes truthfully.
+
+Feigenbaum, Papadimitriou, and Shenker already treat a priced delivery tree
+\cite{feigenbaum2001}. When each user has a fixed path, the tree cost is
+monotone and submodular, which is the toll half of the supermodularity
+argument, and their marginal-cost mechanism selects a welfare-maximizing
+receiver set directly. Selecting that set by an unconstrained optimization
+does not analyze a cap on how many users may enter at once. Chen, Teng, and
+Zhang define a width for a supermodular set function as the size of the
+largest set that is needed before some marginal value jumps
+\cite{chen2018}. That is not $r_*$, which is the least width of this
+protocol on the smallest maximizer. Club theory in Buchanan's sense asks
+how large a sharing group should be when the shared good congests
+\cite{buchanan1965}. Congestion can destroy the concavity of $C$. The width
+$r_*$ is a different number: how many people must be able to commit at once
+for this protocol to reach the cheapest club.
+
+The cut formula and the order-independence of $R_r$ were not found stated
+in the sources just cited. A search of those sources is not a proof that
+no other paper states them. Whether an earlier paper does is
+\textbf{OPEN}. Once $F$ is supermodular and the offer is
+Definition~\ref{def:offer}, both facts are the argument above.
+
+A different theorem, already on main, identifies the groupings no coalition
+can undercut in one square-root tracking model with excludable reads, a due,
+and transferable payments. Those groupings are exactly the cheapest. That
+result does not give $r_*$. Exclusion alone is not enough for a nonempty
+core. If three members have singleton cost $1$, pair cost $1$, and triple
+cost $2$, there is no stable payment: each pair can be charged at most $1$,
+the three pair inequalities sum to at most $3$, and each member is counted
+twice, so the total charge would be at most $3/2$, which is less than $2$.
+
+\section{A price that is not fitted}
+\label{sec:price}
+
+The four-user menu is a finite list of rows. The same width can be read
+off a heat curve, provided one says that the curve is a limit and that the
+per-member charge was chosen to make the widths differ.
+
+Papers~1 and~2 \cite{mitchell2026a,mitchell2026b} fix a unit-rate symmetric telegraph process and a binary
+symmetric sensor of crossover $e=1/5$, so $b=1-2e=3/5$ and
+$\rho=1-b^2=16/25$. Paper~1, Theorem~1, gives the ideal fast-channel floor
+$H_{\mathrm{fast}}(D)$ for Hamming loss $D$. Paper~2 writes the same shape
+of integral at the coefficient
+\begin{equation}
+\label{eq:coeff}
+C_\alpha=\frac{\rho}{b^2(1+\alpha)},\qquad
+C_{\alpha,B_{\max}}=\frac{\rho}{b^2}\frac{1+\alpha}{(1+\alpha)^2+B_{\max}^2},
+\end{equation}
+and sets
+\[
+H(D)=M\int_0^{2\operatorname{artanh} M}
+\Bigl(\sqrt{1+C\cosh^2(z/2)}+\sqrt{C}\cosh(z/2)\Bigr)^2\,dz,
+\]
+with $M=1-2D$. The identity
+$\exp(2\operatorname{asinh} u)=(\sqrt{1+u^2}+u)^2$ makes this the integral
+used in the repository note. At the jump coefficient $C=\rho/b^2=16/9$ and
+at $z=0$, the integrand equals $(\sqrt{1+16/9}+4/3)^2=(5/3+4/3)^2=9$.
+At $D=0.35$ the same coefficient gives $H=1.714907$ to six digits, in
+agreement with the closed form of Paper~1, Theorem~1, at $r=1$. The floors
+themselves are \textbf{PROVED} in those papers under their hypotheses. The
+six digits are \textbf{NUMERICAL}. The algebra that the integrand at zero
+equals $9$, and that the three coefficients below are $16/9$, $8/9$, and
+$(16/9)\cdot 2/580$, is \textbf{PROVED} from~\eqref{eq:coeff} at
+$\alpha=1$ and $B_{\max}=24$.
+
+\begin{lemma}[equal users]
+\label{lem:equal}
+Let $C$ be concave and nondecreasing with $C(0)=0$, and let each of $m$
+users have stake $w>0$. The gross saving per user,
+$g(m)=C(w)-C(mw)/m$, is nondecreasing in the integer $m\ge 1$.
+\end{lemma}
+\status \textbf{PROVED.}
+\begin{proof}
+A concave $C$ with $C(0)=0$ has $C(t)/t$ nonincreasing in $t>0$. Apply that
+to $t=mw$ and $t=(m+1)w$.
+\end{proof}
+
+For four equal users at stake $4$, the technology cost of a club of size
+$m$ is the infimum of $H(D)+4m\,D$ over $D\in(0,1/2]$. The gross saving per
+user before any fan-out is $C(4)-C(4m)/m$. A per-member fan-out of $0.13$
+is a due. Lemma~\ref{lem:equal} says the gross saving per user rises with
+$m$ for any such curve. Whether it clears $0.13$ is a numerical comparison.
+
+\begin{table}[t]
+\centering
+\caption{Gross saving per user before the fan-out, to six digits, and the
+least club size whose gross saving exceeds $0.13$. Quadrature, not a
+closed form.}
+\label{tab:heat}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Frontier & Pair & Triple & Four & Least size \\
+\midrule
+Fast jump & 0.054850 & 0.108548 & 0.160638 & 4 \\
+Nonmagnetic & 0.090106 & 0.175615 & 0.255293 & 3 \\
+Capped field & 0.304537 & 0.516026 & 0.666045 & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\status Table~\ref{tab:heat} is \textbf{NUMERICAL}. The tolerance in the
+checker is $5\times 10^{-6}$ against an independent quadrature, tighter
+than the last printed digit. Each gap between a tabulated saving and
+$0.13$ exceeds $0.02$. The fast-jump row is Paper~1's floor at $C=16/9$.
+The nonmagnetic row is Paper~2's $C_\alpha$ at $\alpha=1$, which is $8/9$.
+The capped row is Paper~2's $C_{\alpha,B_{\max}}$ at $\alpha=1$ and
+$B_{\max}=24$. These optima are limits of the named heat models, not a
+finite machine one can order. A finite menu lying within the tolerance
+would keep the same strict inequalities; this paper does not exhibit that
+menu.
+
+On these three curves the least sizes are $4$, $3$, and $2$. Because the
+gross saving per user is higher for every larger club, once a club of that
+least size has a positive total saving, adding one further equal user still
+raises the total. For the jump curve the least size is already four, so
+there is no further user inside this population. The number $0.13$ was
+chosen because it lies strictly between the jump triple and the jump
+quadruple, above the nonmagnetic pair, and below both the nonmagnetic
+triple and the capped pair. It was not fit to an observation. Moving the
+sensor, the stake, or the fan-out can change the order. There is no
+monotone relation that says a cheaper technology prefers a smaller club:
+the solo alternative gets cheaper too.
+
+\section{What the theory does not select}
+\label{sec:select}
+
+The previous sections price a stated menu and a stated offer rule. They
+do not say which menu a population will come to use. Two readings have to
+be kept apart. One is a conditional statement about a finite menu: when
+does a mean-preserving spread of a stress raise the optimized prize at
+every cap? The other is a conjecture about real systems. The conditional
+statement is decision theory. The conjecture is open, and it is the
+largest gap in the broader program.
+
+\subsection{A universal reading is false}
+\label{sec:false}
+
+\begin{proposition}[an optimized cost that rises with variance]
+\label{prop:gamma}
+Let $\gamma>0$ and let $X$ be observed before the action. The action $a$
+minimizes $\gamma a^2+(X-a)^2$ at $a=X/(1+\gamma)$, and the minimized cost
+on that draw is $\gamma X^2/(1+\gamma)$. If $X$ is centered, the expected
+cost is $\gamma\operatorname{Var} X/(1+\gamma)$. There is no ruin state.
+The cost is strictly increasing in the variance. The best blind action,
+chosen before $X$ is seen, is $a=0$ and costs $\operatorname{Var} X$. The
+saving against that blind action is $\operatorname{Var} X/(1+\gamma)$,
+which also rises with the variance.
+\end{proposition}
+\status \textbf{PROVED.}
+\begin{proof}
+The derivative in $a$ is $2\gamma a-2(X-a)$. It vanishes at
+$a=X/(1+\gamma)$, and the second derivative $2\gamma+2$ is positive.
+Substitution gives
+\[
+\gamma\frac{X^2}{(1+\gamma)^2}+\frac{\gamma^2 X^2}{(1+\gamma)^2}
+=\frac{\gamma X^2}{1+\gamma}.
+\]
+Take the expectation and use $\mathbb E[X]=0$. The blind problem is
+$\min_a\mathbb E[\gamma a^2+(X-a)^2]$. For centered $X$ the same derivative
+in $a$, now under the expectation, vanishes at $a=0$, with cost
+$\mathbb E[X^2]$. Subtract.
+\end{proof}
+
+The example is a functioning optimum. Closing the loop, in the sense of
+letting the action see the shock, does not make the absolute cost fall
+when the shock spreads out. It can make the \emph{saving against blindness}
+grow while the absolute cost gets worse. A theorem that only says ``the
+plan was optimized'' does not choose the sign.
+
+Larger variance is in any case the wrong general order. A fair sign $\pm 1$
+has variance $1$ and $\mathbb E|X|=1$. The distribution that equals $0$ with
+probability $9/10$ and equals $\pm 4$ with probability $1/20$ each has
+variance $8/5$ and $\mathbb E|X|=2/5$. Absolute value is convex, the means
+agree, and the wider variance has the smaller expectation of a convex test.
+The two distributions are not ranked by convex order.
+
+A cap can reverse a gain that the raw prize would have shown. Put stress
+in $\{-1,0,1\}$. Offer a safe prize of $0$ and a risky prize $1+x^2$, with
+ruin indicator $1\{x<-1/2\}$. At a certain stress of $0$ the risky prize is
+$1$ and the risk is $0$, so the optimized prize is $1$. At a fair sign
+$\pm 1$ the risky prize has expectation $2$ and risk $1/2$. A cap of $1/8$
+limits the weight on the risky row to $(1/8)/(1/2)=1/4$, and the optimized
+prize falls to $2\cdot(1/4)=1/2$. The raw prize doubled. The capped prize
+fell. The supporting price is $\lambda=4$, because $2-\lambda/2=0$. The
+priced prizes on $(-1,0,1)$ are $-2$, $1$, and $2$, with successive slopes
+$3$ and $1$. The slopes fall, so the priced payoff is not convex.
+
+\subsection{A finite menu, and no more}
+\label{sec:criterion}
+
+The positive statement is conditional. It is the finite-menu form of a
+comparison that decision theory already makes.
+
+Let stress take values $x_1<\cdots<x_m$. Fix a finite menu of complete
+plans. Conditional on the stress, the observation and implementation
+kernels stay fixed when the prior changes. Plan $i$ has a finite
+conditional prize vector $h_i$ and a conditional ruin vector
+$r_i\in[0,1]^m$. A free shared draw, independent of the stress, may mix
+the plans. Some plan is safe at every coordinate, so every cap in $[0,1]$
+is feasible. The plan may act on later observations. It may not see the
+stress earlier than the experiment allows. Write
+$H_i(p)=p\cdot h_i$, $R_i(p)=p\cdot r_i$, and
+\[
+\Phi_p(\lambda)=\max_i\, p\cdot(h_i-\lambda r_i),\qquad\lambda\ge 0.
+\]
+Let $W_p(e)$ be the greatest expected prize at prior $p$ subject to ruin
+probability at most $e$. Higher $W$ is better. If the prize is the negative
+of a judgment cost, a rise in $W$ is a fall in that cost.
+
+\begin{lemma}[priced prize]
+\label{lem:prize}
+For each prior $p$ and each cap $e\in[0,1]$,
+$W_p(e)=\min_{\lambda\ge 0}\bigl(\Phi_p(\lambda)+\lambda e\bigr)$.
+Equivalently, $\Phi_p(\lambda)=\max_{e\in[0,1]}\bigl(W_p(e)-\lambda e\bigr)$.
+\end{lemma}
+\status \textbf{PROVED.} This is Lemma~\ref{lem:cap} with the sign of the
+objective reversed.
+\begin{proof}
+The cap program is a feasible finite linear program, so strong duality
+applies as in Lemma~\ref{lem:cap}. For the conjugate, duality gives
+$W_p(e)\le\Phi_p(\lambda)+\lambda e$. In the other direction, take a plan
+$i$ that attains $\Phi_p(\lambda)$ and set $e=R_i(p)\in[0,1]$. That plan is
+feasible at cap $e$ and pays $\Phi_p(\lambda)+\lambda e$.
+\end{proof}
+
+\begin{theorem}[one prior, every cap]
+\label{thm:caps}
+For two priors $p$ and $q$, $W_q(e)\ge W_p(e)$ for every $e\in[0,1]$ if and
+only if $\Phi_q(\lambda)\ge\Phi_p(\lambda)$ for every $\lambda\ge 0$.
+At one named cap $\eps$, the inequality $W_q(\eps)>W_p(\eps)$ holds if and
+only if $\Phi_q(\lambda)+\lambda\eps>W_p(\eps)$ for every $\lambda\ge 0$.
+\end{theorem}
+\status \textbf{PROVED.}
+\begin{proof}
+If $\Phi_q\ge\Phi_p$ pointwise, the minimum that defines $W_q$ is at least
+the minimum that defines $W_p$. Conversely, if
+$\Phi_q(\lambda)<\Phi_p(\lambda)$, Lemma~\ref{lem:prize} supplies an $e$ with
+$W_p(e)-\lambda e=\Phi_p(\lambda)>\Phi_q(\lambda)\ge W_q(e)-\lambda e$.
+The one-cap claim is the same minimum: the min over $\lambda$ exceeds a
+number exactly when every candidate does.
+\end{proof}
+
+Convex order is the order under which every convex test rises
+\cite{rothschild1970}. On a finite grid, a function is convex exactly when
+its successive slopes are nondecreasing: the graph lies on or below every
+chord. Call a priced vector $h_i-\lambda r_i$ \emph{exposed} when it is the
+unique maximizer of $p\cdot v$ for some prior $p$ with every coordinate
+positive.
+
+\begin{theorem}[every full-support spread, every cap]
+\label{thm:slopes}
+Fix the menu. The following are equivalent.
+\begin{enumerate}
+\item For every pair of full-support priors with $p$ smaller than $q$ in
+convex order, and for every cap $e$, $W_q(e)\ge W_p(e)$.
+\item At every $\lambda\ge 0$, every exposed priced vector has
+nondecreasing successive slopes.
+\end{enumerate}
+A spread that puts zero probability on some stress value is not covered.
+For any one named pair of priors, Theorem~\ref{thm:caps} is the test, and
+it does not need the slopes.
+\end{theorem}
+\status \textbf{PROVED} in this finite class. The order is \textbf{KNOWN}
+\cite{rothschild1970}. Reading a preference for spreads off the curvature
+of a local utility is \textbf{KNOWN} \cite{machina1982}; the slopes here
+are that comparison for a nonsmooth finite menu, with the ruin price inside
+the vector. That a flexible response can make instability valuable is
+\textbf{KNOWN} \cite{oi1961}. The packaging does not add a claim of
+priority. A useless nonconvex plan that never wins at a full-support prior
+does not affect the test. The same slopes need not be necessary for one
+particular cap: a price that matters at another cap may never support this
+one. The cap example of Section~\ref{sec:false} is a case where the raw
+prize $1+x^2$ is convex and the priced prize at $\lambda=4$ is not.
+\begin{proof}
+For a full-support prior, $\Phi_p(\lambda)$ equals the maximum of
+$p\cdot v$ over the exposed vectors. A menu vector that is a convex
+combination of others cannot exceed that maximum, and a vertex of the
+convex hull whose normal cone misses the interior of the simplex is not
+selected by any full-support prior. A vertex whose normal cone meets that
+interior is the unique maximizer there, so it is exposed.
+
+Suppose every exposed vector is convex, and let $p$ be smaller than $q$ in
+convex order, both of full support. Then $q\cdot v\ge p\cdot v$ for every
+exposed $v$, so $\Phi_q(\lambda)\ge\Phi_p(\lambda)$.
+Theorem~\ref{thm:caps} gives the prize comparison at every cap.
+
+Conversely, suppose an exposed vector $v$ has a slope that falls between
+three neighboring grid points. Then $v$ lies strictly above the chord
+through the outer two at the middle point. Let $p$ be a full-support prior
+at which $v$ is the unique maximizer, with a positive gap over the next
+vector. Move a small mass from the middle point onto the two outer points
+in the unique proportions that keep the mean. The new prior $q$ has full
+support, $p$ is smaller than $q$ in convex order, and $q\cdot v<p\cdot v$.
+For a small enough move the gap keeps $v$ optimal at $q$, so
+$\Phi_q(\lambda)<\Phi_p(\lambda)$. Theorem~\ref{thm:caps} supplies a cap at
+which $W_q<W_p$.
+\end{proof}
+
+The test does not apply, as stated, to a menu of independent private coins,
+to a charge that depends on the prior through a mutual information that is
+not linear, to a signal distribution that changes with the prior, or to a prize
+scored only on the paths that survive. In those problems a linear price on
+ruin can still upper-bound a relaxed program. It need not equal the
+maximum.
+
+\subsection{The missing test}
+\label{sec:gap}
+
+Theorem~\ref{thm:slopes} says when a \emph{given} finite menu gains from a
+spread. It does not say that a system which minimizes a cost will come to
+have such a menu. Selection, in the sense of which reachable design appears,
+is a separate conjecture. The repository states it as a hypothesis: across
+systems that qualify ahead of time, measured costs, mistakes, and survival
+limits predict which reachable designs are favored, and with strong
+selection and enough time the observed cost settles within a calculable
+distance of the best reachable safe design. That statement is a
+\textbf{CONJECTURE}. It is not a consequence of~\eqref{eq:V}, of
+Theorem~\ref{thm:formation}, or of Theorem~\ref{thm:slopes}.
+
+What fixed-fitness copying ranks, in the static haploid Moran
+weak-mutation limit on a finite connected graph with symmetric mutation,
+is a weight proportional to a power of fitness \textbf{(KNOWN,}
+\cite{sella2005}\textbf{)}. Putting fitness equal to a constant minus a
+multiple of judgment cost puts that weight on the cost. The derivation
+shows what follows from the map. It does not show that a measured system
+uses the map. No field result in the repository qualifies as a test. That
+empirical status is \textbf{OPEN}.
+
+The largest gap is a prospective test. Before the design is observed, lock
+the task, the meter, the menu of designs the system can actually reach,
+the selection rule, the horizon, and a named rival. Score whether the
+observed cost sits in a band that was stated in advance, and whether that
+prediction beats the rival. A design that cannot be reached is not a miss
+of the conjecture. A cost above a loose lower bound is not a confirmation.
+This paper does not run that test. Further conditional menus will not
+close it.
+
+\section{Ledger}
+\label{sec:ledger}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.62\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+Result & Label \\
+\midrule
+Replacement, Theorem~\ref{thm:U} & PROVED \\
+Stake on a fixed menu, Theorem~\ref{thm:stake} & PROVED \\
+Cap price, Lemma~\ref{lem:cap} & PROVED; duality KNOWN \\
+One-shot interface, Theorem~\ref{thm:interface} & PROVED; separation KNOWN \\
+Three failures of one number, Proposition~\ref{prop:failures} & PROVED \\
+Dynamic kernel in place of one upper set & OPEN \\
+Formation width, Theorem~\ref{thm:formation} & PROVED \\
+Lattice, nonempty core, population-monotonic scheme & KNOWN \cite{topkis1978,shapley1971,sprumont1990} \\
+Strict-gain and network breaks, Proposition~\ref{prop:breaks} & PROVED \\
+Zero extension with $F(N)=-8$; later cut wider than the opening block & PROVED \\
+Four-user widths $r_*=3$, $r_*=4$, $r_*=0$, Proposition~\ref{prop:four} & PROVED \\
+Whether an earlier paper states $r_*$ for this offer & OPEN \\
+Heat floors at the cited coefficients & PROVED in Papers~1 and~2 \\
+Integrand $9$ and the three rational coefficients & PROVED \\
+Table~\ref{tab:heat}, widths $4$, $3$, $2$ & NUMERICAL \\
+Due $0.13$ and the four-user due and toll & chosen, not measured \\
+Cost $\gamma\operatorname{Var}X/(1+\gamma)$, Proposition~\ref{prop:gamma} & PROVED \\
+Variance $8/5$ with $\mathbb E|X|=2/5$; cap prize from $1$ down to $1/2$ & PROVED \\
+All caps, Theorem~\ref{thm:caps}; full-support slopes, Theorem~\ref{thm:slopes} & PROVED; the order and the local-utility reading KNOWN \cite{rothschild1970,machina1982,oi1961} \\
+Private coins, prior-dependent information prices, survivor prizes & outside the criterion \\
+Which reachable design appears & CONJECTURE; empirically OPEN \\
+A prospective test, locked before the observation & OPEN; the largest gap \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Reproducibility.}
+From the repository root,
+\texttt{python3 code/main/verify\_main.py}
+recomputes every number above in exact arithmetic or by quadrature. It
+exits $0$ and prints \texttt{MAIN CHECKS PASS} when the rational identities,
+the legal orders, the heat table, and the source agree. The script uses
+only the standard library.
+
+\begin{thebibliography}{99}
+\bibitem{shapley1971}
+L.~S. Shapley, Cores of convex games, \emph{International Journal of Game Theory} \textbf{1} (1971), 11--26.
+\url{https://doi.org/10.1007/BF01753431}.
+
+\bibitem{topkis1978}
+D.~M. Topkis, Minimizing a submodular function on a lattice, \emph{Operations Research} \textbf{26} (1978), 305--321.
+\url{https://doi.org/10.1287/opre.26.2.305}.
+
+\bibitem{milgrom1990}
+P. Milgrom and J. Roberts, Rationalizability, learning, and equilibrium in games with strategic complementarities, \emph{Econometrica} \textbf{58} (1990), 1255--1277.
+\url{https://doi.org/10.2307/2938316}.
+
+\bibitem{sprumont1990}
+Y. Sprumont, Population monotonic allocation schemes for cooperative games with transferable utility, \emph{Games and Economic Behavior} \textbf{2} (1990), 378--394.
+\url{https://doi.org/10.1016/0899-8256(90)90006-G}.
+
+\bibitem{moulin2001}
+H. Moulin and S. Shenker, Strategyproof sharing of submodular costs: budget balance versus efficiency, \emph{Economic Theory} \textbf{18} (2001), 511--533.
+\url{https://doi.org/10.1007/PL00004200}.
+
+\bibitem{feigenbaum2001}
+J. Feigenbaum, C. Papadimitriou, and S. Shenker, Sharing the cost of multicast transmissions, \emph{Journal of Computer and System Sciences} \textbf{63} (2001), 21--41.
+\url{https://doi.org/10.1006/jcss.2001.1754}.
+
+\bibitem{chen2018}
+W. Chen, S.-H. Teng, and H. Zhang, Supermodular width, arXiv:1805.04436, 2018.
+
+\bibitem{buchanan1965}
+J.~M. Buchanan, An economic theory of clubs, \emph{Economica} \textbf{32} (1965), 1--14.
+\url{https://doi.org/10.2307/2552442}.
+
+\bibitem{rockafellar1970}
+R.~T. Rockafellar, \emph{Convex Analysis}, Princeton University Press, 1970.
+
+\bibitem{rothschild1970}
+M. Rothschild and J.~E. Stiglitz, Increasing risk: I. A definition, \emph{Journal of Economic Theory} \textbf{2} (1970), 225--243.
+\url{https://doi.org/10.1016/0022-0531(70)90038-4}.
+
+\bibitem{machina1982}
+M.~J. Machina, ``Expected utility'' analysis without the independence axiom, \emph{Econometrica} \textbf{50} (1982), 277--324.
+\url{https://doi.org/10.2307/1912631}.
+
+\bibitem{oi1961}
+W.~Y. Oi, The desirability of price instability under perfect competition, \emph{Econometrica} \textbf{29} (1961), 58--64.
+\url{https://doi.org/10.2307/1907687}.
+
+\bibitem{sella2005}
+G. Sella and A.~E. Hirsh, The application of statistical physics to evolutionary biology, \emph{Proceedings of the National Academy of Sciences} \textbf{102} (2005), 9541--9546.
+\url{https://doi.org/10.1073/pnas.0501865102}.
+
+\bibitem{mitchell2026a}
+C. Mitchell, The sharp dissipation floor for Markov jump memories tracking a binary world through a noisy sensor, version 4, December 2026.
+\url{https://doi.org/10.5281/zenodo.25168574}.
+
+\bibitem{mitchell2026b}
+C. Mitchell, The heat cost of inertial memories tracking a binary world through a noisy sensor, version 1, December 2026.
+\url{https://doi.org/10.5281/zenodo.25132855}.
+\end{thebibliography}
+\end{document}
