@@ -117,7 +117,7 @@ def ctmc_heat(Gamma, m, r=R):
 
 
 def equal_rate(L, z_target=0.5, r=R):
-    """Best common (Gamma, m) on the chain. Returns heat, correlation, Gamma, m."""
+    """Penalty search for a common (Gamma, m). A shortfall below the target is penalized, but a small shortfall can remain. The returned point is not a feasible optimum at correlation 1/2."""
 
     def objective(x):
         Gamma = math.exp(x[0])

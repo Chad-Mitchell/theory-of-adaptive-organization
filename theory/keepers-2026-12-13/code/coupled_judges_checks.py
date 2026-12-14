@@ -206,7 +206,7 @@ def main():
     assert c16 > 0.6 and c18 < 0.2
     # Column-stochastic generator: rates were written into columns, diagonal is minus the column sum.
     # The block above filled Q[dest, src] then overwrote the diagonal from the column sums via sum(0)
-    # after zeroing it. Re-check the identity heat = 2 r u z on the stored optima.
+    # after zeroing it. Re-check the identity heat = 2 r u z on the stored settings.
     points = [
         (20, 0.0, 0.803407, 50.0, 8.0, 2.4676),
         (20, 1.3, 0.392554, 50.0, 8.0, 1.4546),
@@ -223,6 +223,13 @@ def main():
             solo = J
         else:
             assert solo is not None
+    heat_alt, z_alt, _ = exchangeable(20, 0.3909, 1.2865, 50.0)
+    J_alt = heat_alt + 8.0 * (1.0 - z_alt) / 2.0
+    heat_st, z_st, _ = exchangeable(20, 0.392554, 1.3, 50.0)
+    J_st = heat_st + 8.0 * (1.0 - z_st) / 2.0
+    assert J_alt < J_st, (J_alt, J_st)
+    print(f"nearby (u,k)=(0.3909,1.2865) gives J={J_alt:.6f}, below stored J={J_st:.6f}")
+
     cut100 = 100.0 * (1.0 - 1.4100 / 2.4676)
     print(f"J cut at G=50 w=8 N=100 is {cut100:.1f}%")
     lo, hi = 1.01, 3.0

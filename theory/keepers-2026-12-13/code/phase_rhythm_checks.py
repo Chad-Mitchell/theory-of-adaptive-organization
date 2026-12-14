@@ -115,8 +115,8 @@ def main():
     assert omega_coeff_error == 0.0
     print(f"jitter-only relaxation rate {gamma:.1f}, carrier coefficient in the error equation {omega_coeff_error:.0f}")
 
-    # A judge that cancels any rotation up to its own relaxation rate pays the jitter rate and no more.
-    # Past that, the residual is ω - γ_jitter, and holding Bloch contrast 0.8 forces a higher rate.
+    # Full cancellation: set the rate to the rotation when the rotation exceeds the jitter rate.
+    # The 0/100/300 percentages are that full cancellation, not the least rate for contrast 0.8.
     def gamma_for(delta, c=0.8):
         return abs(delta) * math.sqrt(c / (1.0 - c))
 
@@ -126,15 +126,20 @@ def main():
         # cancel what the relaxation can cancel; residual is the rest
         g = gamma
         if omega > gamma:
-            g = omega  # spend rate to cancel, which is the cheapest way to zero the residual in this model
+            g = omega  # full cancellation: the rate equals the rotation and the residual is zero
         excess = 100.0 * (g / gamma - 1.0)
         assert abs(excess - expect) < 1e-9, (factor, excess)
-        print(f"turn/jitter={factor:.0f} rate used {g:.1f} extra {excess:.0f}%")
+        print(f"turn/jitter={factor:.0f} full-cancellation rate {g:.1f} extra {excess:.0f}%")
+    # residual = omega - g and contrast g^2/(g^2+residual^2) equal 0.8 at g = 2*omega/3.
+    for omega in (6.0, 8.0, 12.0):
+        g_star = 2.0 * omega / 3.0
+        assert abs(contrast(omega - g_star, g_star) - 0.8) < 1e-12
+    print("g = 2*omega/3 gives contrast 0.8 when the residual is omega - g")
     # If the rotation is not cancelled and the residual equals the jitter rate, contrast-holding
     # alone already demands twice the jitter rate (extra 100%), before the jitter constraint.
     assert abs(gamma_for(gamma) - 8.0) < 1e-9
     assert abs(contrast(gamma, gamma_for(gamma)) - 0.8) < 1e-12
-    # Matched M=2, rate cap 4, stake 8, diffusion 1. Parameters are the optimized point.
+    # Matched M=2, rate cap 4, stake 8, diffusion 1. Four stored settings; this script evaluates them and does not search.
     cells = [
         ("classical", 0.0, classical_J(2, 1.877, 0.0, 2.0, 0.0, 1.0), 5.312),
         ("quantum", 0.0, quantum_J(2, 2.42, 0.0, 4.0, 0.0, 1.0), 6.133),

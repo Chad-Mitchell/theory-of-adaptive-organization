@@ -304,6 +304,11 @@ def blackout_formula():
     public = 4 * eps * (A / 2 - k)
     assert public == k / 8
     assert public > 0
+    # n=3, A=2k, epsilon=0: b_3 = S = 0 and U = 0, so the only full-set weight is 0.
+    A2, k1 = F(2), F(1)
+    assert b(2, A2, k1) == b(3, A2, k1) == F(0)
+    assert b(3, A2, k1) == max(b(m, A2, k1) for m in range(3))
+    assert min(F(1), (2 ** 3) * F(0)) == F(0)
     print("blackout comparison passed")
 
 

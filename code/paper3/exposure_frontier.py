@@ -526,7 +526,7 @@ def run():
     report("critical surcharge if total loss is allowed", "79", F(79))
     report("price of total loss per unit probability", "306", F(306))
     report("same-tail saving below the optimum", "-49/2304", F(-49, 2304))
-    report("drop from allowing total loss", "17/768", F(17, 768))
+    report("forbidding total loss lowers saving by", "17/768", F(17, 768))
     report("seven-slot best safe saving", "269/6272", F(269, 6272))
     report("seven-slot zero-adjacent saving", "29/1568", F(29, 1568))
     print("exposure frontier checks passed")

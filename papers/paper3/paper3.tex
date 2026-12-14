@@ -54,7 +54,7 @@ Pairwise matching does not recover the coordinated value. It saves exactly
 $1/8$, half of $1/4$. For every $n\ge 3$ the pairwise value at exposure
 probability $1/n$ is $(n-3)/(4n)$. The same sign pattern, pairwise positive
 and four-wise negative, already appears at five slots: three-wise saving is
-$1/400$ and four-wise saving is $-59/1000$. At $A=3k$, six is the smallest
+$1/400$ and four-wise saving is $-59/1000$. At $A=3k$ and marginal $1/n$, six is the smallest
 number of slots at which a three-wise plan can profit and still never lose
 every slot. At five slots that safe saving is $-11/400$.
 That separation does not survive the next slot. At seven, eight, nine and
@@ -246,8 +246,11 @@ If $b_n<S$, the value is attained by a deterministic selected set of some
 size $m<n$ with $b_m=S$, and every maximizer gives the full set probability
 $0$.
 If $b_n=S$, that deterministic set attains the value, and so does every
-mixture of it with the full set at a weight in $[0,U]$. Weight $0$ is one
-attaining choice, not the only one.
+mixture of it with the full set at a weight in $[0,U]$. The only feasible
+full-set weight at $\varepsilon=0$ is zero, because $U=0$. For $U>0$ every
+weight in $[0,U]$ is optimal for this public mixture. Such a mixture is a
+shared draw. It is not a claim that every such weight is a product of
+independent coins.
 \end{theorem}
 
 \status \textbf{Proved.} This is the blackout comparison only.
@@ -290,7 +293,8 @@ guaranteed by this construction when $b_n>S$. When $b_n<S$, a smaller
 deterministic set can be strictly better, because the sequence $(b_m)$ need
 not peak at $n-1$. A tie is the case $b_n=S$: at $n=3$ and $A=2k$,
 $b_2=b_3=S=0$, and both the proper subset and every mixture up to weight
-$U$ attain the value.
+$U$ attain the value. At $\varepsilon=0$ one has $U=0$, so the only weight
+in that interval is zero.
 \end{proof}
 
 For $n=2$ the same formula for the public mixture is true, but independent
@@ -1150,7 +1154,7 @@ Pairwise matching at exposure probability $1/6$ saves $1/8$, which is half
 of the order-$1$ value $1/4$. The gross captures behind those net savings are
 $5/24$ and $1/4$. It is not almost all of the order-$1$ value.
 
-At $A=3k$, six is the smallest $n$ for a profitable three-wise plan that
+At $A=3k$ and exposure marginal $1/n$, six is the smallest $n$ for a profitable three-wise plan that
 never selects every slot. It is not the smallest $n$ for a profitable
 three-wise plan. Five slots already separate pairwise gain, three-wise gain,
 and four-wise loss, and the three-wise plan at five slots loses every slot
@@ -1172,8 +1176,8 @@ has $P(K=6)=1/2985984$ and is not feasible on the safe face. The fees $42$
 and $79$ are charged when exactly five slots are destroyed. The price of
 total loss is $306$ rebuilds per unit of $P(K=6)$: Theorem~\ref{thm:total}
 bounds the saving by $7/576+306\,P(K=6)$, and that expression equals
-$79/2304$ at $P(K=6)=1/13824$. The drop in the optimum from allowing total
-loss is $17/768$. The slope $120$ in Theorem~\ref{thm:six} is neither of
+$79/2304$ at $P(K=6)=1/13824$. Forbidding total loss lowers optimal saving by $17/768$; allowing it
+raises saving by that amount. The slope $120$ in Theorem~\ref{thm:six} is neither of
 these fees.
 
 The ruin event in Theorems~\ref{thm:blackout} and~\ref{thm:budget} is one
