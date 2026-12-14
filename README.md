@@ -114,4 +114,4 @@ Which file governs what:
 
 </details>
 
-**Papers:** two standalone papers on the heat cost of tracking a binary world through a noisy sensor ([papers/](papers/README.md)): [Paper 1](https://doi.org/10.5281/zenodo.25132791) (the sharp floor for Markov jump memories) and [Paper 2](https://doi.org/10.5281/zenodo.25132855) (inertial memories), both on Zenodo.
+**Papers:** two standalone papers on the heat cost of tracking a binary world through a noisy sensor ([papers/](papers/README.md)): [Paper 1](https://doi.org/10.5281/zenodo.25168574) (the sharp floor for Markov jump memories) and [Paper 2](https://doi.org/10.5281/zenodo.25132855) (inertial memories), both on Zenodo.
