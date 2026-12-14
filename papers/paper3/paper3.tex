@@ -8,187 +8,566 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \newcommand{\status}{\par\smallskip\noindent\textbf{Status.}\enspace}
-\setlength{\emergencystretch}{1.5em}
+\setlength{\emergencystretch}{2em}
 \clubpenalty=8000
 \widowpenalty=8000
 \begin{document}
 \begin{center}
-{\LARGE\bfseries Capped exposure and quantitative antifragility\par}
+{\LARGE\bfseries The Value of Coordinated Exposure:\par}
+{\LARGE\bfseries Quantifying Antifragility Under a Ruin Constraint\par}
 \par\medskip {\large Public working draft}\par {\small December 2026}
 \end{center}
 
 \begin{abstract}
-Three slots, one protected and two exposed independently with probability
-$t$. In the vacancy model each exposed slot, when it is selected, is
-destroyed with probability $1/2$. The protected slot is never destroyed, so
-the ruin probability is $0$. The expected saving against full protection is
-\[
-G(t)=\frac{A}{2}t^{2}-kt.
-\]
-A small increase in $t$ raises $G$ if and only if $t>k/A$, and $G(t)$ beats
-full protection if and only if $t>2k/A$. At $A=3k$ and $t=1$ the saving is
-$k/2$, half a rebuild per batch.
-At the same $A=3k$, exposing each of those two slots independently with
-probability $1/2$ loses $k/8$. A shared coin that exposes both or neither,
-with equal probability, saves $k/4$. In both plans each of those slots is
-selected with probability $1/2$, the expected rebuild cost is $k/2$, and the
-ruin probability is $0$.
-Under $d$ collective caps on the number of active slots, some optimal
-independent plan uses at most $d$ distinct probabilities in $(0,1)$.
-The same count, when the constraints are moment equalities, is Hoeffding's
-for one moment and Mattner's for $r$ moments. The use here is the exposure
-design.
+Three slots, one permanently protected. An active slot is destroyed or makes
+a transferable discovery, each with probability $1/2$. A discovery is worth
+$A$ and a rebuild costs $k$. At $A=3k$, exposing both of the other slots on
+every batch saves $k/2$. Exposing each independently with probability $1/2$
+saves $-k/8$. A shared coin that exposes both or neither saves $+k/4$. In
+the last two plans each of those slots is destroyed with probability $1/4$,
+discovers with probability $1/4$ and is protected with probability $1/2$, and
+the expected rebuild cost is $k/2$. The signed shocks have covariance $0$ in
+both plans. The shared coin raises the probability that both are destroyed
+from $1/16$ to $1/8$. At a common marginal $t$ the coordination premium is
+$\Delta(t)=(A/2)\,t(1-t)$.
+
+Under a blackout cap alone, and with the marginals otherwise free, that
+premium is worth nothing for every $n\ge 3$: the best public mixture and the
+best independent coins attain the same value. On a pair they do not. The
+main result puts the ruin probability at zero and adds an expected rebuild
+budget $kz$, with $0<z\le 1/2$. For every $n\ge 3$ the coordinated optimum
+is $z(A/2-k)_+$ and the independent optimum is
+$[A f_{n-1}(z/(n-1))-kz]_+$. At $A=3k$ and $z=1/2$ the first is $k/4$ and
+the second is $0$ at every finite scale.
+
+The contribution is this comparison. It is an exact mechanism in the vacancy
+model. It is not a new bound on interior probabilities, and it is not offered
+as a quantification of antifragility beyond the model.
 \end{abstract}
 
 \paragraph{Status of this draft.}
-Review of the previous draft judged the multi-cap proof correct. This
-version answers the fixes from that reading. It has not had a journal
-referee. Lemma~\ref{lem:three}, Lemma~\ref{lem:coin},
-Theorem~\ref{thm:multicap},
-Theorem~\ref{thm:sharp} and Lemma~\ref{lem:mix} are proved in this file.
-The one-cap shape, the factor-of-two gate, the blackout gate and the
-platform cutoff are cited from the note
-\texttt{CROSS\_SCALE\_ANTIFRAGILITY.md}
-in \texttt{theory/keepers-2026-12-12/}.
-That note also records a three-level price example and a bound for a frozen
-turnover arm; neither is used below.
+Lemma~\ref{lem:three}, Lemma~\ref{lem:coin}, Theorem~\ref{thm:blackout},
+Lemma~\ref{lem:mix}, Theorem~\ref{thm:budget}, Theorem~\ref{thm:multicap},
+Theorem~\ref{thm:sharp} and the comparisons that support them are proved in
+this file. Each of those statements is marked \textbf{PROVED-IN-CLASS}.
+The two six-decimal evaluations in Section~\ref{sec:numbers} are marked
+\textbf{NUMERICALLY CHECKED}; the expressions they round are proved.
+The one-cap shape, the factor-of-two gate and the platform cutoff
+$0.40726438\ldots$ are cited from
+\texttt{theory/keepers-2026-12-12/CROSS\_SCALE\_ANTIFRAGILITY.md}
+and are not re-proved. That cutoff belongs to homogeneous independent
+exposure in the note. It is not a threshold of the budget problem below.
 Nothing here is a measurement of a firm, an organism or a machine.
 
-\section{Three slots}
-\label{sec:three}
+\section{The batch}
+\label{sec:model}
 
-One batch has three slots. Slots $1$ and $2$ are exposed independently with
-probability $t\in[0,1]$: if a slot is selected it receives a fair sign in
-$\{\pm 1\}$, and the two signs are independent. Slot $3$ is protected and
-receives no shock. A sign $-1$ destroys that slot and costs $k>0$ to rebuild.
-A sign $+1$ is a discovery. If at least one slot is destroyed and at least
-one discovers, the discovery is copied into a vacancy and is worth $A>0$.
-The whole is ruined only if every slot is destroyed. These are the vacancy
-rules in the note \S2--\S3, specialized to this plan. The all-protected plan
-saves nothing and rebuilds nothing.
+One batch has $n\ge 2$ slots. A plan chooses a random set of active slots.
+An active slot independently receives a fair sign in $\{\pm 1\}$. A sign $-1$
+destroys that slot and costs $k>0$ to rebuild. A sign $+1$ is a discovery.
+If at least one active slot is destroyed and at least one discovers, the
+discovery is copied into a vacancy and is worth $A>0$ once. An inactive slot
+is protected: it is not destroyed and it makes no discovery. The batch is
+ruined only if every slot is destroyed. If any slot is inactive, the ruin
+probability on that draw is $0$. If all $n$ are active, it is $2^{-n}$.
 
-\begin{lemma}[three slots, zero ruin]
+Write $g_0=0$ and $g_m=1-2^{1-m}$ for $m\ge 1$, the probability of a mixed
+sign pattern on $m$ active slots. The saving from a fixed active set of size
+$m$, against doing nothing, is
+\[
+b_m=Ag_m-\frac{k m}{2},
+\]
+with $b_0=0$. In particular $b_1=-k/2$ and $b_2=A/2-k$. For $m\ge 1$,
+\begin{equation}
+\label{eq:step}
+b_{m+1}-b_m=\frac{A}{2^m}-\frac{k}{2}.
+\end{equation}
+The right-hand side is strictly decreasing in $m$, so $(b_m)_{m\ge 1}$ rises
+and then falls. It does not rise again.
+
+A \emph{public mixture} draws one deterministic active set from a shared
+lottery. \emph{Independent coins} include each slot with its own probability
+$q_i\in[0,1]$. Theorem~D in \texttt{CORE.md} separates these instruments: a
+free common draw mixes complete plans, while independent private coins are a
+product program. The shared coin below is a public mixture of two plans.
+
+\section{Fixed marginals}
+\label{sec:fixed}
+
+Keep $n=3$, protect slot $3$, and give slots $1$ and $2$ a common marginal
+selection probability $t\in[0,1]$.
+
+\begin{lemma}[three slots]
 \label{lem:three}
 The protected slot is never destroyed, so the ruin probability is $0$.
-Conditional on being selected, an exposed slot is destroyed with probability
+Conditional on selection, an exposed slot is destroyed with probability
 $1/2$, and its unconditional destruction probability is $t/2$.
-The expected saving against full protection is $G(t)=At^{2}/2-kt$.
-For $t\in(0,1)$, the derivative $G'(t)$ is positive if and only if $t>k/A$.
-For $t\in(0,1]$, one has $G(t)>0$ if and only if $t>2k/A$.
+Independent coins save $G(t)=At^{2}/2-kt$.
+For $t\in(0,1)$, $G'(t)>0$ if and only if $t>k/A$.
+For $t\in(0,1]$, $G(t)>0$ if and only if $t>2k/A$.
 At $A=3k$ and $t=1$, $G(1)=k/2$.
 \end{lemma}
 
-\status Proved here, inside the vacancy rules just stated.
-\texttt{code/paper3/verify\_paper3.py} checks the same identities in exact
-arithmetic.
+\status \textbf{PROVED-IN-CLASS.} The script checks the identities in exact
+arithmetic, including the nine sign pairs at $t=1/2$.
 
 \begin{proof}
-Slot $3$ contributes neither a destruction nor a discovery, so it is
-impossible for every slot to be destroyed. The ruin probability is $0$.
+Slot $3$ supplies neither a destruction nor a discovery, so the batch cannot
+be ruined. Slot $i\in\{1,2\}$ is selected with probability $t$ and is then
+destroyed with probability $1/2$, so its unconditional destruction
+probability is $t/2$. The expected rebuild cost is $kt$.
 
-Slot $i\in\{1,2\}$ is selected with probability $t$. Conditional on
-selection, its sign is $-1$ with probability $1/2$. The unconditional
-destruction probability is therefore $t/2$, and the expected rebuild cost of
-the two exposed slots is $k\cdot t/2\cdot 2=kt$.
-
-A capture needs both a $-1$ and a $+1$. One selected slot supplies only one
-sign, and the protected slot supplies none. Both exposed slots must be
-selected, which has probability $t^{2}$, and their signs must differ, which
-has conditional probability
-$\tfrac12\cdot\tfrac12+\tfrac12\cdot\tfrac12=\tfrac12$.
-The expected capture value is $At^{2}/2$. Subtracting the expected rebuild
-cost gives $G(t)$. Full protection is the value $G(0)=0$.
-
-Now $G'(t)=At-k$, so $G'(t)>0$ if and only if $t>k/A$.
-And $G(t)=t(At/2-k)$, so for $t\in(0,1]$ one has $G(t)>0$ if and only if
-$t>2k/A$. Substituting $A=3k$ and $t=1$ gives
-$G(1)=3k/2-k=k/2$.
+A capture needs both signs. That requires both exposed slots to be selected,
+probability $t^{2}$, and their signs to differ, conditional probability
+$1/2$. The expected capture value is $At^{2}/2$, and
+$G(t)=At^{2}/2-kt$. Then $G'(t)=At-k$, and
+$G(t)=t(At/2-k)$. Substituting $A=3k$ and $t=1$ gives $k/2$.
 \end{proof}
 
-\begin{lemma}[a shared coin]
+\begin{lemma}[the shared coin]
 \label{lem:coin}
-Keep the three slots of Lemma~\ref{lem:three} and set $A=3k$.
-Exposing slots $1$ and $2$ independently with probability $1/2$ saves
-$G(1/2)=-k/8$.
-A shared coin that exposes both or neither, each with probability $1/2$,
-saves $k/4$.
-In both plans, each of those two slots is selected with probability $1/2$,
-the expected rebuild cost is $k/2$, and the ruin probability is $0$.
+At the same common marginal $t$, the shared coin that exposes both slots or
+neither, with probabilities $t$ and $1-t$, saves $t(A/2-k)$.
+The coordination premium against independent coins is
+\[
+\Delta(t)=\frac{A}{2}\,t(1-t).
+\]
+The rebuild terms cancel. At $A=3k$ and $t=1/2$ the independent plan saves
+$-k/8$ and the shared coin saves $k/4$. In both of those plans, each exposed
+slot is destroyed with probability $1/4$, discovers with probability $1/4$
+and is protected with probability $1/2$; the expected rebuild cost is $k/2$;
+the ruin probability is $0$; and the covariance of the signed shocks is $0$.
+The probability that both are destroyed is $1/16$ under the independent plan
+and $1/8$ under the shared coin.
 \end{lemma}
 
-\status Proved here. The script checks both values.
-The shared coin is a public lottery over two complete plans, in the sense
-separated from independent private coins by Theorem~D
-(\texttt{CORE.md}, the finite design statement: a free common draw mixes
-complete plans, and independent private coins are a different program).
-Lemma~\ref{lem:mix} is the same separation on a pair, where exposing both
-has ruin probability $1/4$ and the cap can bind.
-Here the third slot is protected, so the ruin probability is $0$ for both
-plans, and the cap is slack. The comparison class is plans with these
-marginal selection probabilities and this protected slot.
-A pure plan that exposes two slots and protects the rest attains the
-zero-cap saving $A/2-k$ among deterministic plans. That does not say a shared
-coin and a product of coins are equivalent.
+\status \textbf{PROVED-IN-CLASS.} The nine atoms of each joint distribution
+at $t=1/2$ are enumerated in the script. The identity for $\Delta(t)$ is
+also checked in \texttt{sympy}.
 
 \begin{proof}
-The independent plan is Lemma~\ref{lem:three} at $t=1/2$ and $A=3k$:
+The shared coin uses the active set of size $2$ with probability $t$ and the
+empty set otherwise. Slot $3$ stays protected, so the ruin probability is
+$0$. The marginal selection probability of each exposed slot is $t$.
+Conditional on the size-$2$ set, the saving is $b_2=A/2-k$, so the mixture
+saves $t(A/2-k)$. Subtracting $G(t)$ leaves
 \[
-G\bigl(\tfrac12\bigr)=\frac{3k}{2}\cdot\frac14-k\cdot\frac12
-=\frac{3k}{8}-\frac{k}{2}=-\frac{k}{8}.
+t\Bigl(\frac{A}{2}-k\Bigr)-\frac{A}{2}t^{2}+kt
+=\frac{A}{2}\,t(1-t).
 \]
-Its expected rebuild cost is $kt=k/2$. The protected slot keeps the ruin
-probability at $0$. Each of slots $1$ and $2$ is selected with probability
-$1/2$.
+At $A=3k$ and $t=1/2$, Lemma~\ref{lem:three} gives
+$G(1/2)=3k/8-k/2=-k/8$, and the shared coin saves
+$(1/2)(3k/2-k)=k/4$.
 
-The shared coin selects the plan ``both exposed'' or the plan ``neither
-exposed'', each with probability $1/2$. Slot $3$ stays protected, so again
-the ruin probability is $0$. The marginal probability that slot $1$ is
-selected is $1/2$, and likewise for slot $2$.
-Conditional on both being exposed, each is destroyed with probability $1/2$,
-so the conditional expected rebuild cost is $k$, and the conditional expected
-capture value is $A/2$. The mixture therefore has expected rebuild cost
-$k/2$ and expected saving
-\[
-\tfrac12\bigl(\tfrac A2-k\bigr)
-=\tfrac12\bigl(\tfrac{3k}{2}-k\bigr)
-=\tfrac k4.
-\]
-The two plans match on marginal selection, on expected rebuild cost, and on
-ruin, and the savings have opposite signs.
+Let $X_i\in\{-1,0,+1\}$ be the shock on exposed slot $i$, with $0$ for
+protection. Under independent coins at $t=1/2$,
+$P(X_i=-1)=P(X_i=+1)=1/4$ and $P(X_i=0)=1/2$, so $E[X_i]=0$. Independence
+gives $E[X_1X_2]=0$ and $P(X_1=X_2=-1)=1/16$. Under the shared coin,
+$P(X_1=X_2=0)=1/2$, and with probability $1/2$ the two signs are independent
+and fair. Again $E[X_i]=0$ and $E[X_1X_2]=0$, while
+$P(X_1=X_2=-1)=(1/2)\cdot(1/2)\cdot(1/2)=1/8$.
+The expected number of destructions is $1/2$ in both plans, so the expected
+rebuild cost is $k/2$.
 \end{proof}
 
-If $A\le 2k$, then $2k/A\ge 1$, so $G(t)\le 0$ for every $t\in[0,1]$.
-That is the factor-of-two gate of the note, in this plan: a captured success
-worth at most two rebuilds does not pay for the exposure.
-The note \S3 proves the same gate for every number of slots.
-If $A>2k$ and one protects any one of three or more slots, exposing two of
-the others and protecting the rest saves $A/2-k>0$ at ruin $0$, which is
-$G(1)$. That is a comparison of deterministic plans. Lemma~\ref{lem:coin}
-holds the marginal exposures fixed instead. Lemma~\ref{lem:mix} is the pair,
-where exposing both has positive ruin and the cap can bind.
+The two plans at $t=1/2$ match on the marginal of each shock, on the
+covariance, on the expected rebuild cost and on the ruin probability. The
+savings have opposite signs because the joint probability of two destructions
+is not the same. The sign change is a property of that joint. It is not read
+off the covariance.
 
-\section{What the note already contains}
-\label{sec:known}
+If abstention is available, the shared coin is worth its saving against doing
+nothing, which is $k/4$ at $A=3k$ and $t=1/2$. The gap $\Delta(1/2)=3k/8$
+compares the shared coin with a plan that loses $k/8$. That losing plan is
+not the alternative once abstention is allowed. The most one should pay for
+the shared coin, in this comparison, is $k/4$.
 
-\status Already proved in
-\texttt{theory/keepers-2026-12-12/CROSS\_SCALE\_ANTIFRAGILITY.md}.
-Not re-proved here.
+\section{A blackout cap alone}
+\label{sec:blackout}
 
-With one collective cap, and with saving and ruin depending on a plan only
-through the number of active slots, some optimal independent plan fully
-exposes $a$ slots, gives $j$ slots one common probability, and protects the
-rest (Theorem~X1). The blackout gate, the inequality $g_m\le m/4$ that yields
-the factor of two, and the large-platform cutoff
-$k/B<C_*=0.40726438\ldots$ are in the same note, \S3--\S4.
-The three-level example and the turnover bound are in \S6 of that note and
-are not used here.
+Here the only constraint is that the ruin probability is at most
+$\varepsilon\ge 0$. The marginals are otherwise free. Let
+\[
+S=\max_{m<n}b_m,\qquad U=\min(1,2^n\varepsilon).
+\]
 
-\section{Several collective caps}
+\begin{theorem}[blackout cap, $n\ge 3$]
+\label{thm:blackout}
+For every $n\ge 3$, every $A>0$, every $k>0$ and every $\varepsilon\ge 0$,
+the public-mixture optimum and the independent-coin optimum are equal, and
+both equal $S+U(b_n-S)_+$.
+If $b_n>S$, then necessarily $S=b_{n-1}$, and the value is attained by
+exposing $n-1$ slots for sure and one further slot independently with
+probability $U$.
+If $b_n\le S$, the value is attained by a deterministic active set of some
+size $m<n$ with $b_m=S$. The probability $U$ is not used.
+\end{theorem}
+
+\status \textbf{PROVED-IN-CLASS.} This is the blackout comparison only.
+It does not say that a shared coin and a product of coins are equivalent at
+fixed marginals: Lemma~\ref{lem:coin} is the opposite, inside that smaller
+class. It also does not say that coordination is worthless once a rebuild
+budget is added: Theorem~\ref{thm:budget} is the opposite.
+
+\begin{proof}
+A public mixture activates all $n$ slots with some probability $p$. The ruin
+probability is then $p\cdot 2^{-n}$, so $p\le U$. On the complementary event
+the active set is a proper subset, and the conditional saving is at most $S$.
+The value is at most
+$(1-p)S+pb_n=S+p(b_n-S)$.
+If $b_n\le S$ the bound is $S$, attained by a proper subset of a maximizing
+size. If $b_n>S$ the bound is $S+U(b_n-S)$, attained by mixing that subset
+with the full set at weight $U$.
+
+It remains to match this with independent coins, and to identify $S$ when
+$b_n>S$. The increments \eqref{eq:step} are strictly decreasing for $m\ge 1$.
+Suppose $b_n>S$. Then $b_n>b_{n-1}$, so the last increment is positive, and
+every earlier increment is larger, hence positive. Thus
+$b_1<b_2<\cdots<b_n$, and $S=\max(0,b_{n-1})$.
+If $b_{n-1}<0$, then $b_2\le b_{n-1}<0$, so $A<2k$. But a positive last
+increment means $A>k\cdot 2^{n-2}$. For $n\ge 3$ one has $2^{n-2}\ge 2$, so
+$A>2k$, a contradiction. Therefore $b_{n-1}\ge 0$ and $S=b_{n-1}$.
+Exposing $n-1$ named slots for sure and one further slot with probability
+$U$ is an independent plan. Its active size is $n-1$ or $n$, its saving is
+$(1-U)b_{n-1}+Ub_n$, and its ruin probability is $U\cdot 2^{-n}\le\varepsilon$.
+
+If instead $b_n\le S$, a deterministic proper subset of a maximizing size is
+already an independent plan, with value $S$ and ruin probability $0$.
+Every independent plan is a public mixture, the product measure on sets, so
+none can exceed the public optimum. The two optima agree.
+
+The plan that always exposes $n-1$ slots and randomizes one more is the
+attaining plan only in the case $b_n>S$. When $b_n\le S$, a smaller
+deterministic set can be strictly better, because the sequence $(b_m)$ need
+not peak at $n-1$.
+\end{proof}
+
+For $n=2$ the same formula for the public mixture is true, but independent
+coins do not attain it on the whole range of caps. Here $S=\max(b_0,b_1)=0$
+and $b_1=-k/2$, so $S\neq b_1$. The next lemma is the pair calculation. It
+is the case the theorem above does not claim.
+
+\begin{lemma}[a pair]
+\label{lem:mix}
+Assume the payoffs of this section.
+\begin{enumerate}
+\item If $A\le 2k$, every public mixture and every independent plan has
+nonpositive saving, at every cap. \textbf{Already proved} in the note, \S3.
+\item If $A>2k$ and $n\ge 3$, exposing two slots and protecting the rest
+saves $A/2-k>0$ at ruin $0$. \textbf{Already proved} in the note, \S3.
+\item If $n=2$ and the cap is $0$, every feasible plan has nonpositive saving.
+\item If $n=2$, $A>2k$ and $0<\varepsilon<1/4$, the optimal public mixture
+saves $4\varepsilon(A/2-k)$, and every independent plan saves strictly less.
+\item If $n=2$, $A>2k$ and $\varepsilon\ge 1/4$, both instruments attain
+$A/2-k$ by exposing both slots.
+\end{enumerate}
+\end{lemma}
+
+\status Items 1 and 2 are already proved in the note. Items 3--5 are
+\textbf{PROVED-IN-CLASS}.
+
+\begin{proof}
+Items 1 and 2 are the citations in the statement. For the rest take $n=2$.
+Then $b_0=0$, $b_1=-k/2$, $b_2=A/2-k$ and the full-set ruin probability is
+$1/4$.
+
+A public mixture puts weights $(p_0,p_1,p_2)$ on the size. The saving is
+$p_1 b_1+p_2 b_2$ and the ruin probability is $p_2/4$. Since $b_1<0$, an
+optimum has $p_1=0$. If $A\le 2k$ the saving is nonpositive. If $A>2k$ the
+best weight is $p_2=\min(1,4\varepsilon)$. That is item 5 when
+$\varepsilon\ge 1/4$, the public half of item 4 when $\varepsilon<1/4$, and
+item 3 at $\varepsilon=0$.
+
+For independent coins write $\pi=q_1q_2$. The ruin probability is $\pi/4$,
+and the saving is $(A/2)\pi-(k/2)(q_1+q_2)$. Since $q_1+q_2\ge 2\sqrt{\pi}$,
+the saving is at most $h(u)=(A/2)u^{2}-ku$ with $u=\sqrt{\pi}$, and $u$
+cannot exceed $\min(1,2\sqrt{\varepsilon})$. The function $h$ is positive
+only for $u>2k/A$. If the cap is zero, or more generally if
+$2\sqrt{\varepsilon}\le 2k/A$, the independent saving is at most $0$.
+If $0<\varepsilon<1/4$ and $2\sqrt{\varepsilon}>2k/A$, the best independent
+saving is $h(2\sqrt{\varepsilon})=2A\varepsilon-2k\sqrt{\varepsilon}$, and
+the public saving $2A\varepsilon-4k\varepsilon$ exceeds it by
+$2k\sqrt{\varepsilon}\,(1-2\sqrt{\varepsilon})>0$.
+If instead $2\sqrt{\varepsilon}\le 2k/A$, the independent saving is at most
+$0$ while the public saving is positive.
+If $\varepsilon\ge 1/4$, the plan $q_1=q_2=1$ has ruin probability $1/4$ and
+saving $A/2-k$.
+\end{proof}
+
+Theorem~\ref{thm:blackout} and Lemma~\ref{lem:mix} together are the blackout
+comparison for every $n\ge 2$. Coordination raises the optimum on a pair when
+the cap lies in $(0,1/4)$ and $A>2k$. From three slots upward, under a
+blackout cap alone, it does not.
+
+\section{A rebuild budget}
+\label{sec:budget}
+
+Now set the ruin probability to $0$ and add a budget: the expected number of
+destructions is at most $z$, with $0<z\le 1/2$. The expected rebuild cost is
+then at most $kz$. Let $m=n-1$ and, for $\alpha\in[0,1/2]$,
+\begin{equation}
+\label{eq:fm}
+f_m(\alpha)=1-2(1-\alpha)^m+(1-2\alpha)^m.
+\end{equation}
+This is the capture probability when $m$ slots are each destroyed with
+probability $\alpha$ and discover with probability $\alpha$, independently,
+and at least one slot is held out so that the ruin probability is $0$.
+
+\begin{theorem}[zero blackout, rebuild budget]
+\label{thm:budget}
+Let $n\ge 3$, $m=n-1$, $A>0$, $k>0$ and $0<z\le 1/2$.
+Under ruin probability $0$ and expected destructions at most $z$,
+\[
+G_C^*=z\Bigl(\frac{A}{2}-k\Bigr)_+,
+\qquad
+G_I^*=\bigl[A f_m(z/m)-kz\bigr]_+.
+\]
+A public mixture that exposes one fixed pair with probability $z$, and
+exposes nothing otherwise, attains $G_C^*$. An independent plan that holds
+one slot out and gives the other $m$ slots destruction probability $z/m$
+attains the expression inside $G_I^*$ before the positive part; the positive
+part is the optimum because abstention is feasible.
+\end{theorem}
+
+\status \textbf{PROVED-IN-CLASS.} The inequality
+$\prod(1-2p_i)/(1-p_i)>1/2$ is not used. It is false on this budget: at
+$p=2/5$ the factor is $1/3$. The script records that fraction, and records
+that equalizing the other two coordinates can lower capture. The argument
+below averages the smallest exposure and the largest.
+
+\begin{proof}
+Zero ruin excludes every plan that activates all $n$ slots with positive
+probability. Every set in the support has size at most $m$.
+
+For the public mixture, $g_j\le j/4$ for every $j\ge 0$, with equality at
+$j=2$ and $j=3$. Indeed $g_0=0$, the cases $j=2,3$ are equalities, and for
+$j\ge 4$ one has $g_j<1\le j/4$. Therefore
+\[
+b_j=Ag_j-\frac{kj}{2}\le \frac{j}{2}\Bigl(\frac{A}{2}-k\Bigr).
+\]
+If $A\le 2k$, every $b_j\le 0$, so $G_C^*=0$. If $A>2k$, the saving of a
+mixture is at most $(A/2-k)$ times the expected number of destructions, hence
+at most $z(A/2-k)$. The pair plan in the statement has expected destructions
+$z\cdot 1=z$, ruin probability $0$ because $n\ge 3$, and saving
+$z(A/2-k)$. A triple run with probability $2z/3$ attains the same value,
+because $g_3=3/4$ and $2z/3\le 1$. The pair is an optimum, not the only one.
+
+For independent coins, some coordinate $q_i$ is $0$. At most $m$ slots are
+ever exposed. Write $p_i=q_i/2$ for their destruction probabilities, and let
+$\lambda=\sum p_i\le z$. Set $d_i=2p_i=q_i$, so $\sum d_i=\delta=2\lambda\le 1$
+and $0\le d_i\le 1$. The capture probability is
+\[
+\psi=1-2\prod_i\Bigl(1-\frac{d_i}{2}\Bigr)+\prod_i(1-d_i).
+\]
+The claim is that, at fixed $\delta\in(0,1]$, the unique maximizer is
+$d_i=\delta/r$ on the $r$ slots in use, and that $r=m$ is best. It is enough
+to maximize $\psi$ on the simplex of $m$ coordinates.
+
+Let $u<v$ be the smallest and largest coordinates of a feasible vector, and
+write $A_\ast$ and $B_\ast$ for the products of $(1-d_j)$ and $(1-d_j/2)$
+over the other coordinates. Moving $u$ while keeping $u+v$ fixed changes the
+variable part of $\psi$ with derivative $(v-u)(A_\ast-B_\ast/2)$. This
+derivative is positive once $A_\ast>B_\ast/2$, so a small increase of the
+smallest coordinate raises capture.
+
+If there are no other coordinates, the empty products give ratio $1$. If
+$v=1$, then every other coordinate is $0$, because the coordinates are
+nonnegative and sum to at most $1$, and the ratio is again $1$. Now suppose
+$v<1$ and there is at least one other coordinate. The function
+$h(d)=\ln((1-d)/(1-d/2))$ on $[0,1)$ satisfies $h(0)=0$ and
+\[
+h'(d)=-\frac{1}{(1-d)(2-d)}.
+\]
+The denominator $(1-d)(2-d)$ has derivative $2d-3<0$, so $h'$ is strictly
+decreasing and $h$ is strictly concave. The chord slopes $h(d)/d$ are
+therefore strictly decreasing on $(0,1)$: the right derivative lies strictly
+below the chord from $0$. A coordinate equal to $0$ contributes $h(0)=0$ and
+is left out of the weighted sum. Writing $s$ for the sum of the other
+positive coordinates,
+\[
+\sum h(d_j)\ge \frac{h(v)}{v}\,s.
+\]
+Also $s\le 1-v$, and $h(v)/v<0$, so the right-hand side is at least
+$(1-v)h(v)/v$. The function
+$\varphi(v)=h(v)+v/(2(1-v))$ has $\varphi(0)=0$ and
+\[
+\varphi'(v)=\frac{v}{2(1-v)^2(2-v)}\ge 0,
+\]
+so $h(v)\ge -v/(2(1-v))$ and $(1-v)h(v)/v\ge -1/2$. Thus
+$\sum h\ge -1/2$. The inequality is strict for $v\in(0,1)$, because
+$\varphi(v)>0$. Therefore
+$A_\ast/B_\ast=\exp(\sum h)>\mathrm{e}^{-1/2}$.
+The series $\mathrm{e}<1+1+\sum_{j\ge 1}2^{-j}=3<4$ gives
+$\mathrm{e}^{1/2}<2$, so $\mathrm{e}^{-1/2}>1/2$. The ratio $A_\ast/B_\ast$
+exceeds $1/2$, and averaging the extreme coordinates strictly raises capture.
+
+The simplex is compact, so a maximizer exists. It cannot have two different
+coordinates. The unique maximizer at a fixed positive sum is the constant
+vector. A plan that uses fewer than $m$ slots puts a zero among the $m$
+coordinates and is not that constant vector, so its capture is strictly
+smaller. At every fixed load $\lambda\in(0,1/2]$ the best independent
+capture is $f_m(\lambda/m)$.
+
+The resulting net saving $h(\lambda)=Af_m(\lambda/m)-k\lambda$ satisfies
+$h(0)=0$. For the second derivative, set $\alpha=\lambda/m$. Then
+\[
+\frac{d^{2}}{d\alpha^{2}}f_m(\alpha)
+=2m(m-1)\Bigl[2(1-2\alpha)^{m-2}-(1-\alpha)^{m-2}\Bigr].
+\]
+For $m=2$ this equals $4$. For $m>2$ and $\alpha\in[0,1/(2m)]$ it is
+positive once
+\[
+\Bigl(1+\frac{1}{2(m-1)}\Bigr)^{m-2}<2,
+\]
+because $(1-\alpha)/(1-2\alpha)$ is increasing in $\alpha$ and equals
+$1+1/(2(m-1))$ at the right endpoint. Let $N=2(m-1)\ge 2$. Then
+$\ln(1+1/N)<1/N$, so $(1+1/N)^N<\mathrm{e}$, and
+\[
+\Bigl(1+\frac{1}{N}\Bigr)^{m-2}
+=\bigl((1+1/N)^N\bigr)^{(m-2)/N}
+<\mathrm{e}^{(m-2)/N}.
+\]
+The exponent $(m-2)/N$ is strictly less than $1/2$, and
+$\mathrm{e}^{1/2}<2$ as above. So $h$ is strictly convex on $[0,1/2]$.
+A convex function on $[0,z]$ attains its maximum at an endpoint. The maximum
+is $\max(0,h(z))$, which is $G_I^*$.
+\end{proof}
+
+\begin{theorem}[the scale at $A=3k$]
+\label{thm:scale}
+At $A=3k$ and $z=1/2$, $G_C^*=k/4$ and $G_I^*=0$ for every $m\ge 2$.
+Equivalently, $f_m(1/(2m))<1/6$ for every integer $m\ge 2$, so the
+full-budget independent plan has negative saving and the optimum abstains.
+\end{theorem}
+
+\status \textbf{PROVED-IN-CLASS.} For $2\le m\le 18$ the comparison
+$f_m(1/(2m))<1/6$ is an exact rational comparison, executed by the script.
+For $m\ge 19$ the proof is the bound below.
+
+\begin{proof}
+The coordinated value is $(1/2)(3k/2-k)=k/4$. For the independent value it
+is enough to show $f_m(1/(2m))<1/6$, since then
+$3kf_m(1/(2m))-k/2<0$.
+
+The script compares the rational number $f_m(1/(2m))$ with $1/6$ for each
+$m=2,\ldots,18$. For $m\ge 19$ write
+$u=(1-1/(2m))^m$ and $v=(1-1/m)^m$, so the capture is $1-2u+v$. The
+expansion $\ln(1-x)=-\sum_{j\ge 1}x^{j}/j$ and the bound
+$\sum_{j\ge 3}x^{j}/j<\sum_{j\ge 3}x^{j}/3=x^{3}/(3(1-x))$, strict because
+$1/j<1/3$ for $j>3$, give
+\[
+\ln(1-x)>-x-\frac{x^{2}}{2}-\frac{x^{3}}{3(1-x)}.
+\]
+At $x=1/(2m)$ this produces $m\ln(1-x)>-1/2-c_m$ with
+\[
+c_m=\frac{1}{8m}+\frac{1}{12m(2m-1)}=\frac{6m-1}{24m(2m-1)}.
+\]
+Both terms of $c_m$ decrease in $m$, so $c_m$ decreases. Also
+$\mathrm{e}^{-c}>1-c$ for $c>0$, and $m\ln(1-1/m)<-1$, so $v<\mathrm{e}^{-1}$.
+Hence $u>\mathrm{e}^{-1/2}(1-c_m)$ and
+$2u-v>2\mathrm{e}^{-1/2}(1-c_m)-\mathrm{e}^{-1}$.
+
+The partial sum $\sum_{j=0}^{5}1/j!=163/60>19/7$, so $\mathrm{e}>19/7$ and
+$\mathrm{e}^{-1}<7/19$. The partial sum through $1/6!$ equals $1957/720$, and
+the remainder is strictly less than
+$1/7!\cdot 1/(1-1/8)=1/4410$, so
+$\mathrm{e}<1957/720+1/4410<87/32$. Since $(33/20)^{2}=1089/400>87/32$,
+one has $\mathrm{e}^{1/2}<33/20$ and $\mathrm{e}^{-1/2}>20/33$. Therefore
+\[
+2u-v>\frac{40}{33}(1-c_m)-\frac{7}{19}.
+\]
+The right-hand side exceeds $5/6$ once
+$13/1254>(40/33)c_m$. The script checks this rational inequality at $m=19$.
+It persists for every larger $m$ because $c_m$ decreases. Thus $2u-v>5/6$,
+so $1-2u+v<1/6$.
+\end{proof}
+
+\section{The limiting plan}
+\label{sec:numbers}
+
+As $m\to\infty$ with $\alpha=1/(2m)$,
+\[
+f_m\Bigl(\frac{1}{2m}\Bigr)\to\bigl(1-\mathrm{e}^{-1/2}\bigr)^{2}.
+\]
+The alternating series for $\mathrm{e}^{-1/2}$, truncated after the negative
+term $1/48$, gives $\mathrm{e}^{-1/2}>29/48$. Hence
+$1-\mathrm{e}^{-1/2}<19/48$ and
+\[
+\bigl(1-\mathrm{e}^{-1/2}\bigr)^{2}<\frac{361}{2304}<\frac{1}{6}.
+\]
+The limiting full-budget plan, at load $1/2$, therefore has negative saving
+at $A=3k$. Its saving is
+$k\bigl[3(1-\mathrm{e}^{-1/2})^{2}-1/2\bigr]$, a loss of
+\[
+k\Bigl[\tfrac12-3\bigl(1-\mathrm{e}^{-1/2}\bigr)^{2}\Bigr].
+\]
+That loss equals $0.03554563476\ldots\,k$, which rounds to $0.035546k$ at
+six decimal places.
+
+\status The closed form and the inequality against $1/6$ are
+\textbf{PROVED-IN-CLASS}. The six-decimal rounding is
+\textbf{NUMERICALLY CHECKED}. This number is the loss of the plan that
+spends the whole budget. The independent optimum at $A=3k$ and $z=1/2$ is
+abstention, value $0$, by Theorem~\ref{thm:scale}.
+
+The same limit breaks even when
+\[
+\frac{A}{k}=\frac{1}{2(1-\mathrm{e}^{-1/2})^{2}}=3.22959608578\ldots,
+\]
+which rounds to $3.229596$ at six decimal places.
+\textbf{NUMERICALLY CHECKED} for the rounding; the expression is the
+break-even of the limiting full-budget plan.
+The coordinated value is positive exactly when $A>2k$. Between $2k$ and this
+limiting break-even, the coordinated optimum is positive. The constant
+$0.40726438\ldots$ in the note is a different threshold: it is the cutoff for
+homogeneous independent exposure in that note, and it is not the break-even
+of either plan here.
+
+For the ratio of the two instruments as the budget shrinks, expand
+\eqref{eq:fm} at $\alpha=z/m$:
+\[
+f_m(z/m)=(1-1/m)z^{2}+O(z^{3}).
+\]
+The pair plan captures with probability $z/2$. The ratio of these gross
+captures tends to infinity as $z\to 0$. The net comparison is sharper. For
+each fixed $m$ and each $A$, the independent net saving at load $z$ is
+negative for all sufficiently small $z$, so $G_I^*=0$ on a neighborhood of
+$0$. If $A>2k$, then $G_C^*=z(A/2-k)$ is positive there. The ratio of the
+optimal savings is infinite on that neighborhood.
+
+\status The expansion and the divergence are \textbf{PROVED-IN-CLASS}. The
+script checks the quadratic term in \texttt{sympy}.
+
+\section{What is not claimed}
+\label{sec:caveats}
+
+The price of the shared coin, against abstention, is $k/4$ in the half-budget
+example at $A=3k$, not the premium $3k/8$ over the losing independent plan.
+The figure $0.40726438\ldots$ is the note's homogeneous independent cutoff,
+not a coordinate of Theorem~\ref{thm:budget}.
+The opposite signs in Lemma~\ref{lem:coin} are not a variance effect: the
+covariances agree, and the probability that both are destroyed does not.
+The ruin event is one batch in which every slot is destroyed. It is not a
+lifetime survival probability, and it is not a claim about organisms.
+A public mixture adds nothing in Theorem~\ref{thm:blackout} only inside the
+class stated there: a blackout cap, free marginals, and $n\ge 3$. On a pair,
+and under the budget of Theorem~\ref{thm:budget}, the public mixture is the
+better instrument.
+
+\section{The shape of an independent plan}
 \label{sec:multi}
 
-Theorem~X1 uses one cap. Several caps still constrain only the distribution
-of the active count $M$. The question is how many distinct entries in $(0,1)$
-an optimum needs.
+The comparison above is the contribution. This section records a different
+and older fact, used only as the shape of an independent plan when several
+caps depend on the slots through the active count. It is not a new extremal
+principle. Hoeffding, Mattner, and Riener--Schabert already give the count
+for the equality problems named in Section~\ref{sec:related}.
+
+With one collective cap, some optimal independent plan fully exposes some
+slots, gives the remaining exposed slots one common probability, and protects
+the rest. That is Theorem~X1 of the note, not re-proved here. The factor of
+two and the blackout gate are in the same note, \S3. The three-level price
+example and the turnover bound in \S6 of the note are not used.
 
 \begin{theorem}[multi-cap exposure]
 \label{thm:multicap}
@@ -209,7 +588,7 @@ In particular $\rho\le d$. The coordinates equal to $0$ or $1$ are unrestricted
 in number. No monotonicity or concavity of $b$ or of the $r^{(k)}$ is used.
 \end{theorem}
 
-\status Proved in this paper. The case $d=1$ is the shape in Theorem~X1.
+\status \textbf{PROVED-IN-CLASS.} The case $d=1$ is the shape in Theorem~X1.
 Section~\ref{sec:related} records the older theorems for moment equalities
 and the coefficient geometry this argument follows.
 
@@ -299,7 +678,7 @@ shared by any number of slots. Every other coordinate lies in $\{0,1\}$.
 This is the shape in Theorem~X1.
 \end{corollary}
 
-\status Proved, as the case $d\le 1$ of Theorem~\ref{thm:multicap}.
+\status \textbf{PROVED-IN-CLASS,} as the case $d\le 1$ of Theorem~\ref{thm:multicap}.
 The plan $(1/2,1/2)$ maximizes $q_1q_2$ subject to $q_1+q_2\le 1$: both
 coordinates lie in $(0,1)$, and they are equal, so there is one distinct
 interior value. A count of interior coordinates would exclude this plan.
@@ -311,7 +690,7 @@ For every integer $d\ge 1$ there is an instance with $n=d$ slots and $d$ caps
 in which every maximizer has exactly $d$ distinct coordinates in $(0,1)$.
 \end{theorem}
 
-\status Proved here. The script checks the tail arithmetic for $d=2$ and
+\status \textbf{PROVED-IN-CLASS.} The script checks the tail arithmetic for $d=2$ and
 $d=3$.
 
 \begin{proof}
@@ -365,157 +744,76 @@ A payoff that depends on which slots are active, rather than only on how
 many, is outside the theorem for the same reason.
 \end{remark}
 
-\section{Public mixing on a pair}
-\label{sec:mix}
-
-An independent plan draws each slot from its own coin. A public mixture draws
-one deterministic set from a shared lottery. When the score depends on the set
-only through its size, one cap is a linear program on that size, solved by one
-plan or by one pair of plans
-(\texttt{theory/final-form-2026-12-07/ITEM\_02\_design.md}).
-The calculation below is the fair-sign blackout model of the note:
-$b_m=Ag_m-km/2$ with $g_m=1-2^{1-m}$ for $m\ge 1$, $g_0=0$, and
-$r_m=0$ for $m<n$, $r_n=2^{-n}$.
-
-\begin{lemma}[boundary at three slots]
-\label{lem:mix}
-Assume $A>0$, $k>0$ and those payoffs.
-\begin{enumerate}
-\item If $A\le 2k$, then every public mixture and every independent plan has
-nonpositive saving, at every cap. \textbf{Already proved} (factor of two,
-note \S3).
-\item If $A>2k$ and $n\ge 3$, the pure plan that exposes two slots and
-protects the rest saves $A/2-k>0$ at ruin $0$.
-\textbf{Already proved} (note \S3). Lemma~\ref{lem:three} is the case $t=1$
-of that plan.
-\item If $n=2$ and the cap is $0$, every feasible public mixture and every
-feasible independent plan has nonpositive saving.
-\item If $n=2$, $A>2k$ and $0<\varepsilon<1/4$, the optimal public mixture
-saves $4\varepsilon(A/2-k)$. Every independent plan saves strictly less.
-\item If $n=2$, $A>2k$ and $\varepsilon\ge 1/4$, both instruments attain
-$A/2-k$ by exposing both slots.
-\end{enumerate}
-\end{lemma}
-
-\status Items 1 and 2 are already proved in the note. Items 3--5 are proved
-here.
-
-\begin{proof}
-Items 1 and 2 are the citations in the statement. For the rest take $n=2$.
-Then $b_0=0$, $b_1=-k/2$, $b_2=A/2-k$ and $r_2=1/4$.
-
-A public mixture is a probability $(p_0,p_1,p_2)$ on the size. The saving is
-$p_1 b_1+p_2 b_2$ and the risk is $p_2/4$. Since $b_1<0$, moving any mass from
-size $1$ onto size $0$ raises the saving and does not raise the risk. An
-optimum therefore has $p_1=0$, saving $p_2(A/2-k)$ and risk
-$p_2/4\le\varepsilon$.
-If $A\le 2k$ the saving is nonpositive. If $A>2k$ the best weight is
-$p_2=\min(1,4\varepsilon)$, which is item 5 when $\varepsilon\ge 1/4$ and the
-public half of item 4 when $\varepsilon<1/4$. At $\varepsilon=0$ one must take
-$p_2=0$, so the saving is $0$.
-
-For an independent plan, write $\pi=q_1q_2$. Each selected slot is destroyed
-with probability $1/2$, so the risk is $\pi/4$. The saving expands to
-\[
-\mathbb E[b_M]=\frac A2\,\pi-\frac k2(q_1+q_2).
-\]
-Since $q_1+q_2\ge 2\sqrt{\pi}$, with equality exactly when $q_1=q_2$,
-\[
-\mathbb E[b_M]\le h(u),\qquad h(u)=\frac A2 u^2-ku,\qquad u=\sqrt{\pi},
-\]
-and $u$ cannot exceed $\min(1,2\sqrt{\varepsilon})$.
-The function $h$ is positive only for $u>2k/A$. If
-$2\sqrt{\varepsilon}\le 2k/A$, the best independent saving is $0$.
-If the cap is zero, that is the independent half of item 3.
-If $0<\varepsilon<1/4$ and $2\sqrt{\varepsilon}>2k/A$, the best independent
-saving is $h(2\sqrt{\varepsilon})=2A\varepsilon-2k\sqrt{\varepsilon}$, and the
-public saving $2A\varepsilon-4k\varepsilon$ exceeds it by
-$2k\sqrt{\varepsilon}\,(1-2\sqrt{\varepsilon})>0$.
-If instead $2\sqrt{\varepsilon}\le 2k/A$, the independent saving is at most $0$
-while the public saving is positive.
-If $\varepsilon\ge 1/4$, the independent plan $q_1=q_2=1$ has risk $1/4$ and
-saving $A/2-k$.
-\end{proof}
-
-At a zero cap, a deterministic plan has a strict gain if and only if $A>2k$
-and $n\ge 3$. That does not compare a shared coin with a product of coins;
-Lemma~\ref{lem:coin} does, at fixed marginal exposure.
-On a pair, a cap in $(0,1/4)$ is where the shared lottery pays more than any
-independent coins, and there the double exposure has ruin probability $1/4$.
-
-\section{Where the count comes from}
+\section{Where the ingredients come from}
 \label{sec:related}
 
-The bound on the number of interior probabilities, for an objective that
-depends on the slots only through $M$, was already available when the
-constraints are equalities on moments of $M$.
-
 Hoeffding \cite{Hoeffding1956}, page 717, Corollary 2.1, as read in the
-journal PDF: with the mean of $M$ fixed, the maximum and the minimum of
-$\mathbb E[g(M)]$ on the cube are attained at a point whose coordinates take
-at most three values, only one of them different from $0$ and $1$. That is one
-distinct interior value. The fixed mean is one linear equality. The abstract
-of the paper states the same corollary.
+journal PDF: with the mean of the active count fixed, the maximum and the
+minimum of an expectation of a function of that count, on the unit cube, are
+attained at a point whose coordinates take at most three values, only one of
+them different from $0$ and $1$.
 
-Mattner \cite{Mattner2022}, Theorem 1.1, as read in the preprint: with any
-$r$ prescribed cumulants of $M$, equivalently its $r$ moments of positive
-order, the maximum of $\mathbb E[g(M)]$ is attained at a vector with at most
-$r$ coordinates in $(0,1)$. The case $r=1$ is Hoeffding's corollary. This is
-the closest prior theorem. It fixes the moments in advance, as equalities. It
-does not take an arbitrary list of inequality caps, and it does not select
-which of those caps bind.
+Mattner \cite{Mattner2022}, Theorem 1.1, as read in the preprint: $r$
+prescribed cumulants of the active count, equivalently $r$ moments of
+positive order, imply that some maximizer has at most $r$ coordinates in
+$(0,1)$. The case $r=1$ is Hoeffding's corollary. The moments are fixed in
+advance, as equalities. The preprint does not treat an arbitrary list of
+inequality caps.
 
-Riener and Schabert \cite{RienerSchabert2024}, Theorem 2.8, as read in the
-journal text and the arXiv text: a local extreme point of a hyperbolic slice
-cut by $k$ linear equalities on the coefficients has at most $k$ distinct real
-roots. Their Remark 3.11 translates that statement to polynomials with
-nonnegative roots, so a root at $0$ is set aside and at most $k$ roots are
-positive. Factoring the coordinates at $0$ and at $1$ out of
-$\prod(T-q_i)$, and keeping only the caps that bind, puts the interior roots
-in the setting of Theorem 2.8. Their local theorem then supplies the same
-count. Remark 3.11 carries the translation when the only endpoint in use is
-$0$.
+Riener and Schabert \cite{RienerSchabert2024}, Theorem 2.8 and Remark 3.11,
+as read in the journal text and the arXiv text: a local extreme point of a
+hyperbolic slice cut by $k$ linear equalities has at most $k$ distinct real
+roots, and the nonnegative translation sets a root at $0$ aside. That local
+theorem does not by itself handle both endpoints and inequality caps.
+Theorem~\ref{thm:multicap} writes the inequality form used for exposure
+design. The count is the one those papers already give for equalities.
 
-Theorem~\ref{thm:multicap} is the inequality form used for exposure design:
-the caps are an arbitrary list of expectations of functions of $M$, only the
-binding ones are counted, and the count is the rank of those linear parts.
-The argument is written out so that both endpoints and the inequalities are
-on the page. The count is not offered as a new extremal principle. Hoeffding,
-Mattner, and Riener--Schabert already give it for the equality problems named
-above.
+Timofte \cite{Timofte2003}, Corollary 2.1, is a different statement: a
+symmetric polynomial inequality of degree $d\ge 2$ on the positive orthant
+holds everywhere once it holds on points with at most $\lfloor d/2\rfloor$
+distinct nonzero coordinates. As a polynomial in the coordinates, the map
+$q\mapsto E[b_M]$ has degree $n$, so that test does not see the caps.
 
-Timofte's half-degree principle \cite{Timofte2003}, Corollary 2.1, is a
-different statement. A symmetric polynomial inequality of degree $d\ge 2$ on
-the positive orthant holds everywhere once it holds on points with at most
-$\lfloor d/2\rfloor$ distinct nonzero coordinates. As a polynomial in the
-coordinates, $q\mapsto\mathbb E[b_M]$ has degree $n$, so that test does not
-see the caps.
+Taleb and Douady \cite{TalebDouady2013} define fragility as the sensitivity
+of a left-tail shortfall to a dispersion semi-measure, and they relate it to
+concavity on the left. The abstract and the opening of that paper were read.
+Lemma~\ref{lem:coin} is not that sensitivity: the covariances of the two
+plans agree. The in-model correction in the repository note stays in that
+note. The 2012 book was not re-read for this draft.
 
-\section{Scope}
+Agrawal, Ding, Saberi and Ye \cite{Agrawal2012} define a price of
+correlations: the loss from using the independent product distribution
+instead of the worst joint with the same marginals, in a stochastic program.
+The Stanford PDF of the paper was read, and the journal record was checked.
+The premium $\Delta(t)$ is a comparison for one payoff, between one joint and
+the product, at fixed marginals. It is not their worst-case ratio.
 
-No system has been measured. The three-slot saving is one plan in the vacancy
-model. It does not by itself describe a nested organization, and the open
-joining claim for a single closed loop is untouched.
-Taleb and Douady \cite{TalebDouady2013} define fragility through the
-sensitivity of a left-tail shortfall to a dispersion semi-measure. The
-abstract and the opening of that paper were read. The in-model correction in
-the repository note, that a protected slot can be rewritten with no casualty,
-stays in that note. The 2012 book was not re-read for this draft.
-Molloy's journal PDF was not retrieved. The note identifies the platform
-cutoff with the critical point of his $2$-core formula
-\cite{Molloy2005}; that identification is the note's.
+Khan and Subramanian \cite{KhanSubramanian2025} prove an equivalence, in a
+constrained multi-agent Markov model, between mixtures of decentralized
+policy profiles and behavioral coordination policies that use common
+information. The arXiv abstract and introduction were read. The shared coin
+in Lemma~\ref{lem:coin} is a mixture of two static plans. It is not that
+dynamic equivalence, and that paper does not compute the savings above.
+
+Molloy's journal PDF was not retrieved. The note identifies its platform
+cutoff with the critical point of his $2$-core formula \cite{Molloy2005};
+that identification is the note's.
 
 \section{Reproducibility}
 
-From the repository root,
+From the repository root, after installing the pinned dependencies in
+\texttt{requirements.txt} (in particular \texttt{sympy==1.14.0}),
 \begin{verbatim}
 python3 code/paper3/verify_paper3.py
 \end{verbatim}
-The script uses only the standard library. It checks the identities in
-Lemma~\ref{lem:three} and Lemma~\ref{lem:coin}, the tail arithmetic in the
-proof of Theorem~\ref{thm:sharp} for $d=2$ and $d=3$, and the rational gap in
-Lemma~\ref{lem:mix}. It does not call the note's scripts, and it does not
-treat a grid as a certificate. Exit code $0$ prints
+The script imports \texttt{sympy} and the standard library only. It does not
+call the note's scripts. It enumerates the nine sign pairs, checks
+$\Delta(t)$ and the quadratic budget expansion in \texttt{sympy}, checks
+$g_j\le j/4$ and the blackout increment, records the false product bound,
+checks the extreme-pair derivative, checks the rational comparisons in
+Theorem~\ref{thm:scale} for $m=2,\ldots,18$ and the tail inequality at
+$m=19$, checks the six-decimal roundings, and checks the tail arithmetic of
+Theorem~\ref{thm:sharp} for $d=2$ and $d=3$. Exit code $0$ prints
 \texttt{paper3 checks passed}.
 Typeset this file with \texttt{pdflatex paper3.tex}, twice.
 
@@ -552,12 +850,26 @@ N.~N.~Taleb and R.~Douady,
 Mathematical definition, mapping, and detection of (anti)fragility,
 \emph{Quantitative Finance} \textbf{13} (2013), 1677--1689.
 \texttt{doi:10.1080/14697688.2013.800219}.
+arXiv:1208.1189. The abstract and the opening were read.
+\bibitem{Agrawal2012}
+S.~Agrawal, Y.~Ding, A.~Saberi and Y.~Ye,
+Price of correlations in stochastic optimization,
+\emph{Operations Research} \textbf{60} (2012), 150--162.
+\texttt{doi:10.1287/opre.1110.1011}.
+The Stanford PDF at \texttt{web.stanford.edu/\textasciitilde yyye/priceofcorrelation.pdf}
+was read. The journal record was checked on Crossref.
+\bibitem{KhanSubramanian2025}
+N.~Khan and V.~G.~Subramanian,
+On equivalence between decentralized policy-profile mixtures and behavioral
+coordination policies in multi-agent systems,
+arXiv:2504.12635, 2025.
+The abstract and the introduction were read.
 \bibitem{Molloy2005}
 M.~Molloy,
 Cores in random hypergraphs and {B}oolean formulas,
 \emph{Random Structures \& Algorithms} \textbf{27} (2005), 124--135.
 \texttt{doi:10.1002/rsa.20061}.
-The journal PDF was not retrieved. The formula used above is the one
-identified in the repository note.
+The journal PDF was not retrieved. The formula used in the note is the one
+identified there.
 \end{thebibliography}
 \end{document}
