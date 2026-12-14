@@ -854,6 +854,15 @@ def check_interface(bad, rnd):
     if capped(A, F(1, 2), F(3)) != capped(B, F(1, 2), F(3)):
         bad.append("cap minimum drifted on an equal upper set")
 
+    # Ex ante cap on expected risk. Filtering pure rows with risk <= 1/2
+    # keeps only (0, 2) and reports cost 2. The equal mixture of (0, 2) and
+    # (1, 0) has risk 1/2 and cost 1. The pure filter is not that mixture.
+    pure_cost = capped([(F(0), F(2)), (F(1), F(0))], F(1, 2), F(0))
+    mix_risk = F(1, 2) * F(0) + F(1, 2) * F(1)
+    mix_cost = F(1, 2) * F(2) + F(1, 2) * F(0)
+    if pure_cost != F(2) or mix_risk != F(1, 2) or mix_cost != F(1) or not (mix_cost < pure_cost):
+        bad.append(("binding mixture", pure_cost, mix_risk, mix_cost))
+
 
 # ---------------------------------------------------------------------------
 # Physical gross savings (numerical)

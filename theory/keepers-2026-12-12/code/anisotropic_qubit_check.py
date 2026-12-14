@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Recorded non-counterexample for CLASSICAL_VS_QUANTUM_TRACKING.md.
+"""Recorded x-axis partner for CLASSICAL_VS_QUANTUM_TRACKING.md.
 
-An audit offered this anisotropic qubit as beating the decay-budget envelope
-Q_R. At the contrast it reaches, the heat is above Q_R. This script builds
-that device and asserts the comparison. Q_R remains a sketch for the narrow
-Bloch class (longitudinal damping at most Gamma). Whether it is best over
-every qubit under the spectral cap alone is open.
+This script builds the partner given by a pi rotation about x. At the
+contrast it reaches, the heat is above Q_R. The audit used a different
+partner, about n-sk. This script does not build that partner and does not
+refute it. Q_R remains a sketch for the narrow Bloch class (longitudinal
+damping at most Gamma). Whether Q_R is optimal at the benchmark contrast
+under the spectral cap alone is open. At contrasts 0.50 and 0.59, other
+commuting-class devices beat Q_R; that check is qubit_beats_QR_check.py.
 
   axis n = e3
   A/Gamma = [[0.84, 0, 0.1], [0, 1.14, 0], [0.1, 0, 1.001]]
@@ -262,7 +264,7 @@ check(
     "Q_R(0.59)=%.9f" % q59,
 )
 check(
-    "non-counterexample: heat 1.648346 is above Q_R(0.589106) = 1.640105",
+    "x-axis partner misses Q_R at its contrast: heat 1.648346 is above Q_R(0.589106) = 1.640105",
     heat > qz and abs(qz - 1.64010455) < 2e-8 and abs(z - 0.589106) < 5e-7,
     "heat=%.9f Q_R(z)=%.9f" % (heat, qz),
 )

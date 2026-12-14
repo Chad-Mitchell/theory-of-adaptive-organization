@@ -10,9 +10,9 @@ A chain of \(L\) symmetric two-state relays copies a parent through noise. The w
 
 Two menus were checked.
 
-**Speed box.** Every relay's clock is \(G=4L\) (in units \(r=1\)). An explicit copy-bias profile from the Dec 12–13 derivation has per-stage heat \(10.565\), \(13.213\) and \(15.659\) at \(L=64,256,1024\), with end correlation about \(0.59\) (the target \(1/2\) is met). Subtract \((1-1/L)\lambda+(1-2/L)\ln\lambda\), where \(\lambda=\ln(G\sqrt L)\). The remainders are \(+1.091\), \(+1.292\) and \(+1.425\). They stay bounded while \(L\) grows by factors of four. That is the large-\(L\) statement: per stage, \(\lambda+\ln\lambda+O(1)\). When \(G\) is a constant times \(L\), \(\lambda=\tfrac32\ln L+\ln(\mathrm{const})\), so the leading terms are \(\tfrac32\ln L+\ln\ln L\), and a gap of order 1 per stage at finite \(L\) is part of the statement. The Dec 12–13 table's \(10.66155\) at \(L=64\), \(G=4L\) sits in this band. **NUMERICALLY CHECKED** in this box.
+**Speed box.** Every relay's clock is \(G=4L\) (in units \(r=1\)). An explicit copy-bias profile from the Dec 12–13 derivation has per-stage heat \(10.565\), \(13.213\) and \(15.659\) at \(L=64,256,1024\), with end correlation about \(0.59\) (the target \(1/2\) is met). Subtract \((1-1/L)\lambda+(1-2/L)\ln\lambda\), where \(\lambda=\ln(G\sqrt L)\). The remainders are \(+1.091\), \(+1.292\) and \(+1.425\). These three observations are consistent with a bounded remainder; they do not prove one. The intended large-\(L\) form is \(\lambda+\ln\lambda+O(1)\) per stage. When \(G\) is a constant times \(L\), \(\lambda=\tfrac32\ln L+\ln(\mathrm{const})\), so the leading terms are \(\tfrac32\ln L+\ln\ln L\), and a gap of order 1 per stage at finite \(L\) is part of the statement. The Dec 12–13 table's \(10.66155\) at \(L=64\), \(G=4L\) sits in this band. **NUMERICALLY CHECKED** in this box.
 
-**Speeds free.** Stored profiles at end correlation exactly \(1/2\) have total heat \(36.675\) at \(L=8\) and \(90.880\) at \(L=16\). The best common rate costs \(45.141\) and \(115.798\). Those totals sit above \(L(\tfrac32\ln L+\ln\ln L)=30.81\) and \(82.86\) because the speeds are not held in the box \(G=\Theta(L)\) and the \(O(L)\) remainder is not the thing being subtracted. This menu does not test the boxed asymptotic.
+**Speeds free.** Stored profiles at end correlation exactly \(1/2\) have total heat \(36.675\) at \(L=8\) and \(90.880\) at \(L=16\). A penalty search returned \(45.141\) and \(115.798\) at correlations \(0.499976\) and \(0.499955\), both below \(1/2\). Those points are not feasible optima at correlation \(1/2\). Enforcing the product identity \(m=2^{-1/L}(1+2/\Gamma)\) and minimizing numerically over \(\Gamma\) returned \(45.142\) and \(115.802\). Those totals sit above \(L(\tfrac32\ln L+\ln\ln L)=30.81\) and \(82.86\) because the speeds are not held in the box \(G=\Theta(L)\) and the \(O(L)\) remainder is not the thing being subtracted. This menu does not test the boxed asymptotic.
 
 ## 2. Identities (PROVED-IN-CLASS)
 
@@ -27,7 +27,7 @@ so the end correlation is the product
 Z=\prod_{i=1}^{L}\frac{\Gamma_i m_i}{\Gamma_i+2r}.
 \]
 
-Heat is the entropy production of the relay flips. With agreement probability \(p=(1+\zeta)/2\) and adjacent correlation \(\zeta=\langle s_{i-1}s_i\rangle\),
+The quantity below is the bath entropy flow of the relay flips. In steady state the chain's total entropy production equals the sum of these flows and the world's. The formula is not, by itself, each relay's total entropy production. With agreement probability \(p=(1+\zeta)/2\) and adjacent correlation \(\zeta=\langle s_{i-1}s_i\rangle\),
 \[
 \sigma_i=\Gamma_i(m_i-\zeta_i)\operatorname{artanh}(m_i).
 \]
@@ -39,7 +39,7 @@ This is the one-way Glauber chain. Ayyer (J. Stat. Mech. 2011, P02034, arXiv:101
 
 \(F_i=\ln(\alpha_i/\beta_i)=2\operatorname{artanh}(m_i)\). The stored \((F_i,\Gamma_i)\) are recomputed by the script.
 
-| \(L\) | free profile | best common \(\Gamma,m\) | \(L(1.5\ln L+\ln\ln L)\) |
+| \(L\) | free profile | penalty search \(\Gamma,m\) (correlation below \(1/2\)) | \(L(1.5\ln L+\ln\ln L)\) |
 |---:|---:|---:|---:|
 | 8 | 36.675 | 45.141 at \(\Gamma=24.07\) | 30.81 |
 | 16 | 90.880 | 115.798 at \(\Gamma=46.97\) | 82.86 |
@@ -50,13 +50,15 @@ A 6-start symmetric search and an 8-start sign-dependent search at \(L=3\), fixe
 
 ## 4. Sign-dependent rates, and a tree
 
-The Dec 12–13 derivation gives an upper bound, not a value of the minimum: relays that run at speed \(FL\) on parent \(+\) and \(sL\) on parent \(-\), with \(D=1/s-1/F>0\), have
+The sign-dependent limsup and the tree formula in this section are copied from the Dec 12–13 derivation. They were not re-derived here, and this note does not treat them as bounds it has checked.
+
+That derivation states an upper bound, not a value of the minimum, and the bound is unverified in this release: relays that run at speed \(FL\) on parent \(+\) and \(sL\) on parent \(-\), with \(D=1/s-1/F>0\), have
 \[
 \limsup\frac{P}{L\ln L}\le\tfrac32 R(D),\qquad R(D)=\frac{1-e^{-D}}{D}<1,
 \]
 and a tree leaf bound \(e^{-D}/(b-1)\) in place of \(1/(b-1)\). The finite depth at which they separate the symmetric leading term is stated as \(L\ge e^{1000}\). That depth was not rerun. A length-3 search over sign-dependent rates, outside that box, gave heat \(8.592\) against a symmetric \(7.955\) and does not test the limsup. The minimum over all two-state kernels stays **OPEN**.
 
-On a tree the same derivation's per-leaf heat is \(\ln L/(b-1)+\ln\ln L/(b(b-1))+O(1)\) when \(G=\Theta(L)\). A depth-2 binary tree with free rates has total heat \(9.913\) at correlation \(1/2\). That total is not the per-leaf large-\(L\) expression (which equals \(0.510\) at \(L=2\), \(b=2\)). The tree expansion was not re-summed here.
+On a tree the same unverified derivation states a per-leaf heat \(\ln L/(b-1)+\ln\ln L/(b(b-1))+O(1)\) when \(G=\Theta(L)\). A depth-2 binary tree with free rates has total heat \(9.913\) at correlation \(1/2\). That total is not the per-leaf large-\(L\) expression (which equals \(0.510\) at \(L=2\), \(b=2\)). The tree expansion was not re-summed here.
 
 ## 5. Reproduce
 

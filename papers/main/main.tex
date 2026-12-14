@@ -133,8 +133,10 @@ and the difference of staked losses is $w$ times the loss saved.
 Restricting the menu cannot lower the infimum. Adding an option the parts
 are free to ignore cannot raise it. Both are immediate from~\eqref{eq:V}.
 
-On a fixed menu the stake does change which row wins, and it moves the
-loss and the charge in one direction.
+On a fixed menu the stake can change which row wins. A row that is cheaper
+at every stake never switches. Theorem~\ref{thm:stake} gives weak
+inequalities: as the stake increases, the loss of an attaining row never
+increases and its charge never decreases.
 
 \begin{theorem}[stake on a fixed menu]
 \label{thm:stake}
@@ -163,18 +165,21 @@ incompatible row changes the menu. It is not a consequence of privacy.
 
 \begin{proposition}[one row, or two that straddle the cap]
 \label{prop:two}
-For one inequality cap on the expected cost of a finite menu, some optimum
-uses a single row, or a mixture of two rows with one risk at most the cap
-and one risk at least the cap.
+On a finite menu with a free shared draw and one feasible ex ante cap on
+expected ruin probability, some minimum-cost lottery uses one row or two
+rows straddling the cap. A cap on expected cost does not by itself make
+the risks straddle a ruin cap.
 \end{proposition}
 \status \textbf{PROVED.}
 \begin{proof}
 The feasible set is a polytope cut from the probability simplex by one
-linear inequality. A linear objective attains its minimum at a vertex of
-that polytope. A vertex is either a vertex of the simplex, hence one row,
-or the point where the cap plane meets an edge of the simplex, hence two
+linear inequality, the cap on expected ruin probability, and the cap is
+feasible. A linear objective attains its minimum at a vertex of that
+polytope. A vertex is either a vertex of the simplex, hence one row, or
+the point where the cap plane meets an edge of the simplex, hence two
 rows. An edge that meets the plane has one endpoint on each side of the
-cap, with equality allowed.
+ruin cap, with equality allowed. A constraint on expected cost is a
+different cut. It does not force the risks to straddle a ruin cap.
 \end{proof}
 
 The supporting price of that cap is finite.
@@ -211,11 +216,12 @@ dual of the maximization problem and is not $V$.
 \end{proof}
 
 The technology that produces the bits is a separate question. For a loss
-in $[0,1]$ below the best blind loss, the information that crosses the
-paid ports is at least a binary divergence between those two losses. That
-bound is proved on main (\texttt{CORE.md}, the bit floor). It does not
-set a single price per bit, and this paper does not use its numerical
-value. What the paper uses is the scalar cost $C(W)$ of serving a combined
+in $[0,1]$, replace paid inputs by a legal blind replacement, holding free
+cues fixed, and compare with the uncapped blind optimum. If the achieved
+loss is below that blind loss, the information that crosses the paid ports
+is at least a binary divergence between those two losses. That bound is
+proved on main (\texttt{CORE.md}, the bit floor). It does not set a single
+price per bit, and this paper does not use its numerical value. What the paper uses is the scalar cost $C(W)$ of serving a combined
 stake $W$ at one common loss, built in Section~\ref{sec:formation} from a
 finite menu and, as an illustration only, from the heat curves of
 Section~\ref{sec:price}.
@@ -277,10 +283,13 @@ consistent across histories, not one unconditional upper set. That dynamic
 case is \textbf{OPEN} here.
 
 The upper set is not a message in a tree. On an exact task and a finite
-one-way tree, two subtree inputs can share a message if and only if every
-exterior completion gives the same answer. That cut is proved on main
-(\texttt{CORE.md}, the hierarchy paragraph). It says which distinctions
-the message must keep. Theorem~\ref{thm:interface} says which charges and
+one-way tree with full input support, two subtree inputs can share a
+message if and only if every exterior completion gives the same answer.
+If two inputs always agree, the exterior bit can answer a query for the
+interior bit, and requiring the message to cover a completion that never
+occurs can demand a distinction the possible completions do not. That cut
+is proved on main (\texttt{CORE.md}, the hierarchy paragraph). It says
+which distinctions the message must keep. Theorem~\ref{thm:interface} says which charges and
 joint probabilities a cost-minimizing component must report. Neither
 statement chooses the menu of tasks.
 
@@ -787,14 +796,15 @@ to $t=mw$ and $t=(m+1)w$.
 For four equal users at stake $4$, the technology cost of a club of size
 $m$ is the infimum of $H(D)+4m\,D$ over $D\in(0,1/2]$. The gross saving per
 user before any fan-out is $C(4)-C(4m)/m$. A per-member fan-out of $0.13$
-is a due. Lemma~\ref{lem:equal} says the gross saving per user rises with
-$m$ for any such curve. Whether it clears $0.13$ is a numerical comparison.
+is a due. Lemma~\ref{lem:equal} says the gross saving per user never
+decreases with $m$ for any such curve. A linear $C$ gives saving zero at
+every size. Whether the saving clears $0.13$ is a numerical comparison.
 
 \begin{table}[t]
 \centering
 \caption{Gross saving per user before the fan-out, to six decimal places,
 and the least club size whose gross saving exceeds $0.13$. Quadrature, not a
-closed form. The number $0.13$ was chosen to separate the three widths.}
+closed form. The number $0.13$ was chosen to separate the three widths. The widths are illustrations, not measured prices.}
 \label{tab:heat}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
@@ -816,10 +826,14 @@ Each gap between a tabulated saving and $0.13$ exceeds $0.02$. The
 fast-jump row is Paper~1's floor at $C=16/9$. The nonmagnetic row is
 Paper~2's sharp floor $H_\alpha$ at $\alpha=1$ under kinetic
 non-concentration, which gives the coefficient $8/9$. It is not a claim
-about every nonmagnetic machine. The capped row is Paper~2's field
-crossover at $\alpha=1$ and $B_{\max}=24$, in dimension at least $2$, for a
-bounded static field. These optima are limits of those hypotheses, not a
-finite machine one can order. A finite menu lying within the tolerance
+about every nonmagnetic machine. The capped row is Paper~2, static-field
+theorem (b), at $\alpha=1$ and $B_{\max}=24$: fixed dimension at least $2$,
+flat periodic and Euclidean geometries including products, a common
+constant field, and the growth restriction
+$\|F_0\|_\infty+\|f\|_\infty+\|\nabla f\|_\infty=o(\sqrt\nu)$. These optima
+are limits of those hypotheses, not a finite machine one can order. The
+due $0.13$ and the widths $4$, $3$ and $2$ are illustrations from this
+quadrature, not measured prices. A finite menu lying within the tolerance
 would keep the same strict inequalities; this paper does not exhibit that
 menu.
 
