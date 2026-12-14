@@ -183,16 +183,22 @@ def check_positive_unique():
 def check_ce1_gap():
     eps = F(1, 2)
     A = [("S", F(4), F(0)), ("M", F(3), F(1, 2)), ("C", F(0), F(1))]
-    B = [("hold", F(0), F(0)), ("spike", F(0), F(1, 2))]
+    # Repaired spike (1, 0). The old spike (0, 1/2) made C+spike risk 3/2.
+    B = [("hold", F(0), F(0)), ("spike", F(1), F(0))]
     rows = []
     for na, Ja, ra in A:
         for nb, Jb, rb in B:
             rows.append((Ja + Jb, ra + rb, na, nb))
     plain = [(J, r) for J, r, _, _ in rows]
+    assert all(r <= 1 for _, r in plain)
+    assert max(ra + F(1, 2) for _, _, ra in A) == F(3, 2)
     assert pure_value(plain, eps) == F(3)
     assert lottery_value(plain, eps) == F(2)
     assert check_pe(plain, eps, "ce1") == F(2)
     assert F(3) - F(2) == F(1)
+    # S+spike costs 5; M+hold is the pure optimum.
+    assert (F(4) + F(1), F(0)) in plain
+    assert (F(3), F(1, 2)) in plain
 
     # M is never a local minimizer: mid≤safe ⇒ λ≤2; mid≤cheap ⇒ λ≥6.
     assert F(2) < F(6)
@@ -227,7 +233,9 @@ def check_ce1b_weights():
     for na, Ja, ra in block:
         for nb, Jb, rb in block:
             rows.append((Ja + Jb, ra + rb))
-    # SS (2,0), one cheap (1, 1/2), CC (0, 1)
+    # SS (2,0), one cheap (1, 1/2), CC (0, 1).
+    # The pure one-cheap profile attains V, so the weight 1/2 is not necessary.
+    assert (F(1), F(1, 2)) in rows
     assert pure_value(rows, eps) == F(1)
     assert check_pe(rows, eps, "ce1b") == F(1)
     faces, score = local_product([block, block], lam)
@@ -379,19 +387,125 @@ def check_ce2b_independent_union():
     assert r_both > eps
 
     # No private lottery attains J ≤ 10/21.
-    # J=2(1-p) ≤ 10/21 ⇒ p ≥ 16/21 ⇒ 1 - p/4 ≤ 17/21
-    # (17/21)^2 = 289/441 < 294/441 = 2/3, so the survival constraint fails.
-    p = F(16, 21)
-    t = 1 - p / 4
-    assert t == F(17, 21)
-    assert t ** 2 == F(289, 441)
+    # Cost = 2 - (p+q), so cost ≤ 10/21 means p+q ≥ 32/21.
+    # Survival = (1-p/4)(1-q/4) = [1-(p+q)/8]^2 - [(p-q)/8]^2
+    # ≤ (17/21)^2 = 289/441 < 294/441 = 2/3.
+    # This bounds the average. It is not a claim that each coordinate is ≥ 16/21.
+    total = F(32, 21)
+    bound = (1 - total / 8) ** 2
+    assert bound == F(17, 21) ** 2 == F(289, 441)
     assert F(2, 3) == F(294, 441)
-    assert t ** 2 < F(2, 3)
+    assert bound < F(2, 3)
+    for i in range(0, 22):
+        p = F(i, 21)
+        q = total - p
+        if q < 0 or q > 1:
+            continue
+        survive = (1 - p / 4) * (1 - q / 4)
+        square = (1 - total / 8) ** 2 - ((p - q) / 8) ** 2
+        assert survive == square
+        assert survive <= bound
+        assert survive < F(2, 3)
+    # The old one-coordinate estimate misses p=1, q=11/21.
+    p_end, q_end = F(1), F(11, 21)
+    assert p_end + q_end == total
+    assert p_end < F(16, 21) or q_end < F(16, 21)
+    assert (1 - p_end / 4) * (1 - q_end / 4) < F(2, 3)
     # Mix with one-safe is worse than 10/21: earlier closed form 5/9.
     # w on both-unsafe, rest on one-safe.
     # r = w*(7/16) + (1-w)*(1/4) = (4 + 3w)/16 ≤ 1/3 ⇒ w ≤ 4/9
     # J = 1-w ≥ 5/9 > 10/21.
     assert F(5, 9) > F(10, 21)
+
+
+# ---------------------------------------------------------------------------
+# CE2c. Marginals do not fix (J, r), and a product is still optimal.
+# ---------------------------------------------------------------------------
+
+def check_ce2c_product():
+    def menu(safe_a):
+        out = {}
+        for a_safe, b_safe in ((1, 1), (0, 1), (1, 0), (0, 0)):
+            J = (safe_a if a_safe else 0) + (1 if b_safe else 0)
+            fail_a = F(0) if a_safe else F(1, 2)
+            fail_b = F(0) if b_safe else F(1)
+            # Independent failures. Union risk 1 - (1-fa)(1-fb).
+            r = 1 - (1 - fail_a) * (1 - fail_b)
+            out[(a_safe, b_safe)] = (F(J), r)
+        return out
+
+    eps = F(1, 2)
+    rows = menu(1)
+    # CS: A cheap, B safe. Cost 1, risk 1/2. A product, and optimal.
+    assert rows[(0, 1)] == (F(1), F(1, 2))
+    assert pure_value(list(rows.values()), eps) == F(1)
+    assert check_pe(list(rows.values()), eps, "ce2c") == F(1)
+    # Same marginals, two joints. Each block safe with probability 1/2.
+    pair_same = (rows[(1, 1)][1] + rows[(0, 0)][1]) / 2
+    pair_cross = (rows[(1, 0)][1] + rows[(0, 1)][1]) / 2
+    assert pair_same == F(1, 2)
+    assert pair_cross == F(3, 4)
+    # Raised safe cost on A. Own-failure price 3 selects CS, which is optimal.
+    rows2 = menu(2)
+    assert rows2[(0, 1)] == (F(1), F(1, 2))
+    assert check_pe(list(rows2.values()), eps, "ce2c-raised") == F(1)
+    lam = F(3)
+    # A: cheap scores 3/2, safe scores 2. B: safe scores 1, cheap scores 3.
+    assert F(0) + lam * F(1, 2) == F(3, 2)
+    assert F(2) + lam * F(0) == F(2)
+    assert F(3, 2) < F(2)
+    assert F(1) + lam * F(0) == F(1)
+    assert F(0) + lam * F(1) == F(3)
+    assert F(1) < F(3)
+
+
+# ---------------------------------------------------------------------------
+# Tie-break test. Every resolution works only under the (C, L, U) rule.
+# A singleton face is sufficient and not necessary.
+# ---------------------------------------------------------------------------
+
+def check_tie_break():
+    eps = F(1, 2)
+    # λ=0. Two minimizers, risks 0 and 1/4. Cap 1/2. U ≤ ε, so both work.
+    rows = [(F(0), F(0)), (F(0), F(1, 4))]
+    assert check_pe(rows, eps, "tie-zero") == F(0)
+    face = argmin_rows(rows, F(0))
+    risks = [r for _, r in face]
+    L, U = min(risks), max(risks)
+    assert L == F(0) and U == F(1, 4)
+    assert U <= eps
+    assert len(face) > 1
+
+    # Positive price, L < ε < U. Not every resolution works. One block's mix does.
+    # safe (1, 0), cheap (0, 1), cap 1/2, λ=1. C=1, V=1/2.
+    block = [("safe", F(1), F(0)), ("cheap", F(0), F(1))]
+    faces, C = local_product([block], F(1))
+    local = faces[0]
+    L = min(s[2] for s in local)
+    U = max(s[2] for s in local)
+    assert C == F(1) and L == F(0) and U == F(1)
+    assert not (L == U == eps)
+    # Least risk costs 1 > 1/2. Weight 1/2 on cheap hits the cap.
+    assert F(1) > F(1, 2)
+    assert F(1, 2) * F(1) + F(1, 2) * F(0) == F(1, 2)
+    assert F(1, 2) * F(0) + F(1, 2) * F(1) == eps
+
+    # Two blocks. Start at min risk and switch one block. Cap 3/4 needs one mix.
+    # Each block: low risk 0, high risk 1/2, both minimizing at λ=2
+    # (safe scores 1, cheap (0, 1/2) scores 1).
+    b = [("lo", F(1), F(0)), ("hi", F(0), F(1, 2))]
+    faces, C = local_product([b, b], F(2))
+    assert C == F(2)
+    Ls = [min(s[2] for s in face) for face in faces]
+    Us = [max(s[2] for s in face) for face in faces]
+    assert Ls == [F(0), F(0)] and Us == [F(1, 2), F(1, 2)]
+    # Target risk 3/4 = 1/2 + 1/4: block 0 at its high action, block 1 mixed
+    # halfway from 0 to 1/2. Only block 1 randomizes.
+    r = Us[0] + F(1, 2) * Us[1]
+    assert r == F(3, 4)
+    J = F(0) + (F(1, 2) * F(1) + F(1, 2) * F(0))
+    assert J == F(1, 2)
+    assert C - F(2) * F(3, 4) == F(1, 2)
 
 
 # ---------------------------------------------------------------------------
@@ -604,16 +718,20 @@ def main():
     check_ce1b_weights()
     check_ce2a_union()
     check_ce2b_independent_union()
+    check_ce2c_product()
+    check_tie_break()
     check_ce3_token()
     check_ce4_parity()
     check_level_by_level()
-    print("all_level_judge: 9 checks passed")
+    print("all_level_judge: 11 checks passed")
     print("core three-point: pure 3/2, lottery 1, lambda 2")
     print("positive: V=29/20 at lambda 3; least-risk at lambda 4 costs 69/20")
-    print("CE1: pure 3, lottery 2, gap 1; M never selected")
-    print("CE1b: V=1; least-risk costs 2; local weight 1/2 restores")
+    print("CE1: pure 3, lottery 2, gap 1; spike (1,0); M never selected")
+    print("CE1b: V=1; pure one-cheap attains it; weight 1/2 is sufficient, not necessary")
     print("CE2a: public V=1; separable price selects cost 2; private J^2>=2")
-    print("CE2b: union 7/16 > 1/3; public 10/21; marginal score 8/7 selects cost 2")
+    print("CE2b: union 7/16 > 1/3; public 10/21; averaged survival <= 289/441")
+    print("CE2c: product CS optimal at 1; same marginals, risks 1/2 and 3/4")
+    print("tie-break: U=1/4<=1/2 at price 0; one block mixes to risk 3/4")
     print("CE3: cap price 0; token tie at mu 1; violation M=2 or quotas (1,0) restore")
     print("CE4: send cost 1/4; matched width 6; crossed width 8")
     print("fold: additive value 1/2 vs least-risk cost 1; union fold installs cost 2")

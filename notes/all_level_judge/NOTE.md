@@ -4,7 +4,7 @@
 
 **Question.** Take a nested team: a finite tree of levels. Suppose the only coupling across blocks is one joint ruin cap, the chance of ruin at most \(\epsilon\) for the whole. Is the cap's supporting price \(\lambda^*\) the only thing an all-level designer must pass down? That is: if every block minimizes its own cost plus \(\lambda^*\) times its contribution to the ruin event, using only its own local records and the coarsest interface messages, does the composition attain \(V_\epsilon\) of the whole?
 
-**Verdict.** No, not on every such tree. Yes, when the ruin contributions add across blocks on every pure design, there is no other coupling, and a supporting price is chosen so that each block's priced minimizer is a single action. Then \(\lambda^*\) is the only downward signal the cap requires. The coarsest task messages are still sent; the price does not carry them. The same \(\lambda^*\) is the price at every level. A public lottery is not required for that attainment. Some lottery is required to close a gap with deterministic designs, and under additive ruin a local lottery is enough. A shared bit is required when the optimal cost and risk are not determined by the block marginals. Each failure below is a finite menu with rational scores, and each names the smallest extra signal that restores the optimum on that menu.
+**Verdict.** No, not on every such tree. Yes, when the ruin contributions add across blocks on every pure design, there is no other coupling, and the root report \((C,L,U)\) at a supporting price passes the tie-break test below: every resolution of the minimizing face meets the cap. Then \(\lambda^*\) is the only downward signal the cap requires. A singleton local argmin is one way that test passes. It is not the only way. At price \(0\), two minimizers of equal cost with risks \(0\) and \(1/4\) both meet a cap of \(1/2\). The coarsest task messages are still sent; the price does not carry them. The same \(\lambda^*\) is the price at every level. A public lottery is not required for that attainment. Some lottery is required to close a gap with deterministic designs, and under additive ruin a local lottery is enough. Common randomness is necessary if and only if no product distribution attains the optimum. Sameness of the marginals is a different test, and it is not the right one. Each failure below is a finite menu with rational scores, and each names the smallest extra signal that restores the optimum on that menu.
 
 Labels: **PROVED-IN-CLASS** means proved for the finite menus and hypotheses stated here. **NUMERICALLY CHECKED** means the same fractions are asserted in `checks.py`. **KNOWN** means published and credited. **KNOWN-IN-REPO** means already stated in this repository.
 
@@ -38,8 +38,9 @@ V_\epsilon=\max_{\lambda\ge 0}\Biggl(\sum_v\min_{a_v}\bigl(J_v(a_v)+\lambda r_v(
 \]
 and some finite \(\lambda^*\) attains the maximum. The lotteries that attain \(V_\epsilon\) are exactly those supported on the product of the local argmins of \(J_v+\lambda^* r_v\), with total risk at most \(\epsilon\) and \(\lambda^*(r-\epsilon)=0\).
 
-- If every local argmin is a single action, that pure design attains \(V_\epsilon\). The only downward signal the cap requires is \(\lambda^*\).
+- If every local argmin is a single action, that pure design attains \(V_\epsilon\). The only downward signal the cap requires is \(\lambda^*\). A singleton face is sufficient for that conclusion. It is not necessary.
 - If some local argmin has two or more actions, \(\lambda^*\) does not name which. A selection attains \(V_\epsilon\) exactly when it meets the cap and \(\lambda^*(r-\epsilon)=0\). Tied actions that share one pair \((J,r)\) may be chosen either way. When \(\lambda^*>0\) and the face contains a row safer than \(\epsilon\), the least-risk selection is strictly above \(V_\epsilon\), and the missing signal is a weight on the minimizing actions. Under H-add the weights may be drawn independently. A shared bit also realizes Pε's two-row lottery, and the value does not require it.
+- **Tie-break test. PROVED-IN-CLASS.** Each block reports \(C_v=\min(J_v+\lambda r_v)\) and the least and greatest risks \(L_v,U_v\) on that minimizing face. The three numbers add over blocks. Write \((C,L,U)\) for the sums. Then \(C\) is the joint priced minimum, the risks of joint minimizers are exactly the interval \([L,U]\), and \(V_\epsilon=C-\lambda^*\epsilon\). Every selection of minimizers attains \(V_\epsilon\) if and only if \(U\le\epsilon\) when \(\lambda^*=0\), or \(L=U=\epsilon\) when \(\lambda^*>0\). If the test fails and \(L\le\epsilon\) (and \(L\le\epsilon\le U\) when \(\lambda^*>0\)), a cap-feasible selection still exists. The designer builds it by randomizing in at most one block, between that block's lowest-risk and highest-risk minimizing actions. The proof is in `PROOFS.md`.
 
 **Proof.** For fixed \(\lambda\ge 0\),
 \[
@@ -49,7 +50,7 @@ on a product of finite menus. The minimum of a sum of functions of disjoint coor
 
 For any joint lottery, \(J\) and \(r\) are sums of expectations under the block marginals. The product of those marginals has the same pair \((J,r)\). Public correlation therefore does not improve the value under H-add, and an optimal joint lottery may be replaced by independent draws on the local argmin faces.
 
-Pε's set of optimal lotteries is nonempty. If the priced argmin is one pure design \(a^*\), the only lottery supported there is the point mass at \(a^*\), so that design meets the cap and the complementary-slackness identity. Nothing further is passed down.
+Pε's set of optimal lotteries is nonempty. If the priced argmin is one pure design \(a^*\), the only lottery supported there is the point mass at \(a^*\), so that design meets the cap and the complementary-slackness identity. Nothing further is passed down. The same conclusion holds, with no extra signal, whenever every joint minimizer already satisfies the tie-break test, singleton or not. At \(\lambda^*=0\) the designer may use any minimizer whose risk is at most \(\epsilon\), and if \(U\le\epsilon\) every one of them works. At \(\lambda^*>0\) complementary slackness forces risk exactly \(\epsilon\), so every minimizer works only when \(L=U=\epsilon\).
 
 If an optimal lottery uses two distinct pure designs, both minimize the priced score, so they differ in some block and that block's argmin is not a singleton. The product of the faces then contains unsafe rows whenever any minimizing row has risk above \(\epsilon\) (Pε's tie). Separately, suppose \(\lambda^*>0\) and some minimizing design has risk \(r_{\min}<\epsilon\). Every minimizing design has the same priced score \(c=J+\lambda^* r\), so \(J=c-\lambda^* r\). The least-risk minimizer has the largest \(J\) on the face. An optimal mix sits at risk \(\epsilon\) and cost \(c-\lambda^*\epsilon\), which is strictly smaller. Least-risk tie-breaking misses \(V_\epsilon\). The weights that put the mix on the cap are the extra signal. ∎
 
@@ -57,7 +58,7 @@ If an optimal lottery uses two distinct pure designs, both minimize the priced s
 
 Theorem AL uses contributions that sum on every pure design, each a function of that block's own action (and of an interface message already in hand), not only at the optimum. A union event has mixed difference \(-1\) on the failure indicators (CE2a), so no such contributions exist. Pricing each block's own failure probability is then a different account. On that menu no local linear price attains \(V_\epsilon\). This is not a claim that every non-additive score fails on every menu.
 
-**Public lotteries.** \(V_\epsilon^{\mathrm{pure}}\) may be strictly larger than \(V_\epsilon\). Everett's sufficiency theorem hits a cap only at a risk level some priced minimizer actually lands on. An unsupported pure row is a duality gap: the pure dual, which is the same maximin as Pε's dual, equals the lottery value and lies strictly below the pure value (CE1; the three-point menu in ITEM_04 is the one-block form, recomputed below). Closing that gap means allowing a lottery. Under H-add the lottery can be drawn inside the blocks that are tied. A shared bit is the extra signal when H-add fails, because then \((J,r)\) is not a function of the marginals (CE2). Paper 4 already notes that private coins fill a subset of the shared-draw hull, and that once the score is not linear in a shared draw a linear ruin price need not equal the optimum.
+**Public lotteries.** \(V_\epsilon^{\mathrm{pure}}\) may be strictly larger than \(V_\epsilon\). Everett's sufficiency theorem hits a cap only at a risk level some priced minimizer actually lands on. An unsupported pure row is a duality gap: the pure dual, which is the same maximin as Pε's dual, equals the lottery value and lies strictly below the pure value (CE1; the three-point menu in ITEM_04 is the one-block form, recomputed below). Closing that gap means allowing a lottery. Under H-add the lottery can be drawn inside the blocks that are tied. Common randomness is necessary if and only if no product distribution attains \(V_\epsilon\) (proved in `PROOFS.md`, for one linear cap on a finite product menu). One shared coin, with the weight of a two-row optimum, is then enough, because the designer installs the two pure profiles and lets the coin select. Failure of H-add does not by itself force that coin: the same marginals can carry two joint risks while a pure product remains optimal (CE2c). Under H-add the product of the marginals preserves \((J,r)\), so the coin is unnecessary. It is necessary on CE2a and CE2b, where every product misses the public value. Paper 4 already notes that private coins fill a subset of the shared-draw hull, and that once the score is not linear in a shared draw a linear ruin price need not equal the optimum.
 
 **What the price does not replace.** G2's message on an edge is the row class of the task: two descendant assignments share a message if and only if every exterior completion gives the same answer. The class is a function of the input. \(\lambda^*\) is one rational, constant on inputs. Sending the class is part of "the coarsest interface messages" in the question. Dropping those messages is CE4, and it is outside H-add whenever the error probability is not a sum of local terms.
 
@@ -69,9 +70,9 @@ Every menu below is a two- or three-level tree: a root that adds, and blocks wit
 
 ### CE1. Deterministic gap. PROVED-IN-CLASS
 
-Block A has S \(=(J,r)=(4,0)\), M \(=(3,1/2)\), C \(=(0,1)\). Block B has hold \(=(0,0)\) and spike \(=(0,1/2)\). Scores add. Cap \(\epsilon=1/2\).
+Block A has S \(=(J,r)=(4,0)\), M \(=(3,1/2)\), C \(=(0,1)\). Block B has hold \(=(0,0)\) and spike \(=(1,0)\). Scores add. Cap \(\epsilon=1/2\).
 
-The pure feasible designs cost 4 at S+hold and at S+spike, and 3 at M+hold. Anything with C has risk at least 1. So \(V_\epsilon^{\mathrm{pure}}=3\).
+Every pure profile has risk in \(\{0,1/2,1\}\). The old spike \((0,1/2)\) made C+spike risk \(3/2\), which is not a probability; that menu is withdrawn. With the repaired spike, S+hold costs 4, S+spike costs 5, M+hold costs 3, and M+spike costs 4. Anything with C has risk 1. So \(V_\epsilon^{\mathrm{pure}}=3\). Spike scores 1 against hold's 0 at every price, so the designer never uses it. The gap lives in block A.
 
 The mixture of S+hold and C+hold with weight \(1/2\) costs 2 at risk \(1/2\). Pε's dual equals 2. The gap is 1.
 
@@ -91,7 +92,7 @@ Two blocks, each with safe \(=(1,0)\) and cheap \(=(0,1/2)\). Cap \(1/2\). At \(
 
 Least-risk plays both safe and costs 2. Both cheap has risk 1 and misses the cap. Each block playing cheap with probability \(1/2\), independently, has expected risk \(1/4+1/4=1/2\) and expected cost \(1/2+1/2=1\).
 
-**Restoring signal.** The local weight \(1/2\). A shared fair bit that selects both-safe or both-cheap also costs 1, and it correlates the blocks more than the marginals require.
+**Restoring signal.** A local weight \(1/2\) is sufficient: independent coins attain cost 1 at risk \(1/2\). It is not necessary. The pure profile with one block safe and the other cheap has cost 1 and risk \(1/2\), with no coin. A shared fair bit that selects both-safe or both-cheap also costs 1, and it correlates the blocks more than the marginals require.
 
 ### CE2a. Union of sure failures. PROVED-IN-CLASS
 
@@ -123,9 +124,27 @@ The public mixture puts weight \(16/21\) on both-unsafe and \(5/21\) on both-saf
 
 Pricing the marginal failure probability \(1/4\) at \(32/7\) scores unsafe at \(8/7>1\). Both blocks pick safe, cost 2, strictly above \(10/21\).
 
-Any private probability \(p\ge 16/21\) of being unsafe, which is what a cost of at most \(10/21\) would require, has \(1-p/4\le 17/21\) and \((17/21)^2=289/441<294/441=2/3\). The chance both survive is then below \(2/3\), so the union risk is above \(1/3\).
+A cost of at most \(10/21\) does not force each block's unsafe probability to be at least \(16/21\). It forces the sum of the two unsafe probabilities to be at least \(32/21\). Write \(p\) and \(q\) for those probabilities. Survival factors as
+\[
+\bigl(1-p/4\bigr)\bigl(1-q/4\bigr)
+=\Bigl(1-\frac{p+q}{8}\Bigr)^2-\Bigl(\frac{p-q}{8}\Bigr)^2
+\le\Bigl(1-\frac{p+q}{8}\Bigr)^2
+\le\Bigl(\frac{17}{21}\Bigr)^2
+=\frac{289}{441}
+<\frac{294}{441}
+=\frac23.
+\]
+The chance both survive is then strictly below \(2/3\), so the union risk is strictly above \(1/3\). The bound uses the average. A single block at unsafe probability 1 and the other at \(11/21\) has sum \(32/21\) and still misses the cap; the old one-coordinate estimate did not cover that point.
 
 **Restoring signal.** One shared bit with probability \(16/21\) of both-unsafe, and both-safe otherwise. NESTING §13 is the same obstruction with different fractions: marginal hit probabilities can agree at \(1/2\) while the joint risk is \(1/2\) or \(3/4\), and a cap of \(5/8\) accepts only one of those joints.
+
+### CE2c. Same marginals, a product still optimal. PROVED-IN-CLASS
+
+Safe costs 1 and does not fail. Cheap costs 0. Cheap A fails with probability \(1/2\). Cheap B fails surely. Ruin is the union. Cap \(1/2\).
+
+The pure profile CS, A cheap and B safe, costs 1 at risk \(1/2\). It is a product distribution, and it attains \(V_\epsilon\). The public mixture of both-safe and both-cheap at weight \(1/2\) also costs 1 at risk \(1/2\). The crossed mixture, SC and CS at weight \(1/2\), has the same marginals (each block safe with probability \(1/2\)) and risk \((1+1/2)/2=3/4\). So \((J,r)\) is not fixed by the marginals, and a shared bit is still not required.
+
+Raise A's safe cost from 1 to 2. CS remains optimal at cost 1 and risk \(1/2\). Price each block's own failure at 3. A scores \(3/2\) on cheap and 2 on safe, so A picks cheap. B scores 1 on safe and 3 on cheap, so B picks safe. The composition is CS. A local linear price attains \(V_\epsilon\) on this union menu. CE2a is the menu on which no such price works. It is not every non-additive menu.
 
 ### CE3. A constraint that is not the cap. PROVED-IN-CLASS
 
@@ -169,7 +188,7 @@ The parent uses the child's minimized priced cost at the interface, which is COR
 
 The scalar \(\Phi_c(\lambda^*)\) is the right upward report for the value at this fixed continuation. That is paper 4's one-shot interface theorem, evaluated at one continuation rather than at every continuation. The upper set is what the child would have to pass up if the continuation were not yet fixed.
 
-The design folds with no extra downward signal only when every argmin in the subtree is a singleton. Otherwise the child returns the minimizing face. The parent sends a selection that meets the cap; when the tied rows differ in risk, that selection is a weight vector, and least risk is the wrong default. If the child's score depends on a message \(m\) the parent chooses, the fold is the function \(\Phi_c(m,\lambda)\), not one number. G4 already says a scalar child value suffices only when the input is supplied before the child chooses and no unrepresented output or constraint remains. A G2 class is an output.
+The design folds with no extra downward signal exactly when the root report \((C,L,U)\) passes the tie-break test: \(U\le\epsilon\) at \(\lambda^*=0\), or \(L=U=\epsilon\) at \(\lambda^*>0\). A singleton argmin is the special case \(L=U\) with one action. The zero-price pair of risks \(0\) and \(1/4\) under cap \(1/2\) passes with two actions. Otherwise the child returns the minimizing face, and the parent sends a selection that meets the cap. When the tied rows differ in risk, that selection is a weight, and least risk is strictly above \(V_\epsilon\) exactly when \(\lambda^*>0\) and \(L<\epsilon\). The weight can sit in one block. If the child's score depends on a message \(m\) the parent chooses, the fold is the function \(\Phi_c(m,\lambda)\), not one number. G4 already says a scalar child value suffices only when the input is supplied before the child chooses and no unrepresented output or constraint remains. A G2 class is an output.
 
 **Positive numbers. PROVED-IN-CLASS, NUMERICALLY CHECKED.** Grandchild actions \((J,r)=(0,1),\ (1,1/2),\ (3,0)\). The middle node adds charge \(1/4\) and no risk. A sibling of the middle node adds charge \(1/5\) and no risk. Cap \(1/2\). At \(\lambda^*=3\) the grandchild has a unique minimizer, the action of cost 1 and risk \(1/2\).
 \[
@@ -207,13 +226,13 @@ The dual maximizers on this menu fill the interval \([2,4]\). At the endpoint \(
 - NESTING, including the fold, Theorem N, and §13 on joint risk against marginal reports. The depth section is about how many levels a price floor can support. It is not this question.
 - Many parties (CORE). For self-interested blocks, stake shares align only when the shared costs include the ruin term priced at \(\lambda^*\). That share \(s_i=w_i/W\) is a further signal, already stated there. Theorem AL is the team problem: one designer minimizes the sum. Shares are not required for that designer. They are required when each block minimizes a private score. The swarm rule's clause on sharing the priced ruin term is the same distinction.
 - Paper 4, "When Separate Agents Share a Judgment", the one-shot interface theorem and the three failures of one number. A child scored by one number is being scored at one continuation. The upper set is what answers every continuation, every cap on a reported coordinate, and a change in sibling correlation. Marginal outage probabilities can agree while a joint cap does not. A product of private coins need not be the shared-draw hull. The case in which the parent acts during play, and the child must export a controlled kernel, is left open in that paper. The three numerical failures in the paper (slopes 2 and 10; joint blackout \(1/2\) against 0 at cap \(1/4\); a non-product menu whose legal minimum is 10) are recomputed in `checks.py`.
-- SCALING.md. One ex ante cap and a free common draw, on a small-width factorization of an additive \(J\) and an additive \(r\), is exact by price search. One cap on deterministic builds can leave a gap at width zero. Theorem AL is that factorization read on a tree, with the singleton-face caveat and the message caveat written out.
+- SCALING.md. One ex ante cap and a free common draw, on a small-width factorization of an additive \(J\) and an additive \(r\), is exact by price search. One cap on deterministic builds can leave a gap at width zero. Theorem AL is that factorization read on a tree, with the tie-break test and the message caveat written out.
 
 ## What is not already stated
 
 The duality, the separation of a sum, the fold, the row classes, and each failure mode are known in the sense above. Several of the menus are rearrangements of examples already in the repo: the unsupported pure row, the union cap, the marginal-versus-joint risk, and the 6-against-8 tree.
 
-Those sources do not state this yes/no as one claim. On a finite tree, \(\lambda^*\) is the only downward signal the cap requires when the contributions add on every pure design, nothing else couples the blocks, and the supporting price in use has a singleton local argmin in every block. The coarsest messages are additional, and they are functions of the input. The same \(\lambda^*\) is passed down unchanged. The minimized priced cost folds upward and equals the joint priced minimum. The design folds from those scalars only on singleton faces. Otherwise a cap-feasible selection on the face is a second downward signal, and when the tied rows differ in risk that signal is a weight vector. A shared bit is required when the optimal \((J,r)\) is not fixed by the block marginals, and not required when it is. The menus name a minimal restoring signal for an unsupported pure action (name the action), an additive tie (local weights), a union event (one shared bit, with a stated bias), a second constraint (a quota), and a parity task (the row class).
+Those sources do not state this yes/no as one claim. On a finite tree, \(\lambda^*\) is the only downward signal the cap requires when the contributions add on every pure design, nothing else couples the blocks, and the tie-break test passes at the supporting price in use. A singleton local argmin is sufficient for that test and not necessary. The coarsest messages are additional, and they are functions of the input. The same \(\lambda^*\) is passed down unchanged. The minimized priced cost folds upward and equals the joint priced minimum. The upward report that supports a later selection is the triple \((C,L,U)\), not the scalar alone. If the test fails, a cap-feasible selection on the face is a second downward signal. The designer can place it in one block, as a weight between that block's extreme minimizing risks. Common randomness is necessary if and only if no product distribution attains the optimum, and one biased shared coin then suffices. It is not required merely because two joints with the same marginals differ in risk (CE2c). The menus name a minimal restoring signal for an unsupported pure action (name the action), an additive tie (a pure split, or local weights; the weights are sufficient and not necessary), a union event on which every product misses (one shared bit, with a stated bias), a second constraint (a quota), and a parity task (the row class).
 
 That is an application of Pε, of separable pricing, and of the fold. It is not a new duality theorem. This note does not survey the literature past the sources named here. "Not stated in CORE, in the nesting note, in the split note, or in paper 4" is a statement about those files.
 
@@ -225,4 +244,4 @@ From the repository root:
 python3 -B notes/all_level_judge/checks.py
 ```
 
-The script uses `fractions.Fraction` only. It checks Pε's dual against the one-row and two-row lottery value on every menu above, the local argmins, the mixed difference, the private-coin inequalities, the token scores, the person-by-person gap, and the row-class widths including the subset recurrence. The pass line is `all_level_judge: 9 checks passed`.
+The script uses `fractions.Fraction` only. It checks Pε's dual against the one-row and two-row lottery value on every menu above, the local argmins, the tie-break test, the mixed difference, the private-coin inequalities including the averaged survival bound, the product-optimum counterexample, the token scores, the person-by-person gap, and the row-class widths including the subset recurrence. The pass line is `all_level_judge: 11 checks passed`.

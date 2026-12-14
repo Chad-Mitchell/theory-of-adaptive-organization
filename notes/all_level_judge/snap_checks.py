@@ -44,6 +44,32 @@ def check_band_identities():
     assert_eq((b2 - x2) / sig2, F(3, 4), "exit from 1/2")
     # long-run mean square on the band: b^2/6
     assert_eq(b2 / 6, F(1, 6), "E[x^2]")
+    # Verification function h = w (b^2 x^2 - x^4/2) / (3 sig2) inside,
+    # and k outside. Generator equals w b^2/3 inside and is at least that outside.
+    def h_of(x):
+        return w * (b2 * x * x - x ** 4 / 2) / (3 * sig2)
+
+    def h_second(x2):
+        return 2 * w * (b2 - 3 * x2) / (3 * sig2)
+
+    assert_eq(h_of(F(1)) - h_of(F(0)), k, "h(b)-h(0)=k")
+    assert_eq(h_of(F(0)), F(0), "h(0)")
+    for i in range(0, 11):
+        x = F(i, 10)
+        gen = w * x * x + (sig2 / 2) * h_second(x * x)
+        assert_eq(gen, w * b2 / 3, "generator at %s" % x)
+        if h_of(x) > k + h_of(F(0)):
+            raise AssertionError("h exceeds reset cost")
+    # Outside, h is constant, so the operator is w x^2.
+    assert_eq(w * F(4), F(4), "outside generator at |x|=2")
+    if not F(4) >= w * b2 / 3:
+        raise AssertionError("outside rate")
+    # A second band, b=2, w=sig2=1, forces k = b^4/(6) = 8/3.
+    b_alt, w_alt, s_alt = F(2), F(1), F(1)
+    k_alt = w_alt * (b_alt ** 4) / (6 * s_alt)
+    assert_eq(k_alt, F(8, 3), "k at b=2")
+    h_alt = w_alt * (b_alt ** 2 * b_alt ** 2 - b_alt ** 4 / 2) / (3 * s_alt)
+    assert_eq(h_alt, k_alt, "h(b)=k at b=2")
 
 
 def check_hitting_grows_without_a_barrier():
@@ -58,6 +84,14 @@ def check_hitting_grows_without_a_barrier():
             raise AssertionError("exit mean did not grow")
         previous = mean
     assert_eq(previous, F(15), "exit mean at a=16")
+    # P(hit 0 before a) = (a-x)/a. At a=16 this is 15/16, and it rises toward 1.
+    assert_eq((F(16) - x) / F(16), F(15, 16), "hit 0 before 16")
+    prev_p = F(0)
+    for a in (F(2), F(4), F(8), F(16)):
+        prob = (a - x) / a
+        if not prob > prev_p:
+            raise AssertionError("hit probability did not rise")
+        prev_p = prob
     # Leaving (-n, n) from 0 has mean n^2/sig2, finite for each finite n.
     for n in (1, 2, 3, 4):
         assert_eq(F(n * n) / sig2, F(n * n), "leave [-n,n]")
@@ -97,12 +131,31 @@ def check_two_state():
     if not never < instant:
         raise AssertionError("mean-reverting gap should not buy the lump")
     assert_eq(1 / beta, F(1), "natural closure time")
+    # Balance: (alpha+beta) m + u = alpha, cost = k*alpha + m*(1 - k*(alpha+beta)).
+    # At k=1 the coefficient of m is -1, so cost = 1 - m, minimized at m=1/2.
+    def cost(m, kk, aa, bb):
+        return kk * aa + m * (1 - kk * (aa + bb))
+
+    assert_eq(cost(F(1, 2), F(1), alpha, beta), F(1, 2), "never-reset via balance")
+    assert_eq(cost(F(0), F(1), alpha, beta), F(1), "instant via balance")
+    assert_eq(cost(F(1, 4), F(1), alpha, beta), F(3, 4), "delayed reset costs 3/4")
+    if not cost(F(1, 4), F(1), alpha, beta) > cost(F(1, 2), F(1), alpha, beta):
+        raise AssertionError("delay should lose to never resetting")
+    # Threshold equality: k=1/2, every m has cost 1/2.
+    for m in (F(0), F(1, 4), F(1, 2)):
+        assert_eq(cost(m, F(1, 2), alpha, beta), F(1, 2), "tie on the balance line")
+    # Below the threshold, instant reset wins.
+    if not cost(F(0), F(1, 4), alpha, beta) < cost(F(1, 2), F(1, 4), alpha, beta):
+        raise AssertionError("cheap lump should be used at once")
     # No return: beta=0 is not a rate we divide by. Long-run cost of staying is 1.
     # Instant jump at alpha=1, k=2 costs 2 per unit time, which is worse, and there is no return.
     alpha0, k0 = F(1), F(2)
     assert_eq(alpha0 * k0, F(2), "reset rate with no return")
     if not F(1) < alpha0 * k0:
         raise AssertionError("permanent trap should be left in place when the lump is dear")
+    # beta=0 balance: alpha m + u = alpha, cost = k*alpha + m*(1-k*alpha).
+    assert_eq(cost(F(1), k0, alpha0, F(0)), F(1), "stay when beta=0")
+    assert_eq(cost(F(0), k0, alpha0, F(0)), F(2), "reset when beta=0")
 
 
 def check_smooth_decay():
@@ -153,7 +206,23 @@ def check_nash_and_cred():
         raise AssertionError("good agreement should be a best reply")
     if not bad > good:
         raise AssertionError("bad Nash should cost more than the team minimum")
-    assert_eq(bad / good, F(2), "price of anarchy on this menu")
+    assert_eq(bad / good, F(2), "pure price of anarchy on this menu")
+    # Mixed equilibrium: each plays 1 with probability 1/3.
+    # Cost of playing 1: (1/3)*1 + (2/3)*3 = 7/3.
+    # Cost of playing 0: (1/3)*3 + (2/3)*2 = 7/3.
+    q = F(1, 3)
+    pay1 = q * good + (1 - q) * mismatch
+    pay0 = q * mismatch + (1 - q) * bad
+    assert_eq(pay1, F(7, 3), "mix payoff of 1")
+    assert_eq(pay0, F(7, 3), "mix payoff of 0")
+    ev = (
+        q * q * good
+        + (1 - q) * (1 - q) * bad
+        + 2 * q * (1 - q) * mismatch
+    )
+    assert_eq(ev, F(7, 3), "mixed equilibrium cost")
+    if not ev > bad:
+        raise AssertionError("mixed equilibrium should be worse than the bad pure one")
     # Repo bound at perfect-square N: (N+1)/(2 sqrt(N))
     def poa_square(n_root):
         n = n_root * n_root
@@ -161,17 +230,18 @@ def check_nash_and_cred():
     assert_eq(poa_square(1), F(1), "PoA N=1")
     assert_eq(poa_square(2), F(5, 4), "PoA N=4")
     assert_eq(poa_square(3), F(5, 3), "PoA N=9")
-    # CRED window. w=s=c=1, Phi_0=1, Phi_1=1, lambda=1.
+    # CRED window. w=s=c=1, Phi_0=1, Phi_1=1, lambda=3/2.
+    # The endpoint lambda s c = w Phi_0 is indifference, so the example sits inside.
     # All-leave and all-follow are both equilibria when
     # w Phi_0 <= lambda s c < w (Phi_0+Phi_1).
     lower = F(1) * F(1)
-    price = F(1) * F(1) * F(1)
+    price = F(3, 2) * F(1) * F(1)
     upper = F(1) * (F(1) + F(1))
     assert_eq(lower, F(1), "cred lower")
-    assert_eq(price, F(1), "cred price")
+    assert_eq(price, F(3, 2), "cred price")
     assert_eq(upper, F(2), "cred upper")
-    if not (lower <= price < upper):
-        raise AssertionError("parameters not inside the hysteresis window")
+    if not (lower < price < upper):
+        raise AssertionError("parameters not strictly inside the hysteresis window")
 
 
 def check_ruin():
@@ -188,6 +258,11 @@ def check_ruin():
         raise AssertionError("two misaligned periods should break the cap")
     if not ever(1) <= eps:
         raise AssertionError("one period should meet the cap")
+    # Equal lottery of perpetual exposure (ruin 1) and zero exposure (ruin 0).
+    lottery = F(1, 2) * F(1) + F(1, 2) * F(0)
+    assert_eq(lottery, F(1, 2), "exposure lottery")
+    if not lottery <= eps:
+        raise AssertionError("lottery should meet the cap without a forced stop")
     # Zero hazard: every horizon has ruin probability 0.
     assert_eq(F(0), F(0), "zero hazard")
     if not F(0) <= eps:
@@ -217,31 +292,76 @@ def check_levels():
     assert_eq(F(4) ** 2, g, "g^{1/2} via square")
 
 
+def lottery_value(rows, eps):
+    best = None
+    for J, r in rows:
+        if r <= eps:
+            best = J if best is None else min(best, J)
+    n = len(rows)
+    for i in range(n):
+        for j in range(i + 1, n):
+            J1, r1 = rows[i]
+            J2, r2 = rows[j]
+            if r1 > r2:
+                J1, r1, J2, r2 = J2, r2, J1, r1
+            if r1 > eps or r2 == r1:
+                continue
+            if r2 <= eps:
+                best = min(best, J1, J2) if best is not None else min(J1, J2)
+                continue
+            w = (eps - r1) / (r2 - r1)
+            val = (1 - w) * J1 + w * J2
+            best = val if best is None else min(best, val)
+    return best
+
+
 def check_pass_down():
     # One block. safe (J,r)=(1,0), cheap (0,1/2).
-    # Old cap 1/2: lambda=2 ties them. Weight 1/2 gives E[J]=1/2, E[r]=1/4.
-    # New cap 0, after the parent spends the risk budget: weight 1/2 is infeasible.
-    # lambda=3 selects safe only, cost 1, risk 0.
+    # Cap 1/2: cheap alone costs 0. The half mix is not optimal.
+    # Cap 1/4: price 2, weight 1/2, cost 1/2, risk 1/4.
+    # Cap 0: price 2 still supports, weight 0, cost 1.
     J_safe, r_safe = F(1), F(0)
     J_cheap, r_cheap = F(0), F(1, 2)
-    lam_old = F(2)
-    assert_eq(J_safe + lam_old * r_safe, J_cheap + lam_old * r_cheap, "tie at 2")
+    rows = [(J_safe, r_safe), (J_cheap, r_cheap)]
+    assert_eq(lottery_value(rows, F(1, 2)), F(0), "cap 1/2 is cheap alone")
+    half_J = F(1, 2) * J_safe + F(1, 2) * J_cheap
+    half_r = F(1, 2) * r_safe + F(1, 2) * r_cheap
+    assert_eq(half_J, F(1, 2), "half mix cost")
+    assert_eq(half_r, F(1, 4), "half mix risk")
+    if not half_J > F(0):
+        raise AssertionError("half mix should lose to cheap alone at cap 1/2")
+    lam = F(2)
+    assert_eq(J_safe + lam * r_safe, J_cheap + lam * r_cheap, "tie at 2")
+    # At price 2 the half mix has risk 1/4, not the cap 1/2, so slackness fails.
+    if not half_r != F(1, 2):
+        raise AssertionError("half mix should violate slackness at cap 1/2")
+    assert_eq(lottery_value(rows, F(1, 4)), F(1, 2), "cap 1/4 value")
+    assert_eq(F(1) - lam * F(1, 4), F(1, 2), "dual at cap 1/4")
     weight = F(1, 2)
-    EJ = weight * J_safe + weight * J_cheap
-    Er = weight * r_safe + weight * r_cheap
-    assert_eq(EJ, F(1, 2), "old mixture cost")
-    assert_eq(Er, F(1, 4), "old mixture risk")
-    if not Er <= F(1, 2):
-        raise AssertionError("old mixture should meet the old cap")
-    if not Er > F(0):
-        raise AssertionError("old mixture should miss a zero cap")
-    lam_new = F(3)
-    score_safe = J_safe + lam_new * r_safe
-    score_cheap = J_cheap + lam_new * r_cheap
-    assert_eq(score_safe, F(1), "safe at 3")
-    assert_eq(score_cheap, F(3, 2), "cheap at 3")
-    if not score_safe < score_cheap:
-        raise AssertionError("new price should select safe")
+    assert_eq(weight * r_cheap, F(1, 4), "weight 1/2 meets cap 1/4")
+    assert_eq(lottery_value(rows, F(0)), F(1), "cap 0 value")
+    assert_eq(F(1) - lam * F(0), F(1), "price 2 supports cap 0")
+    # Residual risk: q + (1-q) r, not q+r.
+    q, r = F(1, 4), F(1, 2)
+    assert_eq(q + (1 - q) * r, F(5, 8), "residual composition")
+    if not q + r != q + (1 - q) * r:
+        raise AssertionError("residual risk is not a sum")
+    # Tripled grandchild charges move [2,4] to [6,12].
+    def support(menu, mid):
+        Jm, rm = mid
+        lo = max((J - Jm) / (rm - rsk) for J, rsk in menu if rsk > rm)
+        hi = min((J - Jm) / (rm - rsk) for J, rsk in menu if rsk < rm)
+        return lo, hi
+
+    g1 = [(F(0), F(1)), (F(1), F(1, 2)), (F(3), F(0))]
+    g3 = [(3 * J, rsk) for J, rsk in g1]
+    assert_eq(support(g1, g1[1]), (F(2), F(4)), "support [2,4]")
+    assert_eq(support(g3, g3[1]), (F(6), F(12)), "support [6,12]")
+    # Old price 3 on the tripled menu selects the risky action.
+    lam_old = F(3)
+    scores = [J + lam_old * rsk for J, rsk in g3]
+    assert scores.index(min(scores)) == 0
+    assert_eq(g3[0][1], F(1), "old price selects risk 1")
     # Union reorganization: shared bit probability 1/2, profiles (J,r) = (2,0) and (0,1).
     # Mixture cost 1, risk 1/2. Independent coins cannot (cost square at least 2).
     mix_J = F(1, 2) * F(2) + F(1, 2) * F(0)
@@ -275,10 +395,10 @@ def main():
     print("small gap: present value 1/4 < lump 1")
     print("two-state: never-jump rate 1/2 < instant rate 1; natural closure time 1")
     print("smooth: T_red^2=1; NUMERICAL riemann error %.3e" % err)
-    print("nash: bad equilibrium cost 2 against team cost 1; CRED window [1, 2)")
-    print("ruin: two periods 3/4 > 1/2; reserve time 2; lump 2 > reserve 1")
+    print("nash: pure ratio 2; mixed equilibrium costs 7/3; CRED example at 3/2 inside [1, 2)")
+    print("ruin: two periods 3/4 > 1/2; exposure lottery 1/2; reserve time 2")
     print("levels: g=16, b_l=2^l, T_l=4^l")
-    print("pass-down: old weight risk 1/4 misses cap 0; lambda 3 selects safe")
+    print("pass-down: cap 1/4 weight 1/2; cap 0 weight 0 at price 2; support [2,4] to [6,12]")
 
 
 if __name__ == "__main__":
