@@ -4,8 +4,9 @@
 Requires sympy, declared in requirements.txt at the repository root
 (sympy==1.14.0). Imports the standard library, sympy, and
 exposure_frontier.py in this directory. The exposure script uses only the
-standard library. A grid is not used as a certificate: count optima are
-vertices of the moment polytope.
+standard library. A grid is not used as a certificate. A linear objective on
+a nonempty compact moment polytope attains its maximum at a vertex; the
+exposure script enumerates those vertices. An optimum need not be a vertex.
 
     python3 code/paper3/verify_paper3.py
 Exit 0 prints "paper3 checks passed".
@@ -148,6 +149,8 @@ def g_and_increments():
         assert F(j, 4) - gj >= 0
         if j in (2, 3):
             assert gj == F(j, 4)
+        if j == 1:
+            assert gj == 0 < F(j, 4)
         if j >= 4:
             assert gj < 1 <= F(j, 4)
     print("g_j <= j/4 and the increment formula passed")
@@ -271,6 +274,11 @@ def limit_numbers():
     assert f"{loss:.6f}" == "0.035546"
     assert f"{breakeven:.6f}" == "3.229596"
     assert loss > 0
+    z = sp.symbols("z", positive=True)
+    z0 = sp.nsolve(sp.exp(z) - 1 - 2 * z, 1.2)
+    cutoff = (1 - sp.exp(-z0)) ** 2 / z0
+    assert f"{cutoff:.8f}" == "0.40726438"
+    assert str(cutoff)[:10] == "0.40726437"
     print("limit constants reproduced at six decimals")
 
 

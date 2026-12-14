@@ -8,6 +8,7 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \newcommand{\status}{\par\smallskip\noindent\textbf{Status.}\enspace}
+\newcommand{\vacancynote}{\texttt{theory/}\allowbreak\texttt{keepers-2026-12-12/}\allowbreak\texttt{CROSS\_SCALE\_ANTIFRAGILITY.md}}
 \setlength{\emergencystretch}{2em}
 \clubpenalty=8000
 \widowpenalty=8000
@@ -18,42 +19,61 @@
 \end{center}
 
 \begin{abstract}
-One batch has $n$ slots. A plan chooses which slots to expose. Each exposed
-slot is then destroyed or discovers, with equal probability, and the signs are
-independent. A mixed batch earns $A$ once. Each destruction costs $k$ to
-rebuild. With a protected slot, a rebuild budget of at most $z\le 1/2$
-expected destructions, and no other constraint, the best coordinated saving is
-$z(A/2-k)_+$ and the best independent saving is
-$[A f_{n-1}(z/(n-1))-kz]_+$. At $A=3k$ and $z=1/2$ these are $k/4$ and $0$.
+One batch has $n$ slots. A plan selects a set of slots. The set is chosen
+before the signs. Conditional on the whole selected set, the signs are
+mutually independent and fair: each selected slot is destroyed or discovers
+with equal probability. A mixed batch earns $A$ once. Each destruction costs
+$k$ to rebuild. For $n\ge 3$, with one slot held out, a rebuild budget of at
+most $z$ expected destructions, $0\le z\le 1/2$, and no other constraint, the
+best coordinated saving is $z(A/2-k)_+$ and the best independent saving is
+$[A f_{n-1}(z/(n-1))-kz]_+$, where
+$f_m(\alpha)=1-2(1-\alpha)^m+(1-2\alpha)^m$.
+At $A=3k$ and $z=1/2$ these are $k/4$ and $0$. The value $k/4$ is the saving
+of that pair menu against refusing it. At $n=2$, holding one slot out leaves
+one eligible slot, there is no mixed sign, and the best saving is $0$.
 
-The new comparison fixes six slots and the exposure marginal $1/6$, and it
-asks what a plan may still save when every triple has the same signed
-distribution as independent exposure. The best plan that never exposes all
-six saves $7/576$ rebuilds and destroys five or more slots with probability
-$1/3456$, which is $864/67$ times the independent tail. Saving is exactly
-zero at tail $13/69120$, and every positive saving on this safe face has a
-strictly larger tail. That threshold is $2808/335$ times the independent
-tail. Matching every set of four slots instead leaves saving $-61/1152$.
+The six-slot comparison fixes $A=3k$, six slots, and the exposure marginal
+$1/6$. Savings in that comparison are in units of $k$. A plan matches through
+order three when every set of size at most three is selected with the
+independent product probability. The best plan in that class that never
+selects all six saves $7/576$ and destroys five or more slots with probability
+$1/3456$. The independent product has tail $67/2985984$ and destroys every
+slot with probability $1/2985984$, so it does not lie on that safe face. The
+ratio $864/67$ of the safe tail to the product tail, and the ratio $2808/335$
+of the threshold below, are comparisons with that infeasible reference.
+
+On the safe face the best saving is nonpositive once the five-or-more tail is
+at most $13/69120$, and the value $0$ is attained there. It is the optimum,
+not the saving of every feasible plan with that tail: the count weights
+$(47/135,17/48,7/27,7/216,0,13/2160,0)$ match the same moments, have that
+tail, and save $-49/2304$. Every plan in the class with positive saving has
+a strictly larger tail. Matching through order four, still at $A=3k$ and
+marginal $1/6$, leaves saving $-61/1152$ inside that class.
 
 Pairwise matching does not recover the coordinated value. It saves exactly
-$1/8$, half of $1/4$. For $n=3,\ldots,8$ the pairwise value at exposure
+$1/8$, half of $1/4$. For every $n\ge 3$ the pairwise value at exposure
 probability $1/n$ is $(n-3)/(4n)$. The same sign pattern, pairwise positive
 and four-wise negative, already appears at five slots: three-wise saving is
-$1/400$ and four-wise saving is $-59/1000$. Six is the smallest number of
-slots at which a three-wise plan can profit and still never lose every slot.
-At five slots that safe saving is $-11/400$.
-That price does not survive the next slot. At seven, eight, nine and twelve
-slots, a three-wise plan can profit and never lose every slot, and a
+$1/400$ and four-wise saving is $-59/1000$. At $A=3k$, six is the smallest
+number of slots at which a three-wise plan can profit and still never lose
+every slot. At five slots that safe saving is $-11/400$.
+That separation does not survive the next slot. At seven, eight, nine and
+twelve slots, a three-wise plan can profit and never lose every slot, and a
 different plan, supported on sizes $0$, $1$, $2$ and $n-2$, saves a positive
 amount with adjacent tail zero. The threshold $13/69120$ is a six-slot fact.
 
-A surcharge of $42$ rebuilds on a five-loss wipes out every profitable plan
-that never loses all six, and it is attained. If total loss is allowed, the
-best saving is $79/2304$ and the corresponding surcharge is $79$. That
-exposure distribution maximizes the probability that every slot is exposed,
-which is the objective of Berend, Ernst, Kontorovich and Kumar, Theorem~2.2,
-at $(n,k,p)=(6,3,1/6)$. Their theorem states the probability $1/216$. It does
-not compute either saving. The value $7/576$ is a different vertex.
+Inside the three-wise class, a fee of $42$ rebuilds on exactly five
+destructions wipes out every profitable plan that never loses all six, and
+it is attained. A fee of $79$ is the corresponding constant if total loss is
+allowed, and the best saving in that wider class is $79/2304$. Neither fee
+is the price of total loss. Forbidding total loss lowers the optimum by
+$17/768$. Along plans in the class, the saving is at most
+$7/576+306\,P(K=6)$, and the right-hand side equals $79/2304$ at
+$P(K=6)=1/13824$. The exposure distribution that attains $79/2304$ maximizes
+the probability that every slot is selected, which is the objective of
+Berend, Ernst, Kontorovich and Kumar, Theorem~2.2, at $(n,k,p)=(6,3,1/6)$.
+Their theorem states the probability $1/216$. It does not compute either
+saving. The value $7/576$ is a different vertex.
 \end{abstract}
 
 \paragraph{Status.}
@@ -69,14 +89,19 @@ Taleb and Douady.
 \section{The batch}
 \label{sec:model}
 
-One batch has $n\ge 2$ slots. A plan chooses a random set of active slots.
-An active slot independently receives a fair sign in $\{\pm 1\}$. A sign $-1$
-destroys that slot and costs $k>0$ to rebuild. A sign $+1$ is a discovery.
-If at least one active slot is destroyed and at least one discovers, the
-discovery is copied into a vacancy and is worth $A>0$ once. An inactive slot
-is protected: it is not destroyed and it makes no discovery. The batch is
-ruined only if every slot is destroyed. If any slot is inactive, the ruin
-probability on that draw is $0$. If all $n$ are active, it is $2^{-n}$.
+One batch has $n\ge 2$ slots. A plan chooses a random set of selected slots.
+The set is chosen before the signs. Conditional on the whole selected set,
+each selected slot receives a sign in $\{\pm 1\}$, the signs on that set are
+mutually independent, each sign is fair, and the draw is fresh for that set.
+A sign $-1$ destroys that slot and costs $k>0$ to rebuild. A sign $+1$ is a
+discovery. If at least one selected slot is destroyed and at least one
+discovers, the discovery is copied into a vacancy and is worth $A>0$ once.
+A slot that is not selected is held out: it is not destroyed and it makes no
+discovery. In the three-slot comparison below, an \emph{eligible} slot is one
+the plan may select; the held-out slot is not eligible. Later sections use
+\emph{exposure} for the distribution of the selected set. The batch is ruined
+only if every slot is destroyed. If any slot is unselected, the ruin
+probability on that draw is $0$. If all $n$ are selected, it is $2^{-n}$.
 
 Write $g_0=0$ and $g_m=1-2^{1-m}$ for $m\ge 1$, the probability of a mixed
 sign pattern on $m$ active slots. The saving from a fixed active set of size
@@ -89,8 +114,12 @@ with $b_0=0$. In particular $b_1=-k/2$ and $b_2=A/2-k$. For $m\ge 1$,
 \label{eq:step}
 b_{m+1}-b_m=\frac{A}{2^m}-\frac{k}{2}.
 \end{equation}
-The right-hand side is strictly decreasing in $m$, so $(b_m)_{m\ge 1}$ rises
-and then falls. It does not rise again.
+The right-hand side is strictly decreasing in $m$. The sequence
+$(b_m)_{m\ge 1}$ therefore increases while the increment is positive and
+decreases once the increment is negative, and it does not increase again
+after the decrease has begun. The increasing stretch may be empty. At
+$A=k/2$ the values on sizes $1$ and $2$ are $-k/2$ and $-3k/4$. A zero
+increment is a tie between those two adjacent sizes.
 
 A \emph{public mixture} draws one deterministic active set from a shared
 lottery. \emph{Independent coins} include each slot with its own probability
@@ -101,13 +130,13 @@ product program. The shared coin below is a public mixture of two plans.
 \section{Fixed marginals}
 \label{sec:fixed}
 
-Keep $n=3$, protect slot $3$, and give slots $1$ and $2$ a common marginal
-selection probability $t\in[0,1]$.
+Keep $n=3$. Hold slot $3$ out, and give the two eligible slots a common
+marginal selection probability $t\in[0,1]$.
 
 \begin{lemma}[three slots]
 \label{lem:three}
-The protected slot is never destroyed, so the ruin probability is $0$.
-Conditional on selection, an exposed slot is destroyed with probability
+The held-out slot is never destroyed, so the ruin probability is $0$.
+Conditional on being selected, an eligible slot is destroyed with probability
 $1/2$, and its unconditional destruction probability is $t/2$.
 Independent coins save $G(t)=At^{2}/2-kt$.
 For $t\in(0,1)$, $G'(t)>0$ if and only if $t>k/A$.
@@ -120,11 +149,12 @@ arithmetic, including the nine sign pairs at $t=1/2$.
 
 \begin{proof}
 Slot $3$ supplies neither a destruction nor a discovery, so the batch cannot
-be ruined. Slot $i\in\{1,2\}$ is selected with probability $t$ and is then
-destroyed with probability $1/2$, so its unconditional destruction
-probability is $t/2$. The expected rebuild cost is $kt$.
+be ruined. Eligible slot $i\in\{1,2\}$ is selected with probability $t$ and,
+conditional on that selection, is destroyed with probability $1/2$, so its
+unconditional destruction probability is $t/2$. The expected rebuild cost
+is $kt$.
 
-A capture needs both signs. That requires both exposed slots to be selected,
+A capture needs both signs. That requires both eligible slots to be selected,
 probability $t^{2}$, and their signs to differ, conditional probability
 $1/2$. The expected capture value is $At^{2}/2$, and
 $G(t)=At^{2}/2-kt$. Then $G'(t)=At-k$, and
@@ -140,10 +170,12 @@ The coordination premium against independent coins is
 \Delta(t)=\frac{A}{2}\,t(1-t).
 \]
 The rebuild terms cancel. At $A=3k$ and $t=1/2$ the independent plan saves
-$-k/8$ and the shared coin saves $k/4$. In both of those plans, each exposed
+$-k/8$ and the shared coin saves $k/4$. In both of those plans, each eligible
 slot is destroyed with probability $1/4$, discovers with probability $1/4$
-and is protected with probability $1/2$; the expected rebuild cost is $k/2$;
-the ruin probability is $0$; and the covariance of the signed shocks is $0$.
+and is unselected with probability $1/2$. Conditional on selection, the
+destruction probability is $1/2$, not $1/4$. The expected rebuild cost is
+$k/2$; the ruin probability is $0$; and the covariance of the signed shocks
+is $0$.
 The probability that both are destroyed is $1/16$ under the independent plan
 and $1/8$ under the shared coin.
 \end{lemma}
@@ -155,7 +187,7 @@ also checked in \texttt{sympy}.
 \begin{proof}
 The shared coin uses the active set of size $2$ with probability $t$ and the
 empty set otherwise. Slot $3$ stays protected, so the ruin probability is
-$0$. The marginal selection probability of each exposed slot is $t$.
+$0$. The marginal selection probability of each eligible slot is $t$.
 Conditional on the size-$2$ set, the saving is $b_2=A/2-k$, so the mixture
 saves $t(A/2-k)$. Subtracting $G(t)$ leaves
 \[
@@ -166,8 +198,8 @@ At $A=3k$ and $t=1/2$, Lemma~\ref{lem:three} gives
 $G(1/2)=3k/8-k/2=-k/8$, and the shared coin saves
 $(1/2)(3k/2-k)=k/4$.
 
-Let $X_i\in\{-1,0,+1\}$ be the shock on exposed slot $i$, with $0$ for
-protection. Under independent coins at $t=1/2$,
+Let $X_i\in\{-1,0,+1\}$ be the shock on eligible slot $i$, with $0$ when
+that slot is unselected. Under independent coins at $t=1/2$,
 $P(X_i=-1)=P(X_i=+1)=1/4$ and $P(X_i=0)=1/2$, so $E[X_i]=0$. Independence
 gives $E[X_1X_2]=0$ and $P(X_1=X_2=-1)=1/16$. Under the shared coin,
 $P(X_1=X_2=0)=1/2$, and with probability $1/2$ the two signs are independent
@@ -183,11 +215,15 @@ savings have opposite signs because the joint probability of two destructions
 is not the same. The sign change is a property of that joint. It is not read
 off the covariance.
 
-If abstention is available, the shared coin is worth its saving against doing
-nothing, which is $k/4$ at $A=3k$ and $t=1/2$. The gap $\Delta(1/2)=3k/8$
-compares the shared coin with a plan that loses $k/8$. That losing plan is
-not the alternative once abstention is allowed. The most one should pay for
-the shared coin, in this comparison, is $k/4$.
+The price $k/4$ presumes a take-it-or-leave-it menu. The marginal is fixed
+at $t=1/2$, and the alternative is to refuse the menu and save nothing.
+At that fixed marginal the independent product is the unique product, and
+the gap against it is $\Delta(1/2)=3k/8$, from $k/4$ down to $-k/8$.
+Refusing the menu does not meet the marginal. If instead $t$ is free and
+the only constraint is that one slot stays held out, the plan $t=1$ saves
+$k/2$ at $A=3k$, by Lemma~\ref{lem:three}. The budget value in
+Theorem~\ref{thm:budget} is the same take-it-or-leave-it comparison at
+expected destructions $z=1/2$.
 
 \section{A blackout cap alone}
 \label{sec:blackout}
@@ -204,10 +240,14 @@ For every $n\ge 3$, every $A>0$, every $k>0$ and every $\varepsilon\ge 0$,
 the public-mixture optimum and the independent-coin optimum are equal, and
 both equal $S+U(b_n-S)_+$.
 If $b_n>S$, then necessarily $S=b_{n-1}$, and the value is attained by
-exposing $n-1$ slots for sure and one further slot independently with
+selecting $n-1$ slots for sure and one further slot independently with
 probability $U$.
-If $b_n\le S$, the value is attained by a deterministic active set of some
-size $m<n$ with $b_m=S$. The probability $U$ is not used.
+If $b_n<S$, the value is attained by a deterministic selected set of some
+size $m<n$ with $b_m=S$, and every maximizer gives the full set probability
+$0$.
+If $b_n=S$, that deterministic set attains the value, and so does every
+mixture of it with the full set at a weight in $[0,U]$. Weight $0$ is one
+attaining choice, not the only one.
 \end{theorem}
 
 \status \textbf{Proved.} This is the blackout comparison only.
@@ -222,9 +262,11 @@ probability is then $p\cdot 2^{-n}$, so $p\le U$. On the complementary event
 the active set is a proper subset, and the conditional saving is at most $S$.
 The value is at most
 $(1-p)S+pb_n=S+p(b_n-S)$.
-If $b_n\le S$ the bound is $S$, attained by a proper subset of a maximizing
-size. If $b_n>S$ the bound is $S+U(b_n-S)$, attained by mixing that subset
-with the full set at weight $U$.
+If $b_n<S$ the bound is $S$, and every positive weight on the full set is
+strictly worse; the value is attained by a proper subset of a maximizing
+size. If $b_n=S$ the bound is $S$ at every weight in $[0,U]$. If $b_n>S$
+the bound is $S+U(b_n-S)$, attained by mixing that subset with the full set
+at weight $U$.
 
 It remains to match this with independent coins, and to identify $S$ when
 $b_n>S$. The increments \eqref{eq:step} are strictly decreasing for $m\ge 1$.
@@ -243,11 +285,12 @@ already an independent plan, with value $S$ and ruin probability $0$.
 Every independent plan is a public mixture, the product measure on sets, so
 none can exceed the public optimum. The two optima agree.
 
-The plan that always exposes $n-1$ slots and randomizes one more is
+The plan that always selects $n-1$ slots and randomizes one more is
 guaranteed by this construction when $b_n>S$. When $b_n<S$, a smaller
 deterministic set can be strictly better, because the sequence $(b_m)$ need
-not peak at $n-1$. A tie is not that case: at $n=3$ and $A=2k$,
-$b_2=b_3=S=0$, and both constructions attain the value.
+not peak at $n-1$. A tie is the case $b_n=S$: at $n=3$ and $A=2k$,
+$b_2=b_3=S=0$, and both the proper subset and every mixture up to weight
+$U$ attain the value.
 \end{proof}
 
 For $n=2$ the same formula for the public mixture is true, but independent
@@ -260,9 +303,9 @@ is the case the theorem above does not claim.
 Assume the payoffs of this section.
 \begin{enumerate}
 \item If $A\le 2k$, every public mixture and every independent plan has
-nonpositive saving, at every cap. \textbf{Already proved} in the note, \S3.
-\item If $A>2k$ and $n\ge 3$, exposing two slots and protecting the rest
-saves $A/2-k>0$ at ruin $0$. \textbf{Already proved} in the note, \S3.
+nonpositive saving, at every cap.
+\item If $A>2k$ and $n\ge 3$, selecting two slots and holding out the rest
+saves $A/2-k>0$ at ruin $0$.
 \item If $n=2$ and the cap is $0$, every feasible plan has nonpositive saving.
 \item If $n=2$, $A>2k$ and $0<\varepsilon<1/4$, the optimal public mixture
 saves $4\varepsilon(A/2-k)$, and every independent plan saves strictly less.
@@ -271,11 +314,22 @@ $A/2-k$ by exposing both slots.
 \end{enumerate}
 \end{lemma}
 
-\status Items 1 and 2 are already proved in the note. Items 3--5 are
-\textbf{Proved}.
+\status \textbf{Proved.} The same two comparisons are stated as the
+factor-of-two gate in
+\vacancynote, \S3.
+The argument here is in this file.
 
 \begin{proof}
-Items 1 and 2 are the citations in the statement. For the rest take $n=2$.
+For every $j\ge 0$, $g_j\le j/4$, with equality at $j=0$, $j=2$ and $j=3$.
+Indeed $g_0=0$, $g_1=0<1/4$, the cases $j=2,3$ are equalities, and for
+$j\ge 4$ one has $g_j<1\le j/4$. If $A\le 2k$, then
+$b_j=Ag_j-kj/2\le k(2g_j-j/2)\le 0$ for every $j$, so every public mixture
+and every independent plan saves a nonpositive amount. That is item~1, at
+every $n\ge 2$ and every cap. If $A>2k$ and $n\ge 3$, the set of size $2$
+saves $b_2=A/2-k>0$ and leaves a slot unselected, so the ruin probability
+is $0$. That is item~2.
+
+For the rest take $n=2$.
 Then $b_0=0$, $b_1=-k/2$, $b_2=A/2-k$ and the full-set ruin probability is
 $1/4$.
 
@@ -286,18 +340,23 @@ best weight is $p_2=\min(1,4\varepsilon)$. That is item 5 when
 $\varepsilon\ge 1/4$, the public half of item 4 when $\varepsilon<1/4$, and
 item 3 at $\varepsilon=0$.
 
-For independent coins write $\pi=q_1q_2$. The ruin probability is $\pi/4$,
-and the saving is $(A/2)\pi-(k/2)(q_1+q_2)$. Since $q_1+q_2\ge 2\sqrt{\pi}$,
-the saving is at most $h(u)=(A/2)u^{2}-ku$ with $u=\sqrt{\pi}$, and $u$
-cannot exceed $\min(1,2\sqrt{\varepsilon})$. The function $h$ is positive
-only for $u>2k/A$. If the cap is zero, or more generally if
-$2\sqrt{\varepsilon}\le 2k/A$, the independent saving is at most $0$.
-If $0<\varepsilon<1/4$ and $2\sqrt{\varepsilon}>2k/A$, the best independent
-saving is $h(2\sqrt{\varepsilon})=2A\varepsilon-2k\sqrt{\varepsilon}$, and
-the public saving $2A\varepsilon-4k\varepsilon$ exceeds it by
+For independent coins write $\pi=q_1q_2$ and $u=\sqrt{\pi}$. Then
+$q_1+q_2\ge 2u$, with equality at $q_1=q_2$. The ruin probability is
+$u^{2}/4$, so $u\le u_{\max}=\min(1,2\sqrt{\varepsilon})$. The saving is
+$(A/2)\pi-(k/2)(q_1+q_2)\le h(u)$ with $h(u)=(A/2)u^{2}-ku$. Since
+$h''(u)=A>0$, the function $h$ is strictly convex, and its maximum on
+$[0,u_{\max}]$ is attained at an endpoint. Also $h(0)=0$, so the independent
+saving is at most $\max(0,h(u_{\max}))$, and equal coordinates attain the
+bound $h(u)$ whenever that bound is the value used below.
+
+If the cap is zero, then $u_{\max}=0$ and the independent saving is at most
+$0$. Now assume $A>2k$ and $0<\varepsilon<1/4$, so the public saving
+$4\varepsilon(A/2-k)$ is positive and $u_{\max}=2\sqrt{\varepsilon}<1$.
+If $u_{\max}\le 2k/A$, then $h(u_{\max})\le 0$, so the independent saving is
+at most $0$, strictly below the public saving. If $u_{\max}>2k/A$, the best
+independent saving is $h(u_{\max})=2A\varepsilon-2k\sqrt{\varepsilon}$, and
+the public saving exceeds it by
 $2k\sqrt{\varepsilon}\,(1-2\sqrt{\varepsilon})>0$.
-If instead $2\sqrt{\varepsilon}\le 2k/A$, the independent saving is at most
-$0$ while the public saving is positive.
 If $\varepsilon\ge 1/4$, the plan $q_1=q_2=1$ has ruin probability $1/4$ and
 saving $A/2-k$.
 \end{proof}
@@ -349,8 +408,8 @@ Zero ruin excludes every plan that activates all $n$ slots with positive
 probability. Every set in the support has size at most $m$.
 
 For the public mixture, $g_j\le j/4$ for every $j\ge 0$, with equality at
-$j=2$ and $j=3$. Indeed $g_0=0$, the cases $j=2,3$ are equalities, and for
-$j\ge 4$ one has $g_j<1\le j/4$. Therefore
+$j=0$, $j=2$ and $j=3$, as in the proof of Lemma~\ref{lem:mix}. The case
+$j=1$ is strict: $g_1=0<1/4$. Therefore
 \[
 b_j=Ag_j-\frac{kj}{2}\le \frac{j}{2}\Bigl(\frac{A}{2}-k\Bigr).
 \]
@@ -530,10 +589,12 @@ which rounds to $3.229596$ at six decimal places.
 \textbf{Numerical} for the rounding; the expression is the
 break-even of the limiting full-budget plan.
 The coordinated value is positive exactly when $A>2k$. Between $2k$ and this
-limiting break-even, the coordinated optimum is positive. The constant
-$0.40726438\ldots$ in the note is a different threshold: it is the cutoff for
-homogeneous independent exposure in that note, and it is not the break-even
-of either plan here.
+limiting break-even, the coordinated optimum is positive. The constant recorded in
+\vacancynote, \S4,
+is a different threshold. It is $(1-\mathrm{e}^{-z})^{2}/z$ at the positive
+solution of $\mathrm{e}^{z}=1+2z$, and that value rounds to $0.40726438$ at
+eight decimal places. It is the cutoff for homogeneous independent exposure
+in that file, and it is not the break-even of either plan here.
 
 For the ratio of the two instruments as the budget shrinks, expand
 \eqref{eq:fm} at $\alpha=z/m$:
@@ -591,8 +652,18 @@ size five, and
 \[
 P(K\ge 5)=\lambda_5/32.
 \]
-The independent product, each slot exposed with probability $1/6$, saves
-$-27401/497664$ and has $P(K\ge 5)=67/2985984$.
+The independent product, each slot selected with probability $1/6$, saves
+$-27401/497664$ and has $P(K\ge 5)=67/2985984$. Each selected slot is then
+destroyed with probability $1/2$, so
+\[
+P(K=6)=\Bigl(\frac{1}{12}\Bigr)^{6}=\frac{1}{2985984}.
+\]
+That product is not feasible on the face $\lambda_6=0$. No product with
+every marginal equal to $1/6$ can put probability $0$ on selecting every
+slot, and holding out one named slot would make that marginal $0$. A spare,
+if any, has to rotate. The ratios $864/67$ and $2808/335$ below compare a
+feasible tail with this infeasible reference. They are not premiums against
+a safe independent plan.
 
 \begin{theorem}[the safe six-slot plan]
 \label{thm:six}
@@ -610,9 +681,12 @@ The ratio of that tail to the independent tail is $864/67$.
 \[
 \text{saving}\le 120\,P(K\ge 5)-\frac{13}{576}.
 \]
-Saving is therefore nonpositive whenever $P(K\ge 5)\le 13/69120$, and the
-bound is attained at that tail by the mixture below. Every plan with
-positive saving has $P(K\ge 5)>13/69120$. The ratio of the threshold to the
+The best saving is therefore nonpositive whenever $P(K\ge 5)\le 13/69120$,
+and the value $0$ is attained at that tail by the mixture below. The
+coefficient $120$ is the slope of this supporting bound. It is not a fee.
+The value $0$ is the optimum at that tail, not the saving of every feasible
+plan with the same moments and the same tail. Every plan with positive
+saving has $P(K\ge 5)>13/69120$. The ratio of the threshold to the
 independent tail is $2808/335$.
 \item The same tail cap forces nonpositive saving if $\lambda_6$ is allowed
 to be positive. The inequality of item~3 holds for every feasible plan,
@@ -702,6 +776,16 @@ weights $7/20$ on that plan and $13/20$ on the plan of item~1 is
 It saves $0$ and has tail $13/69120$. A plan with positive saving must
 therefore have a strictly larger tail. Dividing the threshold by the
 independent tail gives $2808/335$.
+
+The same tail does not force every feasible plan to save $0$. The count
+weights
+\[
+\Bigl(\frac{47}{135},\frac{17}{48},\frac{7}{27},\frac{7}{216},0,
+\frac{13}{2160},0\Bigr)
+\]
+sum to $1$, match the four moments, and have $\lambda_5=13/2160$, hence
+tail $(13/2160)/32=13/69120$. Their saving is $-49/2304$. The script checks
+the moments, the tail and the saving.
 \end{proof}
 
 The decimal $8.38$ is $2808/335$ cut after three significant figures, and
@@ -745,8 +829,13 @@ the profit. It does not force the saving down to the independent value:
 \end{theorem}
 
 \status \textbf{Proved,} by exact enumeration of the basic solutions of each
-moment polytope. A basic solution has at most $r+1$ positive count weights.
-The script solves every such support.
+moment polytope. A linear objective on a nonempty compact polytope attains
+its maximum at a vertex, so the optimal value is the best basic value. A
+basic solution has at most $r+1$ positive count weights. The script solves
+every such support. An optimum need not be a vertex. At order $1$ the count
+weights $(1/2,0,1/2,0,0,0,0)$ and $(2/3,0,0,1/3,0,0,0)$ both match the
+moments through order $1$ and both save $1/4$, and so does every mixture of
+them. The order-$1$ row is that common value.
 
 The order-$3$ maximizer that allows total loss is
 \[
@@ -773,8 +862,9 @@ not needed for this one optimizer.
 At $A=3k$ and exposure probability $1/n$, the best savings in rebuild units
 are as follows.
 \begin{enumerate}
-\item For $n=3,\ldots,8$, pairwise matching saves exactly $(n-3)/(4n)$.
-At $n=6$ this is $1/8$.
+\item For every $n\ge 2$, pairwise matching saves exactly $(n-3)/(4n)$.
+At $n=6$ this is $1/8$. For $n\ge 3$ the optimizer puts no weight on size
+$n$. At $n=2$ the value is $-1/8$, and the support meets size $2$.
 \item At $n=4$, three-wise matching saves at most $-19/512$.
 \item At $n=5$, pairwise matching saves $1/10$, three-wise matching saves
 $1/400$, and four-wise matching saves $-59/1000$. The three-wise optimizer
@@ -784,10 +874,10 @@ is
 \]
 and loses every slot with probability $1/4000$. Forcing $\lambda_5=0$
 drops the three-wise saving to $-11/400$.
-\item At $n=6$, a three-wise plan with $\lambda_6=0$ can save $7/576>0$.
-Thus six is the smallest number of slots at which three-wise matching can
-profit and still never lose every slot. It is not the smallest number of
-slots at which three-wise matching can profit at all.
+\item At $A=3k$ and $n=6$, a three-wise plan with $\lambda_6=0$ can save
+$7/576>0$. Thus, at this price, six is the smallest number of slots at which
+three-wise matching can profit and still never lose every slot. It is not
+the smallest number of slots at which three-wise matching can profit at all.
 \item At $n=7$, the best three-wise plan with $\lambda_7=0$ saves
 $269/6272$, on sizes $0,1,2,6$, and has $P(K\ge 6)=1/12544$. A different
 feasible plan, on sizes $0,1,2,5$ with weights
@@ -800,12 +890,28 @@ zero-adjacent values are $2011/40960$, $157/2160$, and $210677/1769472$.
 \end{enumerate}
 \end{theorem}
 
-\status \textbf{Proved,} by the same exact enumeration. Item~1 is the closed
-form on that range only. The script does not claim it for $n>8$.
+\status \textbf{Proved.} Items 2--5 are the exact enumeration. Item~1 is
+the argument below. The script checks the inequality and the witness for
+$n=2$ and for $n=3,\ldots,8$, and again at $n=12$.
 
-Pairwise matching recovers half of the order-$1$ value at six slots. The
-ratio $(n-3)/n$ of the pairwise value $(n-3)/(4n)$ to $1/4$ tends to $1$
-only as $n$ grows. At this budget it is $1/2$.
+\begin{proof}[Proof of item 1]
+Write $a=\binom{n}{2}/n^{2}=(n-1)/(2n)$ and $g_j$ for the capture probability
+on $j$ selected slots, with $g_0=0$. Then $g_j\le\binom{j}{2}/2$ for every
+$j\ge 0$, with equality for $j\le 2$. For $j\ge 3$,
+$\binom{j}{2}/2\ge 3/2>1>g_j$. Under pairwise matching,
+$\mathbb E[\binom{M}{2}]=a$ and $\mathbb E[M]=1$, so the expected capture is
+at most $a/2$ and the saving, in units of $k$ at $A=3k$, is at most
+$3a/2-1/2=(n-3)/(4n)$. The count weights $(a,1-2a,a,0,\ldots,0)$ are
+nonnegative, match the moments through order $2$, and meet the bound,
+because the only positive capture weight is on size $2$, where $g_2=1/2$.
+For $n\ge 3$ the weight on size $n$ is $0$.
+\end{proof}
+
+Pairwise matching recovers half of the order-$1$ value at six slots. For
+every $n\ge 2$ the ratio of $(n-3)/(4n)$ to $1/4$ is $(n-3)/n$. At $n=6$
+that ratio is $1/2$. It tends to $1$ only as $n$ grows. The gross captures
+at those two optima are $1/4$ and $5/24$, a ratio of $6/5$, not the ratio
+$2$ of the net savings.
 
 \begin{theorem}[two surcharges]
 \label{thm:surcharge}
@@ -853,14 +959,80 @@ The plan that saves $79/2304$ has $P(K=5)=1/2304$, so the ratio is exactly
 $79$, and at surcharge $42$ its value is $37/2304$. That value is therefore
 the maximum, not only an attainment. The script checks the reduced costs.
 
+\begin{theorem}[the price of total loss]
+\label{thm:total}
+At the six-slot three-wise marginals and $A=3k$, every feasible plan
+satisfies
+\[
+\text{saving}\le \frac{7}{576}+306\,P(K=6).
+\]
+In this class $P(K=6)\le 1/13824$. The right-hand side equals $79/2304$ at
+that probability. For every $\varepsilon\in[0,1/13824]$ the bound is attained
+by a feasible plan with $P(K=6)=\varepsilon$. The two optimal values differ by
+\[
+\frac{79}{2304}-\frac{7}{576}=\frac{17}{768}.
+\]
+The fees $42$ and $79$ in Theorem~\ref{thm:surcharge} are charged on the
+event of exactly five destructions. They are not this price.
+\end{theorem}
+
+\status \textbf{Proved.} The script checks the reduced cost on size $6$, the
+identity $306=(153/32)\cdot 64$, and the two evaluations of the bound.
+
+\begin{proof}
+The multipliers $z=(0,-1/2,3/2,-39/32)$ of Theorem~\ref{thm:six} have dual
+value $7/576$. Their reduced cost on $b_m$ is nonpositive for
+$m=0,\ldots,5$. At size $6$,
+\begin{align*}
+\sum_{r=0}^{3} z_r\binom{6}{r}
+&=-\frac12\cdot 6+\frac32\cdot 15-\frac{39}{32}\cdot 20
+=-\frac{39}{8},
+\end{align*}
+and $b_6=-3/32$, so the reduced cost is
+$-3/32-(-39/8)=153/32$. Therefore
+\[
+\text{saving}\le \frac{7}{576}+\frac{153}{32}\lambda_6.
+\]
+Conditional on selecting every slot, the six signs are fair and independent,
+so $P(K=6)=\lambda_6/64$ and $(153/32)\cdot 64=306$.
+
+Berend, Ernst, Kontorovich and Kumar \cite{Berend2026}, Theorem~2.2, bound
+the probability of selecting every slot by $1/216$. Hence
+$P(K=6)\le (1/216)/64=1/13824$, with equality at the plan of saving
+$79/2304$. Substituting that probability gives
+\[
+\frac{7}{576}+\frac{306}{13824}=\frac{7}{576}+\frac{17}{768}=\frac{79}{2304},
+\]
+because $306/13824=17/768$ and $7/576=28/2304$, while
+$17/768=51/2304$.
+
+Let $S$ be the safe plan of Theorem~\ref{thm:six} and $U$ the plan of saving
+$79/2304$. For $t\in[0,1]$ the mixture $(1-t)S+tU$ is feasible, has
+$P(K=6)=t/13824$, and saves
+\[
+(1-t)\frac{7}{576}+t\frac{79}{2304}
+=\frac{7}{576}+t\cdot\frac{17}{768}
+=\frac{7}{576}+306\cdot\frac{t}{13824}.
+\]
+Every probability in $[0,1/13824]$ occurs.
+\end{proof}
+
 \section{What the citations do and do not give}
 \label{sec:prior}
 
-The two six-slot optima are vertices of a binomial moment polytope. The
-method is old. The numbers are not substitutions into the theorems below.
+The two displayed six-slot optima are vertices of a binomial moment polytope.
+The method is old. The numbers are not substitutions into the theorems below.
+The paragraph after Theorem~\ref{thm:orders} records that an optimum of this
+linear problem need not be a vertex.
 
 \status The attributions are \textbf{Known} for the statements named, and
 the comparisons are \textbf{Proved}.
+
+Peled, Yadin and Yehudayoff \cite{PeledYadinYehudayoff2011} study the maximal
+probability that $k$-wise independent bits with a common marginal are all
+equal to $1$, and they compare that probability with a moment upper bound.
+The exact value in the range used here is the later theorem of Berend, Ernst,
+Kontorovich and Kumar. Neither paper computes the vacancy saving.
 
 Berend, Ernst, Kontorovich and Kumar \cite{Berend2026}, Theorem~2.2, as read
 in the arXiv HTML and the journal text: if $p\le 1/(n-k+1)$, then the
@@ -880,16 +1052,44 @@ Theorem~\ref{thm:small}(3) is that optimizer. The saving $1/400$ is the
 vacancy payoff on it, computed here, not a number in that paper.
 
 Pr\'ekopa \cite{Prekopa1990} treats the discrete moment problem by linear
-programming, and Boros and Pr\'ekopa \cite{BorosPrekopa1989} give sharp
-bounds when the objective has positive divided differences of a fixed order.
-The successive differences of $(b_m)_{m=0}^{6}$ are
+programming. The sign condition that names a canonical basis is a condition
+on divided differences of order one higher than the number of fixed moments.
+With moments through order $3$, that order is $4$. Adding a polynomial of
+degree at most $3$ does not change the optimizer, because those moments are
+fixed, and it does not change the divided differences of order $4$. The
+forward differences of order $4$ of $(b_m)_{m=0}^{6}$ are
 \[
--1/2,\; 1,\; 1/4,\; -1/8,\; -5/16,\; -13/32.
+\frac{21}{8},\; -\frac{3}{16},\; -\frac{3}{32}.
 \]
-They change sign, so those basis rules do not name the optimizer. The loss
-tail is also a different linear function from the exposure-count tail. The
-sharp three-wise maximum of $P(M\ge 5)$ on the safe face is $\lambda_5=1/108$.
-The loss tail $1/3456$ is that weight thinned by $1/32$.
+Dividing by $4!=24$ gives the consecutive divided differences
+\[
+\frac{7}{64},\; -\frac{1}{128},\; -\frac{1}{256}.
+\]
+Both signs occur. On sizes $0$ through $5$ the forward differences of order
+$4$ are $21/8$ and $-3/16$, so both signs occur on the safe face as well.
+The hypothesis of one global sign is not met. Those basis rules therefore do
+not name the optimizer. This does not say that no earlier argument identifies
+the same basis by another route.
+
+The forward differences of order one,
+\[
+-1/2,\; 1,\; 1/4,\; -1/8,\; -5/16,\; -13/32,
+\]
+also change sign. A sign change at that order does not decide the hypothesis:
+adding a linear term shifts every one of them by the same constant and leaves
+the optimizer unchanged.
+
+Boros and Pr\'ekopa \cite{BorosPrekopa1989} give closed forms for the
+probability that at least $r$, and exactly $r$, of $n$ events occur. Those
+are event objectives. The loss tail is a different linear function from the
+exposure-count tail. The sharp three-wise maximum of $P(M\ge 5)$ on the safe
+face is $\lambda_5=1/108$. The loss tail $1/3456$ is that weight thinned by
+$1/32$.
+
+Courtois and Denuit \cite{CourtoisDenuit2008} describe the extremal
+distributions for the $s$-convex order on a finite grid by the sign of the
+forward differences of order $s$. The order-$4$ differences above do not keep
+one sign, so that description does not select the basis of $b_m$.
 
 Ramachandra and Natarajan \cite{Ramachandra2023}, Theorem~4.1, as applied to
 identical Bernoulli coordinates, bounds $P(\mathrm{sum}\ge 5)$. For six
@@ -898,10 +1098,32 @@ exposure indicators of probability $1/6$ it is $1/24$. Neither number is
 $1/3456$, $13/69120$, or $7/576$. The bound is pairwise. The pairwise
 optimum in this model saves $1/8$ and has $P(K\ge 5)=0$.
 
-Hoeffding \cite{Hoeffding1956}, Mattner \cite{Mattner2022}, and Riener and
-Schabert \cite{RienerSchabert2024} are the sources of the shape statement in
-Section~\ref{sec:multi}. They fix moments, or they treat equalities. They do
-not evaluate this saving. Taleb and Douady \cite{TalebDouady2013} define a
+The same authors \cite{RamachandraNatarajan2025} compare arbitrary dependence
+with pairwise independence at fixed marginals. The pairwise independent
+correlation gap is the ratio of the maximum expected value of a set function
+under arbitrary dependence to the maximum under pairwise independence. For a
+nonnegative monotone submodular set function the ratio is at most $4/3$ when
+$n=3$, and when every marginal is small or every marginal is large, as read
+in the arXiv HTML. The capture probabilities $g_m$ are not of that form:
+$g_1-g_0=0$ and $g_2-g_1=1/2$, so the second increment is the larger one.
+At six slots the order-$1$ gross capture is $1/4$ and the pairwise gross
+capture is $5/24$, a ratio of $6/5$. The net savings are $1/4$ and $1/8$.
+The submodular bound does not give either comparison. The net objective also
+takes negative values, so the nonnegative hypothesis does not apply.
+
+Benjamini, Gurel-Gurevich and Peled \cite{BenjaminiGurelPeled2012} compare a
+Boolean function under $k$-wise independence with the fully independent
+input. By linear-programming duality, agreement of the expectations is
+equivalent to a polynomial sandwich of degree at most $k$, and they also use
+bounds from a finite list of moments. The saving $b_m$ is not a Boolean
+function of the exposure bits. Their comparison does not evaluate $7/576$.
+
+Hoeffding \cite{Hoeffding1956} and Mattner \cite{Mattner2022} are cited in
+Section~\ref{sec:related} for one fixed mean and for $r$ moment equalities.
+Neither statement is a theorem about an arbitrary list of inequality caps.
+Riener and Schabert \cite{RienerSchabert2024} treat linear equalities on a
+hyperbolic slice. None of the three evaluates this saving. Taleb and Douady
+\cite{TalebDouady2013} define a
 left-tail sensitivity. Lemma~\ref{lem:coin} is not that sensitivity.
 Agrawal, Ding, Saberi and Ye \cite{Agrawal2012} price the worst joint with
 fixed marginals in a stochastic program. The premium $\Delta(t)$ is one
@@ -914,20 +1136,27 @@ as an objective. This file does not evaluate that objective.
 \section{What is not claimed}
 \label{sec:caveats}
 
-The price of the shared coin in Lemma~\ref{lem:coin}, against abstention, is
-$k/4$ at $A=3k$ and $t=1/2$. The gap $3k/8$ compares that coin with a plan
-that loses $k/8$. The figure $0.40726438\ldots$ in the repository note is
-that note's cutoff for homogeneous independent exposure. It is not a
-coordinate of Theorem~\ref{thm:budget} and it is not $3.229596$.
+The price of the shared coin in Lemma~\ref{lem:coin} is $k/4$ at $A=3k$ and
+$t=1/2$ only as a take-it-or-leave-it menu: the marginal is fixed, and the
+alternative is to refuse it. The gap $3k/8$ compares that coin with the
+independent product, which loses $k/8$. With $t$ free and one slot held out,
+$t=1$ saves $k/2$. The figure in
+\vacancynote, \S4,
+rounds to $0.40726438$ at eight decimal places. It is that file's cutoff for
+homogeneous independent exposure. It is not a coordinate of
+Theorem~\ref{thm:budget} and it is not $3.229596$.
 
 Pairwise matching at exposure probability $1/6$ saves $1/8$, which is half
-of the order-$1$ value $1/4$. It is not almost all of that value.
+of the order-$1$ value $1/4$. The gross captures behind those net savings are
+$5/24$ and $1/4$. It is not almost all of the order-$1$ value.
 
-Six is the smallest $n$ for a profitable three-wise plan that never exposes
-every slot. It is not the smallest $n$ for a profitable three-wise plan.
-Five slots already separate pairwise gain, three-wise gain, and four-wise
-loss, and the three-wise plan at five slots loses every slot with
-probability $1/4000$.
+At $A=3k$, six is the smallest $n$ for a profitable three-wise plan that
+never selects every slot. It is not the smallest $n$ for a profitable
+three-wise plan. Five slots already separate pairwise gain, three-wise gain,
+and four-wise loss, and the three-wise plan at five slots loses every slot
+with probability $1/4000$. The saving $-61/1152$ at order four is the best
+value inside that matching class. Refusing the marginals is not a feasible
+point of the class.
 
 At $n=7,8,9,12$ a profit does not require an adjacent loss either.
 Theorem~\ref{thm:small}(5) gives positive savings $29/1568$, $2011/40960$,
@@ -936,25 +1165,43 @@ $P(K\ge n-1)=0$. The best safe plan at those $n$ still uses size $n-1$.
 That use is not the price of a profit. Those best safe savings are
 $269/6272$, $1373/20480$, $199/2304$ and $55807/442368$.
 
-The surcharge $42$ is sharp only for plans that never expose all six. If
-exposure of all six is allowed, the critical surcharge on a five-loss is
-$79$.
+Three different prices are in the six-slot comparison, all at $A=3k$ and
+inside three-wise matching. The ratios $864/67$ and $2808/335$, printed as
+$12.9$ and $8.38$, compare tails with the independent product. That product
+has $P(K=6)=1/2985984$ and is not feasible on the safe face. The fees $42$
+and $79$ are charged when exactly five slots are destroyed. The price of
+total loss is $306$ rebuilds per unit of $P(K=6)$: Theorem~\ref{thm:total}
+bounds the saving by $7/576+306\,P(K=6)$, and that expression equals
+$79/2304$ at $P(K=6)=1/13824$. The drop in the optimum from allowing total
+loss is $17/768$. The slope $120$ in Theorem~\ref{thm:six} is neither of
+these fees.
 
 The ruin event in Theorems~\ref{thm:blackout} and~\ref{thm:budget} is one
-batch in which every slot is destroyed. It is not a lifetime survival
-probability. An adaptive policy that may lose every slot on some rounds, with
-the probability of ever doing so bounded by a positive constant, is a
-different problem: allowing that outcome raises the one-batch three-wise
-value from $7/576$ to $79/2304$, so the safe one-batch bound does not settle
-it. The corresponding upper bound on the long-run saving along paths that
-survive is \textbf{Open}.
+batch in which every slot is destroyed. The model has no reserve, no
+compounding, and no financing of a rebuild. It also gives no protection
+against a run of losses that stop short of destroying every slot.
+
+The open question is the average saving, over a sequence of batches, of a
+rule that sees the history before each batch and then selects a set whose
+conditional inclusion probabilities, given that history, match the
+independent product through order three, with the sign kernel of
+Section~\ref{sec:model} drawn afresh after the set is chosen, when a stated
+positive cap bounds the probability that some batch destroys every slot. A
+cap of that kind does not by itself install the unrestricted one-batch value
+$79/2304$ on the batches before that outcome. The one-batch safe value is
+$7/576$ and the one-batch unrestricted value is $79/2304$; the gap $17/768$
+between them does not settle the repeated question. An unconditional moment
+match, averaged over histories, is a different constraint, as is a hidden
+phase that meets each calendar round's unconditional cap. The question is
+\textbf{Open}.
 
 A per-round budget and a time-average budget are different constraints. On
-two named slots and one protected slot, exposing the pair on alternate
-rounds and idling otherwise saves $k/4$ per round on average and averages
-half a destruction per round. That schedule violates the budget on the
-rounds when the pair is exposed. It is \textbf{Proved} as a comparison of
-constraints, not as a six-slot plan.
+two named slots and one held-out slot, selecting the pair on alternate rounds
+and idling otherwise saves $k/4$ per round on average and averages half a
+destruction per round. That schedule violates the budget on the rounds when
+the pair is selected. It is \textbf{Proved} as a comparison of constraints,
+not as a six-slot plan, and it is not the open question above. There is no
+reserve and no compounding in either comparison.
 
 \section{The shape of an independent plan}
 \label{sec:multi}
@@ -965,11 +1212,13 @@ principle beyond the count Hoeffding, Mattner, and Riener--Schabert give
 for moment equalities, named in Section~\ref{sec:related}. The argument
 here is the inequality form used for exposure design.
 
-With one collective cap, some optimal independent plan fully exposes some
-slots, gives the remaining exposed slots one common probability, and protects
-the rest. That is Theorem~X1 of the note, not re-proved here. The factor of
-two and the blackout gate are in the same note, \S3. The three-level price
-example and the turnover bound in \S6 of the note are not used.
+With one collective cap, some optimal independent plan fully selects some
+slots, gives the remaining selected slots one common probability, and holds
+out the rest. That is Theorem~X1 of
+\vacancynote, \S3, not
+re-proved here. The factor-of-two gate and the blackout gate are in the same
+section of that file. The three-level price example and the turnover bound
+in \S6 of that file are not used.
 
 \begin{theorem}[multi-cap exposure]
 \label{thm:multicap}
@@ -1156,7 +1405,8 @@ Hoeffding \cite{Hoeffding1956}, page 717, Corollary 2.1, as read in the
 journal PDF: with the mean of the active count fixed, the maximum and the
 minimum of an expectation of a function of that count, on the unit cube, are
 attained at a point whose coordinates take at most three values, only one of
-them different from $0$ and $1$.
+them different from $0$ and $1$. The corollary fixes that one moment. It is
+not a result for an arbitrary list of inequality caps.
 
 Mattner \cite{Mattner2022}, Theorem 1.1, as read in the preprint: $r$
 prescribed cumulants of the active count, equivalently $r$ moments of
@@ -1172,15 +1422,24 @@ theorem does not by itself handle both endpoints and inequality caps.
 Theorem~\ref{thm:multicap} writes the inequality form used for exposure
 design. The count is the one those papers already give for equalities.
 
+Kova\v{c}ec, Kuhlmann and Riener \cite{KovacecKuhlmannRiener2012}, Theorem 1,
+as read in the arXiv text: a nonconstant linear combination of elementary
+symmetric polynomials, restricted to the hyperplane on which the coordinates
+sum to a constant, has at most one local extremum, and that point is the
+symmetric point. The argument passes through the real-rooted polynomial with
+those coordinates as roots. The hypothesis is one linear equality. It is not
+a list of inequality caps, and it is not Theorem~\ref{thm:multicap}.
+
 Timofte \cite{Timofte2003}, Corollary 2.1, is a different statement: a
 symmetric polynomial inequality of degree $d\ge 2$ on the positive orthant
 holds everywhere once it holds on points with at most $\lfloor d/2\rfloor$
 distinct nonzero coordinates. As a polynomial in the coordinates, the map
 $q\mapsto E[b_M]$ has degree at most $n$, so that test does not see the caps.
 
-Molloy's journal PDF was not retrieved. The note identifies its platform
-cutoff with the critical point of his $2$-core formula \cite{Molloy2005};
-that identification is the note's.
+Molloy's journal PDF was not retrieved. Section~4 of the vacancy file
+identifies its platform cutoff with the critical point of his $2$-core
+formula \cite{Molloy2005}. That identification belongs to the file.
+\par\smallskip\noindent\vacancynote\par\smallskip
 
 \section{Reproducibility}
 
@@ -1248,8 +1507,9 @@ M.~Molloy,
 Cores in random hypergraphs and {B}oolean formulas,
 \emph{Random Structures \& Algorithms} \textbf{27} (2005), 124--135.
 \texttt{doi:10.1002/rsa.20061}.
-The journal PDF was not retrieved. The formula used in the note is the one
-identified there.
+The journal PDF was not retrieved. The formula used in
+\vacancynote, \S4, is
+the one identified there.
 \bibitem{Berend2026}
 D.~Berend, P.~A.~Ernst, A.~Kontorovich and R.~Kumar,
 Exact expressions for the maximal probability that all $k$-wise independent
@@ -1283,5 +1543,41 @@ A new interpretation of information rate,
 \texttt{doi:10.1002/j.1538-7305.1956.tb03809.x}.
 The objective cited in Section~\ref{sec:prior} is expected logarithmic
 growth. This file does not compute it.
+\bibitem{RamachandraNatarajan2025}
+A.~Ramachandra and K.~Natarajan,
+Pairwise independent correlation gap,
+\emph{Operations Research Letters} \textbf{60} (2025), 107255.
+\texttt{doi:10.1016/j.orl.2025.107255}.
+arXiv:2209.08563.
+The definition and the $4/3$ bound for nonnegative monotone submodular set
+functions were read in the arXiv HTML. The journal PDF was not retrieved.
+\bibitem{BenjaminiGurelPeled2012}
+I.~Benjamini, O.~Gurel-Gurevich and R.~Peled,
+On $k$-wise independent distributions and {B}oolean functions,
+arXiv:1201.3261, 2012.
+The duality discussion equating $k$-wise agreement of a Boolean function
+with a polynomial sandwich was read in the arXiv HTML.
+\bibitem{PeledYadinYehudayoff2011}
+R.~Peled, A.~Yadin and A.~Yehudayoff,
+The maximal probability that $k$-wise independent bits are all $1$,
+\emph{Random Structures \& Algorithms} \textbf{38} (2011), 502--525.
+\texttt{doi:10.1002/rsa.20329}.
+arXiv:0801.0059.
+The problem statement and the comparison with the moment upper bound were
+read in the arXiv text. The objective is the all-ones probability.
+\bibitem{CourtoisDenuit2008}
+C.~Courtois and M.~Denuit,
+$s$-convex extremal distributions with arbitrary discrete support,
+\emph{Journal of Mathematical Inequalities} \textbf{2} (2008), 197--214.
+\texttt{doi:10.7153/jmi-02-18}.
+The abstract and the forward-difference description of the $s$-convex order
+on a finite grid were read.
+\bibitem{KovacecKuhlmannRiener2012}
+A.~Kova\v{c}ec, S.~Kuhlmann and C.~Riener,
+A note on extrema of linear combinations of elementary symmetric functions,
+\emph{Linear and Multilinear Algebra} \textbf{60} (2012), 219--224.
+\texttt{doi:10.1080/03081087.2011.588438}.
+arXiv:1103.0430.
+Theorem 1 was read in the arXiv text.
 \end{thebibliography}
 \end{document}

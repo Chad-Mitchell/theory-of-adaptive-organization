@@ -3,8 +3,11 @@
 
 The payoff is the one in papers/paper3. A count distribution is feasible for
 order-r independence at equal exposure probability p when its binomial moments
-of orders 0 through r match Binomial(n, p). Every such optimum is a vertex, so
-enumerating basic solutions is a certificate. The standard library only.
+of orders 0 through r match Binomial(n, p). A linear objective on this
+nonempty compact polytope attains its maximum at a vertex, so enumerating
+basic solutions certifies the optimal value. An optimum need not be a vertex:
+at order 1 and n=6, (1/2, 0, 1/2, 0, 0, 0, 0) and (2/3, 0, 0, 1/3, 0, 0, 0)
+both save 1/4, and so does every mixture. The standard library only.
 """
 from __future__ import annotations
 
@@ -238,6 +241,11 @@ def run():
         penalized,
     )
     assert z_pen == [F(0), F(-1, 2), F(3, 2), F(-51, 32)]
+    # The dual polynomial majorizes saving - 120 P(K>=5 | M) on each size.
+    # Only the expectation of that polynomial, under the matching moments,
+    # equals -13/576. The penalized payoff is not bounded by that constant
+    # on each size: at size 2 it equals 1/2, since a five-loss is impossible.
+    assert saving(2) - 120 * loss_tail(2, 5) == F(1, 2)
     for m in range(7):
         red = saving(m) - 120 * loss_tail(m, 5) - sum(
             z_pen[r] * F(C(m, r)) for r in range(4)
@@ -262,6 +270,10 @@ def run():
         [saving(m) - 79 * loss_pmf(m, 5) for m in (0, 1, 2, 6)],
     )
     assert z_fee == [F(0), F(-1, 2), F(3, 2), F(-27, 20)]
+    # The dual polynomial majorizes saving - 79 P(K=5 | M) on each size.
+    # Its expectation under the matching moments is 0. The penalized payoff
+    # itself is 1/2 at size 2, not bounded above by 0 on every size.
+    assert saving(2) - 79 * loss_pmf(2, 5) == F(1, 2)
     for m in range(7):
         red = saving(m) - 79 * loss_pmf(m, 5) - sum(
             z_fee[r] * F(C(m, r)) for r in range(4)
@@ -423,6 +435,17 @@ def run():
     assert pairwise_tail(6, 5, F(1, 6)) == F(1, 24)
     diffs = [saving(m + 1) - saving(m) for m in range(6)]
     assert diffs == [F(-1, 2), 1, F(1, 4), F(-1, 8), F(-5, 16), F(-13, 32)]
+    # Order-4 forward differences, then the divided differences of order 4.
+    fourth = list(diffs)
+    for _ in range(3):
+        fourth = [fourth[i + 1] - fourth[i] for i in range(len(fourth) - 1)]
+    assert fourth == [F(21, 8), F(-3, 16), F(-3, 32)]
+    assert [x / 24 for x in fourth] == [F(7, 64), F(-1, 128), F(-1, 256)]
+    safe_fourth = [saving(m) for m in range(6)]
+    for _ in range(4):
+        safe_fourth = [safe_fourth[i + 1] - safe_fourth[i] for i in range(len(safe_fourth) - 1)]
+    assert safe_fourth == [F(21, 8), F(-3, 16)]
+    assert safe_fourth[0] > 0 > safe_fourth[1]
 
     report("safe six-slot saving", "7/576", F(7, 576))
     report("safe tail", "1/3456", F(1, 3456))
@@ -436,7 +459,74 @@ def run():
     report("five-slot four-wise saving", "-59/1000", F(-59, 1000))
     report("four-slot three-wise saving", "-19/512", F(-19, 512))
     report("unrestricted six-slot saving", "79/2304", F(79, 2304))
+    # Order 1 is attained at two vertices and at a non-vertex mixture.
+    order1 = vertices(6, 1, p)
+    v_pair = (F(1, 2), F(0), F(1, 2), F(0), F(0), F(0), F(0))
+    v_triple = (F(2, 3), F(0), F(0), F(1, 3), F(0), F(0), F(0))
+    assert v_pair in order1 and v_triple in order1
+    assert gain_of(v_pair) == gain_of(v_triple) == F(1, 4)
+    midpoint = tuple((v_pair[m] + v_triple[m]) / 2 for m in range(7))
+    assert gain_of(midpoint) == F(1, 4)
+    assert sum(x > 0 for x in midpoint) == 3
+    assert midpoint not in order1
+
+    # Same moments and the same tail, strictly below the optimum.
+    alt = [F(47, 135), F(17, 48), F(7, 27), F(7, 216), F(0), F(13, 2160), F(0)]
+    assert sum(alt) == 1
+    assert [sum(F(C(m, r)) * alt[m] for m in range(7)) for r in range(4)] == moment_rhs(6, 3, p)
+    assert tail_of(alt, 5) == F(13, 69120)
+    assert gain_of(alt) == F(-49, 2304)
+    assert gain_of(alt) < 0
+
+    # Price of total loss: residual 153/32 on size 6, times 64, is 306.
+    z_safe_poly = [F(0), F(-1, 2), F(3, 2), F(-39, 32)]
+    red6 = saving(6) - sum(z_safe_poly[r] * F(C(6, r)) for r in range(4))
+    assert red6 == F(153, 32)
+    assert red6 * 64 == 306
+    assert F(1, 12) ** 6 == F(1, 2985984)
+    assert F(1, 216) / 64 == F(1, 13824)
+    assert F(79, 2304) - F(7, 576) == F(17, 768)
+    assert F(7, 576) + F(306) * F(1, 13824) == F(79, 2304)
+    for t_num in range(0, 5):
+        t = F(t_num, 4)
+        mix_su = [(1 - t) * witness[m] + t * lam_free[m] for m in range(7)]
+        eps = exact_loss(mix_su, 6)
+        assert eps == t * F(1, 13824)
+        assert gain_of(mix_su) == F(7, 576) + F(306) * eps
+
+    # Pairwise value for every n>=2: witness on sizes 0, 1, 2.
+    def pairwise_witness(n):
+        a = F(C(n, 2), n * n)
+        lam = [F(0)] * (n + 1)
+        lam[0], lam[1], lam[2] = a, 1 - 2 * a, a
+        return lam
+
+    for j in range(0, 21):
+        assert capture(j) <= F(C(j, 2), 2)
+        if j <= 2:
+            assert capture(j) == F(C(j, 2), 2)
+        else:
+            assert capture(j) < F(C(j, 2), 2)
+    for n in (2, 12):
+        lam = pairwise_witness(n)
+        assert min(lam) >= 0
+        assert [sum(F(C(m, r)) * lam[m] for m in range(n + 1)) for r in range(3)] == moment_rhs(n, 2, F(1, n))
+        assert gain_of(lam) == F(n - 3, 4 * n)
+        if n >= 3:
+            assert lam[n] == 0
+    def gross(lam):
+        return sum((lam[m] * capture(m) for m in range(len(lam))), F(0))
+
+    assert gross(pairwise_witness(6)) == F(5, 24)
+    assert gross(v_pair) == F(1, 4)
+    assert F(1, 4) / F(5, 24) == F(6, 5)
+    assert capture(1) - capture(0) == 0
+    assert capture(2) - capture(1) == F(1, 2)
+
     report("critical surcharge if total loss is allowed", "79", F(79))
+    report("price of total loss per unit probability", "306", F(306))
+    report("same-tail saving below the optimum", "-49/2304", F(-49, 2304))
+    report("drop from allowing total loss", "17/768", F(17, 768))
     report("seven-slot best safe saving", "269/6272", F(269, 6272))
     report("seven-slot zero-adjacent saving", "29/1568", F(29, 1568))
     print("exposure frontier checks passed")

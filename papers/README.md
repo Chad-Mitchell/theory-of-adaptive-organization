@@ -4,9 +4,9 @@
 |---|---|---|---|
 | 1. The sharp dissipation floor for Markov jump memories tracking a binary world through a noisy sensor | paper1/NOISY_SENSOR_PAPER.pdf (34 pp.) | 4 (13 Dec 2026; Zenodo record 25168574) | python3 paper1/verify_paper.py (73 checks; about 15 min; exit 0 = all pass) |
 | 2. The heat cost of inertial memories tracking a binary world through a noisy sensor | paper2/paper2.pdf (35 pp.) | 1 (Dec 2026) | cd paper2 && python3 -B verify_paper2.py (402 checks; exit 0 = all pass) |
-| 3. The price of avoiding the last loss (draft) | paper3/paper3.pdf (18 pp.) | draft (Dec 2026) | python3 code/paper3/verify_paper3.py (exit 0 = pass) |
+| 3. The price of avoiding the last loss (draft) | paper3/paper3.pdf (22 pp.) | draft (Dec 2026) | python3 code/paper3/verify_paper3.py (exit 0 = pass) |
 
-Each folder has the LaTeX source and the PDF. Paper 1 typesets with pdflatex alone (three runs). Paper 2 needs pdflatex, then bibtex, then pdflatex twice. Paper 2 builds on Paper 1, Theorem 1. Paper 3 is a draft: pdflatex twice. Its script imports sympy, pinned in the repository requirements.txt, enumerates the sign pairs, checks the budget identities, and enumerates the six-slot moment vertices in exact arithmetic. It does not call the note's scripts.
+Each folder has the LaTeX source and the PDF. Paper 1 typesets with pdflatex alone (three runs). Paper 2 needs pdflatex, then bibtex, then pdflatex twice. Paper 2 builds on Paper 1, Theorem 1. Paper 3 is a draft: pdflatex twice. Its script imports sympy, pinned in the repository requirements.txt, enumerates the sign pairs, checks the budget identities, and enumerates the six-slot moment vertices in exact arithmetic. It does not call the scripts under theory/keepers-2026-12-12/.
 
 ## Zenodo records
 
@@ -15,4 +15,4 @@ Each folder has the LaTeX source and the PDF. Paper 1 typesets with pdflatex alo
 | 1 | 4 | [zenodo.org/records/25168574](https://zenodo.org/records/25168574) | [10.5281/zenodo.25168574](https://doi.org/10.5281/zenodo.25168574) | [10.5281/zenodo.25132790](https://doi.org/10.5281/zenodo.25132790) |
 | 2 | 1 | [zenodo.org/records/25132855](https://zenodo.org/records/25132855) | [10.5281/zenodo.25132855](https://doi.org/10.5281/zenodo.25132855) | [10.5281/zenodo.25132854](https://doi.org/10.5281/zenodo.25132854) |
 
-Status: papers 1 and 2 have had independent automated referee passes and numerical verification. Neither has had a human expert review. Paper 3 is a draft in this repository only; it has no Zenodo record and has not had that referee pass. Paper 1's Theorem 5 (bounded exit rate) has a complete proof with explicit constants in version 4 (Appendix B), published on Zenodo on 13 Dec 2026; version 3 (record 25132791) has only a detailed proof sketch. The constants are certified by interval arithmetic at the benchmark (e = 0.2, D = 0.35) only; the leading coefficient is open.
+Status: papers 1 and 2 have had independent automated referee passes and numerical verification. Neither has had a human expert review. Paper 3 is a draft in this repository only; it has no Zenodo record. The current source is the errata after a referee reading of this draft. Paper 1's Theorem 5 (bounded exit rate) has a complete proof with explicit constants in version 4 (Appendix B), published on Zenodo on 13 Dec 2026; version 3 (record 25132791) has only a detailed proof sketch. The constants are certified by interval arithmetic at the benchmark (e = 0.2, D = 0.35) only; the leading coefficient is open.
