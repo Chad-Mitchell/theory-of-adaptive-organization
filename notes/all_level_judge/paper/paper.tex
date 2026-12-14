@@ -35,11 +35,15 @@ The mathematics describes continual, imperfect judgment.
 It is not a final reckoning, and it is not a Judgment Day.
 The answer has two halves.
 What must pass down, on a cooperative team with additive ruin, free ex ante lotteries, and one ex ante cap, is a priced report $(C,L,U)$, a shared coin only when no product distribution is optimal, a quota when a second constraint binds, and the task's own messages.
-Finite expected time to a jump, a recurring realignment by jump, holds only inside one undiscounted band with a finite lump reset.
-The failure list is part of the result: a missing reset has infinite mean wait, a small discounted gap is left in place, mean reversion can return with no design jump, a smooth cost decays and does not hit zero in finite time, a best reply can rest above the team minimum, a lottery over exposure can meet a cap with no realignment, and a lump larger than the reserve ends in collapse.
-Return to zero can occur in those other rows without a jump, or with infinite mean time.
+The undiscounted Brownian band is one model with a recurring jump of finite mean wait.
+The two-state row with a cheap reset is another: when $k<1/(\alpha+\beta)$, immediate reset is optimal and resets recur at mean interval $1/\alpha$.
+Above the discounted threshold the lump is paid at once.
+With the reset removed, the gap returns with probability $1$ and the mean time is infinite.
+A small discounted gap is left in place.
+A mean-reverting gap can return with no design jump.
+A smooth cost has no finite-time hit of zero.
+A reserve too small for the lump ends in collapse.
 The price that crosses levels in the reset problem is the continuation price $d=\lambda-H(0)$, not the static cap price $\lambda^*$.
-``Nothing stays out of alignment forever'' is not a band-only claim: without a reset the gap still hits zero with probability $1$, and a mean-reverting gap can return with no design jump.
 Every result is labeled proved, numerical, or known, and the rational checks are in the scripts named in Section~\ref{sec:repro}.
 No field system was tested.
 \end{abstract}
@@ -76,9 +80,10 @@ The Architect would have to pass down enough, and not more than enough, for each
 And a gap between a level's design and the best design would have to close, or the Architect would have to know when it does not.
 Judgment happens at every level, and it is imperfect.
 Gaps build up.
-A recurring realignment by jump, with finite expected time, holds only under the band conditions in Section~\ref{sec:snap}: zero discount, driftless scalar Brownian motion, quadratic flow, and a finite lump reset.
-Return to zero can still occur in other rows of that section without a design jump, or with infinite mean time.
-The sentence ``nothing stays out of alignment forever'' is not the band claim, and it is not a general fact.
+The undiscounted band in Section~\ref{sec:snap} is one model with a recurring jump of finite mean wait.
+The two-state row with a cheap reset is another.
+With the reset removed, the gap returns with probability $1$ and the mean time is infinite, and a mean-reverting gap can return with no design jump.
+A small discounted gap is left in place, and a smooth path has no finite-time hit of zero, so ``nothing stays out of alignment forever'' does not hold in every row.
 
 The antifragility companion asks when a whole gains because its parts can break \cite{MitchellAntifragility2026}.
 That is one case of the question here: a cap on ruin, a price on the chance of crossing it, and a report that has to move from one level to the next.
@@ -97,7 +102,7 @@ The smallest deterministic alphabet, in one scoped protocol, has the cardinality
 That band is known after Dixit and Chalkley, and the verification function is proved here (Proposition~\ref{prop:band}).
 When the same gap is reset by a nested team before an exponential deadline, the price that crosses levels is $d=\lambda-H(0)$, not $\lambda^*$ (Theorem~\ref{thm:B}).
 Under an assumed geometric schedule of lumps, bands and waits scale as stated (Proposition~\ref{prop:scale}).
-Finite expected time to that jump fails in the rows of Proposition~\ref{prop:fail}: a missing reset still hits zero with probability $1$ and infinite mean time, a small discounted gap is left in place, mean reversion returns with no design jump, a smooth cost does not hit zero in finite time, and ruin can be collapse rather than a reorganization.
+With the reset removed the gap returns with probability $1$ and the mean time is infinite; a small discounted gap is left in place and a large one pays the lump at once; mean reversion can return with no design jump; a smooth cost has no finite-time hit of zero; and a reserve too small for the lump ends in collapse (Proposition~\ref{prop:fail}).
 \end{enumerate}
 \noindent
 \textbf{Not claimed:} that the Architect is a person, a process, or divine; that a multiplier is a universal communication bound; that self-interested parts carry the plan out; that every gap closes; that the factor $6$ in the band was read off Dixit's or Chalkley's displays; or anything about a field system.
@@ -116,7 +121,7 @@ Prop.~\ref{prop:hit} & alphabet cardinality equals a minimum hitting set & Prove
 Prop.~\ref{prop:band} & fourth-root band and the function $h$ & Known; Proved verification\\
 Thm.~\ref{thm:B} & continuation price $d=\lambda-H(0)$; caps it meets & Proved; Numerical example\\
 Prop.~\ref{prop:scale} & bands $g^{\ell/4}$, waits $g^{\ell/2}$ & Proved under the schedule; Numerical\\
-Prop.~\ref{prop:fail} & where a finite-mean jump does not happen & Proved; Numerical\\
+Prop.~\ref{prop:fail} & how the rows differ & Proved; Numerical\\
 \bottomrule
 \end{tabular}
 \caption{The results and their status words.
@@ -345,11 +350,12 @@ At the endpoint $4$, least risk picks cost $3$ and the composed cost is $69/20$.
 \label{sec:snap}
 
 The hypothesis under test, not assumed, is that misalignment cannot persist indefinitely, and that it resolves by discrete jumps.
-The two clauses are different.
-Finite expected time to a recurring jump holds for the one undiscounted band below.
-Return to zero can hold without that jump: with the reset removed, the gap hits zero with probability $1$ and the mean time is infinite, and a mean-reverting gap can return with no design jump.
-The conjunction, a jump with finite expected time, is not a general fact.
-On the band it is a statement about hitting times, not about the design staying aligned.
+The undiscounted band below is one model with a recurring jump of finite mean wait.
+The two-state row with a cheap reset is another: immediate reset recurs at mean interval $1/\alpha$ when $k<1/(\alpha+\beta)$.
+Above the discounted threshold the lump is paid at once.
+With the reset removed, the gap hits zero with probability $1$ and the mean time is infinite.
+A mean-reverting gap can return with no design jump.
+On the band the jump is a statement about hitting times, not about the design staying aligned.
 
 \subsection{The conditional band}
 A gap $x$ drifts as observed Brownian motion with variance rate $\sigma^2$, costs $w x^2$ per unit time, and can be reset to zero at lump cost $k$.
@@ -443,7 +449,7 @@ The scaled band is not the price $d$, and it is not $\lambda^*$.
 \textbf{Numerical.}
 At $g=16$, $k_0=1/6$, $w=\sigma^2=1$, one has $b_\ell=2^\ell$ and $T_\ell=4^\ell$.
 
-\subsection{Where a finite-mean jump fails}
+\subsection{How the rows differ}
 \label{sec:fail}
 \begin{proposition}[failures]
 \label{prop:fail}
@@ -453,8 +459,10 @@ The static price $\lambda^*$ and the reset price $d$ are not identified with eac
 \item If the reset is absent and the gap is one-dimensional driftless Brownian motion with $\sigma^2>0$, the gap hits $0$ with probability $1$ and the expected time is infinite.
 \item A constant gap $x$, discounted at rate $r>0$, has present value $w x^2/r$ if it is left in place.
 It is worth a lump $k$ if and only if that present value exceeds $k$.
-Below the threshold the optimum never moves.
-\item In the two-state balance $(\alpha+\beta)m+u=\alpha$, with misaligned flow equal to $1$, never resetting is optimal when $k>1/(\alpha+\beta)$, including $\beta=0$, and immediate reset is optimal when $k$ is smaller.
+Below the threshold the gap is left in place.
+Above the threshold the lump is paid at once.
+\item In the two-state balance $(\alpha+\beta)m+u=\alpha$, with misaligned flow equal to $1$, leaving the gap to the world is optimal when $k>1/(\alpha+\beta)$, including $\beta=0$, and a mean-reverting gap can then return with no design jump.
+When $k$ is smaller, immediate reset is optimal and resets recur at mean interval $1/\alpha$.
 \item With cost rate $w x^2+\kappa \dot x^2$ and no lump, the decaying path is $x(0)\,e^{-t/T}$ with $T=\sqrt{\kappa/w}$.
 For $x(0)\ne 0$ it is never exactly zero at a finite time.
 \item A best-reply rest point above the team minimum need not move.
@@ -668,7 +676,7 @@ The root $d_-$ has $\lambda\to d_-<0$.
 Negative prices are not supporting prices for an upper cap.
 Price zero is the later root $d_0$.
 
-\subsection{Failures and scaling}
+\subsection{The rows and the scaling}
 For Proposition~\ref{prop:fail}(i), on an interval $(0,a)$ the probability of hitting $a$ before $0$, from $x\in(0,a)$, is $x/a$, so the probability of hitting $0$ before $a$ is $(a-x)/a$, which increases to $1$ as $a$ grows.
 The mean exit time is $x(a-x)/\sigma^2$, which is unbounded in $a$, so the expected hitting time of $0$ is infinite.
 The gap is one-dimensional.
@@ -678,12 +686,14 @@ For the discounted threshold in (ii), leaving a constant gap $x$ in place pays f
 The discounted present value is $\int_0^\infty e^{-rt} w x^2\,dt=w x^2/r$.
 Paying the lump $k$ and then holding the gap at zero costs $k$.
 The designer pays the lump if and only if $w x^2/r>k$.
-Below that threshold the present value of staying is smaller than $k$, so the optimum never moves, and the time until closure is infinite.
+Below that threshold the present value of staying is smaller than $k$, so the gap is left in place, and the time until a lump is paid is infinite.
+Above the threshold the designer pays the lump at once.
 
 For the balance in (iii), substitute $u=\alpha-(\alpha+\beta)m$ into the cost $m+ku$.
 The coefficient of $m$ is $1-k(\alpha+\beta)$.
 It is negative exactly when $k>1/(\alpha+\beta)$, and the designer then maximizes $m$, which is the policy that never resets.
 When the coefficient is positive, the designer resets at every shock.
+Shocks while aligned arrive at rate $\alpha$, so the mean time between those resets is $1/\alpha$.
 At equality every policy on the line has the same cost.
 
 For the smooth cost in (iv), the integrand is $\kappa \dot x^2+w x^2$.
