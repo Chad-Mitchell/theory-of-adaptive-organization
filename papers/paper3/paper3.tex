@@ -13,39 +13,58 @@
 \widowpenalty=8000
 \begin{document}
 \begin{center}
-{\LARGE\bfseries The Value of Coordinated Exposure:\par}
-{\LARGE\bfseries Quantifying Antifragility Under a Ruin Constraint\par}
-\par\medskip {\large Public working draft}\par {\small December 2026}
+{\LARGE\bfseries The Six-Slot Price of Avoiding the Last Loss\par}
+\par\medskip {\large Working draft}\par {\small December 2026}
 \end{center}
 
 \begin{abstract}
-In a one-batch vacancy model, active slots independently suffer destruction
-or discovery with equal probability. A discovery earns $A$ once if a
-destruction also occurs; each rebuild costs $k$. With two eligible slots and
-one protected reserve, coordinating exposure at common marginal $t$ increases
-expected saving by $At(1-t)/2$, despite identical signed-shock covariance
-matrices. With free marginals and only a blackout cap, coordination adds no
-optimal value for $n\ge 3$, although it can on a pair. Under zero blackout
-and expected destructions bounded by $0<z\le 1/2$, the coordinated and
-independent optima are respectively $z(A/2-k)_+$ and
-$[A f_m(z/m)-kz]_+$, where $m=n-1$ and
-$f_m(\alpha)=1-2(1-\alpha)^m+(1-2\alpha)^m$. At $A=3k$, $z=1/2$, these are
-$k/4$ and zero at every finite scale.
+One batch has $n$ slots. A plan chooses which slots to expose. Each exposed
+slot is then destroyed or discovers, with equal probability, and the signs are
+independent. A mixed batch earns $A$ once. Each destruction costs $k$ to
+rebuild. With a protected slot, a rebuild budget of at most $z\le 1/2$
+expected destructions, and no other constraint, the best coordinated saving is
+$z(A/2-k)_+$ and the best independent saving is
+$[A f_{n-1}(z/(n-1))-kz]_+$. At $A=3k$ and $z=1/2$ these are $k/4$ and $0$.
+
+The new comparison fixes six slots and the exposure marginal $1/6$, and it
+asks what a plan may still save when every triple has the same signed
+distribution as independent exposure. The best plan that never exposes all
+six saves $7/576$ rebuilds and destroys five or more slots with probability
+$1/3456$, which is $864/67$ times the independent tail. Saving is exactly
+zero at tail $13/69120$, and every positive saving on this safe face has a
+strictly larger tail. That threshold is $2808/335$ times the independent
+tail. Matching every set of four slots instead leaves saving $-61/1152$.
+
+Pairwise matching does not recover the coordinated value. It saves exactly
+$1/8$, half of $1/4$. For $n=3,\ldots,8$ the pairwise value at exposure
+probability $1/n$ is $(n-3)/(4n)$. The same sign pattern, pairwise positive
+and four-wise negative, already appears at five slots: three-wise saving is
+$1/400$ and four-wise saving is $-59/1000$. Six is the smallest number of
+slots at which a three-wise plan can profit and still never lose every slot.
+At five slots that safe saving is $-11/400$.
+That price does not survive the next slot. At seven, eight, nine and twelve
+slots, a three-wise plan can profit and never lose every slot, and a
+different plan, supported on sizes $0$, $1$, $2$ and $n-2$, saves a positive
+amount with adjacent tail zero. The threshold $13/69120$ is a six-slot fact.
+
+A surcharge of $42$ rebuilds on a five-loss wipes out every profitable plan
+that never loses all six, and it is attained. If total loss is allowed, the
+best saving is $79/2304$ and the corresponding surcharge is $79$. That
+exposure distribution maximizes the probability that every slot is exposed,
+which is the objective of Berend, Ernst, Kontorovich and Kumar, Theorem~2.2,
+at $(n,k,p)=(6,3,1/6)$. Their theorem states the probability $1/216$. It does
+not compute either saving. The value $7/576$ is a different vertex.
 \end{abstract}
 
-\paragraph{Status of this draft.}
-Lemma~\ref{lem:three}, Lemma~\ref{lem:coin}, Theorem~\ref{thm:blackout},
-Lemma~\ref{lem:mix}, Theorem~\ref{thm:budget}, Theorem~\ref{thm:multicap},
-Theorem~\ref{thm:sharp} and the comparisons that support them are proved in
-this file. Each of those statements is marked \textbf{PROVED-IN-CLASS}.
-The two six-decimal evaluations in Section~\ref{sec:numbers} are marked
-\textbf{NUMERICALLY CHECKED}; the expressions they round are proved.
-The one-cap shape, the factor-of-two gate and the platform cutoff
-$0.40726438\ldots$ are cited from
-\texttt{theory/keepers-2026-12-12/CROSS\_SCALE\_ANTIFRAGILITY.md}
-and are not re-proved. That cutoff belongs to homogeneous independent
-exposure in the note. It is not a threshold of the budget problem below.
-Nothing here is a measurement of a firm, an organism or a machine.
+\paragraph{Status.}
+Each statement below is marked \textbf{Proved}, \textbf{Numerical},
+\textbf{Known}, or \textbf{Open}. Proved means the argument is in this file,
+or is the finite exact enumeration in the companion script.
+Numerical means a rounding of a proved expression.
+Known means a cited theorem, used only for what that theorem states.
+Nothing here is a measurement of a firm, an organism, or a machine,
+and nothing here is a quantification of antifragility in the sense of
+Taleb and Douady.
 
 \section{The batch}
 \label{sec:model}
@@ -96,7 +115,7 @@ For $t\in(0,1]$, $G(t)>0$ if and only if $t>2k/A$.
 At $A=3k$ and $t=1$, $G(1)=k/2$.
 \end{lemma}
 
-\status \textbf{PROVED-IN-CLASS.} The script checks the identities in exact
+\status \textbf{Proved.} The script checks the identities in exact
 arithmetic, including the nine sign pairs at $t=1/2$.
 
 \begin{proof}
@@ -129,7 +148,7 @@ The probability that both are destroyed is $1/16$ under the independent plan
 and $1/8$ under the shared coin.
 \end{lemma}
 
-\status \textbf{PROVED-IN-CLASS.} The nine atoms of each joint distribution
+\status \textbf{Proved.} The nine atoms of each joint distribution
 at $t=1/2$ are enumerated in the script. The identity for $\Delta(t)$ is
 also checked in \texttt{sympy}.
 
@@ -191,7 +210,7 @@ If $b_n\le S$, the value is attained by a deterministic active set of some
 size $m<n$ with $b_m=S$. The probability $U$ is not used.
 \end{theorem}
 
-\status \textbf{PROVED-IN-CLASS.} This is the blackout comparison only.
+\status \textbf{Proved.} This is the blackout comparison only.
 It does not say that a shared coin and a product of coins are equivalent at
 fixed marginals: Lemma~\ref{lem:coin} is the opposite, inside that smaller
 class. It also does not say that coordination is worthless once a rebuild
@@ -253,7 +272,7 @@ $A/2-k$ by exposing both slots.
 \end{lemma}
 
 \status Items 1 and 2 are already proved in the note. Items 3--5 are
-\textbf{PROVED-IN-CLASS}.
+\textbf{Proved}.
 
 \begin{proof}
 Items 1 and 2 are the citations in the statement. For the rest take $n=2$.
@@ -319,7 +338,7 @@ probability $z/m$ attains the expression inside $G_I^*$ before the positive
 part; the positive part is the optimum because abstention is feasible.
 \end{theorem}
 
-\status \textbf{PROVED-IN-CLASS.} The inequality
+\status \textbf{Proved.} The inequality
 $\prod(1-2p_i)/(1-p_i)>1/2$ is not used. It is false on this budget: at
 $p=2/5$ the factor is $1/3$. The script records that fraction, and records
 that equalizing the other two coordinates can lower capture. The argument
@@ -433,7 +452,7 @@ Equivalently, $f_m(1/(2m))<1/6$ for every integer $m\ge 2$, so the
 full-budget independent plan has negative saving and the optimum abstains.
 \end{theorem}
 
-\status \textbf{PROVED-IN-CLASS.} For $2\le m\le 18$ the comparison
+\status \textbf{Proved.} For $2\le m\le 18$ the comparison
 $f_m(1/(2m))<1/6$ is an exact rational comparison, executed by the script.
 For $m\ge 19$ the proof is the bound below.
 
@@ -498,8 +517,8 @@ That loss equals $0.03554563476\ldots\,k$, which rounds to $0.035546k$ at
 six decimal places.
 
 \status The closed form and the inequality against $1/6$ are
-\textbf{PROVED-IN-CLASS}. The six-decimal rounding is
-\textbf{NUMERICALLY CHECKED}. This number is the loss of the plan that
+\textbf{Proved}. The six-decimal rounding is
+\textbf{Numerical}. This number is the loss of the plan that
 spends the whole budget. The independent optimum at $A=3k$ and $z=1/2$ is
 abstention, value $0$, by Theorem~\ref{thm:scale}.
 
@@ -508,7 +527,7 @@ The same limit breaks even when
 \frac{A}{k}=\frac{1}{2(1-\mathrm{e}^{-1/2})^{2}}=3.22959608578\ldots,
 \]
 which rounds to $3.229596$ at six decimal places.
-\textbf{NUMERICALLY CHECKED} for the rounding; the expression is the
+\textbf{Numerical} for the rounding; the expression is the
 break-even of the limiting full-budget plan.
 The coordinated value is positive exactly when $A>2k$. Between $2k$ and this
 limiting break-even, the coordinated optimum is positive. The constant
@@ -530,37 +549,421 @@ reals, a positive number divided by zero is $+\infty$, and under that
 convention the ratio of the optimal savings is $+\infty$ on that
 neighborhood.
 
-\status The expansion and the divergence are \textbf{PROVED-IN-CLASS}. The
+\status The expansion and the divergence are \textbf{Proved}. The
 script checks the quadratic term in \texttt{sympy}.
+
+\section{Six slots at a fixed exposure marginal}
+\label{sec:six}
+
+The comparisons above leave the exposure marginals free, apart from the
+budget. This section fixes them. There are six slots. Each is exposed with
+probability $1/6$, and every set of size at most three is exposed with the
+product probability $6^{-|T|}$. Conditional on the exposed set, the signs are
+still independent and fair. Write $\lambda_m$ for the probability that the
+exposed set has size $m$, and write $K$ for the number of destructions.
+Any plan whose exposure indicators match the independent product on every
+set of size at most three has count weights satisfying the moments below:
+the identity $\mathbb E[\binom{M}{r}]=\binom{6}{r}6^{-r}$ is the sum of the
+set indicators. Conversely, every nonnegative $(\lambda_m)$ with those
+moments is realized by a plan that draws the size from $\lambda$ and then
+draws a uniform subset of that size. For a fixed set $T$ of size $r\le 3$,
+that plan exposes $T$ with probability
+$\sum_m\lambda_m\binom{m}{r}/\binom{6}{r}=6^{-r}$.
+Those inclusion probabilities determine the joint of every triple, so the
+plan matches independent exposure on signed shocks as well as on sets.
+The saving and the distribution of $K$ depend on the plan only through
+$(\lambda_m)$. The maximum over the set constraints is therefore the
+maximum of $\sum\lambda_m b_m$ over the moment polytope.
+The moment constraints are
+\[
+\sum_m \lambda_m \binom{m}{r}=\binom{6}{r}6^{-r},
+\qquad r=0,1,2,3.
+\]
+In particular $\sum m\lambda_m=1$, so the expected number of destructions is
+$1/2$. A plan that never exposes all six has $\lambda_6=0$. Since each
+exposed slot is destroyed with probability $1/2$,
+\[
+P(K=6)=\lambda_6/64.
+\]
+Thus $\lambda_6=0$ is exactly the condition that the batch never loses every
+slot. On that face, five destructions can come only from an exposed set of
+size five, and
+\[
+P(K\ge 5)=\lambda_5/32.
+\]
+The independent product, each slot exposed with probability $1/6$, saves
+$-27401/497664$ and has $P(K\ge 5)=67/2985984$.
+
+\begin{theorem}[the safe six-slot plan]
+\label{thm:six}
+At $A=3k$, consider exposure distributions on six slots that match the
+independent product on every set of size at most three.
+\begin{enumerate}
+\item The count weights
+\[
+\lambda=\Bigl(\frac{13}{36},\frac{11}{36},\frac{35}{108},0,0,\frac{1}{108},0\Bigr)
+\]
+are feasible, save $7/576$, and have $P(K\ge 5)=1/3456$ and $P(K=6)=0$.
+The ratio of that tail to the independent tail is $864/67$.
+\item No such plan with $\lambda_6=0$ saves more than $7/576$.
+\item Every such plan with $\lambda_6=0$ satisfies
+\[
+\text{saving}\le 120\,P(K\ge 5)-\frac{13}{576}.
+\]
+Saving is therefore nonpositive whenever $P(K\ge 5)\le 13/69120$, and the
+bound is attained at that tail by the mixture below. Every plan with
+positive saving has $P(K\ge 5)>13/69120$. The ratio of the threshold to the
+independent tail is $2808/335$.
+\item The same tail cap forces nonpositive saving if $\lambda_6$ is allowed
+to be positive. The inequality of item~3 holds for every feasible plan,
+with or without $\lambda_6=0$.
+\end{enumerate}
+\end{theorem}
+
+\status \textbf{Proved.} The arithmetic is the dual identity below. The
+script checks every reduced cost in exact arithmetic, the seven-point
+distribution of $K$ for the displayed plan, and the two ratios.
+
+\begin{proof}
+Write $b_m$ for the conditional saving of an exposed set of size $m$, in
+units of $k$, at $A=3k$. Then
+\[
+b=(0,-1/2,1/2,3/4,5/8,5/16,-3/32)
+\]
+on sizes $0$ through $6$, and the saving of a count distribution is
+$\sum\lambda_m b_m$. The stated weights sum to $1$ and match the four
+moments: this is a direct substitution, recorded in the script. Only the
+size-$5$ atom can produce five destructions, so
+\[
+P(K\ge 5)=(1/108)/32=1/3456.
+\]
+The conditional saving on that atom is $b_5=5/16$, on size $2$ it is $1/2$,
+and the empty and singleton atoms save $0$ and $-1/2$. The resulting value
+is $7/576$. Dividing the tails gives
+\[
+\frac{1/3456}{67/2985984}=\frac{864}{67}.
+\]
+
+For the upper bounds, let $e_r=\binom{6}{r}6^{-r}$ and suppose
+\[
+c(m)\le \sum_{r=0}^{3} z_r\binom{m}{r}
+\]
+for every allowed size $m$. Any feasible plan then has
+$\mathbb E[c(M)]\le \sum_{r=0}^{3} z_r e_r$.
+
+Take $c(m)=b_m$ and $z=(0,-1/2,3/2,-39/32)$. The script checks
+\[
+b_m-\sum_{r=0}^{3} z_r\binom{m}{r}\le 0
+\]
+for $m=0,\ldots,5$, with equality at $m\in\{0,1,2,5\}$. The slack is
+$-33/32$ at size $3$ and $-3/2$ at size $4$. The dual value is
+\begin{align*}
+\sum_{r=0}^{3} z_r e_r
+&=-\frac12+\frac32\cdot\frac{5}{12}-\frac{39}{32}\cdot\frac{5}{54}\\
+&=\frac18-\frac{195}{1728}
+=\frac{21}{1728}
+=\frac{7}{576}.
+\end{align*}
+Thus no plan with $\lambda_6=0$ saves more than $7/576$, and the displayed
+plan attains it.
+
+For the tail, set
+\[
+c(m)=b_m-120\,P(K\ge 5\mid M=m)
+\]
+and $z=(0,-1/2,3/2,-51/32)$. The same check, now for $m=0,\ldots,6$, gives
+nonpositive reduced costs, with equality at sizes $0,1,2,4,5$. The dual
+value is
+\begin{align*}
+\sum_{r=0}^{3} z_r e_r
+&=-\frac12+\frac58-\frac{51}{32}\cdot\frac{5}{54}
+=\frac18-\frac{255}{1728}
+=-\frac{13}{576}.
+\end{align*}
+Hence every feasible plan, including plans with $\lambda_6>0$, satisfies
+\[
+\text{saving}-120\,P(K\ge 5)\le -13/576.
+\]
+If $P(K\ge 5)\le 13/69120$, the right-hand side of the rearranged bound is
+at most zero, because
+\[
+120\cdot\frac{13}{69120}=\frac{13}{576}.
+\]
+The count weights
+\[
+\Bigl(\frac{25}{72},\frac{19}{54},\frac{5}{18},0,\frac{5}{216},0,0\Bigr)
+\]
+match the moments, save $-13/576$, and have tail $0$. The mixture with
+weights $7/20$ on that plan and $13/20$ on the plan of item~1 is
+\[
+\Bigl(\frac{57}{160},\frac{139}{432},\frac{133}{432},0,\frac{7}{864},
+\frac{13}{2160},0\Bigr).
+\]
+It saves $0$ and has tail $13/69120$. A plan with positive saving must
+therefore have a strictly larger tail. Dividing the threshold by the
+independent tail gives $2808/335$.
+\end{proof}
+
+The decimal $8.38$ is $2808/335$ cut after three significant figures, and
+$12.9$ is $864/67$ rounded to one decimal place. A factor strictly between
+$8.38$ and $2808/335$ still forces nonpositive saving. Both roundings are
+\textbf{Numerical}; the fractions are \textbf{Proved}.
+
+\begin{theorem}[orders at six slots]
+\label{thm:orders}
+Keep $A=3k$, six slots, and exposure marginal $1/6$. Matching the
+independent product through order $r$ gives the following best savings, in
+rebuild units.
+\begin{center}
+\begin{tabular}{lrr}
+\hline
+Match through order & Best saving & Best saving with $\lambda_6=0$\\
+\hline
+$1$ & $1/4$ & $1/4$\\
+$2$ & $1/8$ & $1/8$\\
+$3$ & $79/2304$ & $7/576$\\
+$4$ & $-61/1152$ & $-61/1152$\\
+$5$ & $-4541/82944$ & $-127/2304$\\
+\hline
+\end{tabular}
+\end{center}
+At order $5$ the columns differ. The unrestricted optimizer puts weight
+$1/7776$ on size $6$. Forcing $\lambda_6=0$ leaves one count distribution,
+\[
+\Bigl(\frac{217}{648},\frac{521}{1296},\frac{65}{324},\frac{35}{648},
+\frac{5}{648},\frac{1}{1296},0\Bigr),
+\]
+and its saving is $-127/2304$.
+The order-$1$ value $1/4$ is the coordinated budget value
+$z(A/2-k)$ at $z=1/2$. Pairwise matching cuts it to exactly half. The
+share of the gap from the independent value $-27401/497664$ up to $1/4$
+that pairwise matching retains is $89609/151817$. Four-wise matching removes
+the profit. It does not force the saving down to the independent value:
+\[
+-\frac{61}{1152}-\Bigl(-\frac{27401}{497664}\Bigr)=\frac{1049}{497664}.
+\]
+\end{theorem}
+
+\status \textbf{Proved,} by exact enumeration of the basic solutions of each
+moment polytope. A basic solution has at most $r+1$ positive count weights.
+The script solves every such support.
+
+The order-$3$ maximizer that allows total loss is
+\[
+\lambda_0=\frac{10}{27},\quad
+\lambda_1=\frac{5}{18},\quad
+\lambda_2=\frac{25}{72},\quad
+\lambda_6=\frac{1}{216},
+\]
+with saving $79/2304$. The multipliers
+$(0,-1/2,3/2,-627/640)$ certify it: their dual value is $79/2304$, and the
+reduced cost of $b_m$ is nonpositive on every size, with equality on
+$\{0,1,2,6\}$. In particular
+\begin{align*}
+\sum_{r=0}^{3} z_r e_r
+&=\frac18-\frac{627}{640}\cdot\frac{5}{54}
+=\frac{1185}{34560}
+=\frac{79}{2304}.
+\end{align*}
+This is \textbf{Proved} by the same reduced-cost check. The enumeration is
+not needed for this one optimizer.
+
+\begin{theorem}[where the safe gain starts]
+\label{thm:small}
+At $A=3k$ and exposure probability $1/n$, the best savings in rebuild units
+are as follows.
+\begin{enumerate}
+\item For $n=3,\ldots,8$, pairwise matching saves exactly $(n-3)/(4n)$.
+At $n=6$ this is $1/8$.
+\item At $n=4$, three-wise matching saves at most $-19/512$.
+\item At $n=5$, pairwise matching saves $1/10$, three-wise matching saves
+$1/400$, and four-wise matching saves $-59/1000$. The three-wise optimizer
+is
+\[
+\lambda=\Bigl(\frac{44}{125},\frac{8}{25},\frac{8}{25},0,0,\frac{1}{125}\Bigr)
+\]
+and loses every slot with probability $1/4000$. Forcing $\lambda_5=0$
+drops the three-wise saving to $-11/400$.
+\item At $n=6$, a three-wise plan with $\lambda_6=0$ can save $7/576>0$.
+Thus six is the smallest number of slots at which three-wise matching can
+profit and still never lose every slot. It is not the smallest number of
+slots at which three-wise matching can profit at all.
+\item At $n=7$, the best three-wise plan with $\lambda_7=0$ saves
+$269/6272$, on sizes $0,1,2,6$, and has $P(K\ge 6)=1/12544$. A different
+feasible plan, on sizes $0,1,2,5$ with weights
+$(18/49,29/98,16/49,1/98)$, saves $29/1568>0$ and has $P(K\ge 6)=0$.
+The same split holds at $n=8,9,12$: the best safe saving is positive and
+uses an exposed set of size $n-1$, while a feasible plan supported on sizes
+$0,1,2,n-2$ also saves a positive amount and has adjacent tail $0$. Those
+safe optima are $1373/20480$, $199/2304$, and $55807/442368$. The
+zero-adjacent values are $2011/40960$, $157/2160$, and $210677/1769472$.
+\end{enumerate}
+\end{theorem}
+
+\status \textbf{Proved,} by the same exact enumeration. Item~1 is the closed
+form on that range only. The script does not claim it for $n>8$.
+
+Pairwise matching recovers half of the order-$1$ value at six slots. The
+ratio $(n-3)/n$ of the pairwise value $(n-3)/(4n)$ to $1/4$ tends to $1$
+only as $n$ grows. At this budget it is $1/2$.
+
+\begin{theorem}[two surcharges]
+\label{thm:surcharge}
+At the six-slot three-wise marginals and $A=3k$, charge an extra $u$
+rebuilds whenever exactly five slots are destroyed.
+\begin{enumerate}
+\item If $\lambda_6=0$, then $u=42$ makes every plan nonpositive, and the
+plan of Theorem~\ref{thm:six} is exactly zero. No smaller constant does
+this: $(7/576)/(1/3456)=42$.
+\item If $\lambda_6$ is free, the best penalized value at $u=42$ is
+$37/2304>0$. The critical constant is $79$, attained at the plan that saves
+$79/2304$.
+\end{enumerate}
+\end{theorem}
+
+\status \textbf{Proved.} The multipliers $(0,0,0,1/10)$ bound $\lambda_5$ by
+$e_3/10=1/108$ on every size, including size $6$. On the safe face,
+$P(K=5)=\lambda_5/32\le 1/3456$. Theorem~\ref{thm:six} then gives
+\[
+\text{saving}-42\,P(K=5)
+\le 78\,P(K=5)-\frac{13}{576}
+\le 78\cdot\frac{1}{3456}-\frac{13}{576}
+=0,
+\]
+with equality at the plan of that theorem, because
+$(7/576)/(1/3456)=42$. If $\lambda_6$ is free, the multipliers
+$(0,-1/2,3/2,-27/20)$ satisfy
+\[
+b_m-79\,P(K=5\mid M=m)
+\le \sum_{r=0}^{3} z_r\binom{m}{r}
+\]
+for every size $m$, and the dual value is $0$. Thus
+$\text{saving}-79\,P(K=5)\le 0$. The multipliers $(0,0,0,3/20)$ bound
+$\lambda_5+3\lambda_6$ by $e_3\cdot 3/20=1/72$, with reduced cost $0$ on
+$\{0,1,2,6\}$ and negative elsewhere. Because
+$P(K=5\mid M=5)=1/32$ and $P(K=5\mid M=6)=3/32$,
+\[
+P(K=5)=\frac{\lambda_5+3\lambda_6}{32}\le\frac{1/72}{32}=\frac{1}{2304}.
+\]
+Combined with $\text{saving}\le 79\,P(K=5)$,
+\[
+\text{saving}-42\,P(K=5)\le 37\,P(K=5)\le\frac{37}{2304}.
+\]
+The plan that saves $79/2304$ has $P(K=5)=1/2304$, so the ratio is exactly
+$79$, and at surcharge $42$ its value is $37/2304$. That value is therefore
+the maximum, not only an attainment. The script checks the reduced costs.
+
+\section{What the citations do and do not give}
+\label{sec:prior}
+
+The two six-slot optima are vertices of a binomial moment polytope. The
+method is old. The numbers are not substitutions into the theorems below.
+
+\status The attributions are \textbf{Known} for the statements named, and
+the comparisons are \textbf{Proved}.
+
+Berend, Ernst, Kontorovich and Kumar \cite{Berend2026}, Theorem~2.2, as read
+in the arXiv HTML and the journal text: if $p\le 1/(n-k+1)$, then the
+maximum of $P(X_1=\cdots=X_n=1)$ over $k$-wise independent Bernoulli$(p)$
+bits is $p^k$, and the optimizing exchangeable distribution is supported on
+counts $0,\ldots,k-1$ and $n$. At $(n,k,p)=(6,3,1/6)$ one has
+$1/6\le 1/4$, so the maximum is $(1/6)^3=1/216$. The exposure distribution
+that attains this bound is the plan of saving $79/2304$ in
+Theorem~\ref{thm:orders}. Their objective is the probability $1/216$. They
+do not compute the saving. The safe plan of Theorem~\ref{thm:six} has
+$\lambda_6=0$ and saving $7/576$. It is a different vertex. The headline is
+not a corollary of Theorem~2.2.
+
+At $(n,k,p)=(5,3,1/5)$ the same theorem gives $P(\text{all five exposed})
+=1/125$, because $1/5\le 1/3$. The count distribution in
+Theorem~\ref{thm:small}(3) is that optimizer. The saving $1/400$ is the
+vacancy payoff on it, computed here, not a number in that paper.
+
+Pr\'ekopa \cite{Prekopa1990} treats the discrete moment problem by linear
+programming, and Boros and Pr\'ekopa \cite{BorosPrekopa1989} give sharp
+bounds when the objective has positive divided differences of a fixed order.
+The successive differences of $(b_m)_{m=0}^{6}$ are
+\[
+-1/2,\; 1,\; 1/4,\; -1/8,\; -5/16,\; -13/32.
+\]
+They change sign, so those basis rules do not name the optimizer. The loss
+tail is also a different linear function from the exposure-count tail. The
+sharp three-wise maximum of $P(M\ge 5)$ on the safe face is $\lambda_5=1/108$.
+The loss tail $1/3456$ is that weight thinned by $1/32$.
+
+Ramachandra and Natarajan \cite{Ramachandra2023}, Theorem~4.1, as applied to
+identical Bernoulli coordinates, bounds $P(\mathrm{sum}\ge 5)$. For six
+destruction indicators of probability $1/12$ the bound is $1/96$. For six
+exposure indicators of probability $1/6$ it is $1/24$. Neither number is
+$1/3456$, $13/69120$, or $7/576$. The bound is pairwise. The pairwise
+optimum in this model saves $1/8$ and has $P(K\ge 5)=0$.
+
+Hoeffding \cite{Hoeffding1956}, Mattner \cite{Mattner2022}, and Riener and
+Schabert \cite{RienerSchabert2024} are the sources of the shape statement in
+Section~\ref{sec:multi}. They fix moments, or they treat equalities. They do
+not evaluate this saving. Taleb and Douady \cite{TalebDouady2013} define a
+left-tail sensitivity. Lemma~\ref{lem:coin} is not that sensitivity.
+Agrawal, Ding, Saberi and Ye \cite{Agrawal2012} price the worst joint with
+fixed marginals in a stochastic program. The premium $\Delta(t)$ is one
+payoff and one joint. Khan and Subramanian \cite{KhanSubramanian2025}
+compare decentralized mixtures with common-information coordination in a
+dynamic model. The shared coin in Lemma~\ref{lem:coin} is a mixture of two
+static plans. Kelly \cite{Kelly1956} introduced expected logarithmic growth
+as an objective. This file does not evaluate that objective.
 
 \section{What is not claimed}
 \label{sec:caveats}
 
-The price of the shared coin, against abstention, is $k/4$ in the half-budget
-example at $A=3k$, not the premium $3k/8$ over the losing independent plan.
-The figure $0.40726438\ldots$ is the note's homogeneous independent cutoff,
-not a coordinate of Theorem~\ref{thm:budget}.
-The opposite signs in Lemma~\ref{lem:coin} are not identifiable from the
-signed-shock covariance matrix. Those covariances agree, and the probability
-that both are destroyed does not. The variance of the destruction count is
-a different quantity: it equals $3/8$ under the independent plan and $1/2$
-under the shared coin.
-The ruin event is one batch in which every slot is destroyed. It is not a
-lifetime survival probability, and it is not a claim about organisms.
-A public mixture adds nothing in Theorem~\ref{thm:blackout} only inside the
-class stated there: a blackout cap, free marginals, and $n\ge 3$. On a pair,
-the public mixture is the better instrument when $A>2k$ and
-$0<\varepsilon<1/4$. Under the budget of Theorem~\ref{thm:budget}, it is the
-better instrument when $A>2k$.
+The price of the shared coin in Lemma~\ref{lem:coin}, against abstention, is
+$k/4$ at $A=3k$ and $t=1/2$. The gap $3k/8$ compares that coin with a plan
+that loses $k/8$. The figure $0.40726438\ldots$ in the repository note is
+that note's cutoff for homogeneous independent exposure. It is not a
+coordinate of Theorem~\ref{thm:budget} and it is not $3.229596$.
+
+Pairwise matching at exposure probability $1/6$ saves $1/8$, which is half
+of the order-$1$ value $1/4$. It is not almost all of that value.
+
+Six is the smallest $n$ for a profitable three-wise plan that never exposes
+every slot. It is not the smallest $n$ for a profitable three-wise plan.
+Five slots already separate pairwise gain, three-wise gain, and four-wise
+loss, and the three-wise plan at five slots loses every slot with
+probability $1/4000$.
+
+At $n=7,8,9,12$ a profit does not require an adjacent loss either.
+Theorem~\ref{thm:small}(5) gives positive savings $29/1568$, $2011/40960$,
+$157/2160$ and $210677/1769472$ on sizes $0,1,2,n-2$, with
+$P(K\ge n-1)=0$. The best safe plan at those $n$ still uses size $n-1$.
+That use is not the price of a profit. Those best safe savings are
+$269/6272$, $1373/20480$, $199/2304$ and $55807/442368$.
+
+The surcharge $42$ is sharp only for plans that never expose all six. If
+exposure of all six is allowed, the critical surcharge on a five-loss is
+$79$.
+
+The ruin event in Theorems~\ref{thm:blackout} and~\ref{thm:budget} is one
+batch in which every slot is destroyed. It is not a lifetime survival
+probability. An adaptive policy that may lose every slot on some rounds, with
+the probability of ever doing so bounded by a positive constant, is a
+different problem: allowing that outcome raises the one-batch three-wise
+value from $7/576$ to $79/2304$, so the safe one-batch bound does not settle
+it. The corresponding upper bound on the long-run saving along paths that
+survive is \textbf{Open}.
+
+A per-round budget and a time-average budget are different constraints. On
+two named slots and one protected slot, exposing the pair on alternate
+rounds and idling otherwise saves $k/4$ per round on average and averages
+half a destruction per round. That schedule violates the budget on the
+rounds when the pair is exposed. It is \textbf{Proved} as a comparison of
+constraints, not as a six-slot plan.
 
 \section{The shape of an independent plan}
 \label{sec:multi}
 
-The comparison above is the contribution. This section records a different
-and older fact, used only as the shape of an independent plan when several
-caps depend on the slots through the active count. It is not a new extremal
-principle. Hoeffding, Mattner, and Riener--Schabert already give the count
-for the equality problems named in Section~\ref{sec:related}.
+This section records the shape of an independent plan when several caps
+depend on the slots through the active count. It is not an extremal
+principle beyond the count Hoeffding, Mattner, and Riener--Schabert give
+for moment equalities, named in Section~\ref{sec:related}. The argument
+here is the inequality form used for exposure design.
 
 With one collective cap, some optimal independent plan fully exposes some
 slots, gives the remaining exposed slots one common probability, and protects
@@ -587,7 +990,7 @@ In particular $\rho\le d$. The coordinates equal to $0$ or $1$ are unrestricted
 in number. No monotonicity or concavity of $b$ or of the $r^{(k)}$ is used.
 \end{theorem}
 
-\status \textbf{PROVED-IN-CLASS.} The case $d=1$ is the shape in Theorem~X1.
+\status \textbf{Proved.} The case $d=1$ is the shape in Theorem~X1.
 Section~\ref{sec:related} records the older theorems for moment equalities
 and the coefficient geometry this argument follows.
 
@@ -677,7 +1080,7 @@ shared by any number of slots. Every other coordinate lies in $\{0,1\}$.
 This is the shape in Theorem~X1.
 \end{corollary}
 
-\status \textbf{PROVED-IN-CLASS,} as the case $d\le 1$ of Theorem~\ref{thm:multicap}.
+\status \textbf{Proved,} as the case $d\le 1$ of Theorem~\ref{thm:multicap}.
 The plan $(1/2,1/2)$ maximizes $q_1q_2$ subject to $q_1+q_2\le 1$: both
 coordinates lie in $(0,1)$, and they are equal, so there is one distinct
 interior value. A count of interior coordinates would exclude this plan.
@@ -689,7 +1092,7 @@ For every integer $d\ge 1$ there is an instance with $n=d$ slots and $d$ caps
 in which every maximizer has exactly $d$ distinct coordinates in $(0,1)$.
 \end{theorem}
 
-\status \textbf{PROVED-IN-CLASS.} The script checks the tail arithmetic for $d=2$ and
+\status \textbf{Proved.} The script checks the tail arithmetic for $d=2$ and
 $d=3$.
 
 \begin{proof}
@@ -746,6 +1149,9 @@ many, is outside the theorem for the same reason.
 \section{Where the ingredients come from}
 \label{sec:related}
 
+The shape theorem is an inequality form of older equality theorems.
+Section~\ref{sec:prior} records what those papers do not evaluate.
+
 Hoeffding \cite{Hoeffding1956}, page 717, Corollary 2.1, as read in the
 journal PDF: with the mean of the active count fixed, the maximum and the
 minimum of an expectation of a function of that count, on the unit cube, are
@@ -755,11 +1161,8 @@ them different from $0$ and $1$.
 Mattner \cite{Mattner2022}, Theorem 1.1, as read in the preprint: $r$
 prescribed cumulants of the active count, equivalently $r$ moments of
 positive order, imply that some maximizer has at most $r$ distinct values
-in $(0,1)$. A value may be shared by any number of slots, which is the count
-in Corollary~\ref{cor:d1}. The case $r=1$ is Hoeffding's corollary. The
-moments are fixed in
-advance, as equalities. The preprint does not treat an arbitrary list of
-inequality caps.
+in $(0,1)$. The moments are fixed in advance, as equalities. The preprint
+does not treat an arbitrary list of inequality caps.
 
 Riener and Schabert \cite{RienerSchabert2024}, Theorem 2.8 and Remark 3.11,
 as read in the journal text and the arXiv text: a local extreme point of a
@@ -775,27 +1178,6 @@ holds everywhere once it holds on points with at most $\lfloor d/2\rfloor$
 distinct nonzero coordinates. As a polynomial in the coordinates, the map
 $q\mapsto E[b_M]$ has degree at most $n$, so that test does not see the caps.
 
-Taleb and Douady \cite{TalebDouady2013} define fragility as the sensitivity
-of a left-tail shortfall to a dispersion semi-measure, and they relate it to
-concavity on the left. The abstract and the opening of that paper were read.
-Lemma~\ref{lem:coin} is not that sensitivity. The sign reversal is not
-identifiable from the signed-shock covariance matrix: those matrices agree. The in-model correction in the repository note stays in that
-note. The 2012 book was not re-read for this draft.
-
-Agrawal, Ding, Saberi and Ye \cite{Agrawal2012} define a price of
-correlations: the loss from using the independent product distribution
-instead of the worst joint with the same marginals, in a stochastic program.
-The Stanford PDF of the paper was read, and the journal record was checked.
-The premium $\Delta(t)$ is a comparison for one payoff, between one joint and
-the product, at fixed marginals. It is not their worst-case ratio.
-
-Khan and Subramanian \cite{KhanSubramanian2025} prove an equivalence, in a
-constrained multi-agent Markov model, between mixtures of decentralized
-policy profiles and behavioral coordination policies that use common
-information. The arXiv abstract and introduction were read. The shared coin
-in Lemma~\ref{lem:coin} is a mixture of two static plans. It is not that
-dynamic equivalence, and that paper does not compute the savings above.
-
 Molloy's journal PDF was not retrieved. The note identifies its platform
 cutoff with the critical point of his $2$-core formula \cite{Molloy2005};
 that identification is the note's.
@@ -807,15 +1189,11 @@ From the repository root, after installing the pinned dependencies in
 \begin{verbatim}
 python3 code/paper3/verify_paper3.py
 \end{verbatim}
-The script imports \texttt{sympy} and the standard library only. It does not
-call the note's scripts. It enumerates the nine sign pairs, checks
-$\Delta(t)$ and the quadratic budget expansion in \texttt{sympy}, checks
-$g_j\le j/4$ and the blackout increment, records the false product bound,
-checks the extreme-pair derivative, checks the rational comparisons in
-Theorem~\ref{thm:scale} for $m=2,\ldots,18$ and the tail inequality at
-$m=19$, checks the six-decimal roundings, and checks the tail arithmetic of
-Theorem~\ref{thm:sharp} for $d=2$ and $d=3$. Exit code $0$ prints
-\texttt{paper3 checks passed}.
+The script imports \texttt{sympy}, the standard library, and
+\texttt{code/paper3/exposure\_frontier.py}. The exposure script uses the
+standard library only. It checks the budget identities from the earlier
+sections and enumerates the moment vertices for the six-slot claims. Exit
+code $0$ prints \texttt{paper3 checks passed}.
 Typeset this file with \texttt{pdflatex paper3.tex}, twice.
 
 \begin{thebibliography}{9}
@@ -857,8 +1235,8 @@ S.~Agrawal, Y.~Ding, A.~Saberi and Y.~Ye,
 Price of correlations in stochastic optimization,
 \emph{Operations Research} \textbf{60} (2012), 150--162.
 \texttt{doi:10.1287/opre.1110.1011}.
-The Stanford PDF at \texttt{web.stanford.edu/\textasciitilde yyye/priceofcorrelation.pdf}
-was read. The journal record was checked on Crossref.
+The Stanford PDF was read for the earlier draft. The journal record was
+checked on Crossref.
 \bibitem{KhanSubramanian2025}
 N.~Khan and V.~G.~Subramanian,
 On equivalence between decentralized policy-profile mixtures and behavioral
@@ -872,5 +1250,38 @@ Cores in random hypergraphs and {B}oolean formulas,
 \texttt{doi:10.1002/rsa.20061}.
 The journal PDF was not retrieved. The formula used in the note is the one
 identified there.
+\bibitem{Berend2026}
+D.~Berend, P.~A.~Ernst, A.~Kontorovich and R.~Kumar,
+Exact expressions for the maximal probability that all $k$-wise independent
+bits are $1$,
+\emph{Journal of Theoretical Probability} (2026).
+\texttt{doi:10.1007/s10959-026-01487-4}.
+arXiv:2407.18688.
+Theorem 2.2 was read in the arXiv HTML and in the journal display of that
+theorem. The objective in the theorem is $P(X_1=\cdots=X_n=1)$.
+\bibitem{Prekopa1990}
+A.~Pr\'ekopa,
+The discrete moment problem and linear programming,
+\emph{Discrete Applied Mathematics} \textbf{27} (1990), 235--254.
+\texttt{doi:10.1016/0166-218x(90)90068-n}.
+\bibitem{BorosPrekopa1989}
+E.~Boros and A.~Pr\'ekopa,
+Closed form two-sided bounds for probabilities that at least $r$ and
+exactly $r$ out of $n$ events occur,
+\emph{Mathematics of Operations Research} \textbf{14} (1989), 317--342.
+\texttt{doi:10.1287/moor.14.2.317}.
+\bibitem{Ramachandra2023}
+A.~Ramachandra and K.~Natarajan,
+Tight probability bounds with pairwise independence,
+\emph{SIAM Journal on Discrete Mathematics} \textbf{37} (2023), 516--555.
+Theorem 4.1, in the identical-Bernoulli case, is the bound evaluated in
+Section~\ref{sec:prior}.
+\bibitem{Kelly1956}
+J.~L.~Kelly Jr.,
+A new interpretation of information rate,
+\emph{Bell System Technical Journal} \textbf{35} (1956), 917--926.
+\texttt{doi:10.1002/j.1538-7305.1956.tb03809.x}.
+The objective cited in Section~\ref{sec:prior} is expected logarithmic
+growth. This file does not compute it.
 \end{thebibliography}
 \end{document}

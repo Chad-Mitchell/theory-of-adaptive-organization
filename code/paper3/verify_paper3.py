@@ -2,17 +2,24 @@
 """Exact and symbolic checks for papers/paper3.
 
 Requires sympy, declared in requirements.txt at the repository root
-(sympy==1.14.0). The standard library and sympy are the only imports.
-No other local script is imported. A grid is not used as a certificate.
+(sympy==1.14.0). Imports the standard library, sympy, and
+exposure_frontier.py in this directory. The exposure script uses only the
+standard library. A grid is not used as a certificate: count optima are
+vertices of the moment polytope.
 
     python3 code/paper3/verify_paper3.py
 Exit 0 prints "paper3 checks passed".
 """
 from __future__ import annotations
 
+import sys
 from fractions import Fraction as F
+from pathlib import Path
 
 import sympy as sp
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import exposure_frontier  # noqa: E402
 
 
 def report(name, claimed, got):
@@ -329,6 +336,7 @@ def main():
     blackout_formula()
     sharpness_tails()
     small_z_ratio()
+    exposure_frontier.run()
     print("paper3 checks passed")
 
 
