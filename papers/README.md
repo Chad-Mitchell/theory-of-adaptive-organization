@@ -4,7 +4,7 @@
 |---|---|---|---|
 | 1. The sharp dissipation floor for Markov jump memories tracking a binary world through a noisy sensor | paper1/NOISY_SENSOR_PAPER.pdf (34 pp.) | 4 (Dec 2026; Zenodo carries 3 until version 4 is published) | python3 paper1/verify_paper.py (73 checks; about 15 min; exit 0 = all pass) |
 | 2. The heat cost of inertial memories tracking a binary world through a noisy sensor | paper2/paper2.pdf (35 pp.) | 1 (Dec 2026) | cd paper2 && python3 -B verify_paper2.py (402 checks; exit 0 = all pass) |
-| 3. Capped exposure and quantitative antifragility (draft) | paper3/paper3.pdf (7 pp.) | draft (Dec 2026) | python3 code/paper3/verify_paper3.py (exit 0 = pass) |
+| 3. Capped exposure and quantitative antifragility (draft) | paper3/paper3.pdf (8 pp.) | draft (Dec 2026) | python3 code/paper3/verify_paper3.py (exit 0 = pass) |
 
 Each folder has the LaTeX source and the PDF. Paper 1 typesets with pdflatex alone (three runs). Paper 2 needs pdflatex, then bibtex, then pdflatex twice. Paper 2 builds on Paper 1, Theorem 1. Paper 3 is a draft: pdflatex twice. Its script checks the three-slot identity and the sharpness arithmetic in exact arithmetic, and it does not call the note's scripts.
 

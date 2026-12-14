@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Exact checks for papers/paper3. Standard library only.
 
-Checks the three-slot saving, the tail arithmetic in the sharpness proof for
-d=2 and d=3, and the rational public-mixing gap. It does not import the
-repository's other scripts and it does not treat a grid as a certificate.
+Checks the three-slot saving, the shared-coin comparison at half exposure,
+the tail arithmetic in the sharpness proof for d=2 and d=3, and the rational
+public-mixing gap. It does not import the repository's other scripts and it
+does not treat a grid as a certificate.
 
     python3 code/paper3/verify_paper3.py
 Exit 0 prints "paper3 checks passed".
@@ -58,7 +59,18 @@ def three_slots():
     assert A * F(1) * F(1) / 2 - k * F(1) == k / 2
     # At full exposure the conditional and unconditional destruction probabilities agree.
     assert F(1) / 2 == F(1, 2)
-    print("three-slot identities certified")
+    # Shared coin versus independent coins at t=1/2, A=3k.
+    # Marginal selection 1/2, expected rebuild cost k/2, ruin 0, opposite savings.
+    t = F(1, 2)
+    indep = A * t * t / 2 - k * t
+    assert indep == -k / 8
+    shared = F(1, 2) * (A / 2 - k)
+    assert shared == k / 4
+    indep_rebuild = k * t
+    shared_rebuild = F(1, 2) * k
+    assert indep_rebuild == shared_rebuild == k / 2
+    assert indep < 0 < shared
+    print("three-slot identities certified, including the shared-coin gap")
 
 
 def sharpness_arithmetic():

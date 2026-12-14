@@ -28,6 +28,11 @@ G(t)=\frac{A}{2}t^{2}-kt.
 A small increase in $t$ raises $G$ if and only if $t>k/A$, and $G(t)$ beats
 full protection if and only if $t>2k/A$. At $A=3k$ and $t=1$ the saving is
 $k/2$, half a rebuild per batch.
+At the same $A=3k$, exposing each of those two slots independently with
+probability $1/2$ loses $k/8$. A shared coin that exposes both or neither,
+with equal probability, saves $k/4$. In both plans each of those slots is
+selected with probability $1/2$, the expected rebuild cost is $k/2$, and the
+ruin probability is $0$.
 Under $d$ collective caps on the number of active slots, some optimal
 independent plan uses at most $d$ distinct probabilities in $(0,1)$.
 The same count, when the constraints are moment equalities, is Hoeffding's
@@ -38,7 +43,8 @@ design.
 \paragraph{Status of this draft.}
 Review of the previous draft judged the multi-cap proof correct. This
 version answers the fixes from that reading. It has not had a journal
-referee. Lemma~\ref{lem:three}, Theorem~\ref{thm:multicap},
+referee. Lemma~\ref{lem:three}, Lemma~\ref{lem:coin},
+Theorem~\ref{thm:multicap},
 Theorem~\ref{thm:sharp} and Lemma~\ref{lem:mix} are proved in this file.
 The one-cap shape, the factor-of-two gate, the blackout gate and the
 platform cutoff are cited from the note
@@ -99,14 +105,67 @@ $t>2k/A$. Substituting $A=3k$ and $t=1$ gives
 $G(1)=3k/2-k=k/2$.
 \end{proof}
 
+\begin{lemma}[a shared coin]
+\label{lem:coin}
+Keep the three slots of Lemma~\ref{lem:three} and set $A=3k$.
+Exposing slots $1$ and $2$ independently with probability $1/2$ saves
+$G(1/2)=-k/8$.
+A shared coin that exposes both or neither, each with probability $1/2$,
+saves $k/4$.
+In both plans, each of those two slots is selected with probability $1/2$,
+the expected rebuild cost is $k/2$, and the ruin probability is $0$.
+\end{lemma}
+
+\status Proved here. The script checks both values.
+The shared coin is a public lottery over two complete plans, in the sense
+separated from independent private coins by Theorem~D
+(\texttt{CORE.md}, the finite design statement: a free common draw mixes
+complete plans, and independent private coins are a different program).
+Lemma~\ref{lem:mix} is the same separation on a pair, where exposing both
+has ruin probability $1/4$ and the cap can bind.
+Here the third slot is protected, so the ruin probability is $0$ for both
+plans, and the cap is slack. The comparison class is plans with these
+marginal selection probabilities and this protected slot.
+A pure plan that exposes two slots and protects the rest attains the
+zero-cap saving $A/2-k$ among deterministic plans. That does not say a shared
+coin and a product of coins are equivalent.
+
+\begin{proof}
+The independent plan is Lemma~\ref{lem:three} at $t=1/2$ and $A=3k$:
+\[
+G\bigl(\tfrac12\bigr)=\frac{3k}{2}\cdot\frac14-k\cdot\frac12
+=\frac{3k}{8}-\frac{k}{2}=-\frac{k}{8}.
+\]
+Its expected rebuild cost is $kt=k/2$. The protected slot keeps the ruin
+probability at $0$. Each of slots $1$ and $2$ is selected with probability
+$1/2$.
+
+The shared coin selects the plan ``both exposed'' or the plan ``neither
+exposed'', each with probability $1/2$. Slot $3$ stays protected, so again
+the ruin probability is $0$. The marginal probability that slot $1$ is
+selected is $1/2$, and likewise for slot $2$.
+Conditional on both being exposed, each is destroyed with probability $1/2$,
+so the conditional expected rebuild cost is $k$, and the conditional expected
+capture value is $A/2$. The mixture therefore has expected rebuild cost
+$k/2$ and expected saving
+\[
+\tfrac12\bigl(\tfrac A2-k\bigr)
+=\tfrac12\bigl(\tfrac{3k}{2}-k\bigr)
+=\tfrac k4.
+\]
+The two plans match on marginal selection, on expected rebuild cost, and on
+ruin, and the savings have opposite signs.
+\end{proof}
+
 If $A\le 2k$, then $2k/A\ge 1$, so $G(t)\le 0$ for every $t\in[0,1]$.
 That is the factor-of-two gate of the note, in this plan: a captured success
 worth at most two rebuilds does not pay for the exposure.
 The note \S3 proves the same gate for every number of slots.
 If $A>2k$ and one protects any one of three or more slots, exposing two of
 the others and protecting the rest saves $A/2-k>0$ at ruin $0$, which is
-$G(1)$. The comparison between a public mixture and independent coins on a
-pair is Lemma~\ref{lem:mix}.
+$G(1)$. That is a comparison of deterministic plans. Lemma~\ref{lem:coin}
+holds the marginal exposures fixed instead. Lemma~\ref{lem:mix} is the pair,
+where exposing both has positive ruin and the cap can bind.
 
 \section{What the note already contains}
 \label{sec:known}
@@ -378,9 +437,11 @@ If $\varepsilon\ge 1/4$, the independent plan $q_1=q_2=1$ has risk $1/4$ and
 saving $A/2-k$.
 \end{proof}
 
-At a zero cap, a strict gain exists if and only if $A>2k$ and $n\ge 3$.
+At a zero cap, a deterministic plan has a strict gain if and only if $A>2k$
+and $n\ge 3$. That does not compare a shared coin with a product of coins;
+Lemma~\ref{lem:coin} does, at fixed marginal exposure.
 On a pair, a cap in $(0,1/4)$ is where the shared lottery pays more than any
-independent coins.
+independent coins, and there the double exposure has ruin probability $1/4$.
 
 \section{Where the count comes from}
 \label{sec:related}
@@ -451,8 +512,8 @@ From the repository root,
 python3 code/paper3/verify_paper3.py
 \end{verbatim}
 The script uses only the standard library. It checks the identities in
-Lemma~\ref{lem:three}, the tail arithmetic in the proof of
-Theorem~\ref{thm:sharp} for $d=2$ and $d=3$, and the rational gap in
+Lemma~\ref{lem:three} and Lemma~\ref{lem:coin}, the tail arithmetic in the
+proof of Theorem~\ref{thm:sharp} for $d=2$ and $d=3$, and the rational gap in
 Lemma~\ref{lem:mix}. It does not call the note's scripts, and it does not
 treat a grid as a certificate. Exit code $0$ prints
 \texttt{paper3 checks passed}.
