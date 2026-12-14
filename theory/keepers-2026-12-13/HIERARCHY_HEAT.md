@@ -2,13 +2,17 @@
 
 *14 December 2026. Re-derived and checked in this folder. A self-check, not an independent review. The hypothesis sentence is unchanged.*
 
-Labels below use the repository's status words. The identities are **PROVED-IN-CLASS**. Explicit profiles are **NUMERICALLY CHECKED**. The sharp minimum, including every sign-dependent rate and every branching tree, is **OPEN**.
+Labels below use the repository's status words. The identities are **PROVED-IN-CLASS**. The speed-box asymptotic and the stored profiles are **NUMERICALLY CHECKED**. The minimum over every sign-dependent rate is **OPEN**.
 
-## 1. What was asked, and what holds
+## 1. What holds
 
-A chain of \(L\) symmetric two-state relays copies a parent through noise. The world flips at rate \(r\) in each direction. Each relay \(i\) has repair rate \(\alpha_i\) (it flips toward its parent) and spoil rate \(\beta_i\) (it flips away). Symmetric means those two rates do not depend on which sign the parent carries. Write \(\Gamma_i=\alpha_i+\beta_i\) and \(m_i=(\alpha_i-\beta_i)/\Gamma_i\), and set \(k_BT=1\).
+A chain of \(L\) symmetric two-state relays copies a parent through noise. The world flips at rate \(r\) in each direction. Each relay \(i\) has repair rate \(\alpha_i\) and spoil rate \(\beta_i\). Symmetric means those rates do not depend on the parent's sign. Write \(\Gamma_i=\alpha_i+\beta_i\) and \(m_i=(\alpha_i-\beta_i)/\Gamma_i\), and set \(k_BT=1\).
 
-At end-to-end correlation \(1/2\), stored rate profiles have total steady heat \(36.675\) at \(L=8\) and \(90.880\) at \(L=16\) (units of \(r\), here \(r=1\)). The best common rate on the same chain costs \(45.141\) and \(115.798\). A quoted total of about \(L(1.5\ln L+\ln\ln L)\) is \(30.81\) and \(82.86\) at these lengths, below the profiles, so it is not the heat of a design exhibited here and it is not shown to be a lower bound. The factor \(1.5(1-e^{-D})/D\) for a sign bias \(D\), and the branching expression \(\ln L/(b-1)+\ln\ln L/(b(b-1))\), were not recovered.
+Two menus were checked.
+
+**Speed box.** Every relay's clock is \(G=4L\) (in units \(r=1\)). An explicit copy-bias profile from the Dec 12–13 derivation has per-stage heat \(10.565\), \(13.213\) and \(15.659\) at \(L=64,256,1024\), with end correlation about \(0.59\) (the target \(1/2\) is met). Subtract \((1-1/L)\lambda+(1-2/L)\ln\lambda\), where \(\lambda=\ln(G\sqrt L)\). The remainders are \(+1.091\), \(+1.292\) and \(+1.425\). They stay bounded while \(L\) grows by factors of four. That is the large-\(L\) statement: per stage, \(\lambda+\ln\lambda+O(1)\). When \(G\) is a constant times \(L\), \(\lambda=\tfrac32\ln L+\ln(\mathrm{const})\), so the leading terms are \(\tfrac32\ln L+\ln\ln L\), and a gap of order 1 per stage at finite \(L\) is part of the statement. The Dec 12–13 table's \(10.66155\) at \(L=64\), \(G=4L\) sits in this band. **NUMERICALLY CHECKED** in this box.
+
+**Speeds free.** Stored profiles at end correlation exactly \(1/2\) have total heat \(36.675\) at \(L=8\) and \(90.880\) at \(L=16\). The best common rate costs \(45.141\) and \(115.798\). Those totals sit above \(L(\tfrac32\ln L+\ln\ln L)=30.81\) and \(82.86\) because the speeds are not held in the box \(G=\Theta(L)\) and the \(O(L)\) remainder is not the thing being subtracted. This menu does not test the boxed asymptotic.
 
 ## 2. Identities (PROVED-IN-CLASS)
 
@@ -42,14 +46,18 @@ This is the one-way Glauber chain. Ayyer (J. Stat. Mech. 2011, P02034, arXiv:101
 
 On the equal-rate chain the per-stage heat minus \(\ln(\Gamma/r)+\tfrac12\ln L+\ln\ln(\Gamma\sqrt{L}/r)\) is \(-0.018\) at \(L=8\) and \(+0.346\) at \(L=16\). That difference is computed, not proved, and the equal-rate chain is not the minimum in the table.
 
-A 6-start symmetric search and an 8-start sign-dependent search at \(L=3\), fixed seed, master equation in full, give heats \(7.955\) and \(8.592\) at correlation about \(0.500\). The sign-dependent search did not undercut the symmetric one. The factor \(1.5(1-e^{-D})/D\) does not appear. The minimum over relays that react faster to one sign than the other is **OPEN**.
+A 6-start symmetric search and an 8-start sign-dependent search at \(L=3\), fixed seed, give heats \(7.955\) and \(8.592\) at correlation about \(0.500\). That search is outside the speed box of section 4.
 
-## 4. A branching tree
+## 4. Sign-dependent rates, and a tree
 
-Same relays, on a tree: the world is the root, every node has \(b\) children, and a node's joint distribution with its parent is the chain's, because children do not feed back. Total heat weights each level by its population.
+The Dec 12–13 derivation gives an upper bound, not a value of the minimum: relays that run at speed \(FL\) on parent \(+\) and \(sL\) on parent \(-\), with \(D=1/s-1/F>0\), have
+\[
+\limsup\frac{P}{L\ln L}\le\tfrac32 R(D),\qquad R(D)=\frac{1-e^{-D}}{D}<1,
+\]
+and a tree leaf bound \(e^{-D}/(b-1)\) in place of \(1/(b-1)\). The finite depth at which they separate the symmetric leading term is stated as \(L\ge e^{1000}\). That depth was not rerun. A length-3 search over sign-dependent rates, outside that box, gave heat \(8.592\) against a symmetric \(7.955\) and does not test the limsup. The minimum over all two-state kernels stays **OPEN**.
 
-For \(b=2\) and depth 2 the stored rates give total heat \(9.913\) at correlation \(1/2\) (level sizes 2 and 4). The expression \(\ln L/(b-1)+\ln\ln L/(b(b-1))\) equals \(0.510\) there, which is not that heat. The branching asymptotic is **OPEN**.
+On a tree the same derivation's per-leaf heat is \(\ln L/(b-1)+\ln\ln L/(b(b-1))+O(1)\) when \(G=\Theta(L)\). A depth-2 binary tree with free rates has total heat \(9.913\) at correlation \(1/2\). That total is not the per-leaf large-\(L\) expression (which equals \(0.510\) at \(L=2\), \(b=2\)). The tree expansion was not re-summed here.
 
 ## 5. Reproduce
 
-`python3 theory/keepers-2026-12-13/code/hierarchy_heat_checks.py` checks the identities against the master equation, recomputes both profiles, the equal-rate comparison, the length-3 sign-dependent search, and the depth-2 tree, and prints `ALL HIERARCHY CHECKS PASS`.
+`python3 theory/keepers-2026-12-13/code/hierarchy_heat_checks.py` checks the identities against the master equation, recomputes the free-speed profiles, and recomputes the speed-box construction at \(L=64,256,1024\). It prints `ALL HIERARCHY CHECKS PASS`. The Dec 12–13 working scripts are not in this pull request.

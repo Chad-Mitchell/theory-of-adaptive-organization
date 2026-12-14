@@ -241,6 +241,20 @@ def search_L3():
     return run(False, 6), run(True, 8)
 
 
+def boxed_construction(L, speed_factor=4.0, alpha=0.02):
+    """Explicit profile from the Dec 12 derivation: common speed G = speed_factor * L,
+    copy bias x = exp(-λ)/λ on all but the last two relays. λ = ln(G sqrt(L))."""
+    G = speed_factor * L
+    lam = math.log(G * math.sqrt(L))
+    x = np.full(L, math.exp(-lam) / lam)
+    x[-2] = 1.0 / G
+    x[-1] = alpha
+    q = np.clip(np.exp(-x), 1e-8, 1.0 - 1e-12)
+    H, Z, _ = chain_heat(np.full(L, float(G)), q)
+    lead = (1.0 - 1.0 / L) * lam + (1.0 - 2.0 / L) * math.log(lam)
+    return H / L, Z, lead, lam
+
+
 def main():
     rng = np.random.default_rng(0)
     for L in (1, 2, 3):
@@ -283,6 +297,17 @@ def main():
     quoted = math.log(2) / (2 - 1) + math.log(math.log(2)) / (2 * (2 - 1))
     print(f"binary tree depth 2 total heat {total:.4f} at Z={Z:.4f}; "
           f"quoted structural expression at L=2, b=2 is {quoted:.3f}")
+    prev = None
+    for L in (64, 256, 1024):
+        per, Zb, lead, lam = boxed_construction(L)
+        resid = per - lead
+        print(f"speed box G=4L L={L} per-stage {per:.4f} Z={Zb:.4f} "
+              f"lead {lead:.4f} remainder {resid:.3f}")
+        assert Zb > 0.5
+        assert 0.5 < resid < 2.5
+        if prev is not None:
+            assert resid - prev < 0.4
+        prev = resid
     print("ALL HIERARCHY CHECKS PASS")
 
 

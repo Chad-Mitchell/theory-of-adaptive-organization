@@ -4,11 +4,102 @@ Run from anywhere:
   python3 theory/keepers-2026-12-13/code/phase_rhythm_checks.py
 """
 import math
+import numpy as np
+import scipy.sparse as sp
+import scipy.sparse.linalg as spl
+from scipy.linalg import null_space
 
 
 def contrast(delta, gamma):
     """Steady overlap with +x while damping toward +x at rate gamma and precessing about z at delta."""
     return gamma ** 2 / (gamma ** 2 + delta ** 2)
+
+
+def _sig(x):
+    return 0.5 * (1.0 + np.tanh(x / 2.0))
+
+
+def classical_J(M, u, f, g, omega, D, w=8.0):
+    """Z_M ring, Glauber jumps, world a biased walk. Returns cost heat + w*(1 - |E e^{i error}|)."""
+    L = max(8, int(math.ceil(256 / M)))
+    K = M * L
+    h = 2.0 * math.pi / K
+    while D / h ** 2 < abs(omega) / (2.0 * h):
+        L *= 2
+        K = M * L
+        h = 2.0 * math.pi / K
+    L = K // M
+    ap = D / h ** 2 + omega / (2.0 * h)
+    am = D / h ** 2 - omega / (2.0 * h)
+    d = h * np.arange(K)
+    E = -u * np.cos(d)
+    dEp = np.roll(E, L) - E  # phi increases, delta drops by L bins: E(d - 2pi/M) - E(d)
+    # roll(E, L)[i] = E[(i-L) mod] which is E(d - L*h) = E(d - 2pi/M). Yes.
+    dEm = np.roll(E, -L) - E
+    jp = g * _sig(f - dEp)
+    jm = g * _sig(-f - dEm)
+    idx = np.arange(K)
+    src = np.concatenate([idx, idx, idx, idx])
+    dst = np.concatenate([(idx + 1) % K, (idx - 1) % K, (idx - L) % K, (idx + L) % K])
+    rt = np.concatenate([np.full(K, ap), np.full(K, am), jp, jm])
+    Q = sp.csc_matrix((rt, (dst, src)), shape=(K, K))
+    Q = Q - sp.diags(np.asarray(Q.sum(0)).ravel())
+    A = Q.tolil()
+    A[0, :] = 1.0
+    b = np.zeros(K)
+    b[0] = 1.0
+    p = spl.spsolve(A.tocsc(), b)
+    p = np.clip(p, 0.0, None)
+    p /= p.sum()
+    heat = float(np.sum(p * (jp * (f - dEp) + jm * (-f - dEm))))
+    z = abs(np.sum(p * np.exp(1j * d)))
+    return heat + w * (1.0 - z)
+
+
+def _lind(Lop):
+    LdL = Lop.conj().T @ Lop
+    eye = np.eye(Lop.shape[0])
+    return (np.kron(Lop, Lop.conj())
+            - 0.5 * np.kron(LdL, eye)
+            - 0.5 * np.kron(eye, LdL.T))
+
+
+def quantum_J(M, u, nu, g, omega, D, w=8.0):
+    """M-level rotor in the frame that turns with the world. Cost uses the coherent phase contrast."""
+    Lz = np.diag(np.arange(M) - (M - 1) / 2.0).astype(complex)
+    S = np.diag(np.ones(M - 1), -1).astype(complex)
+    H0 = nu * Lz - 0.5 * u * (S + S.conj().T)
+    ev, V = np.linalg.eigh(H0)
+    Dsup = np.zeros((M * M, M * M), complex)
+    for a in range(M):
+        for b in range(M):
+            if a == b:
+                continue
+            rate = g * float(_sig(-(ev[a] - ev[b])))
+            if rate <= 0.0:
+                continue
+            Lab = np.outer(V[:, a], V[:, b].conj())
+            Dsup += rate * _lind(Lab)
+    lt = -ev - math.log(float(np.sum(np.exp(-ev))))
+    logtau = (V * lt) @ V.conj().T
+    Hr = H0 - omega * Lz
+    eye = np.eye(M)
+    Lsup = -1j * (np.kron(Hr, eye) - np.kron(eye, Hr.T)) + Dsup + 2.0 * D * _lind(Lz)
+    ns = null_space(Lsup)
+    if ns.shape[1] != 1:
+        A = np.vstack([Lsup, eye.reshape(1, -1)])
+        bb = np.zeros(M * M + 1, complex)
+        bb[-1] = 1.0
+        v = np.linalg.lstsq(A, bb, rcond=None)[0]
+    else:
+        v = ns[:, 0]
+    rho = v.reshape(M, M)
+    rho = rho / np.trace(rho)
+    rho = 0.5 * (rho + rho.conj().T)
+    drho = (Dsup @ rho.reshape(-1)).reshape(M, M)
+    heat = float(np.real(np.trace(drho @ logtau)))
+    z = sum(abs(rho[m, m + 1]) for m in range(M - 1))
+    return heat + w * (1.0 - z)
 
 
 def main():
@@ -43,6 +134,19 @@ def main():
     # alone already demands twice the jitter rate (extra 100%), before the jitter constraint.
     assert abs(gamma_for(gamma) - 8.0) < 1e-9
     assert abs(contrast(gamma, gamma_for(gamma)) - 0.8) < 1e-12
+    # Matched M=2, rate cap 4, stake 8, diffusion 1. Parameters are the optimized point.
+    cells = [
+        ("classical", 0.0, classical_J(2, 1.877, 0.0, 2.0, 0.0, 1.0), 5.312),
+        ("quantum", 0.0, quantum_J(2, 2.42, 0.0, 4.0, 0.0, 1.0), 6.133),
+        ("classical", 8.0, classical_J(2, 0.513, 0.0, 2.0, 8.0, 1.0), 7.566),
+        ("quantum", 8.0, quantum_J(2, 0.801, 5.711, 0.482, 8.0, 1.0), 7.359),
+    ]
+    for kind, omega, J, expect in cells:
+        print(f"matched M=2 Gamma=4 w=8 {kind} omega={omega:.0f} J={J:.3f}")
+        assert abs(J - expect) < 0.01, (kind, omega, J, expect)
+    slow = 100.0 * (6.133 - 5.312) / 5.312
+    fast = 100.0 * (7.566 - 7.359) / 7.566
+    print(f"quantum minus classical: {slow:.1f}% at omega=0, quantum lower by {fast:.1f}% at omega=8")
     print("ALL PHASE CHECKS PASS")
 
 

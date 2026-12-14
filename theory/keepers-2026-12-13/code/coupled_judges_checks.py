@@ -130,6 +130,54 @@ def mf_corr(k, h, gamma, r, nbin=81):
     return corr
 
 
+def exchangeable(N, u, k, g, r=1.0):
+    """N Glauber memories, field u*x + k * mean of the others. Heat per judge and contrast z."""
+    S = 2 * (N + 1)
+
+    def idx(xi, n):
+        return xi * (N + 1) + n
+
+    Q = np.zeros((S, S))
+    heat_flux = np.zeros(S)
+    for xi, x in ((0, 1.0), (1, -1.0)):
+        for n in range(N + 1):
+            i = idx(xi, n)
+            Q[idx(1 - xi, n), i] += r
+            if N > 1:
+                Hm = u * x + k * (2 * n - N + 1) / (N - 1)
+                Hp = u * x + k * (2 * n - N - 1) / (N - 1)
+            else:
+                Hm = Hp = u * x
+            if n < N:
+                rate = (N - n) * g * (1.0 + math.tanh(Hm)) / 2.0
+                Q[idx(xi, n + 1), i] += rate
+                heat_flux[i] += rate * 2.0 * Hm
+            if n > 0:
+                rate = n * g * (1.0 - math.tanh(Hp)) / 2.0
+                Q[idx(xi, n - 1), i] += rate
+                heat_flux[i] += rate * (-2.0 * Hp)
+    np.fill_diagonal(Q, 0.0)
+    np.fill_diagonal(Q, -Q.sum(0))
+    A = Q.copy()
+    A[-1, :] = 1.0
+    rhs = np.zeros(S)
+    rhs[-1] = 1.0
+    p = np.linalg.solve(A, rhs)
+    p = np.clip(p, 0.0, None)
+    p /= p.sum()
+    P = p.reshape(2, N + 1)
+    n = np.arange(N + 1)
+    err = (P[0] * (N - n) / N).sum() + (P[1] * n / N).sum()
+    heat = (p * heat_flux).sum() / N
+    z = 1.0 - 2.0 * err
+    return heat, z, heat + 0.0
+
+
+def spinodal_u(k):
+    q = math.sqrt(1.0 - 1.0 / k)
+    return k * q - math.atanh(q)
+
+
 def main():
     # k=0 in the pair must reproduce the single judge (total heat is twice one judge,
     # each judge's marginal correlation matches).
@@ -156,6 +204,36 @@ def main():
     c18 = mf_corr(1.81, 0.4, 8.0, 0.25)
     print(f"mean-field r=0.25 gamma=8 h=0.4: correlation {c16:.3f} at k=1.6, {c18:.3f} at k=1.81")
     assert c16 > 0.6 and c18 < 0.2
+    # Column-stochastic generator: rates were written into columns, diagonal is minus the column sum.
+    # The block above filled Q[dest, src] then overwrote the diagonal from the column sums via sum(0)
+    # after zeroing it. Re-check the identity heat = 2 r u z on the stored optima.
+    points = [
+        (20, 0.0, 0.803407, 50.0, 8.0, 2.4676),
+        (20, 1.3, 0.392554, 50.0, 8.0, 1.4546),
+        (100, 1.3, 0.368968, 50.0, 8.0, 1.4100),
+    ]
+    solo = None
+    for N, k, u, g, w, Jexp in points:
+        heat, z, _ = exchangeable(N, u, k, g)
+        assert abs(heat - 2.0 * u * z) < 1e-8, (heat, 2 * u * z)
+        J = heat + w * (1.0 - z) / 2.0
+        print(f"exchangeable N={N} k={k} heat={heat:.4f} z={z:.4f} J={J:.4f}")
+        assert abs(J - Jexp) < 5e-3, (J, Jexp)
+        if k == 0.0:
+            solo = J
+        else:
+            assert solo is not None
+    cut100 = 100.0 * (1.0 - 1.4100 / 2.4676)
+    print(f"J cut at G=50 w=8 N=100 is {cut100:.1f}%")
+    lo, hi = 1.01, 3.0
+    for _ in range(50):
+        mid = 0.5 * (lo + hi)
+        if spinodal_u(mid) > 0.3:
+            hi = mid
+        else:
+            lo = mid
+    print(f"spinodal at u=0.3 is k={mid:.4f}")
+    assert abs(mid - 1.6530) < 1e-3
     print("ALL COUPLED JUDGE CHECKS PASS")
 
 
