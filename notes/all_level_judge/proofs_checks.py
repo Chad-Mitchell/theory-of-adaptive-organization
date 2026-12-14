@@ -377,6 +377,16 @@ def check_tie_mixtures_and_bridge():
             count += 1
     assert_eq(count, 1364, "schedule count")
 
+    # Level-by-level chain. Price 3: grandchild minimum 5/2, parent adds 1/4,
+    # root adds sibling 1/5, total 59/20, minus 3*(1/2) is 29/20.
+    # Price 4, safest tie, cost 69/20.
+    phi_g = F(1) + F(3) * F(1, 2)
+    assert_eq(phi_g, F(5, 2), "grandchild minimum")
+    phi_r = phi_g + F(1, 4) + F(1, 5)
+    assert_eq(phi_r, F(59, 20), "root priced sum")
+    assert_eq(phi_r - F(3) * F(1, 2), F(29, 20), "value at price 3")
+    assert_eq(F(3) + F(1, 4) + F(1, 5), F(69, 20), "safest tie at price 4")
+
 
 def main():
     check_theorem_a()
